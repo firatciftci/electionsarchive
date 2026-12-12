@@ -540,6 +540,24 @@ def shapes() -> dict[str, Shape]:
     return found
 
 
+def add_region_source(p: Package, edition: str, url: str) -> str:
+    # The ADM1 polygons and the council layer come from different gbOpen licenses.
+    source = key("source", "geoboundaries", "UKR-ADM1", edition)
+    p.add(
+        "source",
+        id=source,
+        kind="academic",
+        publisher="geoBoundaries (William & Mary geoLab)",
+        title="Ukraine, regional boundaries (ADM1), geoBoundaries gbOpen 6.0",
+        url=url.removesuffix(".geojson") + "-metaData.json",
+        license="Open Data Commons Open Database License 1.0",
+        license_url="https://opendatacommons.org/licenses/odbl/1-0/",
+        attribution="© OpenStreetMap contributors via Wambacher and geoBoundaries",
+    )
+    p.artifact(raw.cached(SOURCE, url), source)
+    return source
+
+
 def geo() -> Package:
     p = Package(
         f"{SOURCE}/geo",

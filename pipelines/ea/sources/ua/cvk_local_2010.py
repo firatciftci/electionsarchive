@@ -582,7 +582,7 @@ def geo() -> Package:
         id=GB_SOURCE,
         kind="academic",
         publisher="geoBoundaries (William & Mary geoLab)",
-        title="geoBoundaries: Ukraine, ADM3 (village councils) and ADM1 (regions), gbOpen release 6.0",
+        title="Ukraine, village council boundaries (ADM3), geoBoundaries gbOpen 6.0",
         url="https://www.geoboundaries.org/countryDownloads.html",
         license="CC BY-SA 2.0, from OpenStreetMap",
         license_url="https://www.openstreetmap.org/copyright",
@@ -596,7 +596,7 @@ def geo() -> Package:
         ),
     )
     p.artifact(raw.cached(SOURCE, COUNCIL_SHAPES), GB_SOURCE)
-    p.artifact(raw.cached(SOURCE, OBLAST_SHAPES), GB_SOURCE)
+    regions = base.add_region_source(p, "2010", OBLAST_SHAPES)
     raion_shapes, council_shapes = shapes()
     outlines = {region_area(code): _simplify(s) for code, s in region_shapes().items()}
     outlines |= raion_shapes | council_shapes
@@ -628,7 +628,7 @@ def geo() -> Package:
                     shapely.set_srid(shapely.point_on_surface(outline.geometry), 4326), hex=True, include_srid=True
                 ),
                 quality="osm",
-                source_id=GB_SOURCE,
+                source_id=regions if place.scheme == S_REGION else GB_SOURCE,
             )
         u = unit(place.scheme, place.code)
         p.add(

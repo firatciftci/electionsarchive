@@ -782,7 +782,7 @@ def geo() -> Package:
         id=GB_SOURCE,
         kind="academic",
         publisher="geoBoundaries (William & Mary geoLab)",
-        title="geoBoundaries: Ukraine, ADM3 (village councils) and ADM1 (oblasts), gbOpen release 6.0",
+        title="Ukraine, village council boundaries (ADM3), geoBoundaries gbOpen 6.0",
         url="https://www.geoboundaries.org/countryDownloads.html",
         license="CC BY-SA 2.0, from OpenStreetMap",
         license_url="https://www.openstreetmap.org/copyright",
@@ -810,8 +810,8 @@ def geo() -> Package:
             "are simplified to about 20 meters as one coverage."
         ),
     )
-    for url in (old.OBLAST_SHAPES, old.COUNCIL_SHAPES):
-        p.artifact(raw.cached(SOURCE, url), GB_SOURCE)
+    regions = base.add_region_source(p, "interim", old.OBLAST_SHAPES)
+    p.artifact(raw.cached(SOURCE, old.COUNCIL_SHAPES), GB_SOURCE)
     p.artifact(raw.cached(SOURCE, base.SHAPES), COD_SOURCE)
     for scheme, vintage, start, end in (
         (S_OBLAST, "2015", FIRST_DAY, None),
@@ -845,7 +845,7 @@ def geo() -> Package:
                 geom=geom,
                 label_point=point,
                 quality="osm",
-                source_id=GB_SOURCE,
+                source_id=regions,
             )
         u = unit(S_OBLAST, region)
         p.add(

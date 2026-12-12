@@ -209,11 +209,23 @@ def geo() -> Package:
         id=SHAPE_SOURCE,
         kind="academic",
         publisher="geoBoundaries (William & Mary geoLab)",
-        title="Cyprus administrative boundaries, ADM1 and ADM2 (geoBoundaries gbOpen, simplified)",
+        title="Cyprus, local administrative boundaries (ADM2), geoBoundaries gbOpen",
         url="https://www.geoboundaries.org/countryDownloads.html",
         license="CC BY-SA 3.0",
         license_url="https://creativecommons.org/licenses/by-sa/3.0/",
-        attribution="geoBoundaries gbOpen, CC BY-SA 3.0",
+        attribution="Cyprus Department of Land Registry and Geometry and Wikipedia contributors via geoBoundaries",
+    )
+    districts_source = p.id("source", "geoboundaries-adm1")
+    p.add(
+        "source",
+        id=districts_source,
+        kind="academic",
+        publisher="geoBoundaries (William & Mary geoLab)",
+        title="Cyprus, district boundaries (ADM1), geoBoundaries gbOpen",
+        url=BASE + "ADM1/geoBoundaries-CYP-ADM1-metaData.json",
+        license="Open Data Commons Open Database License 1.0",
+        license_url="https://opendatacommons.org/licenses/odbl/1-0/",
+        attribution="© OpenStreetMap contributors via Wambacher and geoBoundaries",
     )
     p.add(
         "source",
@@ -227,8 +239,8 @@ def geo() -> Package:
         license_url="https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units",
         attribution="© EuroGeographics for the administrative boundaries; Eurostat GISCO",
     )
-    for url in (ADM1, ADM2):
-        p.artifact(raw.cached(SHAPES, url), SHAPE_SOURCE)
+    p.artifact(raw.cached(SHAPES, ADM1), districts_source)
+    p.artifact(raw.cached(SHAPES, ADM2), SHAPE_SOURCE)
     p.artifact(raw.cached(LAU_SOURCE_NAME, LAU), LAU_SOURCE)
     as_of = raw.cached(SHAPES, ADM2).retrieved_at.date()
     for scheme, vintage in (("cy.local_district", "gbOpen 2009"), ("cy.local_area", "LAU 2024")):
@@ -246,7 +258,7 @@ def geo() -> Package:
             geom=_wkb(shape),
             label_point=_label(shape),
             quality="academic",
-            source_id=SHAPE_SOURCE,
+            source_id=districts_source,
         )
     for code, (shape, source) in sorted(outlines().items()):
         p.add(
