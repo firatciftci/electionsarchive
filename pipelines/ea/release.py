@@ -7,6 +7,7 @@ import re
 import resource
 import shutil
 import subprocess
+import sys
 import time
 from collections import defaultdict
 from datetime import UTC, datetime
@@ -149,6 +150,15 @@ def bundle(license: str | None, publisher: str | None, *, shapes: bool = False) 
     return "cc-by"
 
 
+def _combined_bundle(default: str | None, override: str | None) -> str | None:
+    # Keep a tabulation intact. A restricted or incompatible source holds the whole set.
+    if default == "cc-by" or default == override:
+        return override
+    if override == "cc-by":
+        return default
+    return None
+
+
 def _columns(
     conn: Connection, table: str, keep: list[str] | None = None
 ) -> list[tuple[str, sql.Composable, pl.DataType]]:
@@ -177,7 +187,8 @@ def _drop(path: Path) -> None:
     fd = os.open(path, os.O_RDONLY)
     try:
         os.fsync(fd)
-        os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+        if sys.platform == "linux":
+            os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
     finally:
         os.close(fd)
 
@@ -192,10 +203,51 @@ def _mem(label: str) -> None:
     print(f"mem {label} peak_rss={peak}M{cgroup}", flush=True)
 
 
+def _locator_sources(folder: Path, files: list[dict[str, object]]) -> set[str]:
+    # Only the exported locators can override the source of a released result set.
+    paths = [
+        folder / str(entry["file"])
+        for entry in files
+        if entry.get("table") == "value_locator" and str(entry["file"]).endswith(".parquet")
+    ]
+    if not paths:
+        return set()
+    return set(
+        pl.scan_parquet(paths).select(pl.col("source_id").drop_nulls().unique()).collect()["source_id"].to_list()
+    )
+
+
+def _boundary_issues(folder: Path, files: list[dict[str, object]], sources: pl.DataFrame) -> list[str]:
+    # geoBoundaries UKR-ADM1-14850775 and CYP-ADM1-96831152 are ODbL, unlike the finer layers.
+    regional = {"ua.region_2010", "ua.interim_oblast", "cy.local_district"}
+    known = {
+        row["id"]: (row["publisher"] or "", bundle(row["license"], row["publisher"], shapes=True))
+        for row in sources.iter_rows(named=True)
+    }
+    problems = []
+    for entry in files:
+        if entry.get("table") != "geometry" or not str(entry["file"]).endswith(".parquet"):
+            continue
+        path = folder / str(entry["file"])
+        if not path.is_file():
+            continue
+        refs = pl.read_parquet(path, columns=["scheme_code", "source_id"]).unique()
+        for scheme, source in refs.iter_rows():
+            if source is None:
+                continue
+            publisher, expected = known.get(source, ("", None))
+            if scheme in regional and publisher.startswith("geoBoundaries") and expected != "odbl":
+                problems.append(f"{path.name}: {source} needs a separate ODbL source for ADM1")
+            elif expected is None or expected != entry["bundle"]:
+                problems.append(f"{path.name}: missing, held, or misplaced boundary source {source}")
+    return problems
+
+
 class Writer:
-    def __init__(self, conn: Connection, folder: Path) -> None:
+    def __init__(self, conn: Connection, folder: Path, *, include_csv: bool = True) -> None:
         self.conn = conn
         self.folder = folder
+        self.include_csv = include_csv
         self.files: list[dict[str, object]] = []
         self.stems: dict[str, int] = defaultdict(int)
 
@@ -249,18 +301,19 @@ class Writer:
                 if not header:
                     header = data
                     continue
-                if raw is None or target is None or raw.tell() >= CSV_BYTES:
-                    if target is not None and raw is not None:
-                        target.close()
-                        raw.close()
-                    path = self.folder / f".{stem}.{len(csvs) + 1}.csv.gz"
-                    raw = path.open("wb")
-                    target = gzip.GzipFile(filename="", mode="wb", compresslevel=6, fileobj=raw, mtime=0)
-                    target.write(header)
-                    csvs.append(path)
-                    counts.append(0)
-                target.write(data)
-                counts[-1] += 1
+                if self.include_csv:
+                    if raw is None or target is None or raw.tell() >= CSV_BYTES:
+                        if target is not None and raw is not None:
+                            target.close()
+                            raw.close()
+                        path = self.folder / f".{stem}.{len(csvs) + 1}.csv.gz"
+                        raw = path.open("wb")
+                        target = gzip.GzipFile(filename="", mode="wb", compresslevel=6, fileobj=raw, mtime=0)
+                        target.write(header)
+                        csvs.append(path)
+                        counts.append(0)
+                    target.write(data)
+                    counts[-1] += 1
                 if file is None or size >= PART_BYTES:
                     if file is not None:
                         file.close()
@@ -981,8 +1034,13 @@ def _changes(manifest: dict[str, object]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def build(version: str, reason: str | None = None) -> str:
+def build(version: str, reason: str | None = None, *, review_root: Path | None = None) -> str:
     kind, folder = _kind(version)
+    if review_root is not None:
+        if kind != "rc" or review_root.resolve() == RELEASES.resolve():
+            raise ValueError("Parquet review exports require a separate directory and a candidate version")
+        folder = review_root / version
+        folder.mkdir(parents=True, exist_ok=False)
     if kind == "fix" and not reason:
         raise ValueError(f"{version} is a fix release; give --reason for the changelog")
     folder.mkdir(parents=True, exist_ok=True)
@@ -1015,10 +1073,14 @@ def build(version: str, reason: str | None = None) -> str:
         sources = {
             row[0]: row
             for row in conn.execute(
-                "select id::text, publisher, title, url, license, license_url, attribution from source"
+                "select id::text, publisher, title, url, license, license_url, attribution, kind from source"
             )
         }
-        facts = {source: bundle(row[4], row[1]) for source, row in sources.items()}
+        # Unclassified news reports are citation-only in ea.sources.licenses.
+        facts = {
+            source: None if not row[4] and row[7] == "news_agency" else bundle(row[4], row[1])
+            for source, row in sources.items()
+        }
         shapes = {source: bundle(row[4], row[1], shapes=True) for source, row in sources.items()}
         conn.execute("create temp table release_source (id uuid primary key, bundle text, shapes text)")
         with conn.cursor().copy("copy release_source from stdin") as copy:
@@ -1033,6 +1095,14 @@ def build(version: str, reason: str | None = None) -> str:
                 "order by polity_id, valid_from desc nulls last"
             ).fetchall()
         )
+        exceptions: dict[int, str | None] = {}
+        for set_k, default, override in conn.execute(
+            "select distinct v.result_set_k, rs.source_id::text, v.source_id::text "
+            "from value_locator v join result_set rs on rs.k=v.result_set_k "
+            "where v.source_id is not null and v.source_id is distinct from rs.source_id"
+        ):
+            base = facts.get(default) if default else "cc-by"
+            exceptions[set_k] = _combined_bundle(exceptions.get(set_k, base), facts.get(override))
         counts = dict(conn.execute("select result_set_k, count(*) from result_value group by 1").fetchall())
         sets = conn.execute(
             "select rs.k, rs.source_id::text, (extract(year from e.date_from)::int / 10) * 10, e.polity_id::text "
@@ -1042,7 +1112,7 @@ def build(version: str, reason: str | None = None) -> str:
         groups: dict[tuple[str, str], dict[int, int]] = defaultdict(lambda: defaultdict(int))
         placed = []
         for k, source, decade, polity in sets:
-            target = facts.get(source) if source else "cc-by"
+            target = exceptions.get(k, facts.get(source) if source else "cc-by")
             if target is None:
                 continue
             key = _key(polities, parents, polity)
@@ -1064,7 +1134,7 @@ def build(version: str, reason: str | None = None) -> str:
             {(target, f"{key}_{label}") for (target, key, _), label in parts.items()},
         )
 
-        writer = Writer(conn, folder)
+        writer = Writer(conn, folder, include_csv=review_root is None)
         value_columns = _columns(conn, "result_value")
         value_order = _order(conn, "result_value", value_columns)
         for target, part in result_parts:
@@ -1128,6 +1198,11 @@ def build(version: str, reason: str | None = None) -> str:
             )
             if row[0] is not None and facts.get(row[0]) is not None
         }
+        overrides = _locator_sources(folder, writer.files)
+        unavailable = sorted(source for source in overrides if facts.get(source) is None)
+        if unavailable:
+            raise ValueError(f"{len(unavailable)} unavailable value locator sources, first: {unavailable[0]}")
+        used |= overrides
         used |= {
             row[0]
             for row in conn.execute(
@@ -1169,7 +1244,7 @@ def build(version: str, reason: str | None = None) -> str:
             (sources[source] for source in used if target in (facts[source], shapes[source])),
             key=lambda row: ((row[1] or "").casefold(), (row[2] or "").casefold()),
         ):
-            _, publisher, title, url, license, _, attribution = source
+            _, publisher, title, url, license, _, attribution, _ = source
             credit = attribution or ", ".join(part for part in (publisher, title) if part)
             lines.append(f"- {credit}" + (f", {url}" if url else "") + (f" ({license})" if license else ""))
     (folder / "ATTRIBUTION.md").write_text("\n".join(lines) + "\n")
@@ -1212,6 +1287,9 @@ def build(version: str, reason: str | None = None) -> str:
         "summary": summary(folder, writer.files),
         "files": writer.files,
     }
+    if review_root is not None:
+        manifest["review_only"] = True
+        manifest["exporter_sha256"] = _sha256(Path(__file__))
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     (folder / "CHANGES.md").write_text(_changes(manifest))
     _write(folder / "review.json", sections["review"])
@@ -1268,8 +1346,10 @@ def _sums(folder: Path) -> dict[str, str]:
     return found
 
 
-def check(version: str) -> str:
+def check(version: str, *, review_root: Path | None = None) -> str:
     kind, folder = _kind(version)
+    if review_root is not None:
+        folder = review_root / version
     manifest = _json(folder / "manifest.json")
     checks: list[dict[str, object]] = []
 
@@ -1319,7 +1399,11 @@ def check(version: str) -> str:
             and (rows := int(pl.scan_parquet(folder / name).select(pl.len()).collect().item())) != expected
         ],
     )
-    sets = [folder / name for name in parquet if "_result_set" in name and name.endswith("_result_set.parquet")]
+    sets = [
+        folder / str(entry["file"])
+        for entry in files
+        if entry.get("table") == "result_set" and str(entry["file"]) in parquet and entry["file"] in present
+    ]
     ids = pl.concat([pl.read_parquet(path, columns=["k", "source_id"]) for path in sets]) if sets else None
     duplicates = 0 if ids is None else ids.height - ids["k"].n_unique()
     note("bundles", [f"{duplicates:,} result sets sit in more than one bundle"] if duplicates else [])
@@ -1333,8 +1417,11 @@ def check(version: str) -> str:
             for row in sources.iter_rows(named=True)
             if bundle(row["license"], row["publisher"]) is None
         ]
+        listed = set(sources["id"].to_list())
+        held += _boundary_issues(folder, files, sources)
+        locators = _locator_sources(folder, [entry for entry in files if entry["file"] in present])
+        held += [f"value locators cite missing source {source}" for source in sorted(locators - listed)]
         if ids is not None:
-            listed = set(sources["id"].to_list())
             held += [
                 f"result sets cite source {source}, which is not in the source table"
                 for source in sorted(set(ids["source_id"].drop_nulls().unique().to_list()) - listed)
@@ -1481,6 +1568,8 @@ def publish(version: str) -> str:
         raise RuntimeError(f"{version} has no passing check of its current files; run ea release check {version}")
     manifest = _json(folder / "manifest.json")
     names = [*_sums(folder), "SHA256SUMS"]
+    if manifest.get("review_only"):
+        raise RuntimeError("A private review export cannot be published")
     subprocess.run(
         ["rsync", "-a", "--partial", "--mkpath", "--files-from=-", f"{folder}/", f"{BOX}/{version}/"],
         input="\n".join(names),
