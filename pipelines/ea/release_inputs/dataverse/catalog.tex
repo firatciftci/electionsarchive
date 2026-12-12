@@ -1,0 +1,91 @@
+\PassOptionsToClass{11pt}{article}
+\input{style}
+\newcommand{\terms}[1]{\par\medskip\noindent{\small\textit{License} · #1\qquad\textit{Subject} · Social Sciences}\par}
+\newcommand{\keywords}[1]{\noindent{\small\raggedright\hyphenpenalty=10000 \textit{Keywords} · #1\par}}
+\newcommand{\sourceurl}[2]{\href{#1}{#2}}
+\newcommand{\sources}[1]{\noindent{\small\textit{Selected sources} · #1\par}}
+\linespread{1.05}
+\begin{document}
+
+\masthead{Harvard Dataverse · December 2026 edition}
+
+\subsection*{Collection description}
+
+Elections Archive brings together returns from electoral authorities, historical collections, and
+published research to document national, regional, and local elections and referendums from 1787 to
+2026. The archive distinguishes between the votes cast, the outcome declared, and the subsequent
+tenure of an officeholder. It also records contests decided without a poll.
+
+The three datasets contain numerical observations for 2,824,671 contests, of which 57,525 are ballot
+questions. Coverage varies by period, office, and reporting unit within each of the 110
+jurisdictions, which include countries, territories, and the European Union.
+
+% dataset cc-by
+\subsection*{\raggedright Elections Archive, 1787–2026}
+
+The main dataset links election returns to the choices on the ballot, the candidates and parties
+involved, and the places where officials reported the count. The earliest returns are from the
+United States in 1787. More recent series include results by polling section in Brazil, by commune
+in Switzerland, and by ballot box in Türkiye.
+
+For each tabulation, the archive identifies the source and the stage of the count. Researchers can
+distinguish preliminary figures from certified returns and retain a record of a recount or court
+revision. Where sources report both list votes and preferences for individual candidates, the
+archive records the two separately.
+
+The main dataset contains numerical observations for 532,771 election records in 109 jurisdictions.
+The dataset counts municipal elections separately even when they take place on the same day. A
+single election may include several contests. For example, the two Irish constitutional referendums
+held on March 8, 2024, had the same electorate but different numbers of ballots cast. The
+accompanying guide reproduces the national totals for both referendums from the constituency
+returns.
+
+Both supplements use the registers of elections, ballot options, candidates, parties, places, and
+sources from the main dataset. Some elections appear in more than one dataset.
+
+\terms{CC BY 4.0}
+\keywords{election returns, electoral geography, referendums, local elections, legislative elections, political parties, candidates, voter turnout, electoral systems}
+\sources{\sourceurl{https://elections.lib.tufts.edu/}{A New Nation Votes},
+\sourceurl{https://dadosabertos.tse.jus.br/}{Tribunal Superior Eleitoral},
+\sourceurl{https://results.elections.on.ca/en/data-explorer}{Elections Ontario}}
+
+\clearpage
+
+% dataset cc-by-sa
+\subsection*{\raggedright Elections Archive, Supplement I.\\Election Returns and Boundaries}
+
+This supplement contains returns for 11 jurisdictions from 1824 through 2026. It includes the
+archive’s entire series of numerical returns for Costa Rica, where the Tribunal Supremo de
+Elecciones reports results for national and local elections and a referendum. Other series include
+elections to the Parliament of Galicia, local elections in Türkiye, and British local election
+returns compiled by Andrew Teale.
+
+The geographic files cover a different set of places, including municipalities in Austria and local
+administrative areas in Ukraine. Use the registers in the corresponding edition of the main dataset
+to identify the contests, ballot options, and places.
+
+\terms{CC BY-SA 4.0}
+\keywords{Costa Rica, Galicia, Türkiye, United Kingdom, electoral boundaries, local elections, referendums}
+\sources{\sourceurl{https://www.tse.go.cr/estadisticas_elecciones.html}{Tribunal Supremo de Elecciones},
+\sourceurl{https://abertos.xunta.gal/catalogo/administracion-publica}{Xunta de Galicia},
+\sourceurl{https://www.andrewteale.me.uk/leap/downloads}{Local Elections Archive Project}}
+
+% dataset odbl
+\subsection*{\raggedright Elections Archive, Supplement II.\\French Election Returns and Geographic Boundaries}
+
+This supplement contains returns that the Centre de données socio-politiques at Sciences Po compiled
+for French legislative elections from 1958 to 2012 and presidential elections from 1965 to 2012.
+
+The geographic files include French communes and constituencies as well as boundaries in other
+jurisdictions, such as the wards of New York City in 1855. Some boundaries have no known dates. Use
+the registers in the corresponding edition of the main dataset to identify contests and places.
+
+\terms{ODbL 1.0}
+\keywords{France, National Assembly, presidential elections, legislative elections, electoral boundaries, historical geography}
+\sources{\sourceurl{https://www.data.gouv.fr/datasets/elections-legislatives-1958-2012}{Élections législatives 1958–2012},
+\sourceurl{https://www.data.gouv.fr/datasets/elections-presidentielles-1965-2012-1}{Élections présidentielles 1965–2012}}
+
+\medskip
+\noindent{\small\itshape The dates in the titles and descriptions refer to election returns, while the geographic files may cover other periods.\par}
+
+\end{document}

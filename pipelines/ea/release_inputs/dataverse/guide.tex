@@ -1,0 +1,156 @@
+\input{style}
+
+\begin{document}
+
+\masthead{Guide to the December 2026 edition}
+
+\subsection*{What the archive records}
+
+How often did a constituency return a member unopposed? When did a recount change the result? To
+answer either question, you need a record of the contest even when no one counted votes or when the
+authorities published several counts.
+
+Elections Archive holds national, regional, and local election returns, referendums, and other
+ballot questions. The archive links the figures reported by each source to the contest, the choices
+on the ballot, and the places where officials counted votes. Separate records show which outcome the
+authority declared and, where known, who later held office.
+
+This edition contains numerical observations for 548,891 election records from 1787 through 2026,
+including local elections held on the same day in different municipalities. A single election may
+include several contests. The archive contains numerical observations for 2,824,671 contests, of
+which 57,525 are ballot questions. These counts include earlier and annulled returns.
+
+The earliest observations in the archive come from the United States. Depending on the jurisdiction,
+the series cover different years and offices and provide different levels of geographic detail. A
+date range gives the dates of the first and last observations in a series, which may have gaps. The
+archive also lists scheduled elections and decisions without a count.
+
+\subsection*{Choosing observations}
+
+Start with \field{coverage.csv} to see which years and kinds of elections are available for each
+jurisdiction. Check \field{reporting-units.csv} for the geographic detail and \field{gaps.csv} for
+omissions documented by the archive. If a series has no entry in the gap register, you cannot assume
+that it is complete.
+
+A result set contains one source’s account of a contest or election at one stage of the count. An
+authority may publish both preliminary and certified returns for the same contest. It may also
+report totals for a district and returns for individual polling places. If you add these accounts
+together, you may count the same votes twice.
+
+If you are studying final returns, select elections recorded as held and result sets marked as
+active. Check which stage has legal effect in each jurisdiction, including whether a recount or
+court decision changed the declaration. The archive marks a preferred tabulation within a stage.
+Since a more detailed tabulation may cover only part of the electorate, record which tabulation you
+use and why.
+
+Within a result set, each row in the results table records one measure for one combination of
+reporting unit, ballot option, voting method, and round of counting. Some rows give totals for the
+entire reporting unit. You should never use the number of rows as the number of ballots cast. If a
+row is missing, you cannot assume that the value is zero.
+
+For Austria’s 2022 presidential election, the \href{https://www.bmi.gv.at/412/bundespraesidentenwahlen/bundespraesidentenwahl_2022/}{Interior Ministry’s final returns} list 23,134 valid ballots for Villach (G20201),
+but the votes for the seven candidates in the same row add up to 23,136.
+The local returns add up to 2,299,592 votes for Alexander Van der Bellen (two more than the ministry’s national total)
+and 6,363,328 registered electors (eight fewer than the national total of 6,363,336).
+The archive preserves the local figures as published.
+
+Before comparing places, check the boundaries in effect on each date, since a district may keep its
+name after its boundaries change. A polling place may lie within a municipality without representing
+the entire municipality. If a source reports votes only for a larger area, keep those votes at that
+level.
+
+\clearpage
+
+\subsection*{Two referendums on the same day}
+
+On March 8, 2024, voters in Ireland considered two constitutional amendments. The same 3,438,566
+electors were eligible to vote on both questions, but the number of ballots cast differed by 210
+between the two questions.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Measure & Family & Care \\
+\midrule
+Registered electors & 3,438,566 & 3,438,566 \\
+Ballots cast & 1,525,215 & 1,525,005 \\
+Invalid ballots & 16,105 & 17,548 \\
+Valid ballots & 1,509,110 & 1,507,457 \\
+Yes & 487,564 & 393,053 \\
+No & 1,021,546 & 1,114,404 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The archive records the two questions as separate contests in one election. For each question, the
+sum of the Yes and No votes gives you the number of valid ballots. Add the invalid ballots to this
+sum to get the number of ballots cast. If you add the registrations for the two questions, you count
+each elector twice.
+
+Open \field{ireland-2024.csv} to see the results by constituency in a table that has one row per
+question for each of the 39 constituencies. You can reproduce the table from the release with the
+accompanying file \field{ireland-2024.sql}. To calculate the national share voting Yes, divide the
+sum of Yes votes by the sum of valid ballots for that question. An unweighted average of the
+constituency percentages would give each constituency equal weight.
+
+The figures come from
+\href{https://www.gov.ie/en/department-of-housing-local-government-and-heritage/publications/1937-2024-referendum-results/}{\emph{Referendum
+Results 1937–2024}} by the Department of Housing, Local Government and Heritage. For an independent
+check on the electorate, ballots cast, and invalid ballots, see p. 14 of the Electoral Commission’s
+\href{https://www.electoralcommission.ie/app/uploads/2024/07/Report-on-the-Referendums-on-Family-and-Care.pdf}{\emph{Report
+on the Referendums on Family and Care}}.
+
+\subsection*{Sources and citation}
+
+The American Antiquarian Society and Tufts University compiled
+\href{https://elections.lib.tufts.edu/}{\emph{A New Nation Votes}}, which is the source for the earliest American returns in the archive.
+For provincial elections in Ontario, the archive draws on Elections Ontario’s
+\href{https://results.elections.on.ca/en/data-explorer}{\emph{Election Results Explorer}},
+which reports votes by candidate and electoral district from 1867 to 2025.
+
+Use the source identifier in a result set to look up the publisher and title in the source table,
+along with the address and terms when available. A reference attached to an individual value may
+point to a different source. For some digitized tables, the archive records a page identifier and
+the position of the entry on the page. The download does not include the page images.
+
+Each of the three parts of this edition has different terms. The main dataset (CC BY 4.0) holds the
+shared records of elections, candidates, parties, places, and sources. The two supplements (CC BY-SA
+4.0 and ODbL 1.0) use the same identifiers as the main dataset. Use files from the same release
+throughout, including \field{files.csv} to find a table and \field{ATTRIBUTION.md} to look up source
+credits.
+
+For each dataset you use, cite its Dataverse version and DOI and specify which jurisdictions, dates,
+stages of the count, and geographic units you selected. Credit the original sources of the returns,
+including any research collections that supplied them.
+
+\begin{center}\small
+\begin{tabular}{@{}ccc@{}}
+CC BY 4.0 & CC BY-SA 4.0 & ODbL 1.0 \\
+\href{https://doi.org/10.7910/DVN/0LY23Q}{10.7910/DVN/0LY23Q} &
+\href{https://doi.org/10.7910/DVN/O1WANG}{10.7910/DVN/O1WANG} &
+\href{https://doi.org/10.7910/DVN/ZHPLG7}{10.7910/DVN/ZHPLG7}
+\end{tabular}
+\end{center}
+
+\clearpage
+
+\subsection*{Geographic and historical coverage}
+
+The 110 entries include countries, territories, and the European Union. Each row gives the number of
+distinct election and contest records with numerical observations across all three datasets. Each
+row also gives the years of the first and last observations for that jurisdiction. Gaps in the
+observations during this period and differences in the number of local elections limit comparisons
+across jurisdictions.
+
+\newcommand{\starttable}{%
+  \begin{center}\normalsize
+  \renewcommand{\arraystretch}{1.31}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+  \toprule
+  Jurisdiction & Years & Elections & Contests & Observations \\
+  \midrule}
+\newcommand{\stoptable}{\bottomrule\end{tabular*}\end{center}}
+\input{jurisdictions}
+
+\end{document}

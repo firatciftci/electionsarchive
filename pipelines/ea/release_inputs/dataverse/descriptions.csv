@@ -1,0 +1,29 @@
+File,Description
+guide.pdf,The guide explains what the archive covers and how to select returns. It includes a worked example from two Irish referendums.
+codebook.pdf,"How to read a row in the results table, find its source, and link it to the contest and reporting unit."
+coverage.csv,"Years and types of elections with numerical observations by jurisdiction, license, stage of counting, and status."
+jurisdictions.csv,The first and last years with numerical observations across the three datasets and the number of distinct elections and contests with those observations.
+reporting-units.csv,"The file lists the level of geographic detail available for each jurisdiction and period, as well as the name of each type of reporting unit."
+files.csv,"An index of the tables in all three datasets that lists the volume, row count, size, and checksum of each file."
+sources.csv,"Publishers, titles, and terms for sources of numerical returns by jurisdiction and license."
+measures.csv,"Definitions of the quantities in the results table, including ballots cast, votes, and preferences."
+channels.csv,"Codes for voting methods, including early and postal voting."
+ireland-2024.csv,"Returns by constituency for the Irish referendums on Family and Care on March 8, 2024."
+ireland-2024.sql,DuckDB instructions for reproducing the Irish referendum table from the main dataset.
+electionsarchive.sql,DuckDB instructions for opening all three datasets together after you extract the files.
+gaps.csv,Known omissions and any documented reasons for them.
+ATTRIBUTION.md,Source credits and terms of reuse for each part of the archive.
+CHANGES.md,Release notes and an assessment of coverage.
+manifest.json,"An inventory of the complete release, including the alternative formats available from Elections Archive."
+SHA256SUMS,Checksums for verifying the files in this dataset.
+returns,"Numerical returns by reporting unit, ballot choice, voting method, and count."
+boundaries,Geographic boundaries with dates and sources where available.
+places,"Geographic areas, their codes and relationships, and the systems used to define them."
+reporting-units,Places and groups for which sources report figures and how they relate to geographic areas.
+ballots,"Choices on the ballot, including candidates, lists, and answers to ballot questions."
+candidates,"Candidates, their positions on the ballot, and party nominations where recorded."
+people,Records of people and their party memberships where available.
+names,"Names of people, parties, places, and other entries in the archive."
+identifiers,Archive identifiers and links to identifiers used in other collections.
+counts,Records of tabulations and declared outcomes with citations to their sources.
+elections,"Elections and related records, including offices, parties, electoral rules, and the election census where available."
