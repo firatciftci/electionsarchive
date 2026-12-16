@@ -1,9 +1,9 @@
 <script lang="ts">
-  import type PlaceMap from "#routes/[...path]/map.svelte";
   import { resolve } from "$app/paths";
   import { createQuery } from "@tanstack/svelte-query";
   import { Pending } from "svelte-islands";
   import { SvelteSet } from "svelte/reactivity";
+  import type PlaceMap from "#routes/[...path]/map.svelte";
   import Name from "#lib/components/name.svelte";
   import { count, date } from "#lib/format.js";
   import { m } from "#lib/paraglide/messages.js";

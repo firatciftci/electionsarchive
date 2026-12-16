@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Seats from "#routes/[...path]/seats.svelte";
   import { m } from "#lib/paraglide/messages.js";
+  import Seats from "#routes/[...path]/seats.svelte";
   import type { Contest } from "./desk.svelte.js";
 
   const {

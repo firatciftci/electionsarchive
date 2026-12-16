@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Makeup from "#routes/[...path]/makeup.svelte";
   import { page } from "$app/state";
   import Export from "#lib/components/export.svelte";
   import { Segmented } from "#lib/components/ui/segmented/index.js";
   import { keep } from "#lib/linked.js";
   import { m } from "#lib/paraglide/messages.js";
+  import Makeup from "#routes/[...path]/makeup.svelte";
 
   let {
     terms,

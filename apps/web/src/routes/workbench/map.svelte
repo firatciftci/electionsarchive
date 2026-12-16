@@ -1,9 +1,9 @@
 <script lang="ts">
-  import PlaceMap from "#routes/[...path]/map.svelte";
   import { createQuery } from "@tanstack/svelte-query";
   import { m } from "#lib/paraglide/messages.js";
   import { swatch } from "#lib/party.js";
   import { orpc } from "#lib/rpc.js";
+  import PlaceMap from "#routes/[...path]/map.svelte";
   import type { Contest, Desk } from "./desk.svelte.js";
 
   const {

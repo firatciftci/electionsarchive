@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type PlaceMap from "#routes/[...path]/map.svelte";
   import { resolve } from "$app/paths";
   import ChevronLeftIcon from "@lucide/svelte/icons/chevron-left";
   import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
   import { useQueryClient } from "@tanstack/svelte-query";
   import { Pending } from "svelte-islands";
+  import type PlaceMap from "#routes/[...path]/map.svelte";
   import { m } from "#lib/paraglide/messages.js";
   import { swatch } from "#lib/party.js";
   import { orpc } from "#lib/rpc.js";

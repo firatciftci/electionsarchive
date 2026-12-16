@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Versus from "#routes/compare/places.svelte";
   import { browser } from "$app/env";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
@@ -33,6 +32,7 @@
   import { orpc } from "#lib/rpc.js";
   import { cn } from "#lib/utils.js";
   import { Windowed } from "#lib/windowed.svelte.js";
+  import Versus from "#routes/compare/places.svelte";
   import type { PageData } from "./$types";
   import Bar from "./bar.svelte";
   import Elections from "./elections.svelte";

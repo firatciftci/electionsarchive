@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Tone from "#routes/coverage/tone.svelte";
   import { resolve } from "$app/paths";
   import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
   import { createQuery } from "@tanstack/svelte-query";
@@ -14,6 +13,7 @@
   import { m } from "#lib/paraglide/messages.js";
   import { orpc } from "#lib/rpc.js";
   import { cn } from "#lib/utils.js";
+  import Tone from "#routes/coverage/tone.svelte";
 
   const { id }: { id: string } = $props();
 
