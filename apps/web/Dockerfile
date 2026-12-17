@@ -1,4 +1,4 @@
-FROM node:26-trixie-slim AS base
+FROM node:26.15.1-trixie-slim AS base
 RUN npm install --global pnpm@12.11.2
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json ./
