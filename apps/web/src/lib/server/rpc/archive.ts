@@ -17066,10 +17066,14 @@ export async function races(
               roots as (
                 select c.id, not ${isInside} or ${inside(polity, sql`c.district_area_id`, sql`e.date_from`)} as inside,
                   (select count(*) from area_parent ap where ap.area_id = c.district_area_id and ap.valid @> e.date_from) as parents
-                from contest c join election e on e.id = c.election_id
+                from (
+                  select c.* from contest c
+                  where (c.body_id = ${head.owner}::uuid or (c.body_id is null and c.office_id = ${head.owner}::uuid))
+                    and c.allocation_parent_id is null and c.party_scope_id is null
+                  offset 0
+                ) c join election e on e.id = c.election_id
                 left join seat st on st.id = c.seat_id
-                where (c.body_id = ${head.owner}::uuid or (c.body_id is null and c.office_id = ${head.owner}::uuid))
-                  and c.allocation_parent_id is null and c.party_scope_id is null and e.kind = ${head.isLocal ? "local" : "general"}::election_kind
+                where e.kind = ${head.isLocal ? "local" : "general"}::election_kind
                   and c.notional = exists (
                     select from contest nc join election ne on ne.id = nc.election_id
                     where nc.notional and (nc.body_id = ${head.owner}::uuid or (nc.body_id is null and nc.office_id = ${head.owner}::uuid))
