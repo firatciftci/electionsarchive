@@ -20169,10 +20169,15 @@ export const elections = {
         ),
         firsts as materialized (
           select c.id, c.body_id
-          from contest c join tree t on t.id = c.election_id join election e on e.id = c.election_id
-          where c.kind = 'body_seats' and not c.notional and c.previous_round_id is null and c.body_id is not null
-            and c.district_area_id is not null and e.kind <> 'runoff'
-            and not exists (select from entity_merge m where m.entity_id = c.id)
+          from tree t join election e on e.id = t.id
+          cross join lateral (
+            select c.id, c.body_id from contest c
+            where c.election_id = t.id and c.kind = 'body_seats' and not c.notional and c.previous_round_id is null
+              and c.body_id is not null and c.district_area_id is not null
+              and not exists (select from entity_merge m where m.entity_id = c.id)
+            offset 0
+          ) c
+          where e.kind <> 'runoff'
         ),
         pairs as materialized (
           select f.id as first, f.body_id as body, n.id as second
