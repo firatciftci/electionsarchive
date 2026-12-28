@@ -7,7 +7,7 @@ import urllib.request
 from pathlib import Path
 
 ZONE = "0833a358881098a233459fa820d8cc06"
-RULESET = "8a41ad8f0bb8470ba56ca9cd47d1e431"
+RULESET = "fc3e9d2f94ab43f58131957759a72ec7"
 MARK = "Surge:"
 TOKEN = Path.home() / ".config/ea/cf-surge-token"
 STATE = Path.home() / ".local/state/ea-surge.json"

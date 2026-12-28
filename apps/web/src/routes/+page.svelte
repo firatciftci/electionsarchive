@@ -16,6 +16,9 @@
 
   const { data }: { data: PageData } = $props();
 
+  const MIDTERMS = resolve("/live/[...path]", {
+    path: "us/2026-11-03-general",
+  });
   const EXAMPLES = [
     { term: "1860 presidential", hint: m.home_try_lincoln() },
     { term: "1832", hint: m.home_try_reform() },
@@ -54,45 +57,6 @@
       },
     ],
   });
-  const upcoming = $derived(
-    data.upcoming.map((election) => {
-      const days = Math.round(
-        (Date.parse(`${election.date}T00:00:00Z`) -
-          Date.parse(`${data.today}T00:00:00Z`)) /
-          DAY,
-      );
-      return {
-        ...election,
-        days,
-        isLive:
-          days <= 7 && /^us\/\d{4}-\d{2}-\d{2}-general$/u.test(election.path),
-      };
-    }),
-  );
-  const next = $derived(
-    upcoming[0]?.days != null && upcoming[0].days <= 14 ? upcoming[0] : null,
-  );
-  const later = $derived(next == null ? upcoming : upcoming.slice(1));
-  const decided = $derived(
-    data.decided.map((election) => {
-      const days = Math.round(
-        (Date.parse(`${data.today}T00:00:00Z`) -
-          Date.parse(`${election.date}T00:00:00Z`)) /
-          DAY,
-      );
-      return {
-        ...election,
-        days,
-        isPending: election.lead == null || election.lead.results.length === 0,
-      };
-    }),
-  );
-  const held = $derived(
-    decided[0] != null && (decided[0].isLive || decided[0].days <= 7)
-      ? decided[0]
-      : null,
-  );
-  const earlier = $derived(held == null ? decided : decided.slice(1));
   const places = $derived(
     data.polities
       .flatMap((polity) =>
@@ -126,36 +90,6 @@
       body: m.home_tools_compare_body(),
     },
   ]);
-
-  function since(days: number, value: string) {
-    if (days <= 0) {
-      return m.home_next_today();
-    }
-    if (days === 1) {
-      return m.home_decided_yesterday();
-    }
-    return dates({
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-      timeZone: "UTC",
-    }).format(new Date(`${value}T00:00:00Z`));
-  }
-
-  function when(days: number, value: string) {
-    if (days <= 0) {
-      return m.home_next_today();
-    }
-    if (days === 1) {
-      return m.home_next_tomorrow();
-    }
-    return dates({
-      weekday: days < 7 ? "long" : undefined,
-      month: "long",
-      day: "numeric",
-      timeZone: "UTC",
-    }).format(new Date(`${value}T00:00:00Z`));
-  }
 
   const past = $derived(
     data.past.map((election) => ({
@@ -290,202 +224,32 @@
       </form>
     </div>
 
-    {#if upcoming.length > 0 || decided.length > 0}
-      <div class="grid content-start gap-7 lg:border-s lg:ps-8">
-        {#if decided.length > 0}
-          <section
-            class="grid content-start gap-3"
-            aria-labelledby="decided-title"
-          >
-            <h2 id="decided-title" class="text-[0.8125rem] font-bold">
-              {m.home_decided()}
-            </h2>
-            {#if held != null}
-              <div class="grid gap-2 border-be pbe-4">
-                <p
-                  class="font-figures text-[clamp(1.75rem,1.4rem+1.2vw,2.5rem)] leading-none font-[780] tracking-tight"
-                >
-                  <time datetime={held.date}>{since(held.days, held.date)}</time
-                  >
-                </p>
-                <a
-                  class="justify-self-start text-lg/tight font-[720] text-balance underline decoration-transparent underline-offset-4 hover:decoration-foreground"
-                  href={held.isLive
-                    ? resolve("/live/[...path]", { path: held.path })
-                    : resolve("/[...path]", { path: held.path })}>{held.name}</a
-                >
-                {#if held.isLive}
-                  <p class="text-sm text-muted-foreground">
-                    {m.home_decided_counting()}
-                  </p>
-                {:else if held.isPending}
-                  <p class="text-sm text-muted-foreground">
-                    {m.home_decided_pending()}
-                  </p>
-                {:else}
-                  {#if held.lead?.question == null && held.lead?.name != null && held.lead.name !== held.name}
-                    <p class="line-clamp-1 text-sm text-muted-foreground">
-                      {held.lead.name}
-                    </p>
-                  {/if}
-                  <div class="pbs-1"><Lead race={held.lead} /></div>
-                {/if}
-                <p class="flex flex-wrap gap-x-4 gap-y-1 pbs-1 text-sm">
-                  {#if held.isLive}
-                    <a
-                      class="inline-flex items-center gap-2 rounded-sm bg-primary px-3 font-semibold text-primary-foreground block-9 hover:bg-primary/90"
-                      href={resolve("/live/[...path]", { path: held.path })}
-                      ><span
-                        class="rounded-full bg-marker block-2 inline-2"
-                        aria-hidden="true"
-                      ></span>{m.home_next_live()}</a
-                    >
-                  {:else}
-                    <a
-                      class="inline-flex items-center font-semibold underline decoration-border underline-offset-4 block-9 hover:decoration-foreground"
-                      href={resolve("/[...path]", { path: held.path })}
-                      >{m.home_next_open()}</a
-                    >
-                  {/if}
-                </p>
-              </div>
-            {/if}
-            {#if earlier.length > 0}
-              <ol
-                class={cn("grid border-border/70", {
-                  "border-bs": held == null,
-                })}
-              >
-                {#each earlier as election (election.path)}
-                  <li class="border-be border-border/70">
-                    <a
-                      class="group grid items-baseline gap-x-3 gap-y-1 py-3 sm:grid-cols-[7.5rem_minmax(0,1fr)]"
-                      href={election.isLive
-                        ? resolve("/live/[...path]", { path: election.path })
-                        : resolve("/[...path]", { path: election.path })}
-                    >
-                      <time
-                        class="font-figures text-[0.8125rem] text-muted-foreground tabular-nums"
-                        datetime={election.date}>{day(election.date)}</time
-                      >
-                      <span class="grid gap-2 min-inline-0">
-                        <span
-                          class="text-sm font-semibold text-pretty underline decoration-transparent underline-offset-4 group-hover:decoration-foreground"
-                          >{election.name}</span
-                        >
-                        {#if election.isLive}
-                          <span class="text-xs text-muted-foreground"
-                            >{m.home_decided_counting()}</span
-                          >
-                        {:else if election.isPending}
-                          <span class="text-xs text-muted-foreground"
-                            >{m.home_decided_pending()}</span
-                          >
-                        {:else}
-                          {#if election.lead?.question == null && election.lead?.name != null && election.lead.name !== election.name}
-                            <span
-                              class="line-clamp-1 text-xs text-muted-foreground"
-                              >{election.lead.name}</span
-                            >
-                          {/if}
-                          <Lead race={election.lead} isCompact />
-                        {/if}
-                      </span>
-                    </a>
-                  </li>
-                {/each}
-              </ol>
-            {/if}
-          </section>
-        {/if}
-        {#if upcoming.length > 0}
-          <section
-            class="grid content-start gap-3"
-            aria-labelledby="next-title"
-          >
-            <h2 id="next-title" class="text-[0.8125rem] font-bold">
-              {m.home_next()}
-            </h2>
-            {#if next != null}
-              <div class="grid gap-2 border-be pbe-4">
-                <p
-                  class="font-figures text-[clamp(1.75rem,1.4rem+1.2vw,2.5rem)] leading-none font-[780] tracking-tight"
-                >
-                  <time datetime={next.date}>{when(next.days, next.date)}</time>
-                </p>
-                <a
-                  class="justify-self-start text-lg/tight font-[720] text-balance underline decoration-transparent underline-offset-4 hover:decoration-foreground"
-                  href={resolve("/[...path]", { path: next.path })}
-                  >{next.name}</a
-                >
-                <p class="flex flex-wrap gap-x-4 gap-y-1 pbs-1 text-sm">
-                  {#if next.isLive}
-                    <a
-                      class="inline-flex items-center gap-2 rounded-sm bg-primary px-3 font-semibold text-primary-foreground block-9 hover:bg-primary/90"
-                      href={resolve("/live/[...path]", { path: next.path })}
-                      ><span
-                        class="rounded-full bg-marker block-2 inline-2"
-                        aria-hidden="true"
-                      ></span>{m.home_next_live()}</a
-                    >
-                  {/if}
-                  <a
-                    class="inline-flex items-center font-semibold underline decoration-border underline-offset-4 block-9 hover:decoration-foreground"
-                    href={resolve("/[...path]", { path: next.path })}
-                    >{m.home_next_open()}</a
-                  >
-                  <a
-                    class="inline-flex items-center gap-2 rounded-sm border border-input px-3 font-semibold block-9 hover:bg-accent"
-                    href={resolve("/agents")}
-                    ><svg
-                      class="block-4 inline-4"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      aria-hidden="true"
-                      ><path d="M8 1.5v2.5" /><circle
-                        cx="8"
-                        cy="1.5"
-                        r="0.75"
-                        class="fill-marker stroke-none"
-                      /><rect
-                        x="2.5"
-                        y="4"
-                        width="11"
-                        height="9"
-                        rx="2.5"
-                      /><path d="M6 8v1M10 8v1" /></svg
-                    >{m.home_agents()}</a
-                  >
-                </p>
-              </div>
-            {/if}
-            {#if later.length > 0}
-              <ul class="grid gap-1.5 text-sm">
-                {#each later as election (election.path)}
-                  <li
-                    class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-baseline gap-x-3"
-                  >
-                    <time
-                      class="font-figures text-[0.8125rem] text-muted-foreground tabular-nums"
-                      datetime={election.date}
-                      >{when(election.days, election.date)}</time
-                    >
-                    <a
-                      class="font-semibold text-pretty underline decoration-transparent underline-offset-4 hover:decoration-foreground"
-                      href={resolve("/[...path]", { path: election.path })}
-                      >{election.name}</a
-                    >
-                  </li>
-                {/each}
-              </ul>
-            {/if}
-          </section>
-        {/if}
-      </div>
-    {/if}
+    <section
+      class="grid content-start justify-items-start gap-3 lg:border-s lg:ps-8"
+      aria-labelledby="preview-title"
+    >
+      <p class="text-[0.8125rem] font-bold">{m.home_preview()}</p>
+      <h2
+        id="preview-title"
+        class="text-[clamp(1.75rem,1.4rem+1.2vw,2.5rem)] leading-none font-[780] tracking-tight text-balance"
+      >
+        <a
+          class="underline decoration-transparent underline-offset-4 hover:decoration-foreground"
+          href={MIDTERMS}>{m.home_preview_title()}</a
+        >
+      </h2>
+      <p class="text-pretty text-muted-foreground max-inline-[48ch]">
+        {m.home_preview_body()}
+      </p>
+      <a
+        class="mbs-1 inline-flex items-center gap-2 rounded-sm bg-primary px-3 text-sm font-semibold text-primary-foreground block-9 hover:bg-primary/90"
+        href={MIDTERMS}
+        ><span
+          class="rounded-full bg-marker block-2 inline-2"
+          aria-hidden="true"
+        ></span>{m.home_preview_open()}</a
+      >
+    </section>
   </header>
 
   <section
