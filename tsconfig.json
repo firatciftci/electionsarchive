@@ -1,18 +1,15 @@
 {
   "compilerOptions": {
-    "target": "esnext",
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "strict": true,
-    "noImplicitOverride": true,
     "noUncheckedIndexedAccess": true,
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
-    "allowJs": true,
-    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
     "noEmit": true,
-    "types": ["node"]
+    "skipLibCheck": true,
+    "types": ["svelte", "vite/client", "node"]
   },
-  "include": ["*.ts", "*.js"]
+  "include": ["src", "prerender.ts", "vite.config.ts"]
 }

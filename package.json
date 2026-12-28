@@ -1,39 +1,25 @@
 {
   "name": "electionsarchive",
-  "version": "0.0.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter @ea/web dev",
-    "build": "pnpm --filter @ea/web build",
-    "skill": "pnpm --filter @ea/web skill",
-    "compile-paraglide": "pnpm --filter @ea/web compile-paraglide",
-    "i18n:check": "pnpm --filter @ea/web i18n:check",
-    "translate": "cd pipelines && uv run ea i18n",
-    "check": "pnpm --recursive --workspace-concurrency=1 run check",
-    "test": "pnpm --filter @ea/engine test",
-    "lint": "knip && SVELTE_ESLINT_PARSER_EXPERIMENTAL_TS_SYS_HOOK=1 eslint .",
-    "lint:fix": "knip --fix && SVELTE_ESLINT_PARSER_EXPERIMENTAL_TS_SYS_HOOK=1 eslint --fix .",
-    "format": "oxfmt --check",
-    "format:fix": "oxfmt",
-    "ci": "pnpm run compile-paraglide && pnpm run check && pnpm run test && pnpm run format && pnpm run lint"
+    "dev": "vite",
+    "build": "vite build && node prerender.ts",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "format:fix": "oxfmt"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "catalog:",
-    "@tanstack/eslint-plugin-query": "catalog:",
-    "@types/node": "catalog:",
-    "eslint": "catalog:",
-    "eslint-plugin-better-tailwindcss": "catalog:",
-    "eslint-plugin-erasable-syntax-only": "catalog:",
-    "eslint-plugin-inline-utilities": "catalog:",
-    "eslint-plugin-slop": "catalog:",
-    "eslint-plugin-sonarjs": "catalog:",
-    "eslint-plugin-svelte": "catalog:",
-    "knip": "catalog:",
-    "oxfmt": "catalog:",
-    "svelte": "catalog:",
-    "tailwindcss": "catalog:",
-    "typescript": "catalog:"
+    "@fontsource-variable/piazzolla": "^5.3.1",
+    "@fontsource-variable/sofia-sans-semi-condensed": "^5.3.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^26.6.12",
+    "cf": "1.4.0",
+    "oxfmt": "^0.84.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6"
   },
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@11.0.0"
 }
