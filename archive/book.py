@@ -111,6 +111,7 @@ def history() -> None:
         select election id, to_json([{'name': 'Party totals', 'path': null, 'count': any_value(k.n), 'size': nullif(sum(shared.n),0), 'options': list({'l': l, 's': null, 'c': c, 'v': v, 'p': case when t>0 then v/t end, 'n': shared.n} order by coalesce(shared.n,0) desc, v desc)[:60]}])::varchar races
         from shared join (select election, count(*) n from s.ct group by 1) k using (election) group by 1""")
     c.execute("create or replace table race as select id, turnout, case when sums.races is null or sums.races='[]' then made.races else sums.races end races from sums full join made using (id)")
+    c.execute("update race set races=null, turnout=null where id in (select id from s.el where path='us/2026-11-03-general')")
     hues = []
     for i, races in c.execute("select r.id::varchar, races from race r where races is not null").fetchall():
         for q in json.loads(races):
