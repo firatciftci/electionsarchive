@@ -356,43 +356,75 @@ export async function shapes(
 }
 
 export function crop(map: Shapes, has: (area: number) => boolean): Shapes {
-  const held = map.k.flatMap((key, i) =>
-    has(key) ? [[key, map.p[i] ?? ""] as const] : [],
-  );
+  const held = map.k.flatMap((key, i) => (has(key) ? [i] : []));
   if (held.length > map.k.length * 0.6) {
     return map;
   }
-  let [left, top, right, bottom] = [Infinity, Infinity, -Infinity, -Infinity];
-  const moved = held.map(([, d]) => d.split("M").slice(1));
-  for (const ring of moved.flat()) {
+  return {
+    ...map,
+    k: held.map((i) => map.k[i] ?? 0),
+    p: held.map((i) => map.p[i] ?? ""),
+  };
+}
+
+type Box = [left: number, top: number, right: number, bottom: number];
+
+function extent(path: string): Box {
+  const box: Box = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const ring of path.split("M").slice(1)) {
     const [head = "", tail = ""] = ring.split("l");
     let [x = 0, y = 0] = head.split(" ").map(Number);
     const steps = tail.match(/-?\d+/gu) ?? [];
     for (let i = -2; i < steps.length; i += 2) {
       x += i < 0 ? 0 : Number(steps[i]);
       y += i < 0 ? 0 : Number(steps[i + 1]);
-      [left, top, right, bottom] = [
-        Math.min(left, x),
-        Math.min(top, y),
-        Math.max(right, x),
-        Math.max(bottom, y),
-      ];
+      box[0] = Math.min(box[0], x);
+      box[1] = Math.min(box[1], y);
+      box[2] = Math.max(box[2], x);
+      box[3] = Math.max(box[3], y);
     }
   }
-  return {
-    w: right - left,
-    h: bottom - top,
-    k: held.map(([key]) => key),
-    p: moved.map((rings) =>
-      rings
-        .map((ring) => {
-          const [head = "", tail = ""] = ring.split("l");
-          const [x = 0, y = 0] = head.split(" ").map(Number);
-          return `M${x - left} ${y - top}l${tail}`;
-        })
-        .join(""),
-    ),
+  return box;
+}
+
+export type View = [left: number, top: number, width: number, height: number];
+
+export function frame(map: Shapes): { near: View; full: View; far: number } {
+  const all = map.p.map(extent).filter((box) => box[2] > -Infinity);
+  const around = (boxes: Array<Box>): View => {
+    let [left, top, right, bottom] = [Infinity, Infinity, 0, 0];
+    for (const box of boxes) {
+      [left, top, right, bottom] = [
+        Math.min(left, box[0]),
+        Math.min(top, box[1]),
+        Math.max(right, box[2]),
+        Math.max(bottom, Math.min(map.h, box[3])),
+      ];
+    }
+    return [left, top, right - left, bottom - top];
   };
+  const full = around(all);
+  let kept = all;
+  for (const [low, high, size] of [
+    [0, 2, full[2]],
+    [1, 3, full[3]],
+    [0, 2, full[2]],
+  ] as const) {
+    const groups: Array<Array<Box>> = [];
+    let end = -Infinity;
+    for (const box of kept.toSorted((a, b) => a[low] - b[low])) {
+      if (box[low] - end > size * 0.08) {
+        groups.push([]);
+      }
+      groups.at(-1)?.push(box);
+      end = Math.max(end, box[high]);
+    }
+    const main = groups.toSorted((a, b) => b.length - a.length)[0] ?? kept;
+    if (main.length >= kept.length * 0.8) {
+      kept = main;
+    }
+  }
+  return { near: around(kept), full, far: all.length - kept.length };
 }
 
 export const fold = (text: string) =>

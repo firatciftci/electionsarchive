@@ -19,7 +19,7 @@
     {number(polity.en)} {polity.en === 1 ? "election" : "elections"}.{#if
       polity.sn != null
     }
-      The {polity.sn === 1 ? "place" : `${number(polity.sn)} places`} below
+      {" "}The {polity.sn === 1 ? "place" : `${number(polity.sn)} places`} below
       {polity.sn === 1
         ? "has its own election page"
         : "have their own election pages"}.

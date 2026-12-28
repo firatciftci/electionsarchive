@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Shapes } from "./data";
+  import { frame, type Shapes } from "./data";
 
   let {
     shapes,
@@ -27,20 +27,22 @@
     box: [number, number, number, number];
   } | null = null;
   let isMoved = false;
-  const view = $derived<[number, number, number, number]>(
-    box ?? [0, 0, shapes.w, shapes.h],
-  );
+  const start = $derived(frame(shapes));
+  const view = $derived<[number, number, number, number]>(box ?? start.near);
 
   function zoom(by: number, element: Element, x?: number, y?: number) {
     const rect = element.getBoundingClientRect();
     const [left, top, width, height] = view;
     const fx = x == null ? 0.5 : (x - rect.left) / rect.width;
     const fy = y == null ? 0.5 : (y - rect.top) / rect.height;
-    const next = Math.min(shapes.w, Math.max(shapes.w / 60, width * by));
+    const next = Math.min(
+      start.full[2],
+      Math.max(start.near[2] / 60, width * by),
+    );
     const scale = next / width;
     box =
-      next >= shapes.w
-        ? null
+      next >= start.full[2]
+        ? start.full
         : [
             left + width * fx * (1 - scale),
             top + height * fy * (1 - scale),
@@ -99,7 +101,9 @@
   <figcaption class="quiet">
     <span aria-live="polite">
       {(hover == null ? null : name(hover)) ??
-        "Point to a place for its name, or select it for details."}
+        (start.far > 0 && box == null
+          ? `Zoom out to see ${start.far} ${start.far === 1 ? "place" : "places"} farther away.`
+          : "Point to a place for its name, or select it for details.")}
     </span>
     <span class="tools">
       <button aria-label="Zoom in" onclick={() => zoom(0.6, svg)}>
