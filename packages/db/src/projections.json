@@ -1,0 +1,222 @@
+{
+  "projections": {
+    "us": {
+      "srid": 5070,
+      "within": [[-125, 24.3, -66.8, 49.5]],
+      "insets": [
+        {
+          "name": "Alaska",
+          "within": [
+            [-180, 51, -129.9, 72],
+            [170, 51, 180, 72]
+          ],
+          "srid": 3338,
+          "affine": [0.34962, -1542009, 13754]
+        },
+        {
+          "name": "Hawaii",
+          "within": [[-161, 18.5, -154.5, 22.5]],
+          "clip": [-160.6, 18.8, -154.7, 22.4],
+          "srid": 26904,
+          "affine": [0.99977, -1340051, -1984104]
+        },
+        {
+          "name": "U.S. Virgin Islands",
+          "within": [[-65.15, 17.6, -64.4, 18.5]],
+          "srid": 32161,
+          "affine": [1.1169, 1605389, -24432],
+          "detached": true
+        },
+        {
+          "name": "Puerto Rico",
+          "within": [[-68, 17.5, -64.4, 18.7]],
+          "srid": 32161,
+          "affine": [1.1169, 1605389, -24432],
+          "detached": true
+        },
+        {
+          "name": "Northern Mariana Islands",
+          "within": [[144, 13.9, 146.5, 21]],
+          "srid": 32655,
+          "affine": [0.49389, 1961454, -566390],
+          "detached": true
+        },
+        {
+          "name": "Guam",
+          "within": [[144, 13, 146.5, 21]],
+          "srid": 32655,
+          "affine": [0.49389, 1961454, -566390],
+          "detached": true
+        },
+        {
+          "name": "American Samoa",
+          "within": [[-172, -15, -168, -10.9]],
+          "srid": 32702,
+          "affine": [0.50365, 1943120, -4066658],
+          "detached": true
+        }
+      ]
+    },
+    "ca": { "srid": 3347, "within": [[-141.1, 41.6, -52.5, 83.2]] },
+    "br": { "srid": 5880, "within": [[-74.1, -34, -28.7, 5.4]] },
+    "gb": { "srid": 27700, "within": [[-10.8, 49.8, 2, 61]] },
+    "ie": { "srid": 2157, "within": [[-10.8, 51.3, -5.3, 55.5]] },
+    "fr": {
+      "srid": 2154,
+      "within": [[-5.5, 41, 10, 51.5]],
+      "insets": [
+        {
+          "name": "Guadeloupe",
+          "within": [[-61.9, 15.8, -60.9, 16.6]],
+          "srid": 5490,
+          "affine": [2.64528, -2218159, 2268475],
+          "detached": true
+        },
+        {
+          "name": "Martinique",
+          "within": [[-61.3, 14.3, -60.7, 15]],
+          "srid": 5490,
+          "affine": [3.70637, -2828904, 1000281],
+          "detached": true
+        },
+        {
+          "name": "Guyane",
+          "within": [[-54.7, 2, -51.5, 5.9]],
+          "srid": 2972,
+          "affine": [0.4968, -576780, 6553906],
+          "detached": true
+        },
+        {
+          "name": "La Réunion",
+          "within": [[55.1, -21.5, 55.9, -20.8]],
+          "srid": 2975,
+          "affine": [3.50049, -1399500, -20053160],
+          "detached": true
+        },
+        {
+          "name": "Mayotte",
+          "within": [[44.9, -13.1, 45.4, -12.5]],
+          "srid": 4471,
+          "affine": [4.9031, -2981255, -35541644],
+          "detached": true
+        },
+        {
+          "name": "Saint-Pierre-et-Miquelon",
+          "within": [[-56.6, 46.7, -56, 47.2]],
+          "srid": 4467,
+          "affine": [4.56761, -2725835, -17209313],
+          "detached": true
+        },
+        {
+          "name": "Saint-Martin et Saint-Barthélemy",
+          "within": [[-63.2, 17.8, -62.7, 18.2]],
+          "srid": 5490,
+          "affine": [5.96294, -3444715, -5556068],
+          "detached": true
+        },
+        {
+          "name": "Wallis-et-Futuna",
+          "within": [[-178.3, -14.5, -176, -13.1]],
+          "srid": 32701,
+          "affine": [1.05388, -692588, -2622034],
+          "detached": true
+        },
+        {
+          "name": "Polynésie française",
+          "within": [[-155, -28, -134, -7.5]],
+          "srid": 3297,
+          "affine": [0.09023, -511173, 5356618],
+          "detached": true
+        },
+        {
+          "name": "Nouvelle-Calédonie",
+          "within": [[163.5, -23, 168.2, -19.4]],
+          "srid": 3163,
+          "affine": [0.48291, -369954, 5919821],
+          "detached": true
+        }
+      ]
+    },
+    "de": { "srid": 25832, "within": [[5.5, 47.2, 15.1, 55.1]] },
+    "it": { "srid": 6875, "within": [[6.5, 35.4, 18.6, 47.1]] },
+    "ch": { "srid": 2056, "within": [[5.9, 45.8, 10.5, 47.9]] },
+    "tr": { "srid": 5256, "within": [[25.6, 35.8, 44.9, 42.2]] },
+    "jp": { "srid": 6690, "within": [[122, 20, 154, 46]] },
+    "id": { "srid": 8857, "within": [[94.5, -11.5, 141.5, 6.5]] },
+    "kr": { "srid": 5179, "within": [[124, 32.8, 132, 38.7]] },
+    "mx": { "srid": 6372, "within": [[-118.5, 14.4, -86.5, 32.8]] },
+    "eu": {
+      "srid": 3035,
+      "within": [[-11, 34, 35, 72]],
+      "insets": [
+        {
+          "name": "Canarias",
+          "within": [[-18.3, 27.5, -13.3, 29.5]],
+          "srid": 4083,
+          "affine": [0.96732, 1767729, -1529646]
+        },
+        {
+          "name": "Madeira",
+          "within": [[-17.4, 32.3, -16.2, 33.2]],
+          "srid": 32628,
+          "affine": [1.61615, 1484621, -4085556]
+        },
+        {
+          "name": "Açores",
+          "within": [[-31.5, 36.8, -24.9, 39.9]],
+          "srid": 32626,
+          "affine": [0.63172, 1919280, -683020]
+        },
+        {
+          "name": "Guadeloupe",
+          "within": [[-61.9, 15.8, -60.9, 16.6]],
+          "srid": 5490,
+          "affine": [1.7427, 856843, -891754]
+        },
+        {
+          "name": "Martinique",
+          "within": [[-61.3, 14.3, -60.7, 15]],
+          "srid": 5490,
+          "affine": [2.77779, 243687, -2271373]
+        },
+        {
+          "name": "Guyane",
+          "within": [[-54.7, 2, -51.5, 5.9]],
+          "srid": 2972,
+          "affine": [0.37288, 1926119, 2262726]
+        },
+        {
+          "name": "La Réunion",
+          "within": [[55.1, -21.5, 55.9, -20.8]],
+          "srid": 2975,
+          "affine": [2.32898, 1416982, -15421279]
+        },
+        {
+          "name": "Mayotte",
+          "within": [[44.9, -13.1, 45.4, -12.5]],
+          "srid": 4471,
+          "affine": [3.74816, 286795, -29545394]
+        }
+      ]
+    },
+    "world": { "srid": 8857, "within": [[-180, -90, 180, 90]] }
+  },
+  "schemes": {
+    "us": "us",
+    "ca": "ca",
+    "br": "br",
+    "gb": "gb",
+    "ie": "ie",
+    "fr": "fr",
+    "de": "de",
+    "it": "it",
+    "ch": "ch",
+    "tr": "tr",
+    "jp": "jp",
+    "id": "id",
+    "kr": "kr",
+    "mx": "mx",
+    "world": "world"
+  },
+  "fallback": "eu"
+}

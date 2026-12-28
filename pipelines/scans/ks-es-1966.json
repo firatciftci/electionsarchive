@@ -1,0 +1,381 @@
+{
+  "polity": "US-KS",
+  "publisher": "Kansas Secretary of State",
+  "license": "Public record",
+  "raw_source": "us.ks_es",
+  "title": "Kansas election statistics 1966, general election",
+  "file": {
+    "url": "https://kgi.contentdm.oclc.org/digital/api/collection/p16884coll129/id/60/download"
+  },
+  "contests": {
+    "senate": {
+      "year": 1966,
+      "chamber": "senate",
+      "day": "1966-11-08",
+      "special": false,
+      "state": "KS",
+      "district": null
+    },
+    "house1": {
+      "year": 1966,
+      "chamber": "house",
+      "day": "1966-11-08",
+      "special": false,
+      "state": "KS",
+      "district": 1
+    },
+    "house3": {
+      "year": 1966,
+      "chamber": "house",
+      "day": "1966-11-08",
+      "special": false,
+      "state": "KS",
+      "district": 3
+    },
+    "house4": {
+      "year": 1966,
+      "chamber": "house",
+      "day": "1966-11-08",
+      "special": false,
+      "state": "KS",
+      "district": 4
+    },
+    "house5": {
+      "year": 1966,
+      "chamber": "house",
+      "day": "1966-11-08",
+      "special": false,
+      "state": "KS",
+      "district": 5
+    },
+    "governor": {
+      "year": 1966,
+      "chamber": "governor",
+      "day": "1966-11-08",
+      "special": false,
+      "state": "KS",
+      "district": null
+    },
+    "house2": {
+      "year": 1966,
+      "chamber": "house",
+      "day": "1966-11-08",
+      "special": false,
+      "state": "KS",
+      "district": 2
+    }
+  },
+  "pages": [
+    {
+      "page": 70,
+      "id": "70-0",
+      "columns": [
+        {
+          "label": "James B. Pearson, Rep.",
+          "contest": "senate",
+          "candidate": "James B. Pearson"
+        },
+        {
+          "label": "J. Floyd Breeding, Dem.",
+          "contest": "senate",
+          "candidate": "J. Floyd Breeding"
+        },
+        {
+          "label": "Earl F. Dodge, Prohib.",
+          "contest": "senate",
+          "candidate": "Earl F. Dodge"
+        },
+        {
+          "label": "George W. Snell, Conserv.",
+          "contest": "senate",
+          "candidate": "George W. Snell"
+        },
+        {
+          "label": "Robert F. Ellsworth, (Write-in)",
+          "contest": "senate",
+          "candidate": "Write-in"
+        },
+        {
+          "label": "Arthur Peine, (Write-in)",
+          "contest": "senate",
+          "candidate": "Write-in"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.037,
+        0.09,
+        0.931,
+        1.0
+      ],
+      "hint": "Read only the table headed 'FOR UNITED STATES SENATOR'; ignore any other table visible in the image.",
+      "bands": 3,
+      "header": [
+        0.0,
+        0.0824
+      ]
+    },
+    {
+      "page": 71,
+      "id": "71-0",
+      "columns": [
+        {
+          "label": "James B. Pearson, Rep.",
+          "contest": "senate",
+          "candidate": "James B. Pearson"
+        },
+        {
+          "label": "J. Floyd Breeding, Dem.",
+          "contest": "senate",
+          "candidate": "J. Floyd Breeding"
+        },
+        {
+          "label": "Earl F. Dodge, Prohib.",
+          "contest": "senate",
+          "candidate": "Earl F. Dodge"
+        },
+        {
+          "label": "George W. Snell, Conserv.",
+          "contest": "senate",
+          "candidate": "George W. Snell"
+        },
+        {
+          "label": "Robert F. Ellsworth, (Write-in)",
+          "contest": "senate",
+          "candidate": "Write-in"
+        },
+        {
+          "label": "Arthur Peine, (Write-in)",
+          "contest": "senate",
+          "candidate": "Write-in"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.045,
+        0.097,
+        0.945,
+        0.828
+      ],
+      "hint": "Read only the table headed 'FOR UNITED STATES SENATOR—CONCLUDED'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.093
+      ]
+    },
+    {
+      "page": 72,
+      "id": "72-0",
+      "columns": [
+        {
+          "label": "Bob Dole, Rep.",
+          "contest": "house1",
+          "candidate": "Robert Dole"
+        },
+        {
+          "label": "Mrs. Joseph (Berniece) Henkle, Dem.",
+          "contest": "house1",
+          "candidate": "Berniece Henkle"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.067,
+        0.073,
+        0.965,
+        0.867
+      ],
+      "hint": "Read only the table headed 'FOR REPRESENTATIVES IN CONGRESS FIRST CONGRESSIONAL DISTRICT'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.1322
+      ]
+    },
+    {
+      "page": 73,
+      "id": "73-0",
+      "columns": [
+        {
+          "label": "Chester L. Mize, Rep.",
+          "contest": "house2",
+          "candidate": "Chester L. Mize"
+        },
+        {
+          "label": "Harry Wiles, Dem.",
+          "contest": "house2",
+          "candidate": "Harry G. Wiles"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.039,
+        0.125,
+        0.932,
+        0.472
+      ],
+      "hint": "Read only the table headed 'SECOND CONGRESSIONAL DISTRICT'; ignore any other table visible in the image."
+    },
+    {
+      "page": 73,
+      "id": "73-1",
+      "columns": [
+        {
+          "label": "Larry Winn, Jr., Rep.",
+          "contest": "house3",
+          "candidate": "Larry Winn, Jr."
+        },
+        {
+          "label": "Marvin E. Rainey, Dem.",
+          "contest": "house3",
+          "candidate": "Marvin E. Rainey"
+        },
+        {
+          "label": "Harold H. Shomber, Conserv.",
+          "contest": "house3",
+          "candidate": "Harold H. Shomber"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.039,
+        0.464,
+        0.932,
+        0.669
+      ],
+      "hint": "Read only the table headed 'THIRD CONGRESSIONAL DISTRICT'; ignore any other table visible in the image."
+    },
+    {
+      "page": 73,
+      "id": "73-2",
+      "columns": [
+        {
+          "label": "Garner E. Shriver, Rep.",
+          "contest": "house4",
+          "candidate": "Garner E. Shriver"
+        },
+        {
+          "label": "Paul H. Gerling, Dem.",
+          "contest": "house4",
+          "candidate": "Paul H. Gerling"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.039,
+        0.661,
+        0.932,
+        0.877
+      ],
+      "hint": "Read only the table headed 'FOURTH CONGRESSIONAL DISTRICT'; ignore any other table visible in the image."
+    },
+    {
+      "page": 74,
+      "id": "74-0",
+      "columns": [
+        {
+          "label": "Joe Skubitz, Rep.",
+          "contest": "house5",
+          "candidate": "Joe Skubitz"
+        },
+        {
+          "label": "Delno E. Bass, Dem.",
+          "contest": "house5",
+          "candidate": "Delno L. Bass"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.062,
+        0.068,
+        0.963,
+        0.524
+      ],
+      "hint": "Read only the table headed 'FOR REPRESENTATIVES IN CONGRESS—Concluded. FIFTH CONGRESSIONAL DISTRICT'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.2566
+      ]
+    },
+    {
+      "page": 75,
+      "id": "75-0",
+      "columns": [
+        {
+          "label": "Wm. H. Avery, Rep.",
+          "contest": "governor",
+          "candidate": "William H. Avery"
+        },
+        {
+          "label": "Robert Docking, Dem.",
+          "contest": "governor",
+          "candidate": "Robert Docking"
+        },
+        {
+          "label": "Rolland E. Fisher, Prohib.",
+          "contest": "governor",
+          "candidate": "Rolland Ernest Fisher"
+        },
+        {
+          "label": "Carson E. Crawford, Conserv.",
+          "contest": "governor",
+          "candidate": "Carson Crawford"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.045,
+        0.091,
+        0.955,
+        1.0
+      ],
+      "hint": "Read only the table headed 'FOR GOVERNOR'; ignore any other table visible in the image.",
+      "bands": 3,
+      "header": [
+        0.0,
+        0.0836
+      ]
+    },
+    {
+      "page": 76,
+      "id": "76-0",
+      "columns": [
+        {
+          "label": "Wm. H. Avery, Rep.",
+          "contest": "governor",
+          "candidate": "William H. Avery"
+        },
+        {
+          "label": "Robert Docking, Dem.",
+          "contest": "governor",
+          "candidate": "Robert Docking"
+        },
+        {
+          "label": "Rolland E. Fisher, Prohib.",
+          "contest": "governor",
+          "candidate": "Rolland Ernest Fisher"
+        },
+        {
+          "label": "Carson E. Crawford, Conserv.",
+          "contest": "governor",
+          "candidate": "Carson Crawford"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.06,
+        0.098,
+        0.945,
+        0.814
+      ],
+      "hint": "Read only the table headed 'FOR GOVERNOR—CONCLUDED'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.0824
+      ]
+    }
+  ]
+}

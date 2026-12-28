@@ -1,0 +1,1371 @@
+{
+  "polity": "US",
+  "name": "the United States",
+  "sources": {
+    "cog": {
+      "publisher": "U.S. Census Bureau",
+      "title": "2022 Census of Governments: Organization, Individual Government Units",
+      "url": "https://www2.census.gov/programs-surveys/gus/datasets/2022/govt_units_2022.ZIP",
+      "kind": "official_body",
+      "note": "Govt_Units_2022_Final.xlsx: one row per county, municipal, township, independent school district, and special district government, active or not, which the counts here tally by state"
+    },
+    "history-house-sessions": {
+      "publisher": "Office of the Historian, U.S. House of Representatives",
+      "title": "Session Dates of Congress",
+      "url": "https://history.house.gov/Institution/Session-Dates/All/",
+      "kind": "official_body"
+    },
+    "history-house-vacancies": {
+      "publisher": "Office of the Historian, U.S. House of Representatives",
+      "title": "Vacancies in the Office of Speaker of the House",
+      "url": "https://history.house.gov/People/Office/Speaker-Vacancies/",
+      "kind": "official_body"
+    },
+    "crs-rl30857": {
+      "publisher": "Congressional Research Service",
+      "title": "Speakers of the House: Elections, 1913-2023 (RL30857)",
+      "url": "https://www.congress.gov/crs_external_products/RL/PDF/RL30857/RL30857.29.pdf",
+      "kind": "official_body"
+    },
+    "constitution": {
+      "publisher": "Library of Congress",
+      "title": "Constitution of the United States (Constitution Annotated)",
+      "url": "https://constitution.congress.gov/constitution/",
+      "kind": "official_body"
+    },
+    "usc3": {
+      "publisher": "Office of the Law Revision Counsel",
+      "title": "3 U.S.C. §§ 1 and 21: time of appointing electors and election day",
+      "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title3-section1&num=0&edition=prelim",
+      "kind": "official_body"
+    },
+    "usc2": {
+      "publisher": "Office of the Law Revision Counsel",
+      "title": "2 U.S.C. § 7: time of election of Representatives",
+      "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title2-section7&num=0&edition=prelim",
+      "kind": "official_body"
+    },
+    "bots-governors": {
+      "publisher": "The Council of State Governments",
+      "title": "The Book of the States 2022, Table 4.1: The Governors",
+      "url": "https://bookofthestates.org/tables/2022-4-1",
+      "kind": "compendium"
+    },
+    "gov-law-az": {"publisher": "Arizona State Legislature", "title": "Arizona Constitution", "url": "https://www.azleg.gov/const/5/1.htm", "kind": "official_body"},
+    "gov-law-de": {"publisher": "Delaware Code Online", "title": "Delaware Constitution, Article III", "url": "https://delcode.delaware.gov/constitution/constitution-04.shtml", "kind": "official_body"},
+    "gov-law-fl": {"publisher": "The Florida Senate", "title": "Florida Constitution", "url": "https://www.flsenate.gov/Laws/Constitution", "kind": "official_body"},
+    "gov-law-hi": {"publisher": "Hawaii Legislative Reference Bureau", "title": "Constitution of the State of Hawaii", "url": "https://lrb.hawaii.gov/constitution/", "kind": "official_body"},
+    "gov-law-ma": {"publisher": "Massachusetts General Court", "title": "Constitution of the Commonwealth of Massachusetts", "url": "https://malegislature.gov/Laws/Constitution", "kind": "official_body"},
+    "gov-law-mi": {"publisher": "Michigan Legislature", "title": "Michigan Constitution of 1963", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Article-V-21", "kind": "official_body"},
+    "gov-law-mn": {"publisher": "Minnesota Office of the Revisor of Statutes", "title": "Minnesota Constitution", "url": "https://www.revisor.mn.gov/constitution/#article_5", "kind": "official_body"},
+    "gov-law-ne": {"publisher": "Nebraska Legislature", "title": "Nebraska Constitution", "url": "https://nebraskalegislature.gov/laws/articles.php?article=IV-1", "kind": "official_body"},
+    "gov-law-nv": {"publisher": "Nevada Legislature", "title": "Nevada Constitution", "url": "https://www.leg.state.nv.us/Const/NVConst.html", "kind": "official_body"},
+    "gov-law-nc": {"publisher": "North Carolina General Assembly", "title": "North Carolina Constitution", "url": "https://www.ncleg.gov/Laws/Constitution/Article3", "kind": "official_body"},
+    "gov-law-oh": {"publisher": "Ohio Laws and Administrative Rules", "title": "Ohio Constitution", "url": "https://codes.ohio.gov/ohio-constitution/article-3", "kind": "official_body"},
+    "gov-law-ok": {"publisher": "Oklahoma State Senate", "title": "Oklahoma Constitution", "url": "https://oksenate.gov/sites/default/files/2022-05/oc6.pdf", "kind": "official_body"},
+    "gov-law-or": {"publisher": "Oregon State Legislature", "title": "Oregon Constitution", "url": "https://www.oregonlegislature.gov/bills_laws/Pages/OrConst.aspx", "kind": "official_body"},
+    "gov-law-va": {"publisher": "Virginia Legislative Information System", "title": "Constitution of Virginia", "url": "https://law.lis.virginia.gov/constitution/article5/section1/", "kind": "official_body"},
+    "gov-law-gu": {"publisher": "U.S. Government Publishing Office", "title": "48 U.S.C. § 1422: Governor and Lieutenant Governor of Guam", "url": "https://www.govinfo.gov/link/uscode/48/1422", "kind": "official_body"},
+    "gca-5-40": {"publisher": "Compiler of Laws, Guam", "title": "5 GCA Chapter 40: Mayors of Guam (2024 compilation)", "url": "https://statecodesfiles.justia.com/guam/2024/title-5/division-4/chapter-40/chapter-40.pdf", "kind": "official_body"},
+    "gov-law-gu-leg": {"publisher": "U.S. Government Publishing Office", "title": "48 U.S.C. § 1423a: Legislature of Guam", "url": "https://www.govinfo.gov/link/uscode/48/1423a", "kind": "official_body"},
+    "gov-law-vi": {"publisher": "U.S. Government Publishing Office", "title": "48 U.S.C. § 1591: Governor and Lieutenant Governor of the Virgin Islands", "url": "https://www.govinfo.gov/link/uscode/48/1591", "kind": "official_body"},
+    "gov-law-id": {"publisher": "Idaho Legislature", "title": "Constitution of the State of Idaho, Article IV", "url": "https://legislature.idaho.gov/statutesrules/idconst/ArtIV/Sect1", "kind": "official_body"},
+    "gov-law-ks": {"publisher": "Kansas Office of the Revisor of Statutes", "title": "Kansas Constitution, Article 1, § 1", "url": "https://www.ksrevisor.gov/kanconst/093_001_0001.html", "kind": "official_body"},
+    "gov-law-la": {"publisher": "Louisiana State Senate", "title": "Louisiana Constitution of 1974, Article IV", "url": "https://senate.la.gov/Documents/Constitution/Article4.htm", "kind": "official_body"},
+    "gov-law-ar": {"publisher": "Arkansas Secretary of State", "title": "Arkansas history timeline, 1900-2000s: Amendment 63 (1984) four-year terms for statewide officials", "url": "https://www.sos.arkansas.gov/education/arkansas-history/arkansas-history-timeline/1900-2000s/", "kind": "official_body"},
+    "gov-law-il": {"publisher": "Illinois General Assembly Legislative Reference Bureau", "title": "Illinois Constitution, Article V", "url": "https://www.ilga.gov/commission/lrb/con5.htm", "kind": "official_body"},
+    "gov-law-as": {"publisher": "American Samoa Bar Association", "title": "American Samoa Code Annotated § 4.0105, Term of office", "url": "https://asbar.org/code-annotated/4-0105-term-of-office/", "kind": "compendium"},
+    "gov-law-ri": {"publisher": "Rhode Island General Assembly", "title": "Constitution of the State of Rhode Island, Article IV", "url": "https://rilegislature.gov/riconstitution/Constitution/C04.aspx", "kind": "official_body"},
+    "gov-law-md": {"publisher": "Maryland State Archives", "title": "Maryland Manual On-Line: Constitution of Maryland, Article II", "url": "https://msa.maryland.gov/msa/mdmanual/43const/html/02art2.html", "kind": "official_body"},
+    "gov-law-mo": {"publisher": "Missouri Revisor of Statutes", "title": "Missouri Constitution, Article IV, § 17", "url": "https://revisor.mo.gov/main/OneSection.aspx?section=IV+++17", "kind": "official_body"},
+    "gov-law-vt": {"publisher": "Vermont General Assembly", "title": "Constitution of the State of Vermont", "url": "https://legislature.vermont.gov/constitution-of-the-state-of-vermont", "kind": "official_body"},
+    "gov-law-ny": {"publisher": "New York State Senate", "title": "New York Constitution, Article IV, § 1", "url": "https://www.nysenate.gov/legislation/laws/CNS/A4S1", "kind": "official_body"},
+    "gov-law-wv": {"publisher": "West Virginia Legislature", "title": "The Constitution of West Virginia", "url": "https://code.wvlegislature.gov/west-virginia-constitution", "kind": "official_body"},
+    "gov-law-nd": {"publisher": "North Dakota Legislative Council", "title": "Constitution of North Dakota, Article V", "url": "https://ndlegis.gov/constit/a05.pdf", "kind": "official_body"},
+    "gov-law-ut": {"publisher": "Utah Legislature", "title": "Utah Constitution, Article VII", "url": "https://le.utah.gov/xcode/Articlevii/UC_AVII_1800010118000101.pdf", "kind": "official_body"},
+    "exec-law-sc": {"publisher": "South Carolina Legislature", "title": "South Carolina Constitution, Article VI", "url": "https://www.scstatehouse.gov/scconstitution/A06.pdf", "kind": "official_body"},
+    "exec-law-wi": {"publisher": "Wisconsin Legislative Reference Bureau", "title": "Wisconsin Constitution, Article VI", "url": "https://docs.legis.wisconsin.gov/constitution/wi", "kind": "official_body"},
+    "exec-law-md": {"publisher": "Maryland State Archives", "title": "Maryland Manual On-Line: Constitution of Maryland, Articles V and VI", "url": "https://msa.maryland.gov/msa/mdmanual/43const/html/05art5.html", "kind": "official_body"},
+    "exec-law-ca": {"publisher": "California Secretary of State", "title": "California Roster 2025: Constitutional Officers", "url": "https://admin.cdn.sos.ca.gov/ca-roster/2025/constitutional-officers.pdf", "kind": "official_body"},
+    "exec-law-ia": {"publisher": "Iowa Legislature", "title": "Iowa Code 2026, Section 39.9: State officers, term", "url": "https://www.legis.iowa.gov/docs/code/39.9.pdf", "kind": "official_body"},
+    "exec-law-ky": {"publisher": "Kentucky Legislative Research Commission", "title": "Constitution of Kentucky, Section 91", "url": "https://apps.legislature.ky.gov/law/constitution/Constitution/ViewConstitution?rsn=99", "kind": "official_body"},
+    "exec-law-pa": {"publisher": "Pennsylvania General Assembly", "title": "Constitution of Pennsylvania, Article IV, Section 4.1", "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/00/00.004.004.001..HTM", "kind": "official_body"},
+    "exec-law-ga": {"publisher": "Georgia Secretary of State", "title": "Constitution of the State of Georgia, 2013 edition published by the Secretary of State", "url": "https://www.columbusstate.edu/testing-center/_docs/Constitution_2013_Final_Printed.pdf", "kind": "official_body"},
+    "exec-cal-in": {"publisher": "Indiana Election Division", "title": "2026 Indiana Election Calendar, Election Administrator's Edition (revised March 2026)", "url": "https://www.in.gov/sos/elections/files/2026-Election-Calendar-Election-Administrators-Edition-Revised-March-2026.pdf", "kind": "official_body"},
+    "exec-law-ny": {"publisher": "New York Department of State", "title": "Constitution of the State of New York, January 1, 2026", "url": "https://dos.ny.gov/system/files/documents/2025/12/constitution-january-1-2026.pdf", "kind": "official_body"},
+    "gov-law-al": {"publisher": "Alabama Legislature", "title": "Constitution of Alabama 2022", "url": "https://www.legislature.state.al.us/pdf/lsa/proposed-constitution/2022-constitution-statewide.pdf", "kind": "official_body"},
+    "gov-law-ak": {"publisher": "Alaska State Legislature", "title": "Constitution of the State of Alaska", "url": "https://akleg.gov/docs/pdf/Alaska_Constitution.pdf", "kind": "official_body"},
+    "gov-law-ca": {"publisher": "California State Assembly, Office of the Chief Clerk", "title": "Assembly Clerk's Manual, Chapter IV: The Executive Branch", "url": "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/2117_Cal_Leg2016_Sec05_R4.pdf", "kind": "official_body"},
+    "gov-law-co": {"publisher": "Colorado General Assembly", "title": "Colorado Revised Statutes 2023, Constitution of the State of Colorado", "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-00.pdf", "kind": "official_body"},
+    "gov-law-ct": {"publisher": "Connecticut Secretary of the State", "title": "Constitution of the State of Connecticut, Register and Manual", "url": "https://portal.ct.gov/SOTS/Register-Manual/Section-I/Constitution-of-the-State-of-Connecticut", "kind": "official_body"},
+    "gov-law-ga": {"publisher": "Georgia Secretary of State", "title": "Constitution of the State of Georgia (revised March 2019)", "url": "https://sos.ga.gov/sites/default/files/2022-02/state_constitution.pdf", "kind": "official_body"},
+    "gov-law-in": {"publisher": "Indiana General Assembly", "title": "Constitution of the State of Indiana (as amended 2024)", "url": "https://iga.in.gov/publications/indiana_constitution/Constitution%20(as%20amended%202024).pdf", "kind": "official_body"},
+    "gov-law-ia": {"publisher": "Iowa Legislature", "title": "Constitution of the State of Iowa", "url": "https://www.legis.iowa.gov:443/docs/publications/icnst/402726.pdf", "kind": "official_body"},
+    "gov-law-ky": {"publisher": "Kentucky Legislative Research Commission", "title": "Constitution of Kentucky", "url": "https://apps.legislature.ky.gov/law/constitution/Constitution/ViewConstitution?rsn=78", "kind": "official_body"},
+    "gov-law-me": {"publisher": "Maine Legislature", "title": "Constitution of the State of Maine", "url": "https://legislature.maine.gov/doc/10674", "kind": "official_body"},
+    "gov-law-ms": {"publisher": "Mississippi Secretary of State", "title": "The Constitution of the State of Mississippi, annotated", "url": "https://www.sos.ms.gov/content/documents/ed_pubs/pubs/Mississippi_Constitution.pdf", "kind": "official_body"},
+    "gov-law-mt": {"publisher": "Montana Legislature", "title": "Montana Code Annotated, Constitution of Montana", "url": "https://leg.mt.gov/bills/mca/title_0000/article_0060/part_0010/section_0010/0000-0060-0010-0010.html", "kind": "official_body"},
+    "gov-law-nh": {"publisher": "New Hampshire Secretary of State", "title": "Constitution of the State of New Hampshire", "url": "https://mm.nh.gov/files/uploads/sos/docs/nh-constitution.pdf", "kind": "official_body"},
+    "gov-law-nj": {"publisher": "New Jersey Legislature", "title": "Constitution of the State of New Jersey", "url": "https://www.njleg.state.nj.us/constitution", "kind": "official_body"},
+    "gov-law-nm": {"publisher": "New Mexico Secretary of State", "title": "Constitution of the State of New Mexico (2025)", "url": "https://www.sos.nm.gov/wp-content/uploads/2025/01/NM_Constitution_-2025-for-SOS.pdf", "kind": "official_body"},
+    "gov-law-pa": {"publisher": "Pennsylvania General Assembly", "title": "Constitution of Pennsylvania, Article IV", "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/00/00.004.003.000..HTM", "kind": "official_body"},
+    "gov-law-sc": {"publisher": "South Carolina Legislature", "title": "Constitution of South Carolina, Article IV", "url": "https://www.scstatehouse.gov/scconstitution/A04.pdf", "kind": "official_body"},
+    "gov-law-sd": {"publisher": "South Dakota Secretary of State", "title": "South Dakota Constitution (January 2025)", "url": "https://sdsos.gov/general-information/about-state-south-dakota/docs/2024%20South%20Dakota%20Constitution.pdf", "kind": "official_body"},
+    "gov-law-tn": {"publisher": "Tennessee General Assembly", "title": "Tennessee Constitution, Legislative Manual appendix", "url": "https://www.capitol.tn.gov/Archives/House/104GA/Publications/LegManual/appendix%20V.pdf", "kind": "official_body"},
+    "gov-law-tx": {"publisher": "Texas Legislature", "title": "Texas Constitution, Article 4", "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.4.htm", "kind": "official_body"},
+    "gov-law-wa": {"publisher": "Washington State Legislature", "title": "Constitution of the State of Washington", "url": "https://leg.wa.gov/media/o3fg0ey1/washington-state-constitution.pdf", "kind": "official_body"},
+    "gov-law-wi": {"publisher": "Wisconsin Legislature", "title": "Wisconsin Constitution, Article V", "url": "https://docs.legis.wisconsin.gov/document/wisconsinconstitution/V,1", "kind": "official_body"},
+    "gov-law-wy": {"publisher": "Wyoming Secretary of State", "title": "Constitution of the State of Wyoming", "url": "https://sos.wyo.gov/Forms/Publications/WYConstitution.pdf", "kind": "official_body"},
+    "gov-law-pr": {"publisher": "Government of Puerto Rico", "title": "Constitución del Estado Libre Asociado de Puerto Rico", "url": "https://docs.pr.gov/files/JRT/LeyesReglamentos/Leyes/CONSTITUCIONES%20DE%20ESTADOS%20UNIDOS%20DE%20AMERICA%20Y%20DE%20PUERTO%20RICO.pdf", "kind": "official_body"},
+    "state-codes": {
+      "publisher": "National Conference of State Legislatures",
+      "title": "Primary Runoffs (the state statutes each row's locator cites)",
+      "url": "https://www.ncsl.org/elections-and-campaigns/primary-runoffs",
+      "kind": "compendium"
+    },
+    "ga-psc-2025": {
+      "publisher": "Georgia Secretary of State",
+      "title": "November 4, 2025 General Election results: Public Service Commission",
+      "url": "https://results.sos.ga.gov/results/public/Georgia/elections/2025NovGen",
+      "kind": "official_body"
+    },
+    "fl-statutes-100-061": {
+      "publisher": "Florida Legislature",
+      "title": "Florida Statutes sections 100.061 and 105.051",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0100/Sections/0100.061.html",
+      "kind": "official_body"
+    },
+    "la-canceled-2026": {
+      "publisher": "Los Angeles County Registrar-Recorder/County Clerk",
+      "title": "Tentative list of canceled elections for November 3, 2026",
+      "url": "https://content.lavote.gov/docs/rrcc/documents/canceled-elections-november-2026-tentative.pdf",
+      "kind": "official_body"
+    },
+    "bots-executives": {
+      "publisher": "The Council of State Governments",
+      "title": "The Book of the States 2022, Table 6.1: State Executive Branch Officials to be Elected, 2022-2026",
+      "url": "https://bookofthestates.org/tables/2022-6-1",
+      "kind": "compendium"
+    },
+    "bots-legislators": {
+      "publisher": "The Council of State Governments",
+      "title": "The Book of the States 2022, Table 6.2: State Legislature Members to be Elected, 2022-2026",
+      "url": "https://bookofthestates.org/tables/2022-6-2",
+      "kind": "compendium"
+    },
+    "bots-courts": {
+      "publisher": "The Council of State Governments",
+      "title": "The Book of the States 2022, Table 5.6: Selection and Retention of Appellate Court Judges",
+      "url": "https://bookofthestates.org/tables/2022-5-6",
+      "kind": "compendium"
+    },
+    "cnmi-constitution": {
+      "publisher": "Commonwealth of the Northern Mariana Islands",
+      "title": "Constitution of the Commonwealth of the Northern Mariana Islands",
+      "url": "https://cnmilaw.org/pdf/supreme/1NMI-101.pdf",
+      "kind": "official_body"
+    },
+    "nj-constitution": {
+      "publisher": "New Jersey Legislature",
+      "title": "Constitution of the State of New Jersey (1947)",
+      "url": "https://www.njleg.state.nj.us/constitution",
+      "kind": "official_body"
+    },
+    "const-az": {
+      "publisher": "Arizona Legislature",
+      "title": "Arizona Constitution, article VI",
+      "url": "https://www.azleg.gov/const/6/37.htm",
+      "kind": "official_body"
+    },
+    "const-ar": {
+      "publisher": "Arkansas Judiciary",
+      "title": "Arkansas Supreme Court",
+      "url": "https://arcourts.gov/courts/supreme-court",
+      "kind": "official_body"
+    },
+    "const-fl": {
+      "publisher": "Florida Senate",
+      "title": "Constitution of the State of Florida",
+      "url": "https://www.flsenate.gov/Laws/Constitution",
+      "kind": "official_body"
+    },
+    "const-id": {
+      "publisher": "Idaho Legislature",
+      "title": "Idaho Constitution, article V",
+      "url": "https://legislature.idaho.gov/statutesrules/idconst/ArtV/Sect6",
+      "kind": "official_body"
+    },
+    "const-ia": {
+      "publisher": "Iowa State Judicial Nominating Commission",
+      "title": "Constitutional amendment on judicial selection",
+      "url": "https://iowajnc.gov/about/constitutional-amendment",
+      "kind": "official_body"
+    },
+    "const-ks": {
+      "publisher": "Kansas Office of the Revisor of Statutes",
+      "title": "Kansas Constitution, article 3",
+      "url": "https://ksrevisor.gov/kanconst/093_003_0005.html",
+      "kind": "official_body"
+    },
+    "const-md": {
+      "publisher": "Maryland State Archives",
+      "title": "Maryland Constitution, article IV",
+      "url": "https://msa.maryland.gov/msa/mdmanual/43const/html/04art4.html",
+      "kind": "official_body"
+    },
+    "const-mn": {
+      "publisher": "Minnesota Office of the Revisor of Statutes",
+      "title": "Minnesota Constitution",
+      "url": "https://www.revisor.mn.gov/constitution/",
+      "kind": "official_body"
+    },
+    "const-mo": {
+      "publisher": "Missouri Office of the Revisor of Statutes",
+      "title": "Missouri Constitution, article V, section 19",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=V+++19",
+      "kind": "official_body"
+    },
+    "const-mt": {
+      "publisher": "Montana Legislature",
+      "title": "Montana Constitution, article VII",
+      "url": "https://mca.legmt.gov/bills/2005/mca/const/VII/8.htm",
+      "kind": "official_body"
+    },
+    "const-ne": {
+      "publisher": "Nebraska Legislature",
+      "title": "Nebraska Constitution, article V, section 21",
+      "url": "https://nebraskalegislature.gov/laws/articles.php?article=V-21",
+      "kind": "official_body"
+    },
+    "const-nv": {
+      "publisher": "Nevada Legislature",
+      "title": "Nevada Constitution",
+      "url": "https://www.leg.state.nv.us/const/NVConst.html",
+      "kind": "official_body"
+    },
+    "const-nc": {
+      "publisher": "North Carolina General Assembly",
+      "title": "North Carolina Constitution, article IV",
+      "url": "https://www.ncleg.gov/Laws/Constitution/Article4",
+      "kind": "official_body"
+    },
+    "const-nd": {
+      "publisher": "North Dakota Legislative Branch",
+      "title": "North Dakota Constitution, article VI",
+      "url": "https://ndlegis.gov/constit/a06.pdf",
+      "kind": "official_body"
+    },
+    "const-oh": {
+      "publisher": "State of Ohio",
+      "title": "Ohio Constitution, article IV, section 6",
+      "url": "https://codes.ohio.gov/ohio-constitution/section-4.6",
+      "kind": "official_body"
+    },
+    "const-or": {
+      "publisher": "Oregon Legislature",
+      "title": "Oregon Constitution",
+      "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/orcons.html",
+      "kind": "official_body"
+    },
+    "const-ca": {
+      "publisher": "California Legislative Counsel",
+      "title": "California Constitution, article VI",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CONS&article=VI",
+      "kind": "official_body"
+    },
+    "const-il": {
+      "publisher": "Illinois General Assembly",
+      "title": "Illinois Constitution, article VI",
+      "url": "https://www.ilga.gov/commission/lrb/con6.htm",
+      "kind": "official_body"
+    },
+    "const-mi": {
+      "publisher": "Michigan Legislature",
+      "title": "Michigan Constitution of 1963, article VI, section 2",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Article-VI-2",
+      "kind": "official_body"
+    },
+    "const-wv": {
+      "publisher": "West Virginia Legislature",
+      "title": "Constitution of West Virginia",
+      "url": "https://www.wvlegislature.gov/WVCODE/WV_CON.cfm",
+      "kind": "official_body"
+    },
+    "const-al": {
+      "publisher": "Alabama Legislature",
+      "title": "Constitution of Alabama 2022, article VI",
+      "url": "https://alison.legislature.state.al.us/constitution",
+      "kind": "official_body"
+    },
+    "const-ut": {
+      "publisher": "Utah State Legislature",
+      "title": "Utah Constitution, article VIII",
+      "url": "https://le.utah.gov/xcode/ArticleVIII/Article_VIII,_Section_9.html",
+      "kind": "official_body"
+    },
+    "const-in": {
+      "publisher": "Indiana Judicial Branch",
+      "title": "Indiana's Judicial Retention System (Ind. Const. art. 7, § 11)",
+      "url": "https://www.in.gov/courts/about/retention/",
+      "kind": "official_body"
+    },
+    "const-tn": {
+      "publisher": "Tennessee Secretary of State",
+      "title": "Constitution of the State of Tennessee, article VI (Tennessee Blue Book, founding documents)",
+      "url": "https://sos.tn.gov/products/division-publications/tennessee-blue-book",
+      "kind": "official_body"
+    },
+    "const-ak": {
+      "publisher": "Alaska Legislature",
+      "title": "Constitution of the State of Alaska, article IV",
+      "url": "https://akleg.gov/docs/pdf/Alaska_Constitution.pdf",
+      "kind": "official_body"
+    },
+    "const-co": {
+      "publisher": "Colorado Office of Legislative Legal Services",
+      "title": "Colorado Constitution, article VI",
+      "url": "https://olls.info/crs/crs2026-title-00.pdf",
+      "kind": "official_body"
+    },
+    "const-ga": {
+      "publisher": "Georgia Secretary of State",
+      "title": "Constitution of the State of Georgia, article VI",
+      "url": "https://sos.ga.gov/sites/default/files/2023-08/Georgia%20Constitution%20-%20Electronic%20Version%20-%20January%2C%202023.pdf",
+      "kind": "official_body"
+    },
+    "const-ms": {
+      "publisher": "Mississippi Secretary of State",
+      "title": "Constitution of the State of Mississippi",
+      "url": "https://sos.ms.gov/content/documents/ed_pubs/pubs/Mississippi_Constitution.pdf",
+      "kind": "official_body"
+    },
+    "leg-law-id": {"publisher": "Idaho Legislature", "title": "Idaho Constitution, Article III", "url": "https://legislature.idaho.gov/statutesrules/idconst/ArtIII/Sect3/", "kind": "official_body"},
+    "leg-law-mi": {"publisher": "Michigan Legislature", "title": "Michigan Constitution of 1963, Article IV", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Article-IV-2", "kind": "official_body"},
+    "leg-law-mn": {"publisher": "Minnesota Office of the Revisor of Statutes", "title": "Minnesota Constitution, Article IV", "url": "https://www.revisor.mn.gov/constitution/", "kind": "official_body"},
+    "leg-law-ne": {"publisher": "Nebraska Legislature", "title": "Nebraska Constitution, Article III", "url": "https://nebraskalegislature.gov/laws/articles.php?article=III-7", "kind": "official_body"},
+    "leg-law-nc": {"publisher": "North Carolina General Assembly", "title": "North Carolina Constitution, Article II", "url": "https://www.ncleg.gov/Laws/Constitution/Article2", "kind": "official_body"},
+    "leg-law-nv": {"publisher": "Nevada Legislature", "title": "Nevada Constitution", "url": "https://www.leg.state.nv.us/const/nvconst.html", "kind": "official_body"},
+    "leg-law-or": {"publisher": "Oregon Legislature", "title": "Oregon Constitution", "url": "https://www.oregonlegislature.gov/bills_laws/Pages/OrConst.aspx", "kind": "official_body"},
+    "leg-law-oh": {"publisher": "Ohio Laws and Administrative Rules", "title": "Ohio Constitution, Article II", "url": "https://codes.ohio.gov/ohio-constitution/article-2", "kind": "official_body"},
+    "leg-law-de": {"publisher": "Delaware Code Online", "title": "Delaware Constitution, Article II", "url": "https://delcode.delaware.gov/constitution/constitution-03.shtml", "kind": "official_body"},
+    "leg-law-ma": {"publisher": "Massachusetts Legislature", "title": "Constitution of the Commonwealth of Massachusetts, Amendments", "url": "https://malegislature.gov/Laws/Constitution", "kind": "official_body"},
+    "leg-law-mo": {"publisher": "Missouri Revisor of Statutes", "title": "Missouri Constitution, Article III", "url": "https://www.revisor.mo.gov/main/OneSection.aspx?section=III++++5&bid=", "kind": "official_body"},
+    "leg-law-fl": {"publisher": "Florida Senate", "title": "Constitution of the State of Florida, Article III", "url": "https://www.flsenate.gov/Laws/Constitution", "kind": "official_body"},
+    "leg-law-ca": {"publisher": "California Legislative Information", "title": "California Constitution, Article IV", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CONS&sectionNum=SEC.%202.&article=IV", "kind": "official_body"},
+    "leg-law-pa": {"publisher": "Pennsylvania General Assembly", "title": "Constitution of Pennsylvania, Article II", "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=00&div=0&chapter=2", "kind": "official_body"},
+    "leg-law-tx": {"publisher": "Texas Legislature Online", "title": "Texas Constitution, Article III", "url": "https://statutes.capitol.texas.gov/?tab=2&code=CN&chapter=CN.3&artSec=3.3", "kind": "official_body"},
+    "leg-law-wv": {"publisher": "West Virginia Legislature", "title": "Constitution of West Virginia, Article VI", "url": "https://www.wvlegislature.gov/WVCODE/WV_CON.cfm", "kind": "official_body"},
+    "leg-law-al": {"publisher": "Alabama Legislature", "title": "Constitution of Alabama of 2022 (recompiled statewide provisions, ratified November 8, 2022), Article IV", "url": "https://alison.legislature.state.al.us/files/pdf/lsa/proposed-constitution/2022-constitution-statewide.pdf", "kind": "official_body"},
+    "leg-law-ak": {"publisher": "Alaska Legislature", "title": "Constitution of the State of Alaska, Article II", "url": "https://akleg.gov/docs/pdf/Alaska_Constitution.pdf", "kind": "official_body"},
+    "leg-law-az": {"publisher": "Arizona State Legislature", "title": "Arizona Constitution, Article IV, Part 2", "url": "https://www.azleg.gov/const/4/21.p2.htm", "kind": "official_body"},
+    "leg-law-co": {"publisher": "Colorado Office of Legislative Legal Services", "title": "Colorado Constitution, Article V", "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-00.pdf", "kind": "official_body"},
+    "leg-law-ct": {"publisher": "Connecticut Secretary of the State", "title": "Constitution of the State of Connecticut, Article Third", "url": "https://portal.ct.gov/sots/register-manual/section-i/constitution-of-the-state-of-connecticut", "kind": "official_body"},
+    "leg-law-ga": {"publisher": "Georgia Secretary of State", "title": "Constitution of the State of Georgia, Article III", "url": "https://sos.ga.gov/sites/default/files/2022-02/state_constitution.pdf", "kind": "official_body"},
+    "leg-law-ia": {"publisher": "Iowa Legislature", "title": "Constitution of the State of Iowa, Article III", "url": "https://www.legis.iowa.gov/docs/publications/icnst/402726.pdf", "kind": "official_body"},
+    "leg-law-ks": {"publisher": "Kansas Office of the Revisor of Statutes", "title": "Kansas Constitution, Article 2", "url": "https://ksrevisor.gov/kanconst/093_002_0002.html", "kind": "official_body"},
+    "leg-law-ky": {"publisher": "Kentucky Legislative Research Commission", "title": "Constitution of Kentucky, Legislative Department", "url": "https://apps.legislature.ky.gov/Law/Constitution/Constitution/ViewConstitution?rsn=30", "kind": "official_body"},
+    "leg-law-md": {"publisher": "Maryland State Archives", "title": "Constitution of Maryland, Article III", "url": "https://msa.maryland.gov/msa/mdmanual/43const/html/03art3.html", "kind": "official_body"},
+    "leg-law-me": {"publisher": "Maine Legislature", "title": "Constitution of the State of Maine, Article IV", "url": "https://lldc.mainelegislature.org/Open/Const/Versions/MeConst_2024_Amd.pdf", "kind": "official_body"},
+    "leg-law-mt": {"publisher": "Montana Legislature", "title": "Constitution of the State of Montana, Article V", "url": "https://leg.mt.gov/bills/mca/title_0000/article_0050/part_0010/section_0030/0000-0050-0010-0030.html", "kind": "official_body"},
+    "leg-law-nd": {"publisher": "North Dakota Legislative Assembly", "title": "Constitution of North Dakota, Article IV", "url": "https://ndlegis.gov/constit/a04.pdf", "kind": "official_body"},
+    "leg-law-nh": {"publisher": "New Hampshire General Court", "title": "Constitution of New Hampshire, Part Second, Article 9", "url": "https://gc.nh.gov/house/committees/committee_websites/Redistricting_2021/lawsandcases/constitutional%20provisions%20and%20state%20laws.pdf", "kind": "official_body"},
+    "leg-law-nm": {"publisher": "New Mexico Compilation Commission", "title": "Constitution of the State of New Mexico, Article IV", "url": "https://nmcourts.gov/wp-content/uploads/sites/64/2023/11/NM-Constitution-2021-SOS.pdf", "kind": "official_body"},
+    "leg-law-ok": {"publisher": "Oklahoma Legislature", "title": "Constitution of Oklahoma, Article V", "url": "https://www.oklegislature.gov/OKStatutes/CompleteTitles/AllOKConstitutionArticles.rtf", "kind": "official_body"},
+    "leg-law-ri": {"publisher": "Rhode Island General Assembly", "title": "Constitution of the State of Rhode Island, Article IV", "url": "https://rilegislature.gov/riconstitution/Constitution/C04.aspx", "kind": "official_body"},
+    "leg-law-sc": {"publisher": "South Carolina Legislature", "title": "Constitution of South Carolina, Article III", "url": "https://www.scstatehouse.gov/scconstitution/A03.pdf", "kind": "official_body"},
+    "leg-law-sd": {"publisher": "South Dakota Legislature", "title": "Constitution of South Dakota, Article III", "url": "https://sdlegislature.gov/Constitution/3", "kind": "official_body"},
+    "leg-law-ut": {"publisher": "Utah Legislature", "title": "Constitution of Utah, Article VI", "url": "https://le.utah.gov/xcode/ArticleVI/UC_AVI_1800010118000101.pdf", "kind": "official_body"},
+    "leg-law-vt": {"publisher": "Vermont General Assembly", "title": "Constitution of the State of Vermont, Chapter II", "url": "https://legislature.vermont.gov/statutes/constitution-of-the-state-of-vermont/", "kind": "official_body"},
+    "leg-law-wa": {"publisher": "Washington State Legislature", "title": "Washington State Constitution, Article II", "url": "https://leg.wa.gov/media/wkimuffa/statecon.pdf", "kind": "official_body"},
+    "leg-law-wi": {"publisher": "Wisconsin Legislature", "title": "Wisconsin Constitution, Article IV", "url": "https://docs.legis.wisconsin.gov/document/wisconsinconstitution/IV,5", "kind": "official_body"},
+    "leg-law-ar": {"publisher": "Arkansas Secretary of State", "title": "Arkansas Election Laws and Constitution of the State of Arkansas of 1874, 2025 edition: Article 5, §§ 2-3", "url": "https://www.sos.arkansas.gov/uploads/elections/Arkansas_Election_Laws_and_Constitution_2025_Edition.pdf", "kind": "official_body"},
+    "leg-law-in": {"publisher": "Indiana Historical Bureau", "title": "Constitution of Indiana of 1851, Article 4", "url": "https://www.in.gov/history/about-indiana-history-and-trivia/explore-indiana-history-by-topic/indiana-documents-leading-to-statehood/constitution-of-1851/article-4-legislative/", "kind": "official_body"},
+    "leg-law-ny": {"publisher": "New York State Senate", "title": "New York Constitution, Article III", "url": "https://www.nysenate.gov/legislation/laws/CNS/A3", "kind": "official_body"},
+    "leg-law-tn": {"publisher": "Tennessee Secretary of State", "title": "Constitution of the State of Tennessee, Article II (2023 edition)", "url": "https://sos.tn.gov/", "kind": "official_body"},
+    "leg-law-il": {"publisher": "Illinois General Assembly, Legislative Reference Bureau", "title": "Constitution of the State of Illinois, Article IV", "url": "https://www.ilga.gov/commission/lrb/con4.htm", "kind": "official_body"},
+    "leg-law-wy": {"publisher": "Wyoming Secretary of State", "title": "Constitution of the State of Wyoming, Article 3", "url": "https://sos.wyo.gov/Forms/Publications/WYConstitution.pdf", "kind": "official_body"},
+    "const-nm": {
+      "publisher": "New Mexico Secretary of State",
+      "title": "Constitution of the State of New Mexico, article VI",
+      "url": "https://sos.nm.gov/wp-content/uploads/2025/01/NM_Constitution_-2025-for-SOS.pdf",
+      "kind": "official_body"
+    },
+    "const-ok": {
+      "publisher": "Oklahoma State Senate",
+      "title": "Oklahoma Constitution, article VII-B",
+      "url": "https://oksenate.gov/sites/default/files/2019-12/oc7B.pdf",
+      "kind": "official_body"
+    },
+    "const-wy": {
+      "publisher": "Wyoming Secretary of State",
+      "title": "Constitution of the State of Wyoming, article 5",
+      "url": "https://sos.wyo.gov/Forms/Publications/WYConstitution.pdf",
+      "kind": "official_body"
+    },
+    "const-ky": {
+      "publisher": "Kentucky Legislature",
+      "title": "Constitution of Kentucky, sections 117 and 119",
+      "url": "https://apps.legislature.ky.gov/law/constitution/Constitution/ViewConstitution?rsn=136",
+      "kind": "official_body"
+    },
+    "const-tx": {
+      "publisher": "Texas Legislature",
+      "title": "Texas Constitution, article V",
+      "url": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.5.htm",
+      "kind": "official_body"
+    },
+    "const-wi": {
+      "publisher": "Wisconsin Legislature",
+      "title": "Wisconsin Constitution, article VII, section 4",
+      "url": "https://docs.legis.wisconsin.gov/document/wisconsinconstitution/vii,4",
+      "kind": "official_body"
+    },
+    "const-la": {
+      "publisher": "Louisiana State Senate",
+      "title": "Constitution of Louisiana, article V",
+      "url": "https://senate.la.gov/Documents/Constitution/article5.htm",
+      "kind": "official_body"
+    },
+    "const-la-leg": {
+      "publisher": "Louisiana State Senate",
+      "title": "Constitution of Louisiana, article III",
+      "url": "https://senate.la.gov/Documents/Constitution/article3.htm",
+      "kind": "official_body"
+    },
+    "const-wa": {
+      "publisher": "Washington State Legislature",
+      "title": "Washington State Constitution",
+      "url": "https://leg.wa.gov/state-laws-and-rules/washington-state-constitution/",
+      "kind": "official_body"
+    },
+    "const-pa": {
+      "publisher": "Pennsylvania General Assembly",
+      "title": "Constitution of the Commonwealth of Pennsylvania",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/00/00.htm",
+      "kind": "official_body"
+    },
+    "const-va": {
+      "publisher": "Virginia Division of Legislative Automated Systems",
+      "title": "Constitution of Virginia, article IV",
+      "url": "https://law.lis.virginia.gov/constitution/article4/section2/",
+      "kind": "official_body"
+    },
+    "electors-1824": {
+      "publisher": "Encyclopaedia Britannica",
+      "title": "United States presidential election of 1824",
+      "url": "https://www.britannica.com/event/United-States-presidential-election-of-1824",
+      "kind": "compendium"
+    },
+    "electors-sc": {
+      "publisher": "Wikipedia",
+      "title": "1860 United States presidential election in South Carolina",
+      "url": "https://en.wikipedia.org/wiki/1860_United_States_presidential_election_in_South_Carolina",
+      "kind": "compendium"
+    },
+    "electors-de": {
+      "publisher": "Wikipedia",
+      "title": "1828 United States presidential election",
+      "url": "https://en.wikipedia.org/wiki/1828_United_States_presidential_election",
+      "kind": "compendium"
+    },
+    "electors-la": {
+      "publisher": "U.S. Government Publishing Office",
+      "title": "Joint Resolution No. 12, declaring certain States not entitled to Representation in the Electoral College, 13 Stat. 567 (February 8, 1865)",
+      "url": "https://www.govinfo.gov/link/statute/13/567",
+      "kind": "official_body"
+    },
+    "electors-fl": {
+      "publisher": "Wikipedia",
+      "title": "1868 United States presidential election in Florida",
+      "url": "https://en.wikipedia.org/wiki/1868_United_States_presidential_election_in_Florida",
+      "kind": "compendium"
+    },
+    "ncsl-measures": {
+      "publisher": "National Conference of State Legislatures",
+      "title": "Statewide Ballot Measures Database",
+      "url": "https://www.ncsl.org/elections-and-campaigns/statewide-ballot-measures-database",
+      "kind": "compendium"
+    },
+    "ncsl-primaries": {
+      "publisher": "National Conference of State Legislatures",
+      "title": "State Primary Election Types",
+      "url": "https://www.ncsl.org/elections-and-campaigns/state-primary-election-types",
+      "kind": "compendium"
+    },
+    "bia-fr": {
+      "publisher": "Bureau of Indian Affairs",
+      "title": "Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 FR 4102 (FR Doc. 2026-01899)",
+      "url": "https://www.federalregister.gov/documents/2026/01/30/2026-01899/indian-entities-recognized-by-and-eligible-to-receive-services-from-the-united-states-bureau-of-indian",
+      "kind": "official_body",
+      "note": "Notice of January 30, 2026 publishing the current list of 575 Tribal entities"
+    },
+    "25cfr81": {
+      "publisher": "Electronic Code of Federal Regulations",
+      "title": "25 CFR Part 81: Tribal Reorganization Under a Federal Statute",
+      "url": "https://www.ecfr.gov/current/title-25/chapter-I/subchapter-D/part-81",
+      "kind": "official_body"
+    }
+  },
+  "tiers": [
+    {"key": "national", "name": "United States", "parent": null, "polity_kind": "sovereign_state", "source": "constitution"},
+    {"key": "state", "name": "States, the District of Columbia, and territories", "parent": "national", "polity_kind": "federal_unit", "source": "constitution"},
+    {"key": "county", "name": "County governments", "parent": "state", "polity_kind": "county", "source": "cog", "cog": "county"},
+    {"key": "municipality", "name": "Municipal governments", "parent": "county", "polity_kind": "municipality", "source": "cog", "cog": "municipality"},
+    {"key": "township", "name": "Town and township governments", "parent": "county", "polity_kind": "municipality", "source": "cog", "cog": "township"},
+    {"key": "school_district", "name": "Independent school districts", "parent": "state", "polity_kind": "school_district", "source": "cog", "cog": "school"},
+    {"key": "special_district", "name": "Special district governments", "parent": "state", "polity_kind": "special_district", "source": "cog", "cog": "special"},
+    {"key": "tribal_nation", "name": "Federally recognized Tribal nations", "parent": "national", "polity_kind": "tribal_nation", "source": "bia-fr", "counts": [{"date": "2026-01-30", "value": 575, "source": "bia-fr", "locator": "91 FR 4102, FR Doc. 2026-01899: \"This notice publishes the current list of 575 Tribal entities\""}]}
+  ],
+  "runoffs": [
+    {"states": "AL AR GA MS OK SC TX", "stage": "primary", "first": 1900, "end": null, "share": 0.5, "authority": {
+      "AL": "Ala. Code § 17-13-18: a primary candidate without a majority goes to a runoff",
+      "AR": "Ark. Code § 7-7-202: a runoff primary when no candidate receives a majority",
+      "GA": "O.C.G.A. § 21-2-501: a primary candidate without a majority goes to a runoff",
+      "MS": "Miss. Code § 23-15-1031: a second primary when no candidate receives a majority",
+      "OK": "Okla. Stat. tit. 26, § 1-102: a runoff primary when no candidate receives a majority",
+      "SC": "S.C. Code § 7-13-15: a runoff primary when no candidate receives a majority",
+      "TX": "Tex. Elec. Code § 172.003: a runoff primary when no candidate receives a majority"
+    }},
+    {"states": "FL", "stage": "primary", "first": 1900, "end": 2000, "share": 0.5, "authority": {
+      "FL": "Fla. Stat. § 100.091 (second primary, repealed in 2001): a second primary when no candidate receives a majority"
+    }},
+    {"states": "SD", "stage": "primary", "levels": ["us_house", "us_senate", "governor"], "first": 1900, "end": null, "share": 0.35, "authority": {
+      "SD": "S.D. Codified Laws § 12-6-51.1: a secondary election for U.S. Senate, U.S. House, and governor when no candidate receives 35 percent"
+    }},
+    {"states": "GA", "stage": "general", "first": 1964, "end": null, "share": 0.5, "authority": {
+      "GA": "O.C.G.A. § 21-2-501: a general election candidate without a majority goes to a runoff"
+    }},
+    {"states": "LA", "stage": "general", "levels": ["governor", "statewide_exec", "state_upper", "state_lower"], "first": 1975, "end": null, "share": 0.5, "authority": {
+      "LA": "La. R.S. 18:511: a majority election, with a second election between the two leading candidates"
+    }},
+    {"states": "LA", "stage": "general", "levels": ["us_house", "us_senate"], "first": 1978, "end": 2006, "share": 0.5, "authority": {
+      "LA": "La. R.S. 18:511: the open primary of 1978 to 2006 for Congress, with a second election between the two leading candidates"
+    }},
+    {"states": "LA", "stage": "general", "levels": ["us_house", "us_senate"], "first": 2012, "end": null, "share": 0.5, "authority": {
+      "LA": "La. R.S. 18:511: the majority election for Congress restored in 2012, with a second election between the two leading candidates"
+    }},
+    {"states": "GA LA MS TX", "stage": "special", "first": 1980, "end": null, "share": 0.5, "authority": {
+      "GA": "O.C.G.A. § 21-2-501: a special election candidate without a majority goes to a runoff",
+      "LA": "La. R.S. 18:511: a special election decided by majority, with a second election between the two leading candidates",
+      "MS": "Miss. Code § 23-15-849: a nonpartisan special election, with a runoff when no candidate receives a majority",
+      "TX": "Tex. Elec. Code § 203.004: a special election to fill a vacancy, with a runoff when no candidate receives a majority"
+    }}
+  ],
+  "cycles": [
+    {"class": "president", "period_years": 4, "source": "constitution", "locator": "U.S. Const. art. II, § 1, cl. 1: the President holds office for a four-year term"},
+    {"class": "us_senate", "period_years": 6, "source": "constitution", "locator": "U.S. Const. art. I, § 3, cl. 1: a senator's term is six years"},
+    {"class": "governor", "period_years": 4, "source": "bots-governors", "locator": "Table 4.1: a four-year term in 48 states"},
+    {"class": "statewide_exec", "period_years": 4, "source": "bots-executives", "locator": "Table 6.1: most statewide executive officials serve four-year terms"}
+  ],
+  "classes": [
+    {
+      "key": "president",
+      "tier": "national",
+      "name": "Presidential electors",
+      "category": "executive",
+      "goal": "national",
+      "source": "usc3",
+      "locator": "3 U.S.C. §§ 1 and 21(1); U.S. Const. art. II, § 1, cl. 2",
+      "earliest_record": "1824-01-01",
+      "note": "One statewide slate per state (Maine by district from 1972 and Nebraska from 1992 add one per district). Legislatures appointed the electors in some states and years, so those states have no popular vote then.",
+      "match": [
+        {"within": null, "contest_kinds": ["elector_slate", "delegate_allocation"], "precedence": 5},
+        {"within": null, "office": "us.office:president", "precedence": 1},
+        {"within": null, "office": "us.office:vice_president", "precedence": 1}
+      ],
+      "cadence": [
+        {"government_kind": null, "function": null, "office": "us.office:president", "period_years": 4, "phase": 0, "month": 11, "day_rule": "nov_tuesday_after_first_monday", "term_years": 4, "valid_from": "1845-01-23", "source": "usc3", "locator": "3 U.S.C. § 1 and § 21(1): electors are appointed on election day, the Tuesday next after the first Monday in November every fourth year (uniform day from the Act of January 23, 1845)"}
+      ],
+      "appointed": [
+        {"states": "DE", "period_years": 4, "phase": 0, "valid_to": "1829-01-01", "source": "electors-de", "locator": "Delaware's legislature chose its electors through 1828 (with South Carolina, the only two states to do so that year)"},
+        {"states": "GA LA NY VT", "period_years": 4, "phase": 0, "valid_to": "1825-01-01", "source": "electors-1824", "locator": "In 1824 the legislatures of Delaware, Georgia, Louisiana, New York, South Carolina, and Vermont chose the electors; the other eighteen states held a popular vote"},
+        {"states": "SC", "period_years": 4, "phase": 0, "valid_to": "1861-01-01", "source": "electors-sc", "locator": "South Carolina's legislature chose the state's electors through 1860, the last state to do so"},
+        {"states": "LA", "period_years": 4, "phase": 0, "valid_from": "1864-01-01", "valid_to": "1865-01-01", "source": "electors-la", "locator": "1864: Congress resolved that Louisiana, among eleven states, had no valid election of electors on November 8, 1864, so its electoral votes were not counted"},
+        {"states": "FL", "period_years": 4, "phase": 0, "valid_from": "1868-01-01", "valid_to": "1869-01-01", "source": "electors-fl", "locator": "1868: Florida's legislature chose the state's electors; no popular vote was held"}
+      ]
+    },
+    {
+      "key": "us_senate",
+      "tier": "national",
+      "name": "U.S. Senate",
+      "category": "legislature",
+      "goal": "national",
+      "first_held": "1913-07-15",
+      "earliest_record": "1913-07-15",
+      "source": "constitution",
+      "locator": "U.S. Const. art. I, § 3, cl. 1-2 and amend. XVII",
+      "note": "Two senators per state in three classes, one class elected every second year for six-year terms; popular election under the Seventeenth Amendment, in every state from 1914. The first popular election under the amendment was Georgia's on 15 July 1913 (U.S. Senate Historical Office, Direct Election of Senators, https://www.senate.gov/artandhistory/history/common/briefing/Direct_Election_Senators.htm).",
+      "match": [{"within": null, "body": "us.body:senate"}],
+      "senate": {
+        "phases": {"I": 2, "II": 4, "III": 0},
+        "valid_from": "1913-04-08",
+        "admitted": {"AK": "1959-01-03", "HI": "1959-08-21"},
+        "source": "constitution",
+        "locator": "U.S. Const. art. I, § 3, cl. 2 (senators divided into three classes, one class chosen every second year) and amend. XVII (popular election, ratified April 8, 1913); a state admitted later joins at its first regular election"
+      }
+    },
+    {
+      "key": "us_house",
+      "tier": "national",
+      "name": "U.S. House of Representatives",
+      "category": "legislature",
+      "goal": "national",
+      "first_held": "1788-11-26",
+      "earliest_record": "1788-11-26",
+      "source": "constitution",
+      "locator": "U.S. Const. art. I, § 2, cl. 1; 2 U.S.C. § 7",
+      "note": "Every seat every second year; the seats per state follow each decennial apportionment. The first was Pennsylvania's at-large election of 26 November 1788 (A New Nation Votes, Pennsylvania 1788 U.S. House of Representatives, https://elections.lib.tufts.edu/catalog/8g84mn39v).",
+      "match": [{"within": null, "body": "us.body:house"}],
+      "cadence": [
+        {"government_kind": null, "function": null, "body": "us.body:house", "period_years": 2, "phase": 0, "month": 11, "day_rule": "nov_tuesday_after_first_monday", "term_years": 2, "source": "usc2", "locator": "2 U.S.C. § 7: the Tuesday next after the first Monday in November in every even numbered year; U.S. Const. art. I, § 2, cl. 1: members chosen every second year"}
+      ]
+    },
+    {
+      "key": "house_speaker",
+      "tier": "national",
+      "name": "Speaker of the U.S. House of Representatives",
+      "category": "indirect",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "source": "constitution",
+      "locator": "U.S. Const. art. I, § 2, cl. 5: the House of Representatives chooses their Speaker and other Officers",
+      "first_held": "1789-04-01",
+      "earliest_record": "1913-04-07",
+      "note": "The House elects its Speaker by roll call of its members: at the opening of every Congress (119 from 1789 to 2025), and again whenever the chair falls vacant (1814, 1820, 1834, 1869, and 1876 before 1913, then 1936, 1940, 1962, 1989, 2015, and October 2023). The first Congress opened March 4, 1789, but the House lacked a quorum and chose its Speaker on April 1; dates listed here are the opening days the House Historian's session table gives. Several ballots in one day count as separate contests of the same election. Vacancy elections before 1913 follow the House Historian's list of vacancies in the office; the 1869 election of Theodore Pomeroy lasted one day.",
+      "match": [
+        {
+          "within": null,
+          "office": "us.office:speaker",
+          "precedence": 5
+        }
+      ],
+      "dates": [
+        {"date": "1789-04-01", "source": "history-house-vacancies", "quote": "The first Congress opened March 4, 1789, but the House lacked a quorum and chose its Speaker on April 1"},
+        {"date": "1791-10-24", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1793-12-02", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1795-12-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1797-05-15", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1799-12-02", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1801-12-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1803-10-17", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1805-12-02", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1807-10-26", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1809-05-22", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1811-11-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1813-05-24", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1814-01-19", "source": "history-house-vacancies", "quote": "Speaker elected outside the opening of a Congress (vacancy)"},
+        {"date": "1815-12-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1817-12-01", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1819-12-06", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1820-11-15", "source": "history-house-vacancies", "quote": "Speaker elected outside the opening of a Congress (vacancy)"},
+        {"date": "1821-12-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1823-12-01", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1825-12-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1827-12-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1829-12-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1831-12-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1833-12-02", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1834-06-02", "source": "history-house-vacancies", "quote": "Speaker elected outside the opening of a Congress (vacancy)"},
+        {"date": "1835-12-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1837-09-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1839-12-02", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1841-05-31", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1843-12-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1845-12-01", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1847-12-06", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1849-12-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1851-12-01", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1853-12-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1855-12-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1857-12-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1859-12-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1861-07-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1863-12-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1865-12-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1867-03-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1869-03-03", "source": "history-house-vacancies", "quote": "Speaker elected outside the opening of a Congress (vacancy)"},
+        {"date": "1869-03-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1871-03-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1873-12-01", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1875-12-06", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1876-12-04", "source": "history-house-vacancies", "quote": "Speaker elected outside the opening of a Congress (vacancy)"},
+        {"date": "1877-10-15", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1879-03-18", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1881-12-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1883-12-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1885-12-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1887-12-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1889-12-02", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1891-12-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1893-08-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1895-12-02", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1897-03-15", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1899-12-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1901-12-02", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1903-11-09", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1905-12-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1907-12-02", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1909-03-15", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1911-04-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1913-04-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1915-12-06", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1917-04-02", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1919-05-19", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1921-04-11", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1923-12-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1925-12-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1927-12-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1929-04-15", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1931-12-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1933-03-09", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1935-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1936-06-04", "source": "crs-rl30857", "quote": "Speaker elected outside the opening of a Congress (vacancy)"},
+        {"date": "1937-01-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1939-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1940-09-16", "source": "crs-rl30857", "quote": "Speaker elected outside the opening of a Congress (vacancy)"},
+        {"date": "1941-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1943-01-06", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1945-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1947-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1949-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1951-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1953-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1955-01-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1957-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1959-01-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1961-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1962-01-10", "source": "crs-rl30857", "quote": "Speaker elected outside the opening of a Congress (vacancy)"},
+        {"date": "1963-01-09", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1965-01-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1967-01-10", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1969-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1971-01-21", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1973-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1975-01-14", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1977-01-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1979-01-15", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1981-01-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1983-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1985-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1987-01-06", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1989-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1989-06-06", "source": "crs-rl30857", "quote": "Speaker elected outside the opening of a Congress (vacancy)"},
+        {"date": "1991-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1993-01-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1995-01-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1997-01-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "1999-01-06", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2001-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2003-01-07", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2005-01-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2007-01-04", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2009-01-06", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2011-01-05", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2013-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2015-01-06", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2015-10-29", "source": "crs-rl30857", "quote": "Speaker elected outside the opening of a Congress (vacancy)"},
+        {"date": "2017-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2019-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2021-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2023-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"},
+        {"date": "2023-10-17", "source": "crs-rl30857", "quote": "Speaker elected outside the opening of a Congress (vacancy)"},
+        {"date": "2025-01-03", "source": "history-house-sessions", "quote": "First session of the Congress opens, when the House elects its Speaker"}
+      ]
+    },
+    {
+      "key": "governor",
+      "tier": "state",
+      "name": "Governors",
+      "category": "executive",
+      "goal": "subnational",
+      "earliest_record": "1776-01-01",
+      "source": "bots-governors",
+      "laws": {
+        "AZ": {"source": "gov-law-az", "locator": "Art. 5, § 1(A): the governor holds office for four years"},
+        "DE": {"source": "gov-law-de", "locator": "Art. III, § 5: the Governor holds office during 4 years; § 2: chosen once in every 4 years at the general election"},
+        "FL": {"source": "gov-law-fl", "locator": "Art. IV, § 5(a): the governor is chosen for a term of four years"},
+        "HI": {"source": "gov-law-hi", "locator": "Art. V, § 1: the governor is elected at a general election for a term of four years"},
+        "MA": {"source": "gov-law-ma", "locator": "Amend. art. LXXXII, § 3: elections quadrennially on the Tuesday next after the first Monday in November"},
+        "MI": {"source": "gov-law-mi", "locator": "Art. V, § 21: elected for four-year terms at the general election in each alternate even-numbered year"},
+        "MN": {"source": "gov-law-mn", "locator": "Art. V, § 2: the term of office for the governor is four years"},
+        "NE": {"source": "gov-law-ne", "locator": "Art. IV, § 1: a term of four years, chosen at the general election in each alternate even-numbered year"},
+        "NV": {"source": "gov-law-nv", "locator": "Art. 5, § 2: the governor holds office for four years"},
+        "NC": {"source": "gov-law-nc", "locator": "Art. III, § 2(1): the term of office is four years"},
+        "OH": {"source": "gov-law-oh", "locator": "Art. III, § 2: the governor holds office for four years; § 1: elected on the first Tuesday after the first Monday in November"},
+        "OK": {"source": "gov-law-ok", "locator": "Art. VI, § 4(A): the term is four years from the second Monday of January next after the election"},
+        "OR": {"source": "gov-law-or", "locator": "Art. V, § 1: the governor holds office for the term of four years"},
+        "VA": {"source": "gov-law-va", "locator": "Art. V, § 1: the term ends in the fourth year thereafter; § 2: elected at the time and place of choosing members of the General Assembly"},
+        "GU": {"source": "gov-law-gu", "locator": "48 U.S.C. § 1422: a term of four years, elected every four years at the general election"},
+        "VI": {"source": "gov-law-vi", "locator": "48 U.S.C. § 1591: a term of four years, elected every four years at the general election"},
+        "ID": {"source": "gov-law-id", "locator": "Art. IV, § 1: each shall hold his office for four years beginning on the first Monday in January next after his election"},
+        "KS": {"source": "gov-law-ks", "locator": "Art. 1, § 1: officers elected in 1974 and thereafter have terms of four years, elected in the year 1974 and every four years thereafter"},
+        "LA": {"source": "gov-law-la", "locator": "Art. IV, § 3(A): elected for a term of four years at the time and place of voting for members of the legislature"},
+        "RI": {"source": "gov-law-ri", "locator": "Art. IV, § 1: four years, elected on the Tuesday after the first Monday in November, quadrennially commencing 1994"},
+        "MD": {"source": "gov-law-md", "locator": "Art. II, § 1: the term commences on the third Wednesday of January next ensuing the election and continues for four years"},
+        "MO": {"source": "gov-law-mo", "locator": "Art. IV, § 17: elected at the presidential elections for terms of four years each"},
+        "VT": {"source": "gov-law-vt", "locator": "Ch. II, § 49: a term of two years; § 43: elected biennially on the first Tuesday next after the first Monday of November"},
+        "NY": {"source": "gov-law-ny", "locator": "Art. IV, § 1: the governor holds office for four years"},
+        "WV": {"source": "gov-law-wv", "locator": "Art. VII, § 1: terms of office shall be four years, commencing on the first Monday after the second Wednesday of January next after the election"},
+        "ND": {"source": "gov-law-nd", "locator": "Art. V, § 1: the governor holds the office for the term of four years"},
+        "UT": {"source": "gov-law-ut", "locator": "Art. VII, § 1(2)(a): hold office for four years beginning on the first Monday of January next after their election"},
+        "AL": {"source": "gov-law-al", "locator": "Art. V, § 116: the governor holds office for four years from the first Monday after the second Tuesday in January next succeeding the election; § 114: elected at the time of the legislative election every fourth year"},
+        "AK": {"source": "gov-law-ak", "locator": "Art. III, § 4: the term of office of the governor is four years, beginning at noon on the first Monday in December following the election"},
+        "CA": {"source": "gov-law-ca", "locator": "Art. V, § 2 (cited by the Assembly Clerk's Manual): the governor is elected for up to two terms of four years"},
+        "CO": {"source": "gov-law-co", "locator": "Art. IV, § 1(1): the governor holds office for the term of four years, commencing on the second Tuesday of January in 1967 and each fourth year thereafter"},
+        "CT": {"source": "gov-law-ct", "locator": "Art. IV, § 1, as amended by amend. art. I: a general election for governor on the Tuesday after the first Monday of November, 1974, and quadrennially thereafter"},
+        "GA": {"source": "gov-law-ga", "locator": "Art. V, § I, ¶ I: \"There shall be a Governor who shall hold office for a term of four years and until a successor shall be chosen and qualified\""},
+        "IN": {"source": "gov-law-in", "locator": "Art. 5, § 1: the governor holds office during four years; § 3: elected at the times and places of choosing members of the General Assembly"},
+        "IA": {"source": "gov-law-ia", "locator": "Art. IV, § 2: the governor holds office for four years from installation; elected at the time and place of voting for members of the general assembly"},
+        "KY": {"source": "gov-law-ky", "locator": "§ 70: the governor and lieutenant governor are elected for the term of four years by the qualified voters"},
+        "ME": {"source": "gov-law-me", "locator": "Art. V, pt. 1, § 2: the governor holds the office for 4 years from the first Wednesday after the first Tuesday of January next following the election"},
+        "MS": {"source": "gov-law-ms", "locator": "Art. 5, § 116: the governor holds office for four years"},
+        "MT": {"source": "gov-law-mt", "locator": "Art. VI, § 1(2): the governor holds office for a term of four years which begins on the first Monday of January next succeeding election"},
+        "NH": {"source": "gov-law-nh", "locator": "Pt. 2, art. 42: the governor shall be chosen biennially in the month of November"},
+        "NJ": {"source": "gov-law-nj", "locator": "Art. V, § I, ¶ 5: the term of office of the governor is four years, beginning at noon of the third Tuesday in January next following the election"},
+        "NM": {"source": "gov-law-nm", "locator": "Art. V, § 1: elected for terms of four years beginning on the first day of January next after their election"},
+        "PA": {"source": "gov-law-pa", "locator": "Art. IV, § 3: the governor holds office during four years from the third Tuesday of January next ensuing the election"},
+        "SC": {"source": "gov-law-sc", "locator": "Art. IV, § 4: the term of office of the governor is four years, beginning at noon on the first Wednesday following the second Tuesday in January next after the election"},
+        "SD": {"source": "gov-law-sd", "locator": "Art. IV, § 2: the governor and lieutenant governor are jointly elected for a term of four years at a general election held in a nonpresidential election year"},
+        "TN": {"source": "gov-law-tn", "locator": "Art. III, § 4: the governor shall be elected to hold office for four years"},
+        "TX": {"source": "gov-law-tx", "locator": "Art. IV, § 4: the governor elected at the general election in 1974 and thereafter holds office for the term of four years"},
+        "WA": {"source": "gov-law-wa", "locator": "Art. III, § 2: the governor holds office for a term of four years"},
+        "WI": {"source": "gov-law-wi", "locator": "Art. V, § 1: the governor holds office for 4 years"},
+        "WY": {"source": "gov-law-wy", "locator": "Art. 4, § 1: the governor holds office for the term of four years"},
+        "PR": {"source": "gov-law-pr", "locator": "Art. IV, § 2: the governor holds office for four years from January 2 of the year after the election"}
+      },
+      "note": "Four-year terms everywhere but New Hampshire and Vermont; the year in the four-year cycle differs by state. Official returns by state and county are compiled from 1776 in Michael J. Dubin, United States Gubernatorial Elections, 1776-1860 (McFarland, 2003), so the date is the year only.",
+      "match": [{"within": null, "office_kinds": ["governor"], "polity_kinds": ["federal_unit", "region"], "precedence": 2}],
+      "governors": [
+        {"states": "AL AK AZ CA CO CT FL GA HI ID IA KS ME MD MA MI MN NE NV NM NY OH OK OR PA SC SD TN TX WI WY GU VI", "period_years": 4, "phase": 2, "term_years": 4},
+        {"states": "DE IN MO MT NC ND UT WA WV PR", "period_years": 4, "phase": 0, "term_years": 4},
+        {"states": "NH VT", "period_years": 2, "phase": 0, "term_years": 2},
+        {"states": "VA NJ", "period_years": 4, "phase": 1, "term_years": 4},
+        {"states": "KY MS", "period_years": 4, "phase": 3, "term_years": 4},
+        {"states": "LA", "period_years": 4, "phase": 3, "term_years": 4, "day_rule": null, "month": 10},
+        {"states": "AR", "period_years": 2, "phase": 0, "term_years": 2, "source": "gov-law-ar", "valid_to": "1985-01-01", "locator": "Arkansas governors served two-year terms until Amendment 63 (1984), elected in even years through 1984"},
+        {"states": "AR", "period_years": 4, "phase": 2, "term_years": 4, "source": "gov-law-ar", "valid_from": "1985-01-01", "locator": "Arkansas Amendment 63 (1984): four-year terms from the 1986 election"},
+        {"states": "RI", "period_years": 2, "phase": 0, "term_years": 2, "valid_to": "1993-01-01", "locator": "Rhode Island governors served two-year terms through the 1992 election"},
+        {"states": "RI", "period_years": 4, "phase": 2, "term_years": 4, "valid_from": "1993-01-01", "source": "gov-law-ri", "locator": "Art. IV, § 1: four years, elected quadrennially commencing 1994"},
+        {"states": "IL", "period_years": 4, "phase": 0, "term_years": 4, "source": "gov-law-il", "valid_to": "1977-01-01", "locator": "Illinois elected governors in presidential years through 1976; the 1970 constitution gave the 1976 winner a two-year term"},
+        {"states": "IL", "period_years": 4, "phase": 2, "term_years": 4, "source": "gov-law-il", "valid_from": "1977-01-01", "locator": "Illinois Const. 1970 art. V, § 2: governor elected at the general election in 1978 and every four years thereafter"},
+        {"states": "AS", "period_years": 4, "phase": 0, "term_years": 4, "source": "gov-law-as", "valid_from": "1978-01-01", "locator": "A.S.C.A. § 4.0105: the first elected governor served three years from 3 January 1978; later governors serve four-year terms from 3 January after their election"},
+        {"states": "MP", "period_years": 4, "phase": 2, "term_years": 4, "valid_from": "2014-01-01", "source": "cnmi-constitution", "locator": "CNMI Const. art. III, § 2: the governor serves a four-year term; elections fell in November 2014, 2018, and 2022, and earlier terms ran on a different schedule"}
+      ]
+    },
+    {
+      "key": "statewide_exec",
+      "tier": "state",
+      "name": "Other statewide executive offices",
+      "category": "executive",
+      "goal": "subnational",
+      "first_held": "1777-01-01",
+      "source": "bots-executives",
+      "laws": {
+        "AZ": {"source": "gov-law-az", "locator": "Art. 5, § 1: the secretary of state, attorney general, treasurer, and superintendent of public instruction are chosen at the general election with the governor, for four-year terms"},
+        "HI": {"source": "gov-law-hi", "locator": "Art. V, § 2: the lieutenant governor is elected at the same time, for the same term, and in the same manner as the governor"},
+        "OH": {"source": "gov-law-oh", "locator": "Art. III, §§ 1-2: the governor, lieutenant governor, auditor, secretary of state, treasurer, and attorney general are elected on the first Tuesday after the first Monday in November for four-year terms"},
+        "SC": {"source": "exec-law-sc", "locator": "Art. VI, § 7: the secretary of state, comptroller general, treasurer, attorney general, and superintendent of education are elected at the general election with the governor"},
+        "VA": {"source": "gov-law-va", "locator": "Art. V, §§ 13 and 15: the lieutenant governor and attorney general are elected at the time and place of choosing the governor, for four-year terms"},
+        "WI": {"source": "exec-law-wi", "locator": "Art. VI, § 1: the secretary of state, treasurer, and attorney general are chosen at the general election for four-year terms"},
+        "VT": {"source": "gov-law-vt", "locator": "Ch. II, §§ 43, 47, and 48: the lieutenant governor, treasurer, secretary of state, and auditor are chosen biennially on the first Tuesday next after the first Monday of November"},
+        "LA": {"source": "gov-law-la", "locator": "Art. IV, § 3(A): the lieutenant governor, secretary of state, attorney general, and treasurer are elected for four-year terms at the time and place of voting for members of the legislature"},
+        "MD": {"source": "exec-law-md", "locator": "Art. V, § 1 (attorney general) and Art. VI (comptroller): elected at the general election for four-year terms; the treasurer is appointed by the General Assembly"},
+        "MA": {"source": "gov-law-ma", "locator": "Amend. art. LXXXII: the lieutenant governor, secretary, treasurer, auditor, and attorney general are elected quadrennially on the Tuesday next after the first Monday in November"},
+        "MO": {"source": "gov-law-mo", "locator": "Art. IV, § 17: the lieutenant governor, secretary of state, treasurer, and attorney general are elected at the presidential elections for four-year terms; the auditor is elected at the midterm"},
+        "NE": {"source": "gov-law-ne", "locator": "Art. IV, § 1: the lieutenant governor, secretary of state, auditor of public accounts, treasurer, and attorney general are chosen at the general election in each alternate even-numbered year, for four-year terms"},
+        "NV": {"source": "gov-law-nv", "locator": "Art. 5, §§ 1 and 17: the lieutenant governor, secretary of state, treasurer, controller, and attorney general are elected at the general election for four-year terms"},
+        "NY": {"source": "exec-law-ny", "locator": "Art. IV, § 1 (lieutenant governor, elected with the governor) and Art. V, § 1 (comptroller and attorney general, elected at the same time and for the same term as the governor)"},
+        "NC": {"source": "gov-law-nc", "locator": "Art. III, §§ 2 and 7: the lieutenant governor and the Council of State officers are elected for four-year terms in the presidential election years"},
+        "MN": {"source": "gov-law-mn", "locator": "Art. V, § 4: the secretary of state, auditor, and attorney general are elected for four-year terms at the same time as the governor"},
+        "AL": {"source": "gov-law-al", "locator": "Art. V, § 116 (Const. 2022): the lieutenant governor, attorney general, state auditor, secretary of state, state treasurer, and commissioner of agriculture and industries hold office for four years from the first Monday after the second Tuesday in January after their election"},
+        "AK": {"source": "gov-law-ak", "locator": "Art. III, §§ 3.7-3.8: the lieutenant governor is the only other statewide executive officer elected, with the governor on a joint ticket in the general election, for the same term"},
+        "AR": {"source": "gov-law-ar", "locator": "Amendment 63 (1984): statewide officials serve four-year rather than two-year terms, from the 1986 election"},
+        "CA": {"source": "exec-law-ca", "locator": "The eight constitutional officers, among them the lieutenant governor, secretary of state, attorney general, controller, treasurer, insurance commissioner, and superintendent of public instruction, are elected at the same general election for four-year terms"},
+        "CO": {"source": "gov-law-co", "locator": "Art. IV, § 1(1): the lieutenant governor, secretary of state, state treasurer, and attorney general hold office for four-year terms commencing on the second Tuesday of January 1967 and every fourth year thereafter"},
+        "CT": {"source": "gov-law-ct", "locator": "Art. IV, § 1 (as amended by Amend. art. I): a general election for lieutenant governor, secretary of the state, treasurer, comptroller, and attorney general is held on the Tuesday after the first Monday of November 1974 and quadrennially thereafter"},
+        "FL": {"source": "gov-law-fl", "locator": "Art. IV, § 5(a): the lieutenant governor and cabinet members (attorney general, chief financial officer, and commissioner of agriculture) are chosen at the statewide general election in each even year that is not a multiple of four, for four-year terms"},
+        "IL": {"source": "gov-law-il", "locator": "Art. V, §§ 1-2: the lieutenant governor, attorney general, secretary of state, comptroller, and treasurer hold office for four years and are elected at the general election in 1978 and every four years thereafter"},
+        "IA": {"source": "exec-law-ia", "locator": "Iowa Code § 39.9: the lieutenant governor, secretary of state, auditor of state, treasurer of state, secretary of agriculture, and attorney general are elected for four-year terms at the general election in 1974 and every four years thereafter"},
+        "KS": {"source": "gov-law-ks", "locator": "Art. 1, § 1: the lieutenant governor, secretary of state, and attorney general are chosen with the governor at the general election in 1974 and every four years thereafter for four-year terms"},
+        "KY": {"source": "exec-law-ky", "locator": "§§ 91 and 95: the lieutenant governor, treasurer, auditor of public accounts, commissioner of agriculture, secretary of state, and attorney general are elected on the first Tuesday after the first Monday in November 1895 and every four years thereafter for four-year terms"},
+        "MI": {"source": "gov-law-mi", "locator": "Art. V, § 21: the lieutenant governor, secretary of state, and attorney general are elected for four-year terms at the general election in each alternate even-numbered year"},
+        "MS": {"source": "gov-law-ms", "locator": "Art. 5, §§ 128, 133, and 134 and art. 6, § 173: the lieutenant governor, secretary of state, treasurer, auditor of public accounts, and attorney general serve four-year terms, the lieutenant governor and attorney general elected at the same time as the governor"},
+        "NM": {"source": "gov-law-nm", "locator": "Art. V, § 1: the lieutenant governor, secretary of state, state auditor, state treasurer, attorney general, and commissioner of public lands are elected for four-year terms beginning on the first day of January after their election"},
+        "GA": {"source": "exec-law-ga", "locator": "Art. V, § I, ¶ III (lieutenant governor, elected at the same time, for the same term, and in the same manner as the governor) and § III, ¶ I (the secretary of state, attorney general, state school superintendent, commissioner of insurance, commissioner of agriculture, and commissioner of labor are elected at the same time and hold office for the same term as the governor)"},
+        "IN": {"source": "exec-cal-in", "locator": "Offices on the ballot, 2026: the secretary of state, state comptroller, and treasurer of state are elected in the midterm year; the attorney general and lieutenant governor are not on that ballot"},
+        "NJ": {"source": "gov-law-nj", "locator": "Art. V, § I, ¶¶ 4-5: the lieutenant governor is elected conjointly with the governor for a concurrent four-year term"},
+        "PA": {"source": "exec-law-pa", "locator": "Art. IV, §§ 3, 4, and 4.1: the lieutenant governor is chosen jointly with the governor, and the attorney general is chosen on the day of the general election held for the auditor general and state treasurer, each for four years from the third Tuesday of January"},
+        "RI": {"source": "gov-law-ri", "locator": "Art. IV, § 1: the lieutenant governor, secretary of state, attorney general, and general treasurer are elected on the Tuesday after the first Monday in November, quadrennially from 1994, for four-year terms"},
+        "SD": {"source": "gov-law-sd", "locator": "Art. IV, § 7: the attorney general, secretary of state, auditor, treasurer, and commissioner of school and public lands are chosen at the governor's general election and every four years thereafter for four-year terms"},
+        "TX": {"source": "gov-law-tx", "locator": "Art. IV, §§ 1, 2, and 23: the lieutenant governor, comptroller, land commissioner, and attorney general are elected at the time and places of election for members of the Legislature and hold office four years"},
+        "ID": {"source": "gov-law-id", "locator": "Art. IV, § 1: the lieutenant governor, secretary of state, state controller, state treasurer, attorney general, and superintendent of public instruction hold office for four years from the first Monday in January after their election, those elected in 1946 and every fourth year after"},
+        "MT": {"source": "gov-law-mt", "locator": "Art. VI, § 1: the lieutenant governor, secretary of state, attorney general, superintendent of public instruction, and auditor each hold office for a four-year term beginning on the first Monday of January after election"},
+        "ND": {"source": "gov-law-nd", "locator": "Art. V, § 5: elected state officials serve four-year terms, except the public service commissioners, who serve six; the legislative assembly designates the election date"},
+        "OK": {"source": "gov-law-ok", "locator": "Art. VI, § 4(A): the lieutenant governor, state auditor and inspector, attorney general, state treasurer, commissioner of labor, and superintendent of public instruction serve four years from the second Monday of January after election"},
+        "UT": {"source": "gov-law-ut", "locator": "Art. VII, §§ 1-2: the lieutenant governor, state auditor, state treasurer, and attorney general serve four-year terms and are elected at the time and place of voting for members of the Legislature"},
+        "WA": {"source": "gov-law-wa", "locator": "Art. III, §§ 1 and 3: the lieutenant governor, secretary of state, treasurer, auditor, attorney general, superintendent of public instruction, and commissioner of public lands are chosen at the same time and place as legislators and hold office four years"},
+        "WV": {"source": "gov-law-wv", "locator": "Art. VII, §§ 1-2: the secretary of state, auditor, treasurer, commissioner of agriculture, and attorney general serve four-year terms beginning on the first Monday after the second Wednesday of January after election; the Legislature sets election times by law"},
+        "WY": {"source": "gov-law-wy", "locator": "Art. 4, § 11: the secretary of state, auditor, treasurer, and superintendent of public instruction are chosen at the times and places of choosing members of the legislature and hold office four years"}
+      },
+      "executives": [
+        {"states": "AL AK AZ AR CA CO CT DE FL GA HI ID IL IA KS MD MA MI MN NE NV NM NY ND OH OK SC SD TX WI WY", "period_years": 4, "phase": 2, "term_years": 4},
+        {"states": "MT NC UT WA WV OR", "period_years": 4, "phase": 0, "term_years": 4},
+        {"states": "PA", "period_years": 4, "phase": 0, "term_years": 4, "name_pattern": "Attorney General|Auditor General|Treasurer"},
+        {"states": "PA", "period_years": 4, "phase": 2, "term_years": 4, "name_pattern": "Lieutenant"},
+        {"states": "IN", "period_years": 4, "phase": 2, "term_years": 4, "name_pattern": "Secretary of State|Comptroller|Auditor|Treasurer"},
+        {"states": "IN", "period_years": 4, "phase": 0, "term_years": 4, "name_pattern": "Lieutenant|Attorney General"},
+        {"states": "MO", "period_years": 4, "phase": 0, "term_years": 4, "name_pattern": "Lieutenant|Secretary of State|Treasurer|Attorney General"},
+        {"states": "MO", "period_years": 4, "phase": 2, "term_years": 4, "name_pattern": "Auditor"},
+        {"states": "VA NJ", "period_years": 4, "phase": 1, "term_years": 4},
+        {"states": "KY MS", "period_years": 4, "phase": 3, "term_years": 4},
+        {"states": "LA", "period_years": 4, "phase": 3, "term_years": 4, "day_rule": null, "month": 10},
+        {"states": "VT", "period_years": 2, "phase": 0, "term_years": 2}
+      ],
+      "note": "Lieutenant governors, attorneys general, secretaries of state, treasurers, auditors, and other offices elected statewide, plus the Council of the District of Columbia. New York's Constitution of 1777 had the lieutenant governor elected with the governor, first in 1777 (art. XX, https://avalon.law.yale.edu/18th_century/ny01.asp), so the date is the year only.",
+      "dates": [
+        {
+          "date": "2025-11-04",
+          "within": "US-GA",
+          "election_kind": "general",
+          "contests": 2,
+          "source": "ga-psc-2025",
+          "quote": "Public Service Commission, Districts 2 and 3, on the November 4, 2025 general election ballot"
+        }
+      ],
+      "match": [{"within": null, "polity_kinds": ["federal_unit", "region"]}]
+    },
+    {
+      "key": "judicial",
+      "tier": "state",
+      "name": "State supreme courts",
+      "category": "judicial",
+      "goal": "subnational",
+      "first_held": "1833-01-01",
+      "source": "bots-courts",
+      "note": "Justices chosen by partisan or nonpartisan election, or retained by retention election; appointed courts hold no elections. Mississippi's Constitution of 1832 made judges elective, and the first High Court of Errors and Appeals was elected in 1833 (Mississippi Department of Archives and History, https://mshistory.mdah.ms.gov/issue/the-mississippi-constitution-of-1832), so the date is the year only.",
+      "match": [{"within": null, "name_pattern": "justice|judge|court", "polity_kinds": ["federal_unit", "region"]}],
+      "laws": {
+        "AZ": {"source": "const-az", "locator": "Ariz. Const. art. VI, §§ 37-38: justices are appointed from nominating commission lists and face retention elections"},
+        "AR": {"source": "const-ar", "locator": "Ark. Const. amend. 80, § 16: justices are elected statewide on nonpartisan ballots to eight-year terms"},
+        "FL": {"source": "const-fl", "locator": "Fla. Const. art. V, §§ 10-11: justices are appointed from nominating commission lists and face retention votes for six-year terms"},
+        "ID": {"source": "const-id", "locator": "Idaho Const. art. V, § 6: justices are elected statewide for six-year terms"},
+        "IA": {"source": "const-ia", "locator": "Iowa Const. art. V, §§ 16-17: justices are appointed from nominating commission lists and face retention votes"},
+        "KS": {"source": "const-ks", "locator": "Kan. Const. art. 3, §§ 2 and 5: justices are appointed from nominating commission lists and face retention votes for six-year terms"},
+        "MD": {"source": "const-md", "locator": "Md. Const. art. IV, §§ 5A and 14: justices are appointed, then face retention votes every ten years"},
+        "MN": {"source": "const-mn", "locator": "Minn. Const. art. VI, § 7: justices are elected for six-year terms"},
+        "MO": {"source": "const-mo", "locator": "Mo. Const. art. V, §§ 19 and 25: justices are chosen under the nonpartisan court plan and face retention votes for twelve-year terms"},
+        "MT": {"source": "const-mt", "locator": "Mont. Const. art. VII, §§ 7-8: justices are elected for eight-year terms"},
+        "NE": {"source": "const-ne", "locator": "Neb. Const. art. V, § 21: justices are appointed from nominating commission lists and face retention votes after three years and every six years"},
+        "NV": {"source": "const-nv", "locator": "Nev. Const. art. 6, § 3: justices are elected statewide for six-year terms"},
+        "NC": {"source": "const-nc", "locator": "N.C. Const. art. IV, § 16: justices are elected statewide for eight-year terms"},
+        "ND": {"source": "const-nd", "locator": "N.D. Const. art. VI, §§ 2 and 7: justices are elected statewide for ten-year terms"},
+        "OH": {"source": "const-oh", "locator": "Ohio Const. art. IV, § 6(A)(1): justices are elected statewide for six-year terms"},
+        "OR": {"source": "const-or", "locator": "Or. Const. art. VII (Amended), § 1: justices are chosen by the voters for six-year terms"},
+        "WA": {"source": "const-wa", "locator": "Wash. Const. art. IV, § 3: justices are elected statewide for six-year terms"},
+        "PA": {"source": "const-pa", "locator": "Pa. Const. art. V, §§ 2, 13, and 15: justices are elected, then face retention votes, for ten-year terms"},
+        "KY": {"source": "const-ky", "locator": "Ky. Const. §§ 117 and 119: justices are elected on a nonpartisan basis for eight-year terms"},
+        "TX": {"source": "const-tx", "locator": "Tex. Const. art. V, § 2(c): justices are elected statewide at a general election and hold office six years, three of them chosen every two years"},
+        "WI": {"source": "const-wi", "locator": "Wis. Const. art. VII, § 4(1): justices are elected for ten-year terms, one justice each year"},
+        "LA": {"source": "const-la", "locator": "La. Const. art. V, § 3: a supreme court justice serves a ten-year term"},
+        "CA": {"source": "const-ca", "locator": "Cal. Const. art. VI, § 16(a): justices of the Supreme Court are elected at large at general elections for 12-year terms"},
+        "IL": {"source": "const-il", "locator": "Ill. Const. art. VI, §§ 10 and 12: justices are elected for ten-year terms, then face retention votes"},
+        "MI": {"source": "const-mi", "locator": "Mich. Const. art. VI, § 2: seven justices are elected at nonpartisan elections to eight-year terms"},
+        "WV": {"source": "const-wv", "locator": "W. Va. Const. art. VIII, § 2: justices are elected by the voters of the state for twelve-year terms"},
+        "TN": {"source": "const-tn", "locator": "Tenn. Const. art. VI, § 3: appellate judges are appointed by the governor, confirmed by the Legislature, and then face retention elections for eight-year terms"},
+        "IN": {"source": "const-in", "locator": "Ind. Const. art. 7, § 11, as described by the Indiana Judicial Branch: the governor appoints from Judicial Nominating Commission nominees, and justices face retention votes at the first general election after two full years, then every 10 years"},
+        "AL": {"source": "const-al", "locator": "Ala. Const. art. VI, §§ 152 and 154: judges are elected by the voters of their courts' territories and serve six-year terms"},
+        "UT": {"source": "const-ut", "locator": "Utah Const. art. VIII, §§ 8 and 9: justices are appointed from nominating commission lists and face unopposed retention votes at the first general election more than three years after appointment, then every tenth year"},
+        "AK": {"source": "const-ak", "locator": "Alaska Const. art. IV, §§ 5 and 6: justices are appointed from judicial council nominations and face approval votes after three years, then every tenth year"},
+        "CO": {"source": "const-co", "locator": "Colo. Const. art. VI, §§ 7 and 25: justices serve ten-year terms and stand for retention at the general election before a term expires"},
+        "GA": {"source": "const-ga", "locator": "Ga. Const. art. VI, § VII, ¶ I: justices are elected on a nonpartisan basis for six-year terms"},
+        "NM": {"source": "const-nm", "locator": "N.M. Const. art. VI, § 33: justices face nonpartisan retention votes every eighth year, after an initial partisan election"},
+        "OK": {"source": "const-ok", "locator": "Okla. Const. art. VII-B, § 2: justices seek retention at the general election before a six-year term expires"},
+        "WY": {"source": "const-wy", "locator": "Wyo. Const. art. 5, § 4(f)-(g): justices serve eight-year terms and stand for retention at the general election after their first year in office"}
+      },
+      "judges": [
+        {"states": "AL AK AZ AR CA CO FL GA ID IL IN IA KS KY LA MD MI MN MS MO MT NE NV NM NC ND OH OK OR TN TX UT WA WV WY", "period_years": 2, "phase": 0},
+        {"states": "PA", "period_years": 2, "phase": 1, "month": 11},
+        {"states": "WI", "period_years": 1, "phase": 0, "month": 4}
+      ]
+    },
+    {
+      "key": "state_upper",
+      "tier": "state",
+      "name": "State senates and unicameral legislatures",
+      "category": "legislature",
+      "goal": "subnational",
+      "first_held": "1776-08-13",
+      "note": "The first chambers elected under a state constitution after independence include New Jersey's Legislative Council, chosen on 13 August 1776 (art. II, Constitution of New Jersey, 1776, https://avalon.law.yale.edu/18th_century/nj15.asp).",
+      "source": "bots-legislators",
+      "match": [{"within": null, "body_kinds": ["upper_house", "unicameral"], "polity_kinds": ["federal_unit", "region"], "precedence": 2}],
+      "laws": {
+        "VA": {"source": "const-va", "locator": "Va. Const. art. IV, § 2: senators are elected quadrennially on the Tuesday after the first Monday in November"},
+        "LA": {"source": "const-la-leg", "locator": "La. Const. art. III, § 4(C): a member of the legislature is elected for a four-year term"},
+        "MS": {"source": "const-ms", "locator": "Miss. Const. art. 7, § 252: the term of all elective officers is four years, with a general election every four years"},
+        "ID": {"source": "leg-law-id", "locator": "Art. III, § 3: senators and representatives are elected for the term of two years"},
+        "MI": {"source": "leg-law-mi", "locator": "Art. IV, § 2: 38 senators are elected at the same election as the governor for four-year terms concurrent with the governor's"},
+        "MN": {"source": "leg-law-mn", "locator": "Art. IV, § 4: senators are chosen for a term of four years, with an entire new election after each apportionment"},
+        "NE": {"source": "leg-law-ne", "locator": "Art. III, § 7: all members of the Legislature are elected for a term of four years"},
+        "NC": {"source": "leg-law-nc", "locator": "Art. II, § 2: the Senate is biennially chosen by ballot"},
+        "NV": {"source": "leg-law-nv", "locator": "Art. 4, § 4: the term of senators is four years"},
+        "OR": {"source": "leg-law-or", "locator": "Art. IV, § 4(1): senators are elected for the term of four years"},
+        "OH": {"source": "leg-law-oh", "locator": "Art. II, § 2: senators are elected for terms of four years"},
+        "DE": {"source": "leg-law-de", "locator": "Art. II, § 2: the Senate is composed of 21 members, who are chosen for 4 years"},
+        "MA": {"source": "leg-law-ma", "locator": "Amendments, art. LXIV, § 1, as amended by art. LXXXII: senators and representatives are elected biennially"},
+        "MO": {"source": "leg-law-mo", "locator": "Art. III, § 5: the senate has 34 members elected for a term of four years; § 11: senators of the even-numbered districts and all representatives are elected in one general election, and senators of the odd-numbered districts two years later"},
+        "FL": {"source": "leg-law-fl", "locator": "Art. III, § 15(a): senators are elected for terms of four years, odd-numbered districts in years that are multiples of four and even-numbered districts in the other even-numbered years"},
+        "WV": {"source": "leg-law-wv", "locator": "Art. VI, § 3: senators are elected for the term of four years, and one half of the senators are elected biennially"},
+        "CA": {"source": "leg-law-ca", "locator": "Art. IV, § 2(a)(1): the Senate has 40 Senators elected for 4-year terms, 20 to begin every 2 years"},
+        "PA": {"source": "leg-law-pa", "locator": "Art. II, § 3: Senators shall be elected for the term of four years"},
+        "TX": {"source": "leg-law-tx", "locator": "Art. III, § 3: the Senators shall be chosen for the term of four years, and one half of the Senators shall be chosen biennially"},
+        "AL": {"source": "leg-law-al", "locator": "Art. IV, § 46(a): senators and representatives are elected every fourth year, with terms expiring on the day after the general election in the fourth year after their election"},
+        "AK": {"source": "leg-law-ak", "locator": "Art. II, § 3: the term of senators is four years, and one half of the senators are elected every two years"},
+        "AZ": {"source": "leg-law-az", "locator": "Art. IV, pt. 2, § 21: the terms of office of members of the legislature are two years"},
+        "CO": {"source": "leg-law-co", "locator": "Art. V, § 3(1): senators are elected for the term of four years"},
+        "CT": {"source": "leg-law-ct", "locator": "Art. III, §§ 8 and 10: members of the general assembly are elected biennially in even-numbered years and hold office until the third January after their election, two years"},
+        "GA": {"source": "leg-law-ga", "locator": "Art. III, § II, ¶ V: members of the General Assembly are elected for a term of two years, with elections biennially on the Tuesday after the first Monday in November"},
+        "IA": {"source": "leg-law-ia", "locator": "Art. III, § 5: senators are chosen for the term of four years; § 6: one half of the senators are elected every two years"},
+        "KS": {"source": "leg-law-ks", "locator": "Art. 2, § 2: senators are elected for four-year terms"},
+        "KY": {"source": "leg-law-ky", "locator": "§ 30: senators are elected at the general election in even-numbered years for terms of four years; § 31: one senator in each district whose predecessor's term expires is elected every two years"},
+        "MD": {"source": "leg-law-md", "locator": "Art. III, §§ 6-7: a member of the General Assembly serves a term of four years, with elections on the Tuesday after the first Monday in November in every fourth year from 1958"},
+        "ME": {"source": "leg-law-me", "locator": "Art. IV, pt. 2, § 1: senators are elected at the same time and for the same term as representatives, two years"},
+        "MT": {"source": "leg-law-mt", "locator": "Art. V, § 3: a member of the senate is elected for a term of four years, and one half of the senators are elected every two years"},
+        "ND": {"source": "leg-law-nd", "locator": "Art. IV, §§ 3-4: senators are elected for terms of four years, with one half of the senate elected biennially"},
+        "NM": {"source": "leg-law-nm", "locator": "Art. IV, § 4: senators are elected for terms of four years"},
+        "OK": {"source": "leg-law-ok", "locator": "Art. V, § 9A: each senator holds office for four years, with one half of the senators elected at each general election"},
+        "RI": {"source": "leg-law-ri", "locator": "Art. IV, § 1: senators are elected biennially in even-numbered years and hold office for two years"},
+        "SC": {"source": "leg-law-sc", "locator": "Art. III, § 6: senators are elected for the term of four years"},
+        "SD": {"source": "leg-law-sd", "locator": "Art. III, § 6: the terms of office of the members of the Legislature are two years"},
+        "UT": {"source": "leg-law-ut", "locator": "Art. VI, § 4(2)-(3): the senate term is four years, with as nearly one half as practicable elected in each biennium"},
+        "VT": {"source": "leg-law-vt", "locator": "Ch. II, §§ 44 and 46: senators are elected biennially, and their term is two years"},
+        "WA": {"source": "leg-law-wa", "locator": "Art. II, § 6: senators are elected for the term of four years, one half of their number retiring every two years"},
+        "WI": {"source": "leg-law-wi", "locator": "Art. IV, § 5: senators are chosen alternately from the odd and even-numbered districts for the term of 4 years"},
+        "AR": {"source": "leg-law-ar", "locator": "Art. 5, § 3: senators are chosen every four years in two classes, the first holding two years only and all later elected for four years, so seats are up in each even-numbered year"},
+        "IN": {"source": "leg-law-in", "locator": "Art. 4, § 3: senators are elected for the term of four years, one half as nearly as possible chosen biennially"},
+        "NH": {"source": "leg-law-nh", "locator": "Pt. 2, art. 27: the inhabitants of each district biennially give in their votes for a senator in November; art. 25: the senate consists of twenty-four members"},
+        "NY": {"source": "leg-law-ny", "locator": "Art. III, § 2: the senate consists of fifty members chosen for two years"},
+        "TN": {"source": "leg-law-tn", "locator": "Art. II, § 3: senators hold office for four years, with even-numbered districts elected for four years and odd-numbered for two in the first election, so seats are up in each even-numbered year (§ 7: elections every two years)"},
+        "IL": {"source": "leg-law-il", "locator": "Art. IV, § 2(a): one senator per legislative district, divided into three groups after each decennial redistricting with terms of 4-4-2, 4-2-4, and 2-4-4 years, so seats are up in each even-numbered year"},
+        "WY": {"source": "leg-law-wy", "locator": "Art. 3, § 2: senators are elected for the term of four years, in two classes"}
+      },
+      "chambers": [
+        {"states": "LA MS VA", "period_years": 4, "phase": 3, "term_years": 4},
+        {"states": "AZ CT GA ID ME NC NH NY RI SD VT", "period_years": 2, "phase": 0, "term_years": 2},
+        {"states": "MA", "period_years": 2, "phase": 0, "term_years": 2},
+        {"states": "GU VI", "period_years": 2, "phase": 0, "term_years": 2, "locator": "Table 6.2, {name} row: the whole senate is elected in every even-numbered year of 2022 to 2026"},
+        {"states": "AK AR CA CO DE FL IA IL IN KY MN MO MT ND NE NV OH OK OR PA TN TX UT WA WI WV WY", "period_years": 2, "phase": 0, "term_years": 4},
+        {"states": "HI", "period_years": 2, "phase": 0, "term_years": 4, "locator": "Table 6.2, {name} row: staggered four-year terms, with seats up in each even-numbered year"},
+        {"states": "AL MD MI", "period_years": 4, "phase": 2, "term_years": 4},
+        {"states": "KS NM SC", "period_years": 4, "phase": 0, "term_years": 4},
+        {"states": "PR", "period_years": 4, "phase": 0, "term_years": 4, "locator": "Table 6.2, {name} row: the whole senate is elected in 2024, none in 2022 or 2026"},
+        {"states": "MP", "period_years": 2, "phase": 0, "term_years": 4, "source": "cnmi-constitution", "locator": "CNMI Const. art. II, § 2: nine senators, three per senatorial district, serve staggered four-year terms, so a third or two thirds of the seats are up at each even-year election"},
+        {"states": "NJ", "period_years": 4, "phase": 1, "term_years": 4, "valid_from": "2012-01-01", "valid_to": "2022-01-01", "source": "nj-constitution", "locator": "N.J. Const. art. IV, § II, ¶ 1: senators serve four-year terms, except a two-year first term after each decennial census, so the 2011 apportionment set elections in 2011, 2013, 2017, and 2021"},
+        {"states": "NJ", "period_years": 4, "phase": 3, "term_years": 4, "valid_from": "2022-01-01", "valid_to": "2032-01-01", "source": "nj-constitution", "locator": "N.J. Const. art. IV, § II, ¶ 1: after the 2021 two-year term, senators elected in 2023 and 2027 serve four-year terms until the post-2030 census term"}
+      ]
+    },
+    {
+      "key": "state_lower",
+      "tier": "state",
+      "name": "State houses and assemblies",
+      "category": "legislature",
+      "goal": "subnational",
+      "first_held": "1776-08-13",
+      "note": "The first chambers elected under a state constitution after independence include New Jersey's General Assembly, chosen on 13 August 1776 (art. II, Constitution of New Jersey, 1776, https://avalon.law.yale.edu/18th_century/nj15.asp).",
+      "source": "bots-legislators",
+      "match": [{"within": null, "body_kinds": ["lower_house"], "polity_kinds": ["federal_unit", "region"], "precedence": 2}],
+      "laws": {
+        "VA": {"source": "const-va", "locator": "Va. Const. art. IV, § 3: delegates are elected biennially on the Tuesday after the first Monday in November"},
+        "NJ": {"source": "nj-constitution", "locator": "N.J. Const. art. IV, § II, ¶ 4: Assembly members serve two-year terms ending at noon on the second Tuesday in January two years after"},
+        "LA": {"source": "const-la-leg", "locator": "La. Const. art. III, § 4(C): a member of the legislature is elected for a four-year term"},
+        "MS": {"source": "const-ms", "locator": "Miss. Const. art. 7, § 252: the term of all elective officers is four years, with a general election every four years"},
+        "ID": {"source": "leg-law-id", "locator": "Art. III, § 3: senators and representatives are elected for the term of two years"},
+        "MI": {"source": "leg-law-mi", "locator": "Art. IV, § 3: representatives are elected for two-year terms"},
+        "MN": {"source": "leg-law-mn", "locator": "Art. IV, § 4: representatives are chosen for a term of two years"},
+        "NC": {"source": "leg-law-nc", "locator": "Art. II, § 4: the House of Representatives is biennially chosen by ballot"},
+        "NV": {"source": "leg-law-nv", "locator": "Art. 4, § 3: members of the Assembly serve two years"},
+        "OR": {"source": "leg-law-or", "locator": "Art. IV, § 4(1): representatives are elected for the term of two years"},
+        "OH": {"source": "leg-law-oh", "locator": "Art. II, § 2: representatives are elected biennially, and their term continues two years"},
+        "DE": {"source": "leg-law-de", "locator": "Art. II, § 2: the House of Representatives members are chosen for 2 years"},
+        "MA": {"source": "leg-law-ma", "locator": "Amendments, art. LXIV, § 1, as amended by art. LXXXII: senators and representatives are elected biennially"},
+        "MO": {"source": "leg-law-mo", "locator": "Art. III, § 11: the whole number of representatives is elected at each general election, every two years"},
+        "FL": {"source": "leg-law-fl", "locator": "Art. III, § 15(b): members of the house of representatives are elected for terms of two years in each even-numbered year"},
+        "WV": {"source": "leg-law-wv", "locator": "Art. VI, § 3: delegates are elected for the term of two years"},
+        "CA": {"source": "leg-law-ca", "locator": "Art. IV, § 2(a)(2): the Assembly has 80 members elected for 2-year terms; § 2(b): election on the first Tuesday after the first Monday in November of even-numbered years"},
+        "PA": {"source": "leg-law-pa", "locator": "Art. II, § 3: Representatives shall be elected for the term of two years"},
+        "TX": {"source": "leg-law-tx", "locator": "Art. III, § 4: the Members of the House of Representatives shall be chosen for the term of two years"},
+        "AL": {"source": "leg-law-al", "locator": "Art. IV, § 46(a): senators and representatives are elected every fourth year, with terms expiring on the day after the general election in the fourth year after their election"},
+        "AK": {"source": "leg-law-ak", "locator": "Art. II, § 3: the term of representatives is two years"},
+        "AZ": {"source": "leg-law-az", "locator": "Art. IV, pt. 2, § 21: the terms of office of members of the legislature are two years"},
+        "CO": {"source": "leg-law-co", "locator": "Art. V, § 3(1): representatives are elected for the term of two years"},
+        "CT": {"source": "leg-law-ct", "locator": "Art. III, §§ 8 and 10: members of the general assembly are elected biennially in even-numbered years and hold office until the third January after their election, two years"},
+        "GA": {"source": "leg-law-ga", "locator": "Art. III, § II, ¶ V: members of the General Assembly are elected for a term of two years, with elections biennially on the Tuesday after the first Monday in November"},
+        "IA": {"source": "leg-law-ia", "locator": "Art. III, § 3: representatives are chosen every second year, and their term continues two years"},
+        "KS": {"source": "leg-law-ks", "locator": "Art. 2, § 2: representatives are elected for two-year terms"},
+        "KY": {"source": "leg-law-ky", "locator": "§ 30: members of the House of Representatives are elected at the general election in even-numbered years for terms of two years"},
+        "MD": {"source": "leg-law-md", "locator": "Art. III, §§ 6-7: a member of the General Assembly, including a delegate, serves a term of four years, with elections on the Tuesday after the first Monday in November in every fourth year from 1958"},
+        "ME": {"source": "leg-law-me", "locator": "Art. IV, pt. 1, § 2: the 151 members of the House of Representatives hold their office 2 years"},
+        "MT": {"source": "leg-law-mt", "locator": "Art. V, § 3: a member of the house of representatives is elected for a term of two years"},
+        "ND": {"source": "leg-law-nd", "locator": "Art. IV, §§ 3-4: representatives are elected for terms of four years, with one half of the house elected biennially"},
+        "NH": {"source": "leg-law-nh", "locator": "Pt. 2, art. 9: the house of representatives is biennially elected"},
+        "NM": {"source": "leg-law-nm", "locator": "Art. IV, § 4: members of the house of representatives are elected for a term of two years"},
+        "OK": {"source": "leg-law-ok", "locator": "Art. V, § 10A: each representative holds office for two years"},
+        "RI": {"source": "leg-law-ri", "locator": "Art. IV, § 1: representatives are elected biennially in even-numbered years and hold office for two years"},
+        "SC": {"source": "leg-law-sc", "locator": "Art. III, § 2: the House of Representatives is chosen every second year"},
+        "SD": {"source": "leg-law-sd", "locator": "Art. III, § 6: the terms of office of the members of the Legislature are two years"},
+        "UT": {"source": "leg-law-ut", "locator": "Art. VI, § 3: representatives are chosen biennially on even-numbered years, and their term is two years"},
+        "VT": {"source": "leg-law-vt", "locator": "Ch. II, §§ 44 and 46: senators are elected biennially, and their term is two years"},
+        "WA": {"source": "leg-law-wa", "locator": "Art. II, § 5: representatives are elected biennially, and their term of office is two years"},
+        "WI": {"source": "leg-law-wi", "locator": "Art. IV, § 4: members of the assembly are chosen biennially on the Tuesday succeeding the first Monday of November in even-numbered years"},
+        "AR": {"source": "leg-law-ar", "locator": "Art. 5, § 2: the House of Representatives consists of members chosen every second year by the qualified electors of the several counties"},
+        "IN": {"source": "leg-law-in", "locator": "Art. 4, § 3: representatives are elected for the term of two years"},
+        "NY": {"source": "leg-law-ny", "locator": "Art. III, § 2: the assembly consists of one hundred fifty members chosen for two years"},
+        "TN": {"source": "leg-law-tn", "locator": "Art. II, § 3: representatives hold office for two years (§ 7: elections every two years)"},
+        "IL": {"source": "leg-law-il", "locator": "Art. IV, § 2(b): one representative from each representative district is elected every two years for a term of two years"},
+        "WY": {"source": "leg-law-wy", "locator": "Art. 3, § 2: representatives are elected for the term of two years"}
+      },
+      "chambers": [
+        {"states": "LA MS", "period_years": 4, "phase": 3, "term_years": 4},
+        {"states": "AK AR AZ CA CO CT DE FL GA ID IA IL IN KS KY MA ME MI MN MO MT NC NH NM NV NY OH OK OR PA RI SC SD TN TX UT VT WA WI WV WY", "period_years": 2, "phase": 0, "term_years": 2},
+        {"states": "ND", "period_years": 2, "phase": 0, "term_years": 4},
+        {"states": "HI AS", "period_years": 2, "phase": 0, "term_years": 2, "locator": "Table 6.2, {name} row: the whole house is elected in every even-numbered year of 2022 to 2026"},
+        {"states": "AL MD", "period_years": 4, "phase": 2, "term_years": 4},
+        {"states": "PR", "period_years": 4, "phase": 0, "term_years": 4, "locator": "Table 6.2, {name} row: the whole house is elected in 2024, none in 2022 or 2026"},
+        {"states": "MP", "period_years": 2, "phase": 0, "term_years": 2, "source": "cnmi-constitution", "locator": "CNMI Const. art. II, § 2: representatives serve two-year terms"},
+        {"states": "VA NJ", "period_years": 2, "phase": 1, "term_years": 2}
+      ]
+    },
+    {
+      "key": "statewide_measure",
+      "tier": "state",
+      "name": "Statewide ballot measures",
+      "category": "direct_democracy",
+      "goal": "referendums",
+      "first_held": "1778-01-01",
+      "note": "The first was the vote of the Massachusetts towns that rejected the draft constitution of 1778 (Secretary of the Commonwealth of Massachusetts, https://www.sec.state.ma.us/divisions/commonwealth-museum/exhibits/online/massachusetts-votes/elections-in-ma_3.htm), so the date is the year only.",
+      "source": "ncsl-measures",
+      "match": [{"within": null, "contest_kinds": ["ballot_question"], "polity_kinds": ["sovereign_state", "federal_unit", "region"], "precedence": 4}]
+    },
+    {
+      "key": "party",
+      "tier": "state",
+      "name": "Party offices",
+      "category": "nominating",
+      "goal": "subnational",
+      "source": "ncsl-primaries",
+      "note": "State and county party committee members and convention delegates chosen on the primary ballot. No start year: state-run elections of party committee members and convention delegates began with each state's primary law, and no source found dates the first or gathers early results.",
+      "match": [{"within": null, "name_pattern": "\\mParty\\M"}]
+    },
+    {
+      "key": "county",
+      "tier": "county",
+      "name": "County offices",
+      "category": "council",
+      "goal": "local",
+      "first_held": "1776-08-13",
+      "note": "Sheriffs and coroners were elected under state constitutions from New Jersey's first election on 13 August 1776 (arts. II and XIII, Constitution of New Jersey, 1776, https://avalon.law.yale.edu/18th_century/nj15.asp).",
+      "source": "cog",
+      "match": [{"within": null, "polity_kinds": ["county"]}]
+    },
+    {
+      "key": "municipal",
+      "tier": "municipality",
+      "name": "Municipal offices",
+      "category": "council",
+      "goal": "local",
+      "note": "No start year: cities, villages, and boroughs elected their officers before independence and gained elected mayors charter by charter, so the class has no single first election, and the earliest records are each place's own.",
+      "source": "cog",
+      "dates": [
+        {
+          "date": "2026-08-18",
+          "within": "US-FL",
+          "election_kind": "primary",
+          "regions": {"decided_earlier": true},
+          "note": "A universal primary contest, or a nonpartisan race in which one candidate wins a majority, is decided at the primary and is left off the general election ballot.",
+          "source": "fl-statutes-100-061",
+          "quote": "Florida Statutes sections 100.061 and 105.051: a universal primary contest, or a nonpartisan race in which one candidate wins a majority, is decided at the primary and is left off the general election ballot"
+        }
+      ],
+      "match": [{"within": null, "polity_kinds": ["municipality"]}]
+    },
+    {
+      "key": "township",
+      "tier": "township",
+      "name": "Town and township offices",
+      "category": "council",
+      "goal": "local",
+      "source": "cog",
+      "match": [{"within": null, "polity_kinds": ["municipality"], "name_pattern": "\\mTown(ship)?\\M"}],
+      "note": "The archive files towns and townships as municipalities, so the class takes a municipal contest whose body or office name says town or township; the class carries the Census roster and its cadence. No start year: towns and townships elected their officers at annual meetings before independence and went on doing so under the states, so the class has no single first election, and the earliest records are each town's own."
+    },
+    {
+      "key": "school",
+      "tier": "school_district",
+      "name": "School boards",
+      "category": "special_purpose",
+      "goal": "local",
+      "note": "No start year: elected school committees and boards began town by town and district by district under each state's school laws, and no source dates the first election or gathers early results.",
+      "source": "cog",
+      "dates": [
+        {
+          "date": "2026-11-03",
+          "within": "us.polity:county:06037",
+          "election_kind": "general",
+          "regions": {"canceled": ["El Rancho", "El Segundo", "Manhattan Beach", "San Marino", "Walnut Valley", "West Covina", "El Monte City", "Gorman Joint", "Hawthorne", "Hermosa Beach City", "Rosemead"]},
+          "note": "Appointment in lieu of election due to insufficiency of candidates.",
+          "source": "la-canceled-2026",
+          "quote": "Tentative list of canceled elections for November 3, 2026, school districts: El Rancho, El Segundo, Manhattan Beach, San Marino, Walnut Valley, West Covina, El Monte City, Gorman Joint, Hawthorne, Hermosa Beach City, and Rosemead"
+        }
+      ],
+      "match": [
+        {"within": null, "polity_kinds": ["school_district"], "precedence": 1},
+        {"within": null, "name_pattern": "school|education", "polity_kinds": ["county", "municipality", "special_district"], "precedence": 1}
+      ]
+    },
+    {
+      "key": "special_district",
+      "tier": "special_district",
+      "name": "Special district boards",
+      "category": "special_purpose",
+      "goal": "local",
+      "note": "No start year: each special district's board dates from its own enabling act, and no source dates the first elected board or gathers early results.",
+      "source": "cog",
+      "match": [{"within": null, "polity_kinds": ["special_district"]}]
+    },
+    {
+      "key": "local_judicial",
+      "tier": "state",
+      "name": "Trial and district courts",
+      "category": "judicial",
+      "goal": "local",
+      "note": "No start year: elected trial and local judgeships began state by state, and no source found dates the first election or gathers early results.",
+      "source": "bots-courts",
+      "match": [{"within": null, "polity_kinds": ["judicial_district"]}]
+    },
+    {
+      "key": "local_measure",
+      "tier": "county",
+      "name": "Local ballot measures",
+      "category": "direct_democracy",
+      "goal": "referendums",
+      "note": "No start year: towns, counties, and cities have put questions to their voters since before independence, and no source dates the first or gathers early results.",
+      "source": "cog",
+      "match": [{"within": null, "contest_kinds": ["ballot_question"], "precedence": 3}]
+    },
+    {
+      "key": "tribal_executive",
+      "tier": "tribal_nation",
+      "name": "Tribal executives",
+      "category": "non_territorial",
+      "goal": "subnational",
+      "measure": {
+        "unit": "polity"
+      },
+      "source": "bia-fr",
+      "match": [{"within": null, "office_kinds": ["head_of_state"], "polity_kinds": ["tribal_nation"], "precedence": 2}, {"within": null, "name_pattern": "Principal Chief|Second Chief|Lieutenant Governor", "polity_kinds": ["tribal_nation"]}],
+      "note": "Chair, president, principal chief, or governor, with the deputy where elected. Rules: (1) load a nation's results only from what its own election body publishes openly; (2) cite that body as the source; (3) never use news tallies, tribal newspapers included, or BIA files in their place, and a nation whose body publishes nothing openly gets a gap row; (4) honor any nation's request to withdraw or limit its data. Each nation's constitution or election code sets its own calendar, recorded with that nation's load. No start year: each nation's own constitution and election code set when its elections began, so the class has no single first election, and a start year belongs with each nation's load."
+    },
+    {
+      "key": "tribal_council",
+      "tier": "tribal_nation",
+      "name": "Tribal councils and legislatures",
+      "category": "non_territorial",
+      "goal": "subnational",
+      "measure": {
+        "unit": "polity"
+      },
+      "source": "bia-fr",
+      "match": [{"within": null, "body_kinds": ["council", "unicameral"], "polity_kinds": ["tribal_nation"]}],
+      "note": "Council or legislature. Rules: (1) load a nation's results only from what its own election body publishes openly; (2) cite that body as the source; (3) never use news tallies, tribal newspapers included, or BIA files in their place, and a nation whose body publishes nothing openly gets a gap row; (4) honor any nation's request to withdraw or limit its data. Each nation's constitution or election code sets its own calendar, recorded with that nation's load. No start year: each nation's own constitution and election code set when its elections began, so the class has no single first election, and a start year belongs with each nation's load."
+    },
+    {
+      "key": "tribal_subunit",
+      "tier": "tribal_nation",
+      "name": "Tribal sub-units and boards",
+      "category": "non_territorial",
+      "goal": "subnational",
+      "measure": {
+        "unit": "polity"
+      },
+      "source": "bia-fr",
+      "match": [{"within": null, "name_pattern": "Board|Chapter|Commissioner", "polity_kinds": ["tribal_nation"]}],
+      "note": "Navajo chapters, school boards, and the Board of Election Supervisors; Cherokee Nation districts; Eastern Band townships and school board. Rules: (1) load a nation's results only from what its own election body publishes openly; (2) cite that body as the source; (3) never use news tallies, tribal newspapers included, or BIA files in their place, and a nation whose body publishes nothing openly gets a gap row; (4) honor any nation's request to withdraw or limit its data. Each nation's constitution or election code sets its own calendar, recorded with that nation's load. No start year: each nation's own constitution and election code set when its elections began, so the class has no single first election, and a start year belongs with each nation's load."
+    },
+    {
+      "key": "tribal_referendum",
+      "tier": "tribal_nation",
+      "name": "Tribal constitutional and referendum votes",
+      "category": "non_territorial",
+      "goal": "subnational",
+      "measure": {
+        "unit": "polity"
+      },
+      "source": "bia-fr",
+      "match": [{"within": null, "contest_kinds": ["ballot_question"], "polity_kinds": ["tribal_nation"], "precedence": 4}],
+      "note": "Constitutional and referendum votes the nation itself runs. Rules: (1) load a nation's results only from what its own election body publishes openly; (2) cite that body as the source; (3) never use news tallies, tribal newspapers included, or BIA files in their place, and a nation whose body publishes nothing openly gets a gap row; (4) honor any nation's request to withdraw or limit its data. Each nation's constitution or election code sets its own calendar, recorded with that nation's load. No start year: each nation's own constitution and election code set when its elections began, so the class has no single first election, and a start year belongs with each nation's load."
+    },
+    {
+      "key": "tribal_judicial",
+      "tier": "tribal_nation",
+      "name": "Tribal judicial retention and elections",
+      "category": "judicial",
+      "goal": "subnational",
+      "measure": {
+        "unit": "polity"
+      },
+      "source": "bia-fr",
+      "match": [{"within": null, "name_pattern": "Justice|Judge", "polity_kinds": ["tribal_nation"]}],
+      "note": "Chief justice, associate justices, and judges a nation's own courts put to its voters, by retention or by election. Rules: (1) load a nation's results only from what its own election body publishes openly; (2) cite that body as the source; (3) never use news tallies, tribal newspapers included, or BIA files in their place, and a nation whose body publishes nothing openly gets a gap row; (4) honor any nation's request to withdraw or limit its data. Each nation's constitution or election code sets its own calendar, recorded with that nation's load. No start year: each nation's own constitution and election code set when its elections began, so the class has no single first election, and a start year belongs with each nation's load."
+    },
+    {
+      "key": "bia_secretarial",
+      "tier": "tribal_nation",
+      "name": "BIA Secretarial elections",
+      "category": "non_territorial",
+      "goal": "subnational",
+      "measure": {
+        "unit": "polity"
+      },
+      "source": "25cfr81",
+      "valid_from": "1934-06-18",
+      "first_held": "1934-10-27",
+      "earliest_record": "1934-10-27",
+      "match": [{"within": null, "contest_kinds": ["ballot_question"], "polity_kinds": ["tribal_nation"], "valid_to": "1948-01-01", "precedence": 5}],
+      "note": "Elections the Secretary of the Interior calls for a tribe: the acceptance votes under section 18 of the Indian Reorganization Act (1934 and 1935), and votes on constitutions, amendments, and charters under the IRA and the Oklahoma Indian Welfare Act, now 25 CFR Part 81. The acceptance votes come from the Indian Service's own record, Haas, Ten Years of Tribal Government under I.R.A. (1947), Table A, and each is held under the present-day nation of its reservation; entries with no present-day nation, or split among several, are a gap row. Table B lists only the dates constitutions and charters were approved, with no votes. After 1947 there is no register: each Secretarial Election Board posts its Certificate of Results locally (25 CFR 81.42), and the BIA publishes no central list, so later elections are a gap row. Any nation's request to withdraw or limit its data is honored.",
+      "locator": "25 CFR 81.41-81.42",
+      "disposition": null,
+      "disposition_reason": null
+    },
+    {
+      "key": "gu_legislature",
+      "tier": "state",
+      "name": "Guam Legislature, Education Board, and Consolidated Commission on Utilities",
+      "category": "legislature",
+      "goal": "subnational",
+      "first_held": "1950-11-07",
+      "source": "gov-law-gu-leg",
+      "note": "The unicameral Legislature of 15 senators elected at large, and the two boards the island's voters also elect: the Guam Education Board and the Consolidated Commission on Utilities. The first Legislature under the Organic Act was elected on 7 November 1950 (Guampedia, Guam Legislature, https://www.guampedia.com/guam-legislature/).",
+      "match": [
+        {"within": "US-GU", "body": "edfe1dd7-7690-5a9b-881b-0d3b1f38170c", "precedence": 3},
+        {"within": "US-GU", "body": "ffd51339-d7f5-5e9b-8ad3-d7278d85a849", "precedence": 3},
+        {"within": "US-GU", "body": "b806a0ae-afa4-5377-9845-4449aaccd163", "precedence": 3}
+      ]
+    },
+    {
+      "key": "gu_mayors",
+      "tier": "municipality",
+      "name": "Guam mayors and vice mayors",
+      "category": "council",
+      "goal": "local",
+      "first_held": "1931-01-01",
+      "source": "gca-5-40",
+      "locator": "5 GCA § 40104",
+      "note": "One mayor and one vice mayor for each of the 19 villages, elected at the island's regular general election in November every fourth year. Municipal commissioners, now mayors, and their deputies were first elected at the general election of 1931 (Guampedia, History of Democracy in Guam, https://www.guampedia.com/history-of-democracy-on-guam/), so the date is the year only.",
+      "match": [{"within": "US-GU", "office_kinds": ["mayor", "deputy_mayor"], "polity_kinds": ["municipality"], "precedence": 3}],
+      "cadence": [
+        {"within": "US-GU", "government_kind": "municipality", "period_years": 4, "phase": 0, "month": 11, "day_rule": "nov_tuesday_after_first_monday", "term_years": 4, "source": "gca-5-40", "locator": "5 GCA § 40104: an election of Mayors and Vice Mayors at the regular general election in November 1952 and in every fourth year thereafter, for a term of four years; § 40111(a): the term begins on the first Monday in January after the election"}
+      ]
+    }
+  ]
+}

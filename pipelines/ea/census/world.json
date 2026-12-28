@@ -1,0 +1,3428 @@
+{
+  "name": "World",
+  "names": {
+    "title": "Unicode CLDR 46: English territory display names (cldr-localenames-full, main/en/territories.json)",
+    "publisher": "Unicode Consortium",
+    "url": "https://cdn.jsdelivr.net/npm/cldr-localenames-full@46.0.0/main/en/territories.json"
+  },
+  "sources": {
+    "ipu-parline": {
+      "title": "Parline: global data on national parliaments",
+      "publisher": "Inter-Parliamentary Union",
+      "url": "https://data.ipu.org/",
+      "kind": "compendium",
+      "note": "One entry per country, compiled from data each national parliament submits; the locator is the country's entry, which names its chambers and how their members are chosen."
+    },
+    "ai-gov": {
+      "title": "Government of Anguilla: House of Assembly and general elections",
+      "publisher": "Government of Anguilla",
+      "url": "https://www.gov.ai/",
+      "kind": "official_body"
+    },
+    "aw-staten": {
+      "title": "Parlamento di Aruba (Staten van Aruba)",
+      "publisher": "Staten van Aruba",
+      "url": "https://www.parlamento.aw/",
+      "kind": "official_body"
+    },
+    "ax-autonomy": {
+      "title": "Ahvenanmaan itsehallintolaki / Act on the Autonomy of Åland (1144/1991)",
+      "publisher": "Finlex (Ministry of Justice, Finland)",
+      "url": "https://www.finlex.fi/fi/laki/ajantasa/1991/19911144",
+      "kind": "official_body"
+    },
+    "bm-parliament": {
+      "title": "Parliament of Bermuda: House of Assembly",
+      "publisher": "Parliament of Bermuda",
+      "url": "https://www.parliament.bm/",
+      "kind": "official_body"
+    },
+    "ck-constitution": {
+      "title": "Cook Islands Constitution Act 1964 (1964 No 69)",
+      "publisher": "New Zealand Legislation (Parliamentary Counsel Office)",
+      "url": "https://www.legislation.govt.nz/act/public/1964/0069/latest/whole.html",
+      "kind": "official_body"
+    },
+    "cw-staten": {
+      "title": "Staten van Curaçao (Parliament of Curaçao)",
+      "publisher": "Staten van Curaçao",
+      "url": "https://www.staten.cw/",
+      "kind": "official_body"
+    },
+    "fk-constitution": {
+      "title": "The Falkland Islands Constitution Order 2008 (SI 2008/2846)",
+      "publisher": "UK Statutory Instruments (legislation.gov.uk)",
+      "url": "https://www.legislation.gov.uk/uksi/2008/2846/contents",
+      "kind": "official_body"
+    },
+    "fo-logting": {
+      "title": "Løgtingið (Parliament of the Faroe Islands)",
+      "publisher": "Løgtingið",
+      "url": "https://www.logting.fo/",
+      "kind": "official_body"
+    },
+    "gg-elections": {
+      "title": "States of Guernsey: elections to the States of Deliberation",
+      "publisher": "States of Guernsey",
+      "url": "https://www.gov.gg/elections",
+      "kind": "official_body"
+    },
+    "gi-parliament": {
+      "title": "Gibraltar Parliament",
+      "publisher": "Gibraltar Parliament",
+      "url": "https://www.parliament.gi/",
+      "kind": "official_body"
+    },
+    "gl-inatsisartut": {
+      "title": "Inatsisartut (Parliament of Greenland)",
+      "publisher": "Inatsisartut",
+      "url": "https://inatsisartut.gl/",
+      "kind": "official_body"
+    },
+    "hk-basic-law": {
+      "title": "The Basic Law of the Hong Kong Special Administrative Region, Article 68 (Legislative Council)",
+      "publisher": "Government of the Hong Kong SAR",
+      "url": "https://www.basiclaw.gov.hk/",
+      "kind": "official_body"
+    },
+    "im-tynwald": {
+      "title": "Tynwald (Parliament of the Isle of Man): House of Keys elections",
+      "publisher": "Tynwald",
+      "url": "https://www.tynwald.org.im/",
+      "kind": "official_body"
+    },
+    "je-vote": {
+      "title": "vote.je: elections to the States Assembly of Jersey",
+      "publisher": "States of Jersey",
+      "url": "https://www.vote.je/",
+      "kind": "official_body"
+    },
+    "ky-constitution": {
+      "title": "The Cayman Islands Constitution Order 2009 (SI 2009/1379)",
+      "publisher": "UK Statutory Instruments (legislation.gov.uk)",
+      "url": "https://www.legislation.gov.uk/uksi/2009/1379/contents",
+      "kind": "official_body"
+    },
+    "mo-al": {
+      "title": "Legislative Assembly of the Macao Special Administrative Region",
+      "publisher": "Assembleia Legislativa da RAEM",
+      "url": "https://www.al.gov.mo/",
+      "kind": "official_body"
+    },
+    "ms-constitution": {
+      "title": "The Montserrat Constitution Order 2010 (SI 2010/2474)",
+      "publisher": "UK Statutory Instruments (legislation.gov.uk)",
+      "url": "https://www.legislation.gov.uk/uksi/2010/2474/contents",
+      "kind": "official_body"
+    },
+    "nu-constitution": {
+      "title": "Niue Constitution Act 1974 (1974 No 42)",
+      "publisher": "New Zealand Legislation (Parliamentary Counsel Office)",
+      "url": "https://www.legislation.govt.nz/act/public/1974/0042/latest/whole.html",
+      "kind": "official_body"
+    },
+    "pn-constitution": {
+      "title": "The Pitcairn Constitution Order 2010 (SI 2010/244)",
+      "publisher": "UK Statutory Instruments (legislation.gov.uk)",
+      "url": "https://www.legislation.gov.uk/uksi/2010/244/contents",
+      "kind": "official_body"
+    },
+    "ps-cec": {
+      "title": "Central Elections Commission – Palestine",
+      "publisher": "Central Elections Commission – Palestine",
+      "url": "https://www.elections.ps/",
+      "kind": "official_body"
+    },
+    "sh-constitution": {
+      "title": "The St Helena, Ascension and Tristan da Cunha Constitution Order 2009 (SI 2009/1751)",
+      "publisher": "UK Statutory Instruments (legislation.gov.uk)",
+      "url": "https://www.legislation.gov.uk/uksi/2009/1751/contents",
+      "kind": "official_body"
+    },
+    "sx-parliament": {
+      "title": "Parliament of Sint Maarten",
+      "publisher": "Parliament of Sint Maarten",
+      "url": "https://www.sxmparliament.org/",
+      "kind": "official_body"
+    },
+    "tc-constitution": {
+      "title": "The Turks and Caicos Islands Constitution Order 2011 (SI 2011/1681)",
+      "publisher": "UK Statutory Instruments (legislation.gov.uk)",
+      "url": "https://www.legislation.gov.uk/uksi/2011/1681/contents",
+      "kind": "official_body"
+    },
+    "tk-gov": {
+      "title": "Government of Tokelau: the General Fono and village elections",
+      "publisher": "Government of Tokelau",
+      "url": "https://www.tokelau.org.nz/",
+      "kind": "official_body"
+    },
+    "tw-cec": {
+      "title": "Central Election Commission",
+      "publisher": "Central Election Commission (Taiwan)",
+      "url": "https://www.cec.gov.tw/",
+      "kind": "official_body"
+    },
+    "vg-constitution": {
+      "title": "The Virgin Islands Constitution Order 2007 (SI 2007/1678)",
+      "publisher": "UK Statutory Instruments (legislation.gov.uk)",
+      "url": "https://www.legislation.gov.uk/uksi/2007/1678/contents",
+      "kind": "official_body"
+    },
+    "xk-kqz": {
+      "title": "Central Election Commission of Kosovo",
+      "publisher": "Komisioni Qendror i Zgjedhjeve",
+      "url": "https://kqz-ks.org/",
+      "kind": "official_body"
+    },
+    "us-48-gu": {
+      "title": "48 U.S.C. § 1423a: Legislature of Guam",
+      "publisher": "U.S. Government Publishing Office",
+      "url": "https://www.govinfo.gov/link/uscode/48/1423a",
+      "kind": "official_body"
+    },
+    "us-48-vi": {
+      "title": "48 U.S.C. § 1591: Governor and Lieutenant Governor of the Virgin Islands",
+      "publisher": "U.S. Government Publishing Office",
+      "url": "https://www.govinfo.gov/link/uscode/48/1591",
+      "kind": "official_body"
+    },
+    "us-pr-const": {
+      "title": "Constitución del Estado Libre Asociado de Puerto Rico",
+      "publisher": "Government of Puerto Rico",
+      "url": "https://docs.pr.gov/files/JRT/LeyesReglamentos/Leyes/CONSTITUCIONES%20DE%20ESTADOS%20UNIDOS%20DE%20AMERICA%20Y%20DE%20PUERTO%20RICO.pdf",
+      "kind": "official_body"
+    },
+    "us-as-code": {
+      "title": "American Samoa Code Annotated § 4.0105, Term of office",
+      "publisher": "American Samoa Bar Association",
+      "url": "https://asbar.org/code-annotated/4-0105-term-of-office/",
+      "kind": "official_body"
+    },
+    "us-mp-const": {
+      "title": "Constitution of the Commonwealth of the Northern Mariana Islands",
+      "publisher": "Commonwealth of the Northern Mariana Islands",
+      "url": "https://cnmilaw.org/pdf/supreme/1NMI-101.pdf",
+      "kind": "official_body"
+    },
+    "fr-code-electoral": {
+      "title": "Code électoral",
+      "publisher": "Légifrance (Secrétariat général du Gouvernement)",
+      "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070239",
+      "kind": "official_body"
+    },
+    "fr-lo-2004-192": {
+      "title": "Loi organique n° 2004-192 du 27 février 2004 portant statut d'autonomie de la Polynésie française",
+      "publisher": "Journal officiel de la République française",
+      "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000435515",
+      "kind": "official_body"
+    },
+    "fr-lo-99-209": {
+      "title": "Loi organique n° 99-209 du 19 mars 1999 relative à la Nouvelle-Calédonie",
+      "publisher": "Journal officiel de la République française",
+      "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000393606",
+      "kind": "official_body"
+    },
+    "nl-wolbes": {
+      "title": "Wet openbare lichamen Bonaire, Sint Eustatius en Saba",
+      "publisher": "Overheid.nl (Wettenbank)",
+      "url": "https://wetten.overheid.nl/BWBR0028063/",
+      "kind": "official_body"
+    },
+    "no-svalbard": {
+      "title": "Lov om Svalbard (svalbardloven), LOV-1925-07-17-11",
+      "publisher": "Lovdata",
+      "url": "https://lovdata.no/dokument/NL/lov/1925-07-17-11",
+      "kind": "official_body"
+    },
+    "no-bilandsloven": {
+      "title": "Lov om Bouvet-øya, Peter I's øy og Dronning Maud Land m.m. (bilandsloven), LOV-1930-02-27-3",
+      "publisher": "Lovdata",
+      "url": "https://lovdata.no/dokument/NL/lov/1930-02-27-3",
+      "kind": "official_body"
+    },
+    "au-electoral-act": {
+      "title": "Commonwealth Electoral Act 1918",
+      "publisher": "Federal Register of Legislation (Australia)",
+      "url": "https://www.legislation.gov.au/C1918A00027/latest/text",
+      "kind": "official_body"
+    },
+    "au-heard": {
+      "title": "Heard Island and McDonald Islands",
+      "publisher": "Australian Antarctic Division",
+      "url": "https://www.antarctica.gov.au/about-antarctica/people-in-antarctica/heard-island-and-mcdonald-islands/",
+      "kind": "official_body"
+    },
+    "aq-treaty": {
+      "title": "The Antarctic Treaty (1959)",
+      "publisher": "Secretariat of the Antarctic Treaty",
+      "url": "https://www.ats.aq/e/antarctictreaty.html",
+      "kind": "official_body"
+    },
+    "gs-gov": {
+      "title": "Government of South Georgia and the South Sandwich Islands",
+      "publisher": "Government of South Georgia and the South Sandwich Islands",
+      "url": "https://www.gov.gs/",
+      "kind": "official_body"
+    },
+    "io-gov": {
+      "title": "British Indian Ocean Territory",
+      "publisher": "British Indian Ocean Territory Administration",
+      "url": "https://biot.gov.io/",
+      "kind": "official_body"
+    },
+    "tf-taaf": {
+      "title": "Terres australes et antarctiques françaises (TAAF)",
+      "publisher": "Terres australes et antarctiques françaises",
+      "url": "https://taaf.fr/",
+      "kind": "official_body"
+    },
+    "um-doi": {
+      "title": "Office of Insular Affairs: the U.S. territories and the minor outlying islands",
+      "publisher": "U.S. Department of the Interior, Office of Insular Affairs",
+      "url": "https://www.doi.gov/oia",
+      "kind": "official_body"
+    },
+    "va-state": {
+      "title": "Legge fondamentale dello Stato della Città del Vaticano (2023)",
+      "publisher": "Governatorato dello Stato della Città del Vaticano",
+      "url": "https://www.vaticanstate.va/it/stato-governo/norme-fondamentali/legge-fondamentale-dello-stato-della-citta-del-vaticano.html",
+      "kind": "official_body"
+    },
+    "ai-electoral-office": {
+      "title": "Supervisor of Elections Report 2025",
+      "publisher": "Central Electoral Office, Anguilla",
+      "url": "https://www.electoraloffice.gov.ai/",
+      "kind": "official_body"
+    },
+    "al-kqz": {
+      "title": "Komisioni Qendror i Zgjedhjeve",
+      "publisher": "Komisioni Qendror i Zgjedhjeve",
+      "url": "https://kqz.gov.al/",
+      "kind": "official_body"
+    },
+    "ao-cne": {
+      "title": "Comissao Nacional Eleitoral",
+      "publisher": "CNE Angola",
+      "url": "https://www.cne.ao/",
+      "kind": "official_body"
+    },
+    "ar-interior": {
+      "title": "Elecciones Legislativas 2025: el proceso electoral en numeros",
+      "publisher": "Ministerio del Interior, Argentina",
+      "url": "https://www.argentina.gob.ar/",
+      "kind": "official_body"
+    },
+    "at-bmi": {
+      "title": "Bundesministerium fuer Inneres, Nationalratswahlen",
+      "publisher": "Austrian Federal Ministry of the Interior",
+      "url": "https://www.bmi.gv.at/412/nationalratswahlen/",
+      "kind": "official_body"
+    },
+    "au-aec": {
+      "title": "Enrolment statistics",
+      "publisher": "Australian Electoral Commission",
+      "url": "https://www.aec.gov.au/enrolling_to_vote/enrolment_stats/",
+      "kind": "official_body"
+    },
+    "aw-gov": {
+      "title": "Electoral register 2024",
+      "publisher": "Government of Aruba",
+      "url": "https://gobierno.aw/en/electoral-register-2024",
+      "kind": "official_body"
+    },
+    "ax-asub": {
+      "title": "Lagtings- och kommunalvalet 2023, Statistik 2023:7",
+      "publisher": "Statistics and Research Åland (ÅSUB)",
+      "url": "https://www.asub.ax/",
+      "kind": "official_body"
+    },
+    "ba-cik": {
+      "title": "CIK BiH: Opci izbori 2026",
+      "publisher": "Central Election Commission of Bosnia and Herzegovina",
+      "url": "https://www.izbori.ba/",
+      "kind": "official_body"
+    },
+    "bb-ebc": {
+      "title": "Report on the Barbados General Election 2022",
+      "publisher": "Electoral and Boundaries Commission",
+      "url": "https://www.ebc.gov.bb/",
+      "kind": "official_body"
+    },
+    "bd-ec": {
+      "title": "Constituency voter totals",
+      "publisher": "Bangladesh Election Commission",
+      "url": "https://ecs.gov.bd/",
+      "kind": "official_body"
+    },
+    "bi-ceni": {
+      "title": "Arret RCCB 453 proclamation des resultats definitifs",
+      "publisher": "CENI Burundi",
+      "url": "https://www.ceniburundi.bi/",
+      "kind": "official_body"
+    },
+    "by-cik": {
+      "title": "CEC Belarus announcement on 2025 presidential results",
+      "publisher": "Central Commission of Belarus on Elections and Referendums",
+      "url": "https://www.rec.gov.by/",
+      "kind": "official_body"
+    },
+    "bz-ebd": {
+      "title": "Official Results 2025 General Elections",
+      "publisher": "Elections and Boundaries Department, Belize",
+      "url": "https://elections.gov.bz/",
+      "kind": "official_body"
+    },
+    "ca-elections": {
+      "title": "Official Voting Results, 45th general election",
+      "publisher": "Elections Canada",
+      "url": "https://www.elections.ca/",
+      "kind": "official_body"
+    },
+    "cd-ceni": {
+      "title": "Commission Electorale Nationale Independante",
+      "publisher": "CENI RDC",
+      "url": "https://www.ceni.cd/",
+      "kind": "official_body"
+    },
+    "ch-bfs": {
+      "title": "Nationalratswahlen 2023: Wahlberechtigte, Wählende, Wahlbeteiligung",
+      "publisher": "Federal Statistical Office (BFS)",
+      "url": "https://www.bfs.admin.ch/bfs/de/home/statistiken/politik/wahlen/eidgenoessische-wahlen/nationalrat/wahlbeteiligung.html",
+      "kind": "official_body"
+    },
+    "ci-cei": {
+      "title": "Commission Electorale Independante",
+      "publisher": "CEI Cote d'Ivoire",
+      "url": "https://cei.ci/",
+      "kind": "official_body"
+    },
+    "cr-tse": {
+      "title": "Boletin Elecciones Febrero 2026",
+      "publisher": "Tribunal Supremo de Elecciones de Costa Rica",
+      "url": "https://tse.go.cr/",
+      "kind": "official_body"
+    },
+    "cv-cne": {
+      "title": "Comissao Nacional de Eleicoes",
+      "publisher": "Comissao Nacional de Eleicoes de Cabo Verde",
+      "url": "https://cne.cv/",
+      "kind": "official_body"
+    },
+    "de-bundeswahlleiterin": {
+      "title": "Die Bundeswahlleiterin",
+      "publisher": "Federal Returning Officer",
+      "url": "https://www.bundeswahlleiterin.de/",
+      "kind": "official_body"
+    },
+    "dk-dst": {
+      "title": "Folketingsvalg 24. marts 2026",
+      "publisher": "Danmarks Statistik",
+      "url": "https://www.dst.dk/da/Statistik/temaer/folketingsvalg2026",
+      "kind": "official_body"
+    },
+    "do-jce": {
+      "title": "Junta Central Electoral",
+      "publisher": "Junta Central Electoral",
+      "url": "https://jce.gob.do/",
+      "kind": "official_body"
+    },
+    "ee-valimised": {
+      "title": "Statistics about Internet voting in Estonia",
+      "publisher": "Estonian National Electoral Committee",
+      "url": "https://www.valimised.ee/",
+      "kind": "official_body"
+    },
+    "es-ine": {
+      "title": "Elecciones a Cortes Generales de 29 de noviembre de 2026",
+      "publisher": "Instituto Nacional de Estadistica (Oficina del Censo Electoral)",
+      "url": "https://www.ine.es/dyngs/Prensa/EG2026.htm",
+      "kind": "official_body"
+    },
+    "fi-vaalit": {
+      "title": "Presidentinvaali 2024 tulospalvelu",
+      "publisher": "Oikeusministeriö (vaalit.fi)",
+      "url": "https://tulospalvelu.vaalit.fi/",
+      "kind": "official_body"
+    },
+    "fj-feo": {
+      "title": "Issuance of Writ of Elections",
+      "publisher": "Fijian Elections Office",
+      "url": "https://www.feo.org.fj/",
+      "kind": "official_body"
+    },
+    "gb-ons": {
+      "title": "Electoral registration statistics for the UK, December 2025",
+      "publisher": "Office for National Statistics",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/elections/electoralregistration/datasets/electoralstatisticsforuk",
+      "kind": "official_body"
+    },
+    "gg-states": {
+      "title": "Results of the 2025 General Election",
+      "publisher": "States of Guernsey",
+      "url": "https://www.gov.gg/",
+      "kind": "official_body"
+    },
+    "gl-rigsombudsmand": {
+      "title": "Resultater fra Gronland, Folketingsvalg 2026",
+      "publisher": "Rigsombudsmanden i Gronland",
+      "url": "https://www.dst.dk/valg/Valg2546527/other/Resultater%20fra%20Gr%C3%B8nland.pdf",
+      "kind": "official_body"
+    },
+    "gm-iec": {
+      "title": "Independent Electoral Commission The Gambia",
+      "publisher": "Independent Electoral Commission (Gambia)",
+      "url": "https://iec.gm/",
+      "kind": "official_body"
+    },
+    "gn-presidence": {
+      "title": "Referendum du 21 septembre 2025: lancement de la distribution des cartes d electeurs",
+      "publisher": "Presidence de la Republique de Guinee",
+      "url": "https://presidence.gov.gn/",
+      "kind": "official_body"
+    },
+    "gq-gobierno": {
+      "title": "Entrega del Censo Electoral 2022",
+      "publisher": "Oficina de Informacion y Prensa de Guinea Ecuatorial",
+      "url": "https://www.guineaecuatorialpress.com/",
+      "kind": "official_body"
+    },
+    "gt-tse": {
+      "title": "Electores empadronados 2023",
+      "publisher": "Tribunal Supremo Electoral de Guatemala",
+      "url": "https://tse.org.gt/",
+      "kind": "official_body"
+    },
+    "hk-eac": {
+      "title": "2025 LegCo General Election turnout",
+      "publisher": "Electoral Affairs Commission / REO",
+      "url": "https://www.elections.gov.hk/legco2025/",
+      "kind": "official_body"
+    },
+    "hr-dip": {
+      "title": "Izvješće o provedenim izborima za zastupnike u Hrvatski sabor 2024.",
+      "publisher": "Državno izborno povjerenstvo",
+      "url": "https://www.izbori.hr/",
+      "kind": "official_body"
+    },
+    "id-kpu": {
+      "title": "Lembar Fakta KPU: DPT Pemilu 2024",
+      "publisher": "Komisi Pemilihan Umum",
+      "url": "https://www.kpu.go.id/",
+      "kind": "official_body"
+    },
+    "il-cec": {
+      "title": "Central Elections Committee for the 26th Knesset",
+      "publisher": "Knesset Central Elections Committee",
+      "url": "https://votes26.bechirot.gov.il/",
+      "kind": "official_body"
+    },
+    "is-hagstofa": {
+      "title": "Hagtidindi: Althingiskosningar 2024",
+      "publisher": "Statistics Iceland",
+      "url": "https://www.hagstofa.is/",
+      "kind": "official_body"
+    },
+    "it-interno-dait": {
+      "title": "Dossier Elezioni Politiche 25 settembre 2022",
+      "publisher": "Ministero dell'Interno, DAIT",
+      "url": "https://dait.interno.gov.it/",
+      "kind": "official_body"
+    },
+    "jp-soumu": {
+      "title": "Reiwa 8 Feb 8 House of Representatives election results (preliminary)",
+      "publisher": "Ministry of Internal Affairs and Communications (Japan)",
+      "url": "https://www.soumu.go.jp/senkyo/51syusokuhou/index.html",
+      "kind": "official_body"
+    },
+    "ke-iebc": {
+      "title": "Registered Voters per County",
+      "publisher": "Independent Electoral and Boundaries Commission",
+      "url": "https://www.iebc.or.ke/",
+      "kind": "official_body"
+    },
+    "kg-cec": {
+      "title": "ЦИК КР",
+      "publisher": "Central Commission for Elections and Referenda of the Kyrgyz Republic",
+      "url": "https://shailoo.gov.kg/",
+      "kind": "official_body"
+    },
+    "kz-cik": {
+      "title": "CEC Kazakhstan press release on Kurultai election results",
+      "publisher": "Central Election Commission of Kazakhstan",
+      "url": "https://www.election.gov.kz/",
+      "kind": "official_body"
+    },
+    "la-nec": {
+      "title": "Over 4.7 Million Voters Registered for Upcoming General Elections in Laos",
+      "publisher": "Lao National Election Committee via Lao News Agency (KPL)",
+      "url": "https://kpl.gov.la/",
+      "kind": "official_body"
+    },
+    "li-landtagswahlen": {
+      "title": "Landtagswahlen 2025 Stimmbeteiligung",
+      "publisher": "Regierung des Fuerstentums Liechtenstein",
+      "url": "https://www.landtagswahlen.li/",
+      "kind": "official_body"
+    },
+    "lu-elections": {
+      "title": "Elections legislatives 2023",
+      "publisher": "Gouvernement du Grand-Duche de Luxembourg",
+      "url": "https://elections.public.lu/",
+      "kind": "official_body"
+    },
+    "lv-cvk": {
+      "title": "SV2026 Saeimas velesanu rezultati",
+      "publisher": "Centrala velesanu komisija",
+      "url": "https://www.cvk.lv/",
+      "kind": "official_body"
+    },
+    "ma-interieur": {
+      "title": "Elections de septembre 2026: inscrits sur les listes electorales",
+      "publisher": "Ministere de l'Interieur (via maroc.ma)",
+      "url": "https://maroc.ma/",
+      "kind": "official_body"
+    },
+    "md-cec": {
+      "title": "Numărul alegătorilor înscriși în Registrul de Stat al Alegătorilor",
+      "publisher": "Comisia Electorală Centrală",
+      "url": "https://a.cec.md/",
+      "kind": "official_body"
+    },
+    "me-dik": {
+      "title": "Konačni rezultati 2023",
+      "publisher": "Državna izborna komisija Crne Gore",
+      "url": "https://www.dik.co.me/",
+      "kind": "official_body"
+    },
+    "mu-electoral-commissioner": {
+      "title": "Distribution of electors by country of citizenship",
+      "publisher": "Electoral Commissioner Mauritius",
+      "url": "https://www.electionsmauritius.com/",
+      "kind": "official_body"
+    },
+    "mv-ec": {
+      "title": "Election Commission of Maldives statistics",
+      "publisher": "Elections Commission of Maldives",
+      "url": "https://www.elections.gov.mv/",
+      "kind": "official_body"
+    },
+    "mw-mec": {
+      "title": "2025 Voter Registration Statistics",
+      "publisher": "Malawi Electoral Commission",
+      "url": "https://mec.org.mw/",
+      "kind": "official_body"
+    },
+    "mx-ine": {
+      "title": "Estadisticas Lista Nominal y Padron Electoral",
+      "publisher": "Instituto Nacional Electoral",
+      "url": "https://www.ine.mx/",
+      "kind": "official_body"
+    },
+    "nl-kiesraad": {
+      "title": "Uitslag Tweede Kamerverkiezing 2025",
+      "publisher": "Kiesraad",
+      "url": "https://www.kiesraad.nl/",
+      "kind": "official_body"
+    },
+    "no-ssb": {
+      "title": "Personer med stemmerett",
+      "publisher": "Statistics Norway (SSB)",
+      "url": "https://www.ssb.no/valg/stortingsvalg",
+      "kind": "official_body"
+    },
+    "nz-electoral-commission": {
+      "title": "Report on the 2023 General Election",
+      "publisher": "Electoral Commission New Zealand",
+      "url": "https://elections.nz/",
+      "kind": "official_body"
+    },
+    "pe-jne": {
+      "title": "Reporte N.5 Analisis del padron electoral, EG 2026",
+      "publisher": "Jurado Nacional de Elecciones",
+      "url": "https://www.jne.gob.pe/",
+      "kind": "official_body"
+    },
+    "ph-comelec": {
+      "title": "Number of Registered Voters, 2025 NLE",
+      "publisher": "Commission on Elections",
+      "url": "https://comelec.gov.ph/",
+      "kind": "official_body"
+    },
+    "pl-pkw": {
+      "title": "PKW announcement on result of repeat vote for President 2025",
+      "publisher": "National Electoral Commission (PKW)",
+      "url": "https://pkw.gov.pl/",
+      "kind": "official_body"
+    },
+    "pt-sgmai": {
+      "title": "Secretaria-Geral do Ministerio da Administracao Interna",
+      "publisher": "SGMAI Portugal",
+      "url": "https://www.sg.mai.gov.pt/",
+      "kind": "official_body"
+    },
+    "rs-rik": {
+      "title": "33rd Session of the Republic Electoral Commission",
+      "publisher": "Republic Electoral Commission of Serbia",
+      "url": "https://www.rik.parlament.gov.rs/",
+      "kind": "official_body"
+    },
+    "sc-gazette": {
+      "title": "Extraordinary Gazette No 73, 16 October 2025",
+      "publisher": "Government of Seychelles (Official Gazette, Electoral Commission notice)",
+      "url": "https://www.gazette.sc/",
+      "kind": "official_body"
+    },
+    "se-valmyndigheten": {
+      "title": "Valresultat 2026",
+      "publisher": "Valmyndigheten",
+      "url": "https://www.val.se/",
+      "kind": "official_body"
+    },
+    "sg-eld": {
+      "title": "Media release: certification of revised Registers of Electors 2025",
+      "publisher": "Elections Department Singapore",
+      "url": "https://www.eld.gov.sg/",
+      "kind": "official_body"
+    },
+    "si-dvk": {
+      "title": "Znano je stevilo volilnih upravicencev za zakonodajni referendum",
+      "publisher": "Drzavna volilna komisija",
+      "url": "https://www.dvk-rs.si/",
+      "kind": "official_body"
+    },
+    "sv-tse": {
+      "title": "Estadisticas del Registro Electoral",
+      "publisher": "Tribunal Supremo Electoral de El Salvador",
+      "url": "https://tse.gob.sv/",
+      "kind": "official_body"
+    },
+    "sx-government": {
+      "title": "Official Voter Registration Statistics, August 2024",
+      "publisher": "Government of Sint Maarten",
+      "url": "https://www.sintmaartengov.org/",
+      "kind": "official_body"
+    },
+    "tg-ceni": {
+      "title": "Communique N 014 relatif au recensement",
+      "publisher": "CENI Togo",
+      "url": "https://cenitogo.tg/",
+      "kind": "official_body"
+    },
+    "tn-isie": {
+      "title": "Instance Supérieure Indépendante pour les Élections",
+      "publisher": "ISIE",
+      "url": "https://www.isie.tn/",
+      "kind": "official_body"
+    },
+    "tt-ebc": {
+      "title": "EBC media release on 2025 parliamentary election",
+      "publisher": "Elections and Boundaries Commission, Trinidad and Tobago",
+      "url": "https://ebctt.com/",
+      "kind": "official_body"
+    },
+    "ua-cvk": {
+      "title": "CEC Strategic Plan for 2020-2025",
+      "publisher": "Central Election Commission of Ukraine",
+      "url": "https://www.cvk.gov.ua/en/",
+      "kind": "official_body"
+    },
+    "ug-ec": {
+      "title": "General Elections Report 2025/2026",
+      "publisher": "Electoral Commission of Uganda",
+      "url": "https://www.ec.or.ug/",
+      "kind": "official_body"
+    },
+    "za-iec": {
+      "title": "Voter Registration Statistics",
+      "publisher": "Electoral Commission of South Africa",
+      "url": "https://www.elections.org.za/",
+      "kind": "official_body"
+    },
+    "zm-ecz": {
+      "title": "Registered voters per polling station 2026",
+      "publisher": "Electoral Commission of Zambia",
+      "url": "https://www.elections.org.zm/",
+      "kind": "official_body"
+    },
+    "cy-nc": {
+      "publisher": "Kuzey Kıbrıs Türk Cumhuriyeti Dışişleri Bakanlığı",
+      "title": "Historical Perspective",
+      "url": "https://mfa.gov.ct.tr/pages/historical-perspective",
+      "kind": "official_body"
+    },
+    "cy-nc-ysk": {
+      "publisher": "Kuzey Kıbrıs Türk Cumhuriyeti Yüksek Seçim Kurulu",
+      "title": "Cumhurbaşkanlığı seçim sonuçları, 19 Ekim 2025",
+      "url": "https://ysk.gov.ct.tr/wp-content/uploads/2025/10/SecimSonuclari-1.zip",
+      "kind": "official_body"
+    },
+    "so-sl": {
+      "publisher": "Golaha Wakiilada Jamhuuriyadda Somaliland",
+      "title": "Our History",
+      "url": "https://somalilandparliament.net/history",
+      "kind": "official_body"
+    },
+    "ge-ab": {
+      "publisher": "Администрация Президента Республики Абхазия",
+      "title": "История",
+      "url": "https://president.apsny.land/istoriya",
+      "kind": "official_body"
+    },
+    "ge-so": {
+      "publisher": "Администрация Президента Республики Южная Осетия",
+      "title": "Анатолий Бибилов: «20 сентября 1990 года наш народ сделал единственно правильный выбор»",
+      "url": "https://presidentruo.org/anatolij-bibilov-20-sentyabrya-1990-goda-nash-narod-sdelal-edinstvenno-pravilnyj-vybor/",
+      "kind": "official_body"
+    },
+    "ge-so-cik": {
+      "publisher": "Центральная избирательная комиссия Республики Южная Осетия",
+      "title": "Постановление ЦИК РЮО № 85/1 от 13 июня 2024 года и протоколы о результатах выборов депутатов Парламента Республики Южная Осетия восьмого созыва",
+      "url": "https://cikruo.ru/2024/06/13/centralnaya-izbiratelnaya-komissiya-respubliki-juzhnaya-osetiya-publikuet-rezultaty-vyborov-o-rezultatah-vyborov-deputatov-parlamenta-respubliki-juzhnaya-osetiya-vosmogo-sozyva-po-vsem-odnomandatnym-i/",
+      "kind": "official_body"
+    },
+    "md-sn": {
+      "publisher": "Верховный Совет Приднестровской Молдавской Республики",
+      "title": "История создания и развития Верховного Совета Приднестровской Молдавской Республики",
+      "url": "https://vspmr.org/about/history/",
+      "kind": "official_body"
+    },
+    "md-sn-vs": {
+      "publisher": "Верховный Совет Приднестровской Молдавской Республики",
+      "title": "Парламент утвердил схему образования избирательных округов по выборам депутатов Верховного Совета ПМР VIII созыва",
+      "url": "https://vspmr.org/news/supreme-council/parlament-utverdil-shemu-obrazovaniya-izbirateljnih-okrugov-po-viboram-deputatov-verhovnogo-soveta-pmr-viii-soziva.html",
+      "kind": "official_body"
+    },
+    "az-nk": {
+      "publisher": "Արցախի Հանրապետության կենտրոնական ընտրական հանձնաժողով",
+      "title": "Կայացած ընտրություններ (ընտրացանկ), 1 սեպտեմբերի 1997թ. էջում, arquivo.pt snapshot of 16 February 2023",
+      "url": "https://arquivo.pt/wayback/20230216010021/http://cecnkr.am/%D5%AC%D5%B2%D5%B0-%D5%B6%D5%A1%D5%AD%D5%A1%D5%A3%D5%A1%D5%B0%D5%AB/1-%D5%BD%D5%A5%D5%BA%D5%BF%D5%A5%D5%B4%D5%A2%D5%A5%D6%80%D5%AB-1997%D5%A9",
+      "kind": "official_body"
+    },
+    "az-nk-cec": {
+      "publisher": "Արցախի Հանրապետության կենտրոնական ընտրական հանձնաժողով",
+      "title": "Ամփոփվել են հանրաքվեի վերջնական արդյունքները (23.02.2017)",
+      "url": "https://arquivo.pt/wayback/20230216010012/http://cecnkr.am/%D5%A1%D5%B4%D6%83%D5%B8%D6%83%D5%BE%D5%A5%D5%AC-%D5%A5%D5%B6-%D5%B0%D5%A1%D5%B6%D6%80%D5%A1%D6%84%D5%BE%D5%A5%D5%AB-%D5%BE%D5%A5%D6%80%D5%BB%D5%B6%D5%A1%D5%AF%D5%A1%D5%B6-%D5%A1%D6%80%D5%A4%D5%B5",
+      "kind": "official_body"
+    },
+    "eh-sr": {
+      "publisher": "Saharawi Arab Democratic Republic",
+      "title": "Proclamation of the first government of the Saharawi Arab Democratic Republic, Bir Lahlou, 27 February 1976",
+      "url": "https://www.arso.org/03-1.htm",
+      "kind": "official_body"
+    },
+    "sun": {
+      "publisher": "Центральная избирательная комиссия по выборам в Верховный Совет СССР",
+      "title": "Сообщение Центральной избирательной комиссии о результатах выборов в Верховный Совет СССР (Заря Востока, No. 286, 14 December 1937)",
+      "url": "https://dspace.nplg.gov.ge/handle/1234/468241",
+      "kind": "official_body"
+    },
+    "yug": {
+      "publisher": "Архив Југославије",
+      "title": "Лексикон Југославије: Конститутивни акти Југославије",
+      "url": "https://www.arhivyu.rs/leksikon-jugoslavije/konstitutivni_akti_jugoslavije",
+      "kind": "official_body"
+    },
+    "csk": {
+      "publisher": "Sbírka zákonů České republiky (e-Sbírka)",
+      "title": "Zákon č. 542/1992 Sb., o zániku České a Slovenské Federativní Republiky",
+      "url": "https://e-sbirka.gov.cz/sb/1992/542",
+      "kind": "official_body"
+    },
+    "scg": {
+      "publisher": "Архив Југославије",
+      "title": "Уставна повеља Србије и Црне Горе, 4. фебруар 2003.",
+      "url": "https://www.arhivyu.gov.rs/active/sr-latin/home/glavna_navigacija/leksikon_jugoslavije/konstitutivni_akti_jugoslavije/ustavna_povelja_dzscg_2003.html",
+      "kind": "official_body",
+      "note": "The Archives of Yugoslavia, the national archive of the State Union's successor, on the Constitutional Charter the Federal Assembly proclaimed on 4 February 2003. The end date is the Montenegrin parliament's declaration of independence of 3 June 2006, as the IPU PARLINE archive records it (archive.ipu.org/parline-e/reports/2355_arc.htm and arc/2385_06.htm)."
+    },
+    "ddr": {
+      "publisher": "Volkskammer der DDR",
+      "title": "Beschluß der Volkskammer der Deutschen Demokratischen Republik über den Beitritt der Deutschen Demokratischen Republik zum Geltungsbereich des Grundgesetzes der Bundesrepublik Deutschland vom 23. August 1990, GBl. I 1990 S. 1324",
+      "url": "https://www.verfassungen.de/ddr/beitrittsbeschluss90.htm",
+      "kind": "official_body",
+      "note": "The GDR parliament's decision of accession with effect from 3 October 1990, as printed in the Gesetzblatt der DDR and transcribed on verfassungen.de. The republic began when the Provisional Volkskammer constituted itself on 7 October 1949 (Gesetz über die Konstituierung der Provisorischen Volkskammer, GBl. 1949 S. 1, https://www.verfassungen.de/ddr/volkskammergesetz49.htm), and the Bundesarchiv lists its ten Volkskammer elections from 15 October 1950 to 18 March 1990 (https://www.bundesarchiv.de/themen-entdecken/online-entdecken/geschichtsgalerien/wahlen-in-der-ddr/)."
+    },
+    "ant": {
+      "publisher": "Overheid.nl, wetten.overheid.nl",
+      "title": "Statuut voor het Koninkrijk der Nederlanden (BWBR0002154): wijzigingshistorie",
+      "url": "https://wetten.overheid.nl/BWBR0002154/2024-01-01/0/informatie",
+      "kind": "official_body"
+    },
+    "ymd": {
+      "publisher": "Republic of Yemen, National Information Center (المركز الوطني للمعلومات)",
+      "title": "المعارضة والثورة والوحدة (Opposition, Revolution, and Unity)",
+      "url": "https://www.yemen-nic.info/yemen/history/detail.php?ID=1256",
+      "kind": "official_body"
+    },
+    "rho": {
+      "publisher": "Inter-Parliamentary Union (PARLINE archive)",
+      "title": "Zimbabwe: parliamentary elections of February 1980 (Chronicle of Parliamentary Elections XIV, 1979-80)",
+      "url": "http://archive.ipu.org/parline-e/reports/arc/ZIMBABWE_1980_E.PDF",
+      "kind": "compendium"
+    },
+    "skm": {
+      "publisher": "Lok Sabha Secretariat",
+      "title": "Journal of Parliamentary Information, Vol. XXI, No. 3 (July-September 1975): Parliamentary and Constitutional Developments; Sessional Reviews",
+      "url": "https://archive.org/details/eparlib.nic.in.761998",
+      "kind": "official_body",
+      "note": "The Internet Archive's copy of the Lok Sabha Digital Library item eparlib.sansad.in/handle/123456789/761998. It records the Sikkim Assembly's resolution of 10 April 1975 abolishing the Chogyal, the referendum of 14 April 1975 (59,637 for, 1,496 against), the Rajya Sabha's passage of the statehood Bill on 26 April 1975, the day from which the Constitution (Thirty-sixth Amendment) Act is deemed in force (Legislative Department, legislative.gov.in/constitution-thirty-sixth-amendment-act-1975; the Government of Sikkim's Sikkim Code dates statehood from 26 April 1975), and the President's assent on 16 May 1975. The Journal's January-March 1975 issue (archive.org/details/eparlib.nic.in.764118) describes the Indo-Sikkim treaty of 1950 and the Assembly elected in April 1974."
+    },
+    "vdr": {
+      "publisher": "Cổng Thông tin điện tử Chính phủ",
+      "title": "I- Từ Ủy ban Dân tộc giải phóng đến Chính phủ lâm thời nước Việt Nam Dân chủ Cộng hòa",
+      "url": "https://chinhphu.vn/giai-doan-1945-1954-khang-chien-va-kien-quoc/i-tu-uy-ban-dan-toc-giai-phong-den-chinh-phu-lam-thoi-nuoc-viet-nam-dan-chu-cong-hoa-10001588",
+      "kind": "official_body",
+      "note": "The Government of Vietnam's history of the Democratic Republic's founding: the Provisional Government's proclamation and the Declaration of Independence in Ba Đình Square on 2 September 1945. The end date is the first session of the Sixth National Assembly, which on 2 July 1976 named the reunified state the Socialist Republic of Vietnam, as the same history records (chinhphu.vn/giai-doan-1976-1985-dat-nuoc-thong-nhat-xay-dung-va-bao-ve-to-quoc-xhcn/i-chinh-phu-nhiem-ky-quoc-hoi-khoa-vi-1976-1981-2892); the IPU PARLINE archive files the 1975 election under the Democratic Republic and the 1976 election under the Socialist Republic (archive.ipu.org/parline-e/reports/2349_arc.htm)."
+    },
+    "xot": {
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "title": "T.B.M.M. Zabıt Ceridesi, Devre I, Cilt 24, İçtima Senesi 3, Yüz otuzuncu İçtima, 1.11.1338 (1 November 1922)",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d01/c024/tbmm01024130.pdf",
+      "kind": "official_body",
+      "note": "Minutes of the sitting at which the Grand National Assembly of Turkey, the successor state's parliament, adopted the joint committees' declaration abolishing the sultanate: the Istanbul government founded on personal sovereignty had passed into history from 16 March 1336 (1920), and the caliphate stayed with the House of Osman, chosen by the Assembly. The Assembly's 1992 album (https://acikerisim.tbmm.gov.tr/handle/11543/1806) gives the Ottoman Chamber of Deputies' periods: elected under the Talimat-ı Muvakkate of 28 October 1876, opened 19 March 1877, prorogued 14 February 1878, and elected again in 1908, 1912, 1914, and 1919, its last sitting on 18 March 1920. The founding year 1299 is the traditional date of Osman I's independent rule; no official source dates it more exactly."
+    },
+    "xdz": {
+      "publisher": "Volkstag der Freien Stadt Danzig",
+      "title": "Verhandlungen des Volkstags der Freien Stadt Danzig: Stenographische Berichte, Bd. 9 (1925-1926)",
+      "url": "https://archive.org/details/pbc.gda.pl.Od_6145_4_1925-26_Bd9",
+      "kind": "official_body"
+    },
+    "xsv": {
+      "publisher": "Republic of Vietnam, Office of the President",
+      "title": "Decree No 8 of 23 January 1956 creating the National Assembly (English translation)",
+      "url": "https://vietnamproject.archives.msu.edu/recordFiles/159-547-3322/UA17-95_001183.pdf",
+      "kind": "official_body",
+      "note": "Issued by the President of the Republic of Vietnam under the Provisional Constitutional Law No I of 26 October 1955, which proclaimed the Republic; held in the Michigan State University Archives' Vietnam Project records. The successor state's government portal dates the end of the Republic's rule in the South to 30 April 1975 (https://chinhphu.vn/giai-doan-1976-1985-dat-nuoc-thong-nhat-xay-dung-va-bao-ve-to-quoc-xhcn/i-chinh-phu-nhiem-ky-quoc-hoi-khoa-vi-1976-1981-2892), and the IPU's Chronicle reports the Senate and House elections of 1967 (http://archive.ipu.org/parline-e/reports/arc/VIETNAM__REPUBLIC_OF__E.PDF)."
+    },
+    "xah": {
+      "publisher": "Parlamentsdirektion (Republik Österreich)",
+      "title": "Erster Weltkrieg und Ende der Monarchie",
+      "url": "https://www.parlament.gv.at/verstehen/historisches/1848-1918/erster-weltkrieg-ende-monarchie/index.html",
+      "kind": "official_body"
+    },
+    "xwi": {
+      "publisher": "legislation.gov.uk (The National Archives)",
+      "title": "The West Indies (Federation) Order in Council 1957 (S.I. 1957 No. 1364)",
+      "url": "https://www.legislation.gov.uk/uksi/1957/1364/pdfs/uksi_19571364_en.pdf",
+      "kind": "official_body",
+      "note": "The Order of 31 July 1957 establishing the Federation, with its Constitution in the Annex; the printed volume's footnote to section 1(2) gives the date appointed for the Federation's establishment as 3.1.58. The end date is the day appointed under article 3 of the West Indies (Dissolution and Interim Commissioner) Order in Council 1962 (S.I. 1962 No. 1084), whose footnote gives it as 1.6.62, the day the Federation, its Legislature, and its Constitution ceased (legislation.gov.uk/uksi/1962/1084/pdfs/uksi_19621084_en.pdf), so the Federation's last day was 31 May 1962; the House of Commons debate of 31 May 1962 on the Jamaica Independence Bill records that day as the one on which the Act dissolving the Federation came into force (api.parliament.uk/historic-hansard/commons/1962/may/31/jamaica-independence-bill)."
+    },
+    "xfr": {
+      "publisher": "The National Archives (legislation.gov.uk)",
+      "title": "The Federation of Rhodesia and Nyasaland (Constitution) Order in Council 1953 (S.I. 1953/1199), as made",
+      "url": "https://www.legislation.gov.uk/uksi/1953/1199/made",
+      "kind": "official_body",
+      "note": "Made on 1 August 1953 under the Rhodesia and Nyasaland Federation Act 1953; section 1 associates Southern Rhodesia, Northern Rhodesia, and Nyasaland in a Federation under the Constitution in the Annex. The end date is set by the Federation of Rhodesia and Nyasaland (Dissolution) Order in Council 1963 (legislation.gov.uk/uksi/1963/2085/made), whose section 1 dissolves the Federation, the Federal Government, and the Federal Legislature immediately before 1 January 1964."
+    }
+  },
+  "countries": [
+    {
+      "iso": "AD",
+      "name_en": "Andorra",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/AD/"
+    },
+    {
+      "iso": "AE",
+      "name_en": "United Arab Emirates",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/AE/"
+    },
+    {
+      "iso": "AF",
+      "name_en": "Afghanistan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/AF/"
+    },
+    {
+      "iso": "AG",
+      "name_en": "Antigua & Barbuda",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/AG/"
+    },
+    {
+      "iso": "AI",
+      "name_en": "Anguilla",
+      "status": "own",
+      "source": "ai-gov",
+      "electorate": {
+        "value": 12550,
+        "date": "2025-02-26",
+        "precision": "day",
+        "source": "ai-electoral-office",
+        "locator": "https://www.electoraloffice.gov.ai/documents/Supervisor of Elections Report 2025.pdf"
+      }
+    },
+    {
+      "iso": "AL",
+      "name_en": "Albania",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/AL/",
+      "electorate": {
+        "value": 3467962,
+        "date": "2025-05-11",
+        "precision": "day",
+        "source": "al-kqz",
+        "locator": "https://kqz.gov.al/lajme/zgjedhjet-2025-kshz-miraton-sasine-e-fleteve-te-votimit-per-votimin-brenda-vendit"
+      }
+    },
+    {
+      "iso": "AM",
+      "name_en": "Armenia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/AM/"
+    },
+    {
+      "iso": "AO",
+      "name_en": "Angola",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/AO/",
+      "electorate": {
+        "value": 14399291,
+        "date": "2022-08-24",
+        "precision": "day",
+        "source": "ao-cne",
+        "locator": "https://cne.ao/noticia/Catorze+Milh%C3%B5es+trezentos+e+noventa+e+nove+mil%2C+duzentos+e+noventa+e+um+cidad%C3%A3os+maiores+est%C3%A3o+habilitados+para+votar+no+dia+24+de+Agosto+de+2022"
+      }
+    },
+    {
+      "iso": "AQ",
+      "name_en": "Antarctica",
+      "status": "none",
+      "reason": "Governed under the Antarctic Treaty system, with no permanent population and no elections.",
+      "source": "aq-treaty"
+    },
+    {
+      "iso": "AR",
+      "name_en": "Argentina",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/AR/",
+      "electorate": {
+        "value": 35987634,
+        "date": "2025-10-26",
+        "precision": "day",
+        "source": "ar-interior",
+        "locator": "https://www.argentina.gob.ar/noticias/elecciones-legislativas-2025-el-proceso-electoral-en-numeros"
+      }
+    },
+    {
+      "iso": "AS",
+      "name_en": "American Samoa",
+      "status": "within",
+      "within": "US",
+      "reason": "Its elections sit in the United States census: the territory's legislature, governor, and delegate are elected under the statute or constitution cited, within the U.S. archive.",
+      "source": "us-as-code"
+    },
+    {
+      "iso": "AT",
+      "name_en": "Austria",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/AT/",
+      "electorate": {
+        "value": 6346059,
+        "date": "2024-09-29",
+        "precision": "day",
+        "source": "at-bmi",
+        "locator": "https://www.bmi.gv.at/412/Nationalratswahlen/Nationalratswahl_2024/files/Verlautbarung_der_Bundeswahlbehoerde_16102024_BF.pdf"
+      }
+    },
+    {
+      "iso": "AU",
+      "name_en": "Australia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/AU/",
+      "electorate": {
+        "value": 18098797,
+        "date": "2025-05-03",
+        "precision": "day",
+        "source": "au-aec",
+        "locator": "https://www.aec.gov.au/enrolling_to_vote/enrolment_stats/national/2025-fe.htm"
+      }
+    },
+    {
+      "iso": "AW",
+      "name_en": "Aruba",
+      "status": "own",
+      "source": "aw-staten",
+      "electorate": {
+        "value": 69823,
+        "date": "2024-12-06",
+        "precision": "day",
+        "source": "aw-gov",
+        "locator": "https://gobierno.aw/en/electoral-register-2024"
+      }
+    },
+    {
+      "iso": "AX",
+      "name_en": "Åland Islands",
+      "status": "own",
+      "source": "ax-autonomy",
+      "electorate": {
+        "value": 21279,
+        "date": "2023-10-15",
+        "precision": "day",
+        "source": "ax-asub",
+        "locator": "https://www.asub.ax/sites/default/files/media/document/VAL%202023.pdf"
+      }
+    },
+    {
+      "iso": "AZ",
+      "name_en": "Azerbaijan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/AZ/"
+    },
+    {
+      "iso": "BA",
+      "name_en": "Bosnia & Herzegovina",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BA/",
+      "electorate": {
+        "value": 3408517,
+        "date": "2026-08-20",
+        "precision": "day",
+        "source": "ba-cik",
+        "locator": "https://www.izbori.ba/?Lang=3&CategoryID=64&Id=6166"
+      }
+    },
+    {
+      "iso": "BB",
+      "name_en": "Barbados",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BB/",
+      "electorate": {
+        "value": 266339,
+        "date": "2022-01-19",
+        "precision": "day",
+        "source": "bb-ebc",
+        "locator": "https://www.ebc.gov.bb/wp-content/uploads/2026/01/Election-Report-2022.pdf"
+      }
+    },
+    {
+      "iso": "BD",
+      "name_en": "Bangladesh",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BD/",
+      "electorate": {
+        "value": 127711899,
+        "date": "2026-02-12",
+        "precision": "day",
+        "source": "bd-ec",
+        "locator": "https://ecs.gov.bd/en/constituency"
+      }
+    },
+    {
+      "iso": "BE",
+      "name_en": "Belgium",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BE/"
+    },
+    {
+      "iso": "BF",
+      "name_en": "Burkina Faso",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BF/"
+    },
+    {
+      "iso": "BG",
+      "name_en": "Bulgaria",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BG/"
+    },
+    {
+      "iso": "BH",
+      "name_en": "Bahrain",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BH/"
+    },
+    {
+      "iso": "BI",
+      "name_en": "Burundi",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BI/",
+      "electorate": {
+        "value": 6013498,
+        "date": "2025-06-05",
+        "precision": "day",
+        "source": "bi-ceni",
+        "locator": "https://www.ceniburundi.bi/wp-content/uploads/2025/06/ARRET-RCCB-453-PROCLATION-RESULTATS-DEFIONITIFS.pdf"
+      }
+    },
+    {
+      "iso": "BJ",
+      "name_en": "Benin",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BJ/"
+    },
+    {
+      "iso": "BL",
+      "name_en": "St. Barthélemy",
+      "status": "within",
+      "within": "FR",
+      "reason": "An overseas collectivity of France; its Territorial Council is elected under Book VI of the French Code électoral and sits in the French census.",
+      "source": "fr-code-electoral"
+    },
+    {
+      "iso": "BM",
+      "name_en": "Bermuda",
+      "status": "own",
+      "source": "bm-parliament"
+    },
+    {
+      "iso": "BN",
+      "name_en": "Brunei",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BN/"
+    },
+    {
+      "iso": "BO",
+      "name_en": "Bolivia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BO/"
+    },
+    {
+      "iso": "BQ",
+      "name_en": "Caribbean Netherlands",
+      "status": "within",
+      "within": "NL",
+      "reason": "Bonaire, Sint Eustatius, and Saba are public bodies (openbare lichamen) of the Netherlands; their island councils are elected under the Dutch Kieswet as set by this act.",
+      "source": "nl-wolbes"
+    },
+    {
+      "iso": "BR",
+      "name_en": "Brazil",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BR/"
+    },
+    {
+      "iso": "BS",
+      "name_en": "Bahamas",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BS/"
+    },
+    {
+      "iso": "BT",
+      "name_en": "Bhutan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BT/"
+    },
+    {
+      "iso": "BV",
+      "name_en": "Bouvet Island",
+      "status": "none",
+      "reason": "An uninhabited Norwegian dependency with no elected body.",
+      "source": "no-bilandsloven"
+    },
+    {
+      "iso": "BW",
+      "name_en": "Botswana",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BW/"
+    },
+    {
+      "iso": "BY",
+      "name_en": "Belarus",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BY/",
+      "electorate": {
+        "value": 6903994,
+        "date": "2025-01-26",
+        "precision": "day",
+        "source": "by-cik",
+        "locator": "https://www.rec.gov.by/uploads/files/Pdf/2024/Soobsenie.pdf"
+      }
+    },
+    {
+      "iso": "BZ",
+      "name_en": "Belize",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/BZ/",
+      "electorate": {
+        "value": 208565,
+        "date": "2025-08-01",
+        "precision": "month",
+        "source": "bz-ebd",
+        "locator": "https://elections.gov.bz/wp-content/uploads/2025/09/ELECTORS-BY-DIVISION-AND-SEX-AS-AT-AUGUST-2025-1.pdf"
+      }
+    },
+    {
+      "iso": "CA",
+      "name_en": "Canada",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CA/",
+      "electorate": {
+        "value": 28731275,
+        "date": "2025-04-28",
+        "precision": "day",
+        "source": "ca-elections",
+        "locator": "https://www.elections.ca/res/rep/off/ovrGE45/62/table4E.html"
+      }
+    },
+    {
+      "iso": "CC",
+      "name_en": "Cocos (Keeling) Islands",
+      "status": "within",
+      "within": "AU",
+      "reason": "An external territory of Australia; its residents vote in Australian federal elections in a Northern Territory division under this act, and its shire council is elected under Australian territory law.",
+      "source": "au-electoral-act"
+    },
+    {
+      "iso": "CD",
+      "name_en": "Congo - Kinshasa",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CD/",
+      "electorate": {
+        "value": 43491891,
+        "date": "2023-06-24",
+        "precision": "day",
+        "source": "cd-ceni",
+        "locator": "https://www.ceni.cd/sites/default/files/2023-10/J.O.%20n%C2%B0%20sp%C3%A9cial%20du%2024%20juin%202023_REPARTITION%20DES%20SIEGES.pdf"
+      }
+    },
+    {
+      "iso": "CF",
+      "name_en": "Central African Republic",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CF/"
+    },
+    {
+      "iso": "CG",
+      "name_en": "Congo - Brazzaville",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CG/"
+    },
+    {
+      "iso": "CH",
+      "name_en": "Switzerland",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CH/",
+      "electorate": {
+        "value": 5583221,
+        "date": "2023-10-22",
+        "precision": "day",
+        "source": "ch-bfs",
+        "locator": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/28845368/master"
+      }
+    },
+    {
+      "iso": "CI",
+      "name_en": "Côte d’Ivoire",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CI/",
+      "electorate": {
+        "value": 8727431,
+        "date": "2025-10-25",
+        "precision": "day",
+        "source": "ci-cei",
+        "locator": "https://cei.ci/wp-content/uploads/2025/10/EPR_2025_RESULTAT_NATIONAL.pdf"
+      }
+    },
+    {
+      "iso": "CK",
+      "name_en": "Cook Islands",
+      "status": "own",
+      "source": "ck-constitution"
+    },
+    {
+      "iso": "CL",
+      "name_en": "Chile",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CL/"
+    },
+    {
+      "iso": "CM",
+      "name_en": "Cameroon",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CM/"
+    },
+    {
+      "iso": "CN",
+      "name_en": "China",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CN/"
+    },
+    {
+      "iso": "CO",
+      "name_en": "Colombia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CO/"
+    },
+    {
+      "iso": "CR",
+      "name_en": "Costa Rica",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CR/",
+      "electorate": {
+        "value": 3731788,
+        "date": "2026-02-01",
+        "precision": "day",
+        "source": "cr-tse",
+        "locator": "https://tse.go.cr/pdf/boletines/Bol_Ele_Esp_febrero_2026.pdf"
+      }
+    },
+    {
+      "iso": "CU",
+      "name_en": "Cuba",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CU/"
+    },
+    {
+      "iso": "CV",
+      "name_en": "Cape Verde",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CV/",
+      "electorate": {
+        "value": 416096,
+        "date": "2026-05-17",
+        "precision": "day",
+        "source": "cv-cne",
+        "locator": "https://cne.cv/sala_de_imprensa_/cne-declara-paicv-vencedor-das-legislativas-de-2026-com-eleicao-de-37-dos-72-deputados/"
+      }
+    },
+    {
+      "iso": "CW",
+      "name_en": "Curaçao",
+      "status": "own",
+      "source": "cw-staten"
+    },
+    {
+      "iso": "CX",
+      "name_en": "Christmas Island",
+      "status": "within",
+      "within": "AU",
+      "reason": "An external territory of Australia; its residents vote in Australian federal elections in a Northern Territory division under this act, and its shire council is elected under Australian territory law.",
+      "source": "au-electoral-act"
+    },
+    {
+      "iso": "CY",
+      "name_en": "Cyprus",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CY/"
+    },
+    {
+      "iso": "CZ",
+      "name_en": "Czechia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/CZ/"
+    },
+    {
+      "iso": "DE",
+      "name_en": "Germany",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/DE/",
+      "electorate": {
+        "value": 60510631,
+        "date": "2025-02-23",
+        "precision": "day",
+        "source": "de-bundeswahlleiterin",
+        "locator": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/bund-99.html"
+      }
+    },
+    {
+      "iso": "DJ",
+      "name_en": "Djibouti",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/DJ/"
+    },
+    {
+      "iso": "DK",
+      "name_en": "Denmark",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/DK/",
+      "electorate": {
+        "value": 4303429,
+        "date": "2026-03-24",
+        "precision": "day",
+        "source": "dk-dst",
+        "locator": "https://dst.dk/valg/Valg2546527/valgopg/valgopgHL.htm"
+      }
+    },
+    {
+      "iso": "DM",
+      "name_en": "Dominica",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/DM/"
+    },
+    {
+      "iso": "DO",
+      "name_en": "Dominican Republic",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/DO/",
+      "electorate": {
+        "value": 8145548,
+        "date": "2024-05-19",
+        "precision": "day",
+        "source": "do-jce",
+        "locator": "https://jce.gob.do/Noticias/jce-detalla-impacto-del-voto-en-el-exterior-para-las-elecciones-del-19-de-mayo-en-rd-votaran-7281763-y-en-el-extranjero-863785"
+      }
+    },
+    {
+      "iso": "DZ",
+      "name_en": "Algeria",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/DZ/"
+    },
+    {
+      "iso": "EC",
+      "name_en": "Ecuador",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/EC/"
+    },
+    {
+      "iso": "EE",
+      "name_en": "Estonia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/EE/",
+      "electorate": {
+        "value": 966129,
+        "date": "2023-03-05",
+        "precision": "day",
+        "source": "ee-valimised",
+        "locator": "https://www.valimised.ee/en/archive/statistics-about-internet-voting-estonia"
+      }
+    },
+    {
+      "iso": "EG",
+      "name_en": "Egypt",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/EG/"
+    },
+    {
+      "iso": "EH",
+      "name_en": "Western Sahara",
+      "status": "within",
+      "within": "MA",
+      "reason": "A non-self-governing territory on the United Nations list whose status is disputed; the elections held in the part Morocco administers are Moroccan elections, held under Morocco's organic laws for its House of Representatives and regional councils.",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MA/"
+    },
+    {
+      "iso": "ER",
+      "name_en": "Eritrea",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/ER/"
+    },
+    {
+      "iso": "ES",
+      "name_en": "Spain",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/ES/",
+      "electorate": {
+        "value": 38728356,
+        "date": "2026-10-09",
+        "precision": "day",
+        "source": "es-ine",
+        "locator": "https://www.ine.es/dyngs/Prensa/EG2026.pdf"
+      }
+    },
+    {
+      "iso": "ET",
+      "name_en": "Ethiopia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/ET/"
+    },
+    {
+      "iso": "FI",
+      "name_en": "Finland",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/FI/",
+      "electorate": {
+        "value": 4546041,
+        "date": "2024-02-11",
+        "precision": "day",
+        "source": "fi-vaalit",
+        "locator": "https://tulospalvelu.vaalit.fi/TPV-2024_2/fi/aanestys1.html"
+      }
+    },
+    {
+      "iso": "FJ",
+      "name_en": "Fiji",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/FJ/",
+      "electorate": {
+        "value": 692918,
+        "date": "2022-10-28",
+        "precision": "day",
+        "source": "fj-feo",
+        "locator": "https://www.feo.org.fj/issuance-of-writ-of-elections-2/"
+      }
+    },
+    {
+      "iso": "FK",
+      "name_en": "Falkland Islands",
+      "status": "own",
+      "source": "fk-constitution"
+    },
+    {
+      "iso": "FM",
+      "name_en": "Micronesia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/FM/"
+    },
+    {
+      "iso": "FO",
+      "name_en": "Faroe Islands",
+      "status": "own",
+      "source": "fo-logting"
+    },
+    {
+      "iso": "FR",
+      "name_en": "France",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/FR/"
+    },
+    {
+      "iso": "GA",
+      "name_en": "Gabon",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GA/"
+    },
+    {
+      "iso": "GB",
+      "name_en": "United Kingdom",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GB/",
+      "electorate": {
+        "value": 47518488,
+        "date": "2025-12-01",
+        "precision": "day",
+        "source": "gb-ons",
+        "locator": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/elections/electoralregistration/datasets/electoralstatisticsforuk/december2025/offsenelectoralregistrationstatistics2025.xlsx"
+      }
+    },
+    {
+      "iso": "GD",
+      "name_en": "Grenada",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GD/"
+    },
+    {
+      "iso": "GE",
+      "name_en": "Georgia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GE/"
+    },
+    {
+      "iso": "GF",
+      "name_en": "French Guiana",
+      "status": "within",
+      "within": "FR",
+      "reason": "An overseas collectivity of France (Collectivité territoriale de Guyane) whose assembly, municipal, and national elections are held under the French Code électoral and sit in the French census.",
+      "source": "fr-code-electoral"
+    },
+    {
+      "iso": "GG",
+      "name_en": "Guernsey",
+      "status": "own",
+      "source": "gg-elections",
+      "electorate": {
+        "value": 27293,
+        "date": "2025-06-18",
+        "precision": "day",
+        "source": "gg-states",
+        "locator": "https://www.gov.gg/election2025results"
+      }
+    },
+    {
+      "iso": "GH",
+      "name_en": "Ghana",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GH/"
+    },
+    {
+      "iso": "GI",
+      "name_en": "Gibraltar",
+      "status": "own",
+      "source": "gi-parliament",
+      "electorate": {
+        "value": 25200,
+        "date": "2023-10-12",
+        "precision": "day",
+        "source": "gi-parliament",
+        "locator": "https://www.parliament.gi/uploads/docs/elections/2023/information/general_election_2023_results.pdf"
+      }
+    },
+    {
+      "iso": "GL",
+      "name_en": "Greenland",
+      "status": "own",
+      "source": "gl-inatsisartut",
+      "electorate": {
+        "value": 40952,
+        "date": "2026-03-24",
+        "precision": "day",
+        "source": "gl-rigsombudsmand",
+        "locator": "https://dst.dk/valg/Valg2546527/other/Resultater%20fra%20Gr%C3%B8nland.pdf"
+      }
+    },
+    {
+      "iso": "GM",
+      "name_en": "Gambia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GM/",
+      "electorate": {
+        "value": 1146474,
+        "date": "2026-01-01",
+        "precision": "year",
+        "source": "gm-iec",
+        "locator": "https://iec.gm/"
+      }
+    },
+    {
+      "iso": "GN",
+      "name_en": "Guinea",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GN/",
+      "electorate": {
+        "value": 6768458,
+        "date": "2025-09-06",
+        "precision": "day",
+        "source": "gn-presidence",
+        "locator": "https://presidence.gov.gn/referendum-du-21-septembre-2025-lancement-officiel-de-la-distribution-des-cartes-delecteurs-par-le-president-mamadi-doumbouya/"
+      }
+    },
+    {
+      "iso": "GP",
+      "name_en": "Guadeloupe",
+      "status": "within",
+      "within": "FR",
+      "reason": "An overseas department and region of France; its elections are held under the French Code électoral and sit in the French census.",
+      "source": "fr-code-electoral"
+    },
+    {
+      "iso": "GQ",
+      "name_en": "Equatorial Guinea",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GQ/",
+      "electorate": {
+        "value": 427661,
+        "date": "2022-11-20",
+        "precision": "day",
+        "source": "gq-gobierno",
+        "locator": "https://www.guineaecuatorialpress.com/index.php/noticias/entrega_del_censo_electoral_2022_al_presidente_de_la_republica"
+      }
+    },
+    {
+      "iso": "GR",
+      "name_en": "Greece",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GR/"
+    },
+    {
+      "iso": "GS",
+      "name_en": "South Georgia & South Sandwich Islands",
+      "status": "none",
+      "reason": "A British overseas territory with no permanent population, run by a commissioner; no elections are held.",
+      "source": "gs-gov"
+    },
+    {
+      "iso": "GT",
+      "name_en": "Guatemala",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GT/",
+      "electorate": {
+        "value": 10018025,
+        "date": "2026-03-17",
+        "precision": "day",
+        "source": "gt-tse",
+        "locator": "https://tse.org.gt/comunicacion/noticias/tse-supera-los-10-millones-de-ciudadanos-empadronados"
+      }
+    },
+    {
+      "iso": "GU",
+      "name_en": "Guam",
+      "status": "within",
+      "within": "US",
+      "reason": "Its elections sit in the United States census: the territory's legislature, governor, and delegate are elected under the statute or constitution cited, within the U.S. archive.",
+      "source": "us-48-gu"
+    },
+    {
+      "iso": "GW",
+      "name_en": "Guinea-Bissau",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GW/"
+    },
+    {
+      "iso": "GY",
+      "name_en": "Guyana",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/GY/"
+    },
+    {
+      "iso": "HK",
+      "name_en": "Hong Kong SAR China",
+      "status": "own",
+      "source": "hk-basic-law",
+      "electorate": {
+        "value": 4131298,
+        "date": "2025-12-07",
+        "precision": "day",
+        "source": "hk-eac",
+        "locator": "https://www.elections.gov.hk/legco2025/eng/turnout_gc_overall.html"
+      }
+    },
+    {
+      "iso": "HM",
+      "name_en": "Heard & McDonald Islands",
+      "status": "none",
+      "reason": "An uninhabited Australian external territory; no elections are held.",
+      "source": "au-heard"
+    },
+    {
+      "iso": "HN",
+      "name_en": "Honduras",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/HN/"
+    },
+    {
+      "iso": "HR",
+      "name_en": "Croatia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/HR/",
+      "electorate": {
+        "value": 3733398,
+        "date": "2024-04-17",
+        "precision": "day",
+        "source": "hr-dip",
+        "locator": "https://www.izbori.hr/site/UserDocsImages/2024/Izbori_za_zastupnike_u_Hrvatski_sabor/Rezultati/Izvje%C5%A1%C4%87e%20o%20provedenim%20izborima%20za%20zastupnike%20u%20Hrvatski%20sabor%202024.pdf"
+      }
+    },
+    {
+      "iso": "HT",
+      "name_en": "Haiti",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/HT/"
+    },
+    {
+      "iso": "HU",
+      "name_en": "Hungary",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/HU/"
+    },
+    {
+      "iso": "ID",
+      "name_en": "Indonesia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/ID/",
+      "electorate": {
+        "value": 204807222,
+        "date": "2024-02-14",
+        "precision": "day",
+        "source": "id-kpu",
+        "locator": "https://www.kpu.go.id/dmdocument/1759822082Lembar%20Fakta%20KPU%20edisi%201%20OKE.pdf"
+      }
+    },
+    {
+      "iso": "IE",
+      "name_en": "Ireland",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/IE/"
+    },
+    {
+      "iso": "IL",
+      "name_en": "Israel",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/IL/",
+      "electorate": {
+        "value": 7331981,
+        "date": "2026-10-27",
+        "precision": "day",
+        "source": "il-cec",
+        "locator": "https://votes26.bechirot.gov.il/nationalresults?lang=en"
+      }
+    },
+    {
+      "iso": "IM",
+      "name_en": "Isle of Man",
+      "status": "own",
+      "source": "im-tynwald"
+    },
+    {
+      "iso": "IN",
+      "name_en": "India",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/IN/"
+    },
+    {
+      "iso": "IO",
+      "name_en": "British Indian Ocean Territory",
+      "status": "none",
+      "reason": "A British overseas territory with no permanent population, run by a commissioner; no elections are held.",
+      "source": "io-gov"
+    },
+    {
+      "iso": "IQ",
+      "name_en": "Iraq",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/IQ/"
+    },
+    {
+      "iso": "IR",
+      "name_en": "Iran",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/IR/"
+    },
+    {
+      "iso": "IS",
+      "name_en": "Iceland",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/IS/",
+      "electorate": {
+        "value": 268490,
+        "date": "2024-11-30",
+        "precision": "day",
+        "source": "is-hagstofa",
+        "locator": "https://hagstofas3bucket.hagstofa.is/hagstofan/media/public/2025/9572a72b-76f3-481b-ba87-217bdf8858b5.pdf"
+      }
+    },
+    {
+      "iso": "IT",
+      "name_en": "Italy",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/IT/",
+      "electorate": {
+        "value": 50869304,
+        "date": "2022-09-25",
+        "precision": "day",
+        "source": "it-interno-dait",
+        "locator": "https://dait.interno.gov.it/documenti/dossier-elezioni-politiche-2022.pdf"
+      }
+    },
+    {
+      "iso": "JE",
+      "name_en": "Jersey",
+      "status": "own",
+      "source": "je-vote",
+      "electorate": {
+        "value": 60701,
+        "date": "2022-06-22",
+        "precision": "day",
+        "source": "je-vote",
+        "locator": "https://www.vote.je/news/election-2022-registered-voter-numbers/"
+      }
+    },
+    {
+      "iso": "JM",
+      "name_en": "Jamaica",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/JM/"
+    },
+    {
+      "iso": "JO",
+      "name_en": "Jordan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/JO/"
+    },
+    {
+      "iso": "JP",
+      "name_en": "Japan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/JP/",
+      "electorate": {
+        "value": 103211224,
+        "date": "2026-02-08",
+        "precision": "day",
+        "source": "jp-soumu",
+        "locator": "https://www.soumu.go.jp/main_content/001055230.pdf"
+      }
+    },
+    {
+      "iso": "KE",
+      "name_en": "Kenya",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/KE/",
+      "electorate": {
+        "value": 22102532,
+        "date": "2022-08-09",
+        "precision": "day",
+        "source": "ke-iebc",
+        "locator": "https://www.iebc.or.ke/docs/rov_per_county.pdf"
+      }
+    },
+    {
+      "iso": "KG",
+      "name_en": "Kyrgyzstan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/KG/",
+      "electorate": {
+        "value": 4294243,
+        "date": "2025-11-30",
+        "precision": "day",
+        "source": "kg-cec",
+        "locator": "https://shailoo.gov.kg/ru/news/8402/"
+      }
+    },
+    {
+      "iso": "KH",
+      "name_en": "Cambodia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/KH/"
+    },
+    {
+      "iso": "KI",
+      "name_en": "Kiribati",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/KI/"
+    },
+    {
+      "iso": "KM",
+      "name_en": "Comoros",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/KM/"
+    },
+    {
+      "iso": "KN",
+      "name_en": "St. Kitts & Nevis",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/KN/"
+    },
+    {
+      "iso": "KP",
+      "name_en": "North Korea",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/KP/"
+    },
+    {
+      "iso": "KR",
+      "name_en": "South Korea",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/KR/"
+    },
+    {
+      "iso": "KW",
+      "name_en": "Kuwait",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/KW/"
+    },
+    {
+      "iso": "KY",
+      "name_en": "Cayman Islands",
+      "status": "own",
+      "source": "ky-constitution"
+    },
+    {
+      "iso": "KZ",
+      "name_en": "Kazakhstan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/KZ/",
+      "electorate": {
+        "value": 12623289,
+        "date": "2026-08-23",
+        "precision": "day",
+        "source": "kz-cik",
+        "locator": "https://www.election.gov.kz/rus/news/releases/index.php?ID=10586"
+      }
+    },
+    {
+      "iso": "LA",
+      "name_en": "Laos",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/LA/",
+      "electorate": {
+        "value": 4764384,
+        "date": "2026-02-22",
+        "precision": "day",
+        "source": "la-nec",
+        "locator": "https://kpl.gov.la/detail.aspx?id=96910"
+      }
+    },
+    {
+      "iso": "LB",
+      "name_en": "Lebanon",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/LB/"
+    },
+    {
+      "iso": "LC",
+      "name_en": "St. Lucia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/LC/"
+    },
+    {
+      "iso": "LI",
+      "name_en": "Liechtenstein",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/LI/",
+      "electorate": {
+        "value": 21183,
+        "date": "2025-02-09",
+        "precision": "day",
+        "source": "li-landtagswahlen",
+        "locator": "https://www.landtagswahlen.li/stimmbeteiligung/16"
+      }
+    },
+    {
+      "iso": "LK",
+      "name_en": "Sri Lanka",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/LK/"
+    },
+    {
+      "iso": "LR",
+      "name_en": "Liberia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/LR/"
+    },
+    {
+      "iso": "LS",
+      "name_en": "Lesotho",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/LS/"
+    },
+    {
+      "iso": "LT",
+      "name_en": "Lithuania",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/LT/"
+    },
+    {
+      "iso": "LU",
+      "name_en": "Luxembourg",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/LU/",
+      "electorate": {
+        "value": 286739,
+        "date": "2023-10-08",
+        "precision": "day",
+        "source": "lu-elections",
+        "locator": "https://elections.public.lu/fr/elections-legislatives/2023/resultats.html"
+      }
+    },
+    {
+      "iso": "LV",
+      "name_en": "Latvia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/LV/",
+      "electorate": {
+        "value": 1557615,
+        "date": "2026-10-03",
+        "precision": "day",
+        "source": "lv-cvk",
+        "locator": "https://dati.cvk.lv/SV2026/velesanu-rezultati/"
+      }
+    },
+    {
+      "iso": "LY",
+      "name_en": "Libya",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/LY/"
+    },
+    {
+      "iso": "MA",
+      "name_en": "Morocco",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MA/",
+      "electorate": {
+        "value": 15801162,
+        "date": "2026-07-10",
+        "precision": "day",
+        "source": "ma-interieur",
+        "locator": "https://maroc.ma/fr/actualites/elections-de-septembre-2026-plus-de-15801-millions-dinscrits-sur-les-listes-electorales-dont-46-de"
+      }
+    },
+    {
+      "iso": "MC",
+      "name_en": "Monaco",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MC/"
+    },
+    {
+      "iso": "MD",
+      "name_en": "Moldova",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MD/",
+      "electorate": {
+        "value": 3299396,
+        "date": "2025-09-01",
+        "precision": "day",
+        "source": "md-cec",
+        "locator": "https://a.cec.md/ro/numarul-alegatorilor-inscrisi-in-registrul-de-stat-al-alegatorilor-2781_114999.html"
+      }
+    },
+    {
+      "iso": "ME",
+      "name_en": "Montenegro",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/ME/",
+      "electorate": {
+        "value": 542468,
+        "date": "2023-06-11",
+        "precision": "day",
+        "source": "me-dik",
+        "locator": "https://dik.co.me/images/DIK-media/izbori/parlamentarni/2023/KONACNI-REZULTATI-2023.pdf"
+      }
+    },
+    {
+      "iso": "MF",
+      "name_en": "St. Martin",
+      "status": "within",
+      "within": "FR",
+      "reason": "An overseas collectivity of France; its Territorial Council is elected under Book VI of the French Code électoral and sits in the French census.",
+      "source": "fr-code-electoral"
+    },
+    {
+      "iso": "MG",
+      "name_en": "Madagascar",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MG/"
+    },
+    {
+      "iso": "MH",
+      "name_en": "Marshall Islands",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MH/"
+    },
+    {
+      "iso": "MK",
+      "name_en": "North Macedonia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MK/"
+    },
+    {
+      "iso": "ML",
+      "name_en": "Mali",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/ML/"
+    },
+    {
+      "iso": "MM",
+      "name_en": "Myanmar (Burma)",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MM/"
+    },
+    {
+      "iso": "MN",
+      "name_en": "Mongolia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MN/"
+    },
+    {
+      "iso": "MO",
+      "name_en": "Macao SAR China",
+      "status": "own",
+      "source": "mo-al"
+    },
+    {
+      "iso": "MP",
+      "name_en": "Northern Mariana Islands",
+      "status": "within",
+      "within": "US",
+      "reason": "Its elections sit in the United States census: the territory's legislature, governor, and delegate are elected under the statute or constitution cited, within the U.S. archive.",
+      "source": "us-mp-const"
+    },
+    {
+      "iso": "MQ",
+      "name_en": "Martinique",
+      "status": "within",
+      "within": "FR",
+      "reason": "An overseas collectivity of France (Collectivité territoriale de Martinique); its elections are held under the French Code électoral and sit in the French census.",
+      "source": "fr-code-electoral"
+    },
+    {
+      "iso": "MR",
+      "name_en": "Mauritania",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MR/"
+    },
+    {
+      "iso": "MS",
+      "name_en": "Montserrat",
+      "status": "own",
+      "source": "ms-constitution"
+    },
+    {
+      "iso": "MT",
+      "name_en": "Malta",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MT/"
+    },
+    {
+      "iso": "MU",
+      "name_en": "Mauritius",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MU/",
+      "electorate": {
+        "value": 1002857,
+        "date": "2024-11-10",
+        "precision": "day",
+        "source": "mu-electoral-commissioner",
+        "locator": "https://www.electionsmauritius.com/2024/extra/2/distribution-of-electors-by-country-of-citizenship-commonwealth/"
+      }
+    },
+    {
+      "iso": "MV",
+      "name_en": "Maldives",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MV/",
+      "electorate": {
+        "value": 284663,
+        "date": "2024-04-21",
+        "precision": "day",
+        "source": "mv-ec",
+        "locator": "https://stat.elections.gov.mv/"
+      }
+    },
+    {
+      "iso": "MW",
+      "name_en": "Malawi",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MW/",
+      "electorate": {
+        "value": 7203490,
+        "date": "2025-09-16",
+        "precision": "day",
+        "source": "mw-mec",
+        "locator": "https://mec.org.mw/2025-voter-registration-statistics/"
+      }
+    },
+    {
+      "iso": "MX",
+      "name_en": "Mexico",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MX/",
+      "electorate": {
+        "value": 102651810,
+        "date": "2026-11-05",
+        "precision": "day",
+        "source": "mx-ine",
+        "locator": "https://www.ine.mx/credencial/estadisticas-lista-nominal-padron-electoral/"
+      }
+    },
+    {
+      "iso": "MY",
+      "name_en": "Malaysia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MY/"
+    },
+    {
+      "iso": "MZ",
+      "name_en": "Mozambique",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/MZ/"
+    },
+    {
+      "iso": "NA",
+      "name_en": "Namibia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/NA/"
+    },
+    {
+      "iso": "NC",
+      "name_en": "New Caledonia",
+      "status": "within",
+      "within": "FR",
+      "reason": "A French collectivity sui generis whose provincial assemblies and Congress are elected under French organic law no. 99-209; its elections and self-determination referendums sit in the French census.",
+      "source": "fr-lo-99-209"
+    },
+    {
+      "iso": "NE",
+      "name_en": "Niger",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/NE/"
+    },
+    {
+      "iso": "NF",
+      "name_en": "Norfolk Island",
+      "status": "within",
+      "within": "AU",
+      "reason": "An external territory of Australia; since 2016 its residents vote in Australian federal elections in an Australian Capital Territory division under this act.",
+      "source": "au-electoral-act"
+    },
+    {
+      "iso": "NG",
+      "name_en": "Nigeria",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/NG/"
+    },
+    {
+      "iso": "NI",
+      "name_en": "Nicaragua",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/NI/"
+    },
+    {
+      "iso": "NL",
+      "name_en": "Netherlands",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/NL/",
+      "electorate": {
+        "value": 13589128,
+        "date": "2025-10-29",
+        "precision": "day",
+        "source": "nl-kiesraad",
+        "locator": "https://www.kiesraad.nl/actueel/nieuws/2025/11/7/kiesraad-uitslag-tweede-kamerverkiezing-betrouwbaar"
+      }
+    },
+    {
+      "iso": "NO",
+      "name_en": "Norway",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/NO/",
+      "electorate": {
+        "value": 4053900,
+        "date": "2025-09-08",
+        "precision": "day",
+        "source": "no-ssb",
+        "locator": "https://www.ssb.no/valg/stortingsvalg/statistikk/personer-med-stemmerett/artikler/rekordmange-kan-stemme"
+      }
+    },
+    {
+      "iso": "NP",
+      "name_en": "Nepal",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/NP/"
+    },
+    {
+      "iso": "NR",
+      "name_en": "Nauru",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/NR/"
+    },
+    {
+      "iso": "NU",
+      "name_en": "Niue",
+      "status": "own",
+      "source": "nu-constitution"
+    },
+    {
+      "iso": "NZ",
+      "name_en": "New Zealand",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/NZ/",
+      "electorate": {
+        "value": 3688292,
+        "date": "2023-10-14",
+        "precision": "day",
+        "source": "nz-electoral-commission",
+        "locator": "https://elections.nz/assets/2023-General-Election/Report-on-the-2023-General-Election.pdf"
+      }
+    },
+    {
+      "iso": "OM",
+      "name_en": "Oman",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/OM/"
+    },
+    {
+      "iso": "PA",
+      "name_en": "Panama",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/PA/"
+    },
+    {
+      "iso": "PE",
+      "name_en": "Peru",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/PE/",
+      "electorate": {
+        "value": 27325432,
+        "date": "2026-04-12",
+        "precision": "day",
+        "source": "pe-jne",
+        "locator": "https://www.jne.gob.pe/dneect/2026/P_JNE_040226_1.pdf"
+      }
+    },
+    {
+      "iso": "PF",
+      "name_en": "French Polynesia",
+      "status": "within",
+      "within": "FR",
+      "reason": "An overseas country of France whose Assembly is elected under French organic law no. 2004-192; its elections sit in the French census.",
+      "source": "fr-lo-2004-192"
+    },
+    {
+      "iso": "PG",
+      "name_en": "Papua New Guinea",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/PG/"
+    },
+    {
+      "iso": "PH",
+      "name_en": "Philippines",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/PH/",
+      "electorate": {
+        "value": 68431965,
+        "date": "2025-01-23",
+        "precision": "day",
+        "source": "ph-comelec",
+        "locator": "https://www.comelec.gov.ph/php-tpls-attachments/2025NLE/Statistics/CONSOLIDATED_2025_Number_Of_Registered_Voters.pdf"
+      }
+    },
+    {
+      "iso": "PK",
+      "name_en": "Pakistan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/PK/"
+    },
+    {
+      "iso": "PL",
+      "name_en": "Poland",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/PL/",
+      "electorate": {
+        "value": 29363722,
+        "date": "2025-06-01",
+        "precision": "day",
+        "source": "pl-pkw",
+        "locator": "https://eli.gov.pl/api/acts/DU/2025/714/text/I/D20250714.pdf"
+      }
+    },
+    {
+      "iso": "PM",
+      "name_en": "St. Pierre & Miquelon",
+      "status": "within",
+      "within": "FR",
+      "reason": "An overseas collectivity of France; its Territorial Council is elected under Book VI of the French Code électoral and sits in the French census.",
+      "source": "fr-code-electoral"
+    },
+    {
+      "iso": "PN",
+      "name_en": "Pitcairn Islands",
+      "status": "own",
+      "source": "pn-constitution"
+    },
+    {
+      "iso": "PR",
+      "name_en": "Puerto Rico",
+      "status": "within",
+      "within": "US",
+      "reason": "Its elections sit in the United States census: the territory's legislature, governor, and delegate are elected under the statute or constitution cited, within the U.S. archive.",
+      "source": "us-pr-const"
+    },
+    {
+      "iso": "PS",
+      "name_en": "Palestinian Territories",
+      "status": "own",
+      "source": "ps-cec"
+    },
+    {
+      "iso": "PT",
+      "name_en": "Portugal",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/PT/",
+      "electorate": {
+        "value": 10850215,
+        "date": "2025-05-03",
+        "precision": "day",
+        "source": "pt-sgmai",
+        "locator": "https://www.sg.mai.gov.pt/pt/AdministracaoEleitoral/EleicoesReferendos/AssembleiaRepublica/Documents/AR2025/Relat%C3%B3rio%20C%C3%ADrculos%20Nacionais%20AR2025%20pro.pdf"
+      }
+    },
+    {
+      "iso": "PW",
+      "name_en": "Palau",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/PW/"
+    },
+    {
+      "iso": "PY",
+      "name_en": "Paraguay",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/PY/"
+    },
+    {
+      "iso": "QA",
+      "name_en": "Qatar",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/QA/"
+    },
+    {
+      "iso": "RE",
+      "name_en": "Réunion",
+      "status": "within",
+      "within": "FR",
+      "reason": "An overseas department and region of France; its elections are held under the French Code électoral and sit in the French census.",
+      "source": "fr-code-electoral"
+    },
+    {
+      "iso": "RO",
+      "name_en": "Romania",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/RO/"
+    },
+    {
+      "iso": "RS",
+      "name_en": "Serbia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/RS/",
+      "electorate": {
+        "value": 6500165,
+        "date": "2023-12-01",
+        "precision": "day",
+        "source": "rs-rik",
+        "locator": "https://www.rik.parlament.gov.rs/vest/en/3070/33rd-session-of-the-republic-electoral-commission-.php"
+      }
+    },
+    {
+      "iso": "RU",
+      "name_en": "Russia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/RU/"
+    },
+    {
+      "iso": "RW",
+      "name_en": "Rwanda",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/RW/"
+    },
+    {
+      "iso": "SA",
+      "name_en": "Saudi Arabia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SA/"
+    },
+    {
+      "iso": "SB",
+      "name_en": "Solomon Islands",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SB/"
+    },
+    {
+      "iso": "SC",
+      "name_en": "Seychelles",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SC/",
+      "electorate": {
+        "value": 77045,
+        "date": "2025-10-09",
+        "precision": "day",
+        "source": "sc-gazette",
+        "locator": "https://www.gazette.sc/sites/default/files/2025-10/Extraordinary%20Gazette%20No%2073%20-%2016th%20October%202025.pdf"
+      }
+    },
+    {
+      "iso": "SD",
+      "name_en": "Sudan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SD/"
+    },
+    {
+      "iso": "SE",
+      "name_en": "Sweden",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SE/",
+      "electorate": {
+        "value": 8051355,
+        "date": "2026-09-13",
+        "precision": "day",
+        "source": "se-valmyndigheten",
+        "locator": "https://www.val.se/valresultat-och-statistik/riksdags--region--och-kommunval/valresultat-2026"
+      }
+    },
+    {
+      "iso": "SG",
+      "name_en": "Singapore",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SG/",
+      "electorate": {
+        "value": 2758095,
+        "date": "2025-03-25",
+        "precision": "day",
+        "source": "sg-eld",
+        "locator": "https://www.eld.gov.sg/press/2025/Media%20Release%20on%20Certification%20of%20Revised%20Registers%20of%20Electors%202025.pdf"
+      }
+    },
+    {
+      "iso": "SH",
+      "name_en": "St. Helena",
+      "status": "own",
+      "source": "sh-constitution"
+    },
+    {
+      "iso": "SI",
+      "name_en": "Slovenia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SI/",
+      "electorate": {
+        "value": 1698752,
+        "date": "2026-10-30",
+        "precision": "day",
+        "source": "si-dvk",
+        "locator": "https://www.dvk-rs.si/novica/znano-je-stevilo-volilnih-upravicencev-za-zakonodajni-referendum-o-ziurs/"
+      }
+    },
+    {
+      "iso": "SJ",
+      "name_en": "Svalbard & Jan Mayen",
+      "status": "within",
+      "within": "NO",
+      "reason": "Svalbard and Jan Mayen are part of the Kingdom of Norway; Longyearbyen's local council is elected under Norwegian law as set by the Svalbard Act.",
+      "source": "no-svalbard"
+    },
+    {
+      "iso": "SK",
+      "name_en": "Slovakia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SK/"
+    },
+    {
+      "iso": "SL",
+      "name_en": "Sierra Leone",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SL/"
+    },
+    {
+      "iso": "SM",
+      "name_en": "San Marino",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SM/"
+    },
+    {
+      "iso": "SN",
+      "name_en": "Senegal",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SN/"
+    },
+    {
+      "iso": "SO",
+      "name_en": "Somalia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SO/"
+    },
+    {
+      "iso": "SR",
+      "name_en": "Suriname",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SR/"
+    },
+    {
+      "iso": "SS",
+      "name_en": "South Sudan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SS/"
+    },
+    {
+      "iso": "ST",
+      "name_en": "São Tomé & Príncipe",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/ST/"
+    },
+    {
+      "iso": "SV",
+      "name_en": "El Salvador",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SV/",
+      "electorate": {
+        "value": 6214399,
+        "date": "2024-02-04",
+        "precision": "day",
+        "source": "sv-tse",
+        "locator": "https://tse.gob.sv/publico/estadisticas"
+      }
+    },
+    {
+      "iso": "SX",
+      "name_en": "Sint Maarten",
+      "status": "own",
+      "source": "sx-parliament",
+      "electorate": {
+        "value": 22747,
+        "date": "2024-08-19",
+        "precision": "day",
+        "source": "sx-government",
+        "locator": "https://www.sintmaartengov.org/news/Pages/Official-Voter-Registration-Statistics-Announced-for-August-19th-2024-Parliamentary-Elections.aspx"
+      }
+    },
+    {
+      "iso": "SY",
+      "name_en": "Syria",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SY/"
+    },
+    {
+      "iso": "SZ",
+      "name_en": "Eswatini",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/SZ/"
+    },
+    {
+      "iso": "TC",
+      "name_en": "Turks & Caicos Islands",
+      "status": "own",
+      "source": "tc-constitution"
+    },
+    {
+      "iso": "TD",
+      "name_en": "Chad",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TD/"
+    },
+    {
+      "iso": "TF",
+      "name_en": "French Southern Territories",
+      "status": "none",
+      "reason": "French Southern and Antarctic Lands, with no permanent population, run by a prefect; no elections are held.",
+      "source": "tf-taaf"
+    },
+    {
+      "iso": "TG",
+      "name_en": "Togo",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TG/",
+      "electorate": {
+        "value": 4203711,
+        "date": "2024-04-29",
+        "precision": "day",
+        "source": "tg-ceni",
+        "locator": "https://cenitogo.tg/uploads/docs/COMMUNIQUE N 014 RELATIF AU RECENSEMENT_0001.pdf"
+      }
+    },
+    {
+      "iso": "TH",
+      "name_en": "Thailand",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TH/"
+    },
+    {
+      "iso": "TJ",
+      "name_en": "Tajikistan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TJ/"
+    },
+    {
+      "iso": "TK",
+      "name_en": "Tokelau",
+      "status": "own",
+      "source": "tk-gov"
+    },
+    {
+      "iso": "TL",
+      "name_en": "Timor-Leste",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TL/"
+    },
+    {
+      "iso": "TM",
+      "name_en": "Turkmenistan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TM/"
+    },
+    {
+      "iso": "TN",
+      "name_en": "Tunisia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TN/",
+      "electorate": {
+        "value": 9753217,
+        "date": "2024-10-06",
+        "precision": "day",
+        "source": "tn-isie",
+        "locator": "https://www.isie.tn/en/elections_en/%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%A6%D8%A7%D8%B3%D9%8A%D8%A9-2024/"
+      }
+    },
+    {
+      "iso": "TO",
+      "name_en": "Tonga",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TO/"
+    },
+    {
+      "iso": "TR",
+      "name_en": "Türkiye",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TR/"
+    },
+    {
+      "iso": "TT",
+      "name_en": "Trinidad & Tobago",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TT/",
+      "electorate": {
+        "value": 1153850,
+        "date": "2025-04-28",
+        "precision": "day",
+        "source": "tt-ebc",
+        "locator": "https://ebctt.com/category/parliamentary-elections/"
+      }
+    },
+    {
+      "iso": "TV",
+      "name_en": "Tuvalu",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TV/"
+    },
+    {
+      "iso": "TW",
+      "name_en": "Taiwan",
+      "status": "own",
+      "source": "tw-cec"
+    },
+    {
+      "iso": "TZ",
+      "name_en": "Tanzania",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/TZ/"
+    },
+    {
+      "iso": "UA",
+      "name_en": "Ukraine",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/UA/",
+      "electorate": {
+        "value": 35477188,
+        "date": "2019-12-31",
+        "precision": "day",
+        "source": "ua-cvk",
+        "locator": "https://www.cvk.gov.ua/wp-content/uploads/2023/03/CEC_Strategic_plan_for_2020-2025_-en-as_amended.pdf"
+      }
+    },
+    {
+      "iso": "UG",
+      "name_en": "Uganda",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/UG/",
+      "electorate": {
+        "value": 21649067,
+        "date": "2026-01-15",
+        "precision": "day",
+        "source": "ug-ec",
+        "locator": "https://ec.or.ug/sites/default/files/docs/EC%20_General_Elections_Report_2025_2026.pdf"
+      }
+    },
+    {
+      "iso": "UM",
+      "name_en": "U.S. Outlying Islands",
+      "status": "none",
+      "reason": "United States minor outlying islands with no permanent population and no elected government.",
+      "source": "um-doi"
+    },
+    {
+      "iso": "US",
+      "name_en": "United States",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/US/"
+    },
+    {
+      "iso": "UY",
+      "name_en": "Uruguay",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/UY/"
+    },
+    {
+      "iso": "UZ",
+      "name_en": "Uzbekistan",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/UZ/"
+    },
+    {
+      "iso": "VA",
+      "name_en": "Vatican City",
+      "status": "none",
+      "reason": "Vatican City State is governed under its Fundamental Law by the Pope and bodies he appoints; it holds no public elections.",
+      "source": "va-state"
+    },
+    {
+      "iso": "VC",
+      "name_en": "St. Vincent & Grenadines",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/VC/"
+    },
+    {
+      "iso": "VE",
+      "name_en": "Venezuela",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/VE/"
+    },
+    {
+      "iso": "VG",
+      "name_en": "British Virgin Islands",
+      "status": "own",
+      "source": "vg-constitution"
+    },
+    {
+      "iso": "VI",
+      "name_en": "U.S. Virgin Islands",
+      "status": "within",
+      "within": "US",
+      "reason": "Its elections sit in the United States census: the territory's legislature, governor, and delegate are elected under the statute or constitution cited, within the U.S. archive.",
+      "source": "us-48-vi"
+    },
+    {
+      "iso": "VN",
+      "name_en": "Vietnam",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/VN/"
+    },
+    {
+      "iso": "VU",
+      "name_en": "Vanuatu",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/VU/"
+    },
+    {
+      "iso": "WF",
+      "name_en": "Wallis & Futuna",
+      "status": "within",
+      "within": "FR",
+      "reason": "An overseas collectivity of France; its Territorial Assembly is elected under French law and sits in the French census.",
+      "source": "fr-code-electoral"
+    },
+    {
+      "iso": "WS",
+      "name_en": "Samoa",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/WS/"
+    },
+    {
+      "iso": "XK",
+      "name_en": "Kosovo",
+      "status": "own",
+      "source": "xk-kqz"
+    },
+    {
+      "iso": "YE",
+      "name_en": "Yemen",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/YE/"
+    },
+    {
+      "iso": "YT",
+      "name_en": "Mayotte",
+      "status": "within",
+      "within": "FR",
+      "reason": "An overseas department of France (Département de Mayotte); its elections are held under the French Code électoral and sit in the French census.",
+      "source": "fr-code-electoral"
+    },
+    {
+      "iso": "ZA",
+      "name_en": "South Africa",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/ZA/",
+      "electorate": {
+        "value": 29230808,
+        "date": "2026-09-29",
+        "precision": "day",
+        "source": "za-iec",
+        "locator": "https://www.elections.org.za/pw/StatsData/Voter-Registration-Statistics"
+      }
+    },
+    {
+      "iso": "ZM",
+      "name_en": "Zambia",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/ZM/",
+      "electorate": {
+        "value": 8786300,
+        "date": "2026-05-08",
+        "precision": "day",
+        "source": "zm-ecz",
+        "locator": "https://www.elections.org.zm/wp-content/uploads/rptPDListing20260508.pdf"
+      }
+    },
+    {
+      "iso": "ZW",
+      "name_en": "Zimbabwe",
+      "status": "own",
+      "source": "ipu-parline",
+      "locator": "https://data.ipu.org/parliament/ZW/"
+    },
+    {
+      "iso": "CY-NC",
+      "name_en": "Northern Cyprus",
+      "status": "de_facto",
+      "recognized_within": "CY",
+      "reason": "Proclaimed on 15 November 1983 from the Turkish Federated State of Cyprus (1975); its Supreme Election Council has run Assembly, presidential, local, and referendum votes since the 1975 constitutional referendum.",
+      "source": "cy-nc",
+      "locator": "https://mfa.gov.ct.tr/pages/historical-perspective",
+      "electorate": {
+        "value": 218313,
+        "date": "2025-10-19",
+        "source": "cy-nc-ysk",
+        "locator": "https://ysk.gov.ct.tr/wp-content/uploads/2025/10/SecimSonuclari-1.zip (KKTC_GENELI_PUSULA_SIRASI_NA_GORE_SECIM_SONUCU_CUMHURBASKANLIGI.pdf: Kayıtlı Seçmen Sayısı 218,313)"
+      }
+    },
+    {
+      "iso": "SO-SL",
+      "name_en": "Somaliland",
+      "status": "de_facto",
+      "recognized_within": "SO",
+      "reason": "Reasserted the independence of 26 June 1960 at the Burao conference of 18 May 1991; it held a constitutional referendum in 2001, and its National Electoral Commission has run district council (2002, 2012, 2021), presidential (2003, 2010, 2017, 2024), and House of Representatives (2005, 2021) elections since.",
+      "source": "so-sl",
+      "locator": "https://somalilandparliament.net/history (Ibrahim Megag Samatar, first Speaker after the reassertion of independence on 18 May 1991 at Burco)"
+    },
+    {
+      "iso": "GE-AB",
+      "name_en": "Abkhazia",
+      "status": "de_facto",
+      "recognized_within": "GE",
+      "reason": "The Supreme Council restored the 1925 Abkhaz Constitution on 23 July 1992; under the Constitution of 26 November 1994, approved by referendum on 3 October 1999, its Central Election Commission has run People's Assembly elections since 1996, presidential elections since 1999, and referendums, and district, city, and village assemblies are elected every four years.",
+      "source": "ge-ab",
+      "locator": "https://president.apsny.land/istoriya (\"23 июля 1992 г. Верховный Совет Абхазии решил восстановить действие Конституции Абхазии 1925 года\")"
+    },
+    {
+      "iso": "GE-SO",
+      "name_en": "South Ossetia",
+      "status": "de_facto",
+      "recognized_within": "GE",
+      "reason": "Proclaimed on 20 September 1990, when the South Ossetian regional soviet made the autonomous oblast a republic; its Central Election Commission has run Supreme Council and Parliament elections since 9 December 1990, referendums since 1992, and presidential elections since 1996.",
+      "source": "ge-so",
+      "locator": "https://presidentruo.org/anatolij-bibilov-20-sentyabrya-1990-goda-nash-narod-sdelal-edinstvenno-pravilnyj-vybor/ (20 сентября 1990 года, сессия Совета народных депутатов Южной Осетии приняла Постановление о преобразовании Юго-Осетинской автономной области в Республику Южная Осетия)",
+      "electorate": {
+        "value": 34333,
+        "date": "2024-06-09",
+        "source": "ge-so-cik",
+        "locator": "https://cikruo.ru/2024/06/13/centralnaya-izbiratelnaya-komissiya-respubliki-juzhnaya-osetiya-publikuet-rezultaty-vyborov-o-rezultatah-vyborov-deputatov-parlamenta-respubliki-juzhnaya-osetiya-vosmogo-sozyva-po-vsem-odnomandatnym-i/ (Протокол № 2: Суммарное число избирателей, внесенных в списки избирателей на избирательных участках на момент окончания голосования 34333)"
+      }
+    },
+    {
+      "iso": "MD-SN",
+      "name_en": "Transnistria",
+      "status": "de_facto",
+      "recognized_within": "MD",
+      "reason": "Proclaimed on 2 September 1990 by the II Extraordinary Congress of People's Deputies of All Levels of Pridnestrovie as the Pridnestrovian Moldavian SSR; its Supreme Council has been elected since 25 November 1990, and its President and referendums voted on since 1 December 1991.",
+      "source": "md-sn",
+      "locator": "https://vspmr.org/about/history/ (2 сентября 1990 года ... II Чрезвычайный съезд народных депутатов всех уровней Приднестровья провозгласил образование суверенного государства Приднестровской Молдавской Советской Социалистической Республики)",
+      "electorate": {
+        "value": 394104,
+        "date": "2025-06-25",
+        "source": "md-sn-vs",
+        "locator": "https://vspmr.org/news/supreme-council/parlament-utverdil-shemu-obrazovaniya-izbirateljnih-okrugov-po-viboram-deputatov-verhovnogo-soveta-pmr-viii-soziva.html (По данным ЦИК, численность избирателей, зарегистрированных на территории республики, составляет 394 104 человека)"
+      }
+    },
+    {
+      "iso": "AZ-NK",
+      "name_en": "Artsakh",
+      "status": "de_facto",
+      "recognized_within": "AZ",
+      "reason": "Proclaimed on 2 September 1991 and dissolved by presidential decree with effect from 1 January 2024; its Central Electoral Commission ran Supreme Council and National Assembly elections from 28 December 1991, popular presidential elections from 1996, local elections from 1998 to 2022, and referendums from the independence vote of 10 December 1991 to the 2017 Constitution.",
+      "source": "az-nk",
+      "locator": "https://arquivo.pt/wayback/20230216010021/http://cecnkr.am/%D5%AC%D5%B2%D5%B0-%D5%B6%D5%A1%D5%AD%D5%A1%D5%A3%D5%A1%D5%B0%D5%AB/1-%D5%BD%D5%A5%D5%BA%D5%BF%D5%A5%D5%B4%D5%A2%D5%A5%D6%80%D5%AB-1997%D5%A9 (Կայացած: ԼՂՀ Նախագահի, Ազգային ժողովի, Տեղական ինքնակառավաման մարմինների, Հանրաքվե)",
+      "electorate": {
+        "value": 103818,
+        "date": "2017-02-20",
+        "source": "az-nk-cec",
+        "locator": "https://arquivo.pt/wayback/20230216010012/http://cecnkr.am/%D5%A1%D5%B4%D6%83%D5%B8%D6%83%D5%BE%D5%A5%D5%AC-%D5%A5%D5%B6-%D5%B0%D5%A1%D5%B6%D6%80%D5%A1%D6%84%D5%BE%D5%A5%D5%AB-%D5%BE%D5%A5%D6%80%D5%BB%D5%B6%D5%A1%D5%AF%D5%A1%D5%B6-%D5%A1%D6%80%D5%A4%D5%B5 (հանրաքվեին մասնակցելու իրավունք ունեցող քաղաքացիների ընդհանուր թիվը`ըստ ցուցակների 103 818)"
+      }
+    },
+    {
+      "iso": "EH-SR",
+      "name_en": "Sahrawi Republic",
+      "status": "de_facto",
+      "recognized_within": "EH",
+      "reason": "Proclaimed at Bir Lahlou on 27 February 1976 by the Polisario Front with the agreement of the Provisional Sahrawi National Council; its National Council has been elected by direct and secret vote in the refugee-camp wilayas, the army, and the national institutions since at least November 1998 (1998, 1999, 2001, 2003, 2008, and after each later Congress of the Front, most recently in April 2023), while its President is the Front's Secretary-General, chosen by the Congress.",
+      "source": "eh-sr",
+      "locator": "https://www.arso.org/03-1.htm (Proclamation of the first government of the Saharawi Arab Democratic Republic, Bir Lahlou, 27 February 1976; text kept by ARSO)"
+    },
+    {
+      "iso": "SUN",
+      "name_en": "Soviet Union",
+      "status": "former",
+      "reason": "Formed by the Treaty signed at the First Congress of Soviets on 30 December 1922 and dissolved by the Soviet of the Republics' Declaration No. 142-N of 26 December 1991; its Central Electoral Commissions ran the Supreme Soviet elections from 12 December 1937 to 1984 and the Congress of People's Deputies election of 26 March 1989, and its only referendum was held on 17 March 1991.",
+      "source": "sun",
+      "locator": "https://dspace.nplg.gov.ge/handle/1234/468241 (the Commission's first report on the Supreme Soviet election of 12 December 1937, printed in Заря Востока and kept by the National Parliamentary Library of Georgia)"
+    },
+    {
+      "iso": "YUG",
+      "name_en": "Yugoslavia",
+      "status": "former",
+      "reason": "Proclaimed as the Kingdom of Serbs, Croats and Slovenes on 1 December 1918 and held its state's elections until the Federal Assembly's Constitutional Charter made it the State Union of Serbia and Montenegro in February 2003: the Constituent Assemblies of 1920 and 1945, the Kingdom's National Assembly from 1923 to 1938 and its indirectly elected Senate, the federal assemblies of 1950 to 1969 and, under the delegate system, 1974 to 1986, and the Federal Republic's Chamber of Citizens from 1992 to 2000, with its directly elected Chamber of Republics and President in 2000.",
+      "source": "yug",
+      "locator": "https://www.arhivyu.rs/leksikon-jugoslavije/konstitutivni_akti_jugoslavije (\"престолонаследник Александар Карађорђевић је 1. децембра 1918, у кући Крсмановића на Теразијама у Београду, прокламовао Краљевство Срба, Хрвата и Словенаца\"); the Archives' home page dates the Yugoslav state's records \"од њеног стварања 1918. до 2003\""
+    },
+    {
+      "iso": "CSK",
+      "name_en": "Czechoslovakia",
+      "status": "former",
+      "reason": "Founded by the National Committee's Act 11/1918 of 28 October 1918, in force that day, and dissolved at the end of 31 December 1992 by Constitutional Act 542/1992, its powers passing to the Czech and Slovak Republics on 1 January 1993; it elected the Chamber of Deputies and Senate from 1920 to 1935, the Constituent National Assembly in 1946, single-list National Assemblies from 1948 to 1964, and the Federal Assembly from 1971 to 1992, whose Presidents were all chosen by the legislature.",
+      "source": "csk",
+      "locator": "https://e-sbirka.gov.cz/sb/1992/542 (čl. 1: Uplynutím dne 31. prosince 1992 zaniká Česká a Slovenská Federativní Republika); https://e-sbirka.gov.cz/sb/1918/11 (Samostatný stát československý vstoupil v život; zákon nabývá účinnosti dnešním dnem, 28. října 1918)"
+    },
+    {
+      "iso": "SCG",
+      "name_en": "Serbia and Montenegro",
+      "status": "former",
+      "reason": "Established on 4 February 2003, when the Federal Assembly of Yugoslavia proclaimed the Constitutional Charter, and ended on 3 June 2006, when Montenegro's parliament declared independence and Serbia became the successor. Its only election was indirect: the parliaments of Serbia and Montenegro chose the 126 deputies of the State Union Assembly on 25 February 2003, and the direct election the Charter provided for was never held.",
+      "source": "scg",
+      "locator": "https://www.arhivyu.gov.rs/active/sr-latin/home/glavna_navigacija/leksikon_jugoslavije/konstitutivni_akti_jugoslavije/ustavna_povelja_dzscg_2003.html (Ustavna povelja Srbije i Crne Gore, 4. februar 2003.)"
+    },
+    {
+      "iso": "DDR",
+      "name_en": "East Germany",
+      "status": "former",
+      "reason": "Founded on 7 October 1949, when the Deutscher Volksrat constituted itself as the Provisional Volkskammer; held Volkskammer elections from 15 October 1950 to 18 March 1990 and acceded to the Federal Republic of Germany with effect from 3 October 1990.",
+      "source": "ddr",
+      "locator": "https://www.verfassungen.de/ddr/beitrittsbeschluss90.htm (Die Volkskammer erklärt den Beitritt der Deutschen Demokratischen Republik zum Geltungsbereich des Grundgesetzes der Bundesrepublik Deutschland gemäß Artikel 23 des Grundgesetzes mit Wirkung vom 3. Oktober 1990.)"
+    },
+    {
+      "iso": "ANT",
+      "name_en": "Netherlands Antilles",
+      "status": "former",
+      "reason": "A country of the Kingdom of the Netherlands under the Charter for the Kingdom, which entered into force on 29 December 1954 (Stb. 1954, 596), until the Kingdom act dissolving it took effect on 10 October 2010 (Stb. 2010, 387); its 22-member Staten were elected by island district at fifteen general elections from 1 September 1958 to 22 January 2010, and its island territories elected their own island councils.",
+      "source": "ant",
+      "locator": "https://wetten.overheid.nl/BWBR0002154/2024-01-01/0/informatie (\"29-12-1954 Nieuwe-regeling Datum inwerkingtreding: 29-12-1954 Ontstaansbron: Stb. 1954, 503 Inwerkingtredingsbron: Stb. 1954, 596\"); end date from https://zoek.officielebekendmakingen.nl/stb-2010-387.html (\"treden in werking met ingang van 10 oktober 2010\")"
+    },
+    {
+      "iso": "YMD",
+      "name_en": "South Yemen",
+      "status": "former",
+      "reason": "Independent from the British withdrawal of 30 November 1967 (as the People's Republic of Southern Yemen, renamed the People's Democratic Republic of Yemen under the Constitution of 30 November 1970) until it merged with the Yemen Arab Republic into the Republic of Yemen on 22 May 1990; its Supreme People's Council, designated in 1971, was popularly elected on 16-18 December 1978 and 28-30 October 1986 (Inter-Parliamentary Union, Chronicle of Parliamentary Elections), and governorate People's Councils were elected from 1976.",
+      "source": "ymd",
+      "locator": "https://www.yemen-nic.info/yemen/history/detail.php?ID=1256 (National Information Center of the Republic of Yemen: withdrawal of the British on 30 November 1967; the Republic of Yemen proclaimed on 22 May 1990)"
+    },
+    {
+      "iso": "RHO",
+      "name_en": "Southern Rhodesia",
+      "status": "former",
+      "reason": "Self-governing British colony from 1 October 1923, the date the Imperial Government set for responsible government after the 1922 referendum (House of Commons, 25 July 1923), until it became independent as Zimbabwe on 18 April 1980; it held its own Legislative Assembly elections from 1924 to 1965, House of Assembly elections from 1970 to 1979 (as Rhodesia after the 1965 declaration of independence, and as Zimbabwe Rhodesia in 1979), colony-wide referendums from 1934 to 1979, and, under the British Governor, the House of Assembly elections of 14 and 27-29 February 1980 that chose the first Parliament of Zimbabwe.",
+      "source": "rho",
+      "locator": "http://archive.ipu.org/parline-e/reports/arc/ZIMBABWE_1980_E.PDF (Zimbabwe became an independent State on 18 April 1980; House of Assembly elections of 14 and 27-29 February 1980)"
+    },
+    {
+      "iso": "SKM",
+      "name_en": "Sikkim",
+      "status": "former",
+      "reason": "Protectorate of India under the treaty signed at Gangtok on 5 December 1950 until it became the twenty-second State of India on 26 April 1975, the day the Council of States passed the Constitution (Thirty-sixth Amendment) Bill, from which the Act (assented on 16 May 1975) is deemed in force. It elected the Sikkim Council under the Chogyal's proclamations from 1953 to 1973 (twelve to eighteen elected seats among seventeen to twenty-four), a 32-member Assembly in April 1974 under the Agreement of 8 May 1973, and voted on 14 April 1975 in a special poll approving the Assembly's resolution abolishing the Chogyal; village panchayats were first elected in December 1950.",
+      "source": "skm",
+      "locator": "https://archive.org/details/eparlib.nic.in.761998 (Parliamentary and Constitutional Developments, Sikkim: the referendum of April 14, 1975; Sessional Review, Rajya Sabha: the Constitution (Thirty-sixth Amendment) Bill passed on April 26, 1975; footnote: the President's assent on May 16, 1975)"
+    },
+    {
+      "iso": "VDR",
+      "name_en": "North Vietnam",
+      "status": "former",
+      "reason": "Proclaimed on 2 September 1945, when the Provisional Government read the Declaration of Independence in Hanoi, and ended on 2 July 1976, when the National Assembly of the reunified country, elected on 25 April 1976, named the state the Socialist Republic of Vietnam. It held five general elections of the National Assembly: across the whole country on 6 January 1946, then in the north only on 8 May 1960, 26 April 1964, 11 April 1971, and 6 April 1975.",
+      "source": "vdr",
+      "locator": "https://chinhphu.vn/giai-doan-1945-1954-khang-chien-va-kien-quoc/i-tu-uy-ban-dan-toc-giai-phong-den-chinh-phu-lam-thoi-nuoc-viet-nam-dan-chu-cong-hoa-10001588 (Ngày 2-9-1945, Chủ tịch Hồ Chí Minh và Chính phủ lâm thời đã làm lễ ra mắt quốc dân tại Quảng trường Ba Đình, Hà Nội)"
+    },
+    {
+      "iso": "XOT",
+      "name_en": "Ottoman Empire",
+      "status": "former",
+      "reason": "Founded by tradition in 1299 under Osman I; elected a Chamber of Deputies (Meclis-i Mebusan) in two stages in 1877 and, after the constitution was restored in 1908, in 1908, 1912, 1913-1914, and 1919, its last Chamber adjourning on 18 March 1920; ended when the Grand National Assembly of Turkey abolished the sultanate on 1 November 1922.",
+      "source": "xot",
+      "locator": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d01/c024/tbmm01024130.pdf (joint committees' Mazbata, adopted at this sitting: Binaenaleyh o zamandan beri eski Osmanlı İmparatorluğu tarihe intikal edip yerine yeni ve millî bir Türkiye Devleti, yine o zamandan beri padişahlık merfû olup yerine Türkiye Büyük Millet Meclisi kaim olmuştur.)"
+    },
+    {
+      "iso": "XDZ",
+      "name_en": "Free City of Danzig",
+      "status": "former",
+      "reason": "Constituted on 15 November 1920, the date of its Convention with Poland signed in Paris (as the Volkstag's own reports cite it), under the protection of the League of Nations, until its annexation by the German Reich on 1 September 1939; its Constituent Assembly, elected in May 1920 and sitting as the first Volkstag, was followed by Volkstag elections in November 1923, on 13 November 1927, 16 November 1930, 28 May 1933, and 7 April 1935, whose term a decree of 21 March 1939 extended by four years (Gesetzblatt für die Freie Stadt Danzig, 1939, Nr. 20), with municipal and Kreistag elections from 1924 and 1927 and two referendums in December 1928.",
+      "source": "xdz",
+      "locator": "https://archive.org/details/pbc.gda.pl.Od_6145_4_1925-26_Bd9 (Volkstag, 1925-1926: the Danzig-Polish Convention of Paris of 15 November 1920; the Volkstag elected in November 1923; elections of May 1920)"
+    },
+    {
+      "iso": "XSV",
+      "name_en": "South Vietnam",
+      "status": "former",
+      "reason": "Proclaimed on 26 October 1955 under the Provisional Constitutional Law No I, after the State of Vietnam's referendum of 23 October 1955, and ended when its government in Saigon fell on 30 April 1975; it elected a Constituent Assembly (1956) and National Assemblies (1959, 1963) under the First Republic, a Constituent Assembly (1966), and under the Constitution of 1967 a Senate (1967, 1970, 1973), a House of Representatives (1967, 1971), and Presidents (1961, 1967, 1971), with province councils from 1965.",
+      "source": "xsv",
+      "locator": "https://vietnamproject.archives.msu.edu/recordFiles/159-547-3322/UA17-95_001183.pdf (Decree No 8 of 23 January 1956, preamble: Under the Provisional Constitutional Law No I of 26 October 1955; end date from the Government portal of the Socialist Republic of Vietnam: Sau ngày 30-4-1975, miền Nam được hoàn toàn giải phóng)"
+    },
+    {
+      "iso": "XAH",
+      "name_en": "Austria-Hungary",
+      "status": "former",
+      "reason": "The Dual Monarchy from the Compromise with Hungary, completed by Francis Joseph's coronation as King of Hungary on 8 June 1867 (National Archives of Hungary), until the Reichsrat's last sitting and the proclamation of the Republic of German-Austria on 12 November 1918 (Austrian Parliament). Its only common body, the Delegations, was chosen by the two parliaments; popular elections were held by each half: the Reichsrat's House of Deputies, directly elected from 1873 to 1911, and the crown-land diets in Cisleithania, and the Hungarian Diet (1869 to 1910) and the Sabor of Croatia-Slavonia in the lands of the Hungarian Crown, with the Bosnian Diet elected in 1910.",
+      "source": "xah",
+      "locator": "https://www.parlament.gv.at/verstehen/historisches/1848-1918/erster-weltkrieg-ende-monarchie/index.html (Austrian Parliament: the Reichsrat's last sitting and the Republic proclaimed on 12 November 1918); https://mnl.gov.hu/mnl/ol/hirek/ferenc_jozsef_koronazasa (National Archives of Hungary: coronation on 8 June 1867)"
+    },
+    {
+      "iso": "XWI",
+      "name_en": "West Indies Federation",
+      "status": "former",
+      "reason": "Established on 3 January 1958 under the West Indies (Federation) Order in Council 1957, joining ten British Caribbean colonies (Antigua, Barbados, Dominica, Grenada, Jamaica, Montserrat, Saint Christopher-Nevis-Anguilla, Saint Lucia, Saint Vincent, and Trinidad and Tobago), and dissolved with effect from 1 June 1962 under the West Indies (Dissolution and Interim Commissioner) Order in Council 1962, after Jamaica voted to leave in its referendum of 19 September 1961. Its only general election, in March 1958, returned the 45 members of the federal House of Representatives; the Senate was appointed.",
+      "source": "xwi",
+      "locator": "https://www.legislation.gov.uk/uksi/1957/1364/pdfs/uksi_19571364_en.pdf (section 1(2), footnote (b): 3.1.58)"
+    },
+    {
+      "iso": "XFR",
+      "name_en": "Federation of Rhodesia and Nyasaland",
+      "status": "former",
+      "reason": "Established by the Federation of Rhodesia and Nyasaland (Constitution) Order in Council made on 1 August 1953, which joined Southern Rhodesia, Northern Rhodesia, and Nyasaland in a Federation, and dissolved immediately before 1 January 1964 by the Dissolution Order in Council of 20 December 1963, the Territories continuing as Southern Rhodesia, Zambia, and Malawi. It held three general elections of the Federal Assembly: on 15 December 1953, in November 1958 for the Assembly enlarged from 35 to 59 members, and on 27 April 1962.",
+      "source": "xfr",
+      "locator": "https://www.legislation.gov.uk/uksi/1953/1199/made (Made 1st August, 1953; section 1: Southern Rhodesia, Northern Rhodesia and Nyasaland shall be associated in a Federation)"
+    }
+  ]
+}

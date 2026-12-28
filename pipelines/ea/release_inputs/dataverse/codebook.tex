@@ -1,0 +1,96 @@
+\PassOptionsToClass{11pt}{article}
+\input{style}
+
+\begin{document}
+
+\masthead{File guide and codebook}
+
+\subsection*{Finding a return}
+
+Start by filtering \field{coverage.csv} in the main dataset by jurisdiction, year, and election
+type. An election can appear in several rows because each row represents one combination of
+jurisdiction, year, election type, election status, license bundle, counting stage, and result
+status. For counts of distinct elections and contests across all three datasets, use
+\field{jurisdictions.csv}. Both indexes cover only records with numerical observations.
+
+The \field{observations} column counts all rows in the results table, while the \field{vote\_rows}
+column counts only those where the measure is \field{votes}. The year refers to the start of the
+election. Since the date may be precise only to the month or year, check \field{date\_precision}
+before interpreting January 1 as a polling day.
+
+\field{reporting-units.csv} groups reporting units by the system that each jurisdiction uses to
+identify them. A result set can include several types of reporting units. \field{sources.csv} lists
+the source of each group of numerical returns by jurisdiction and license bundle. For additional
+credits (including map credits), see the source table and \field{ATTRIBUTION.md}.
+
+\subsection*{Opening the files}
+
+Find the row for your table in \field{files.csv}. The \field{volume} column gives you the name of
+the archive to download and the \field{file} column the name of the table or part inside it. The
+prefixes \field{cc-by}, \field{cc-by-sa}, and \field{odbl} distinguish the three datasets. Use the
+number at the end of each volume name to tell which part of the series it is. Extract the files you
+need into one directory without changing their names.
+
+For the Irish example, open \field{ireland-2024.csv} in a spreadsheet. To reproduce the example,
+extract the full main dataset and run \field{ireland-2024.sql} in DuckDB from that directory. Each
+constituency code starts with a year that identifies the district plan.
+
+For the complete edition, extract all three datasets into one directory with \field{gaps.csv} and
+run \field{electionsarchive.sql} there in DuckDB. The script assumes that all the Parquet files are
+there. For each dataset, \field{SHA256SUMS} lists the checksums for the downloads, while
+\field{files.csv} lists the checksums for the individual files after extraction. The original
+release manifest also describes the alternative CSV downloads available on the archive website.
+
+\clearpage
+
+\subsection*{Reading a results row}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Field in \field{results} & Interpretation \\
+\midrule
+\field{result\_set\_k} & Match to \field{result\_set.k} for the election, contest, source, and stage. \\
+\field{unit\_k} & Match to \field{reporting\_unit.k} for the place or group for which the source reports this figure. \\
+\field{option\_k} & Match to \field{contest\_option.k} for the choice on the ballot. Zero marks a figure for the unit as a whole. \\
+\field{channel} & Match to \field{channel.id}, where zero represents all voting methods combined. \\
+\field{measure} & Match to \field{measure.id} and check the definition before adding up the values. \\
+\field{count\_round} & Round of counting within a contest. Successive totals may include the same ballots. \\
+\field{flags} & Several codes may qualify the same value. \\
+\field{value} & The reported or derived quantity. Some electoral systems allow fractional votes. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Use the first six fields together to identify an observation and find the matching row in
+\field{value\_locator}. If that row has a \field{source\_id}, use it instead of the source for the
+result set. A page reference may include the coordinates of the entry on the scanned page.
+
+Add up the codes that apply to a value to get its flags. Use 1 for a derived figure, 2 for an estimate, 4 for a share reported without a count, 8 for a figure transcribed from a scan, 16 for a disputed figure, and 32 for a figure reported only at a coarser geographic level. For example, 9 means that the figure was derived from a digitized record. Zero means that none of these qualifications is recorded.
+
+\subsection*{Linking records}
+
+Match \field{result\_set.election\_id} to \field{election.id}, \field{contest\_id} to
+\field{contest.id}, and \field{source\_id} to \field{source.id}. If the contest identifier is blank,
+the total may be for the entire election. Use \field{result\_set.changeset\_id} to look up the
+import or correction in \field{changeset}. Use the compact integer keys ending in \field{\_k} only
+within a single edition.
+
+Check \field{status} and \field{stage} separately, since a record may still be available after
+withdrawal, annulment, or replacement. The \field{is\_default} flag indicates which result the
+archive picked for a given stage. A \field{notional} result estimates how an earlier vote would have
+fallen under different boundaries. Keep these estimates separate from observed returns.
+
+Use \field{outcome.result\_set\_id} and \field{outcome.option\_id} to look up declared outcomes and
+\field{candidacy} to identify the people on a ballot option. If you assign the full list vote to
+each of several candidates on the same list, you'll count the list votes once per candidate. Where
+preference votes are available, follow \field{candidacy.preference\_option\_id} and keep these votes
+separate from list votes.
+
+Match \field{reporting\_unit.area\_id} to \field{area.id} and \field{geometry.area\_id} where
+available. The \field{area\_relation} field tells you whether a unit covers the area, lies within
+it, or has no location. Use the geometry in effect on the election date, which must fall on or after
+the start date and before the end date. If the end date is missing, the interval is open-ended.
+
+\end{document}

@@ -1,0 +1,2395 @@
+{
+ "polity": "LI",
+ "name": "Liechtenstein",
+ "sources": {
+  "verfassung": {
+   "title": "Verfassung des Fürstentums Liechtenstein vom 5. Oktober 1921 (LGBl. 1921 Nr. 15, LR 101)",
+   "publisher": "Regierung des Fürstentums Liechtenstein (Lilex)",
+   "url": "https://www.gesetze.li/konso/1921015000",
+   "kind": "official_body"
+  },
+  "vrg": {
+   "title": "Gesetz vom 17. Juli 1973 über die Ausübung der politischen Volksrechte in Landesangelegenheiten (Volksrechtegesetz, VRG; LGBl. 1973 Nr. 50, LR 161)",
+   "publisher": "Regierung des Fürstentums Liechtenstein (Lilex)",
+   "url": "https://www.gesetze.li/konso/1973050000",
+   "kind": "official_body"
+  },
+  "gemg": {
+   "title": "Gemeindegesetz (GemG) vom 20. März 1996 (LGBl. 1996 Nr. 76, LR 141.0)",
+   "publisher": "Regierung des Fürstentums Liechtenstein (Lilex)",
+   "url": "https://www.gesetze.li/konso/1996076000",
+   "kind": "official_body"
+  },
+  "lt_site": {
+   "title": "Landtagswahlen: Ergebnisse und Archiv seit 2001",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.landtagswahlen.li/",
+   "kind": "official_body"
+  },
+  "va_site": {
+   "title": "Abstimmungen: Ergebnisse und Archiv seit 2002",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.abstimmungen.li/",
+   "kind": "official_body",
+   "note": "The archive list on every page names each national vote since March 2002 with its voting days; /resultat/<n> has the results by municipality and the protocol."
+  },
+  "gw_site": {
+   "title": "Gemeindewahlen: Ergebnisse und Archiv seit 2003",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.gemeindewahlen.li/",
+   "kind": "official_body"
+  },
+  "lt2001": {
+   "title": "Landtagswahlen 2001: Ergebnisse Liechtenstein",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.landtagswahlen.li/resultat/5/14",
+   "kind": "official_body"
+  },
+  "lt2005": {
+   "title": "Landtagswahlen 2005: Ergebnisse Liechtenstein",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.landtagswahlen.li/resultat/6/14",
+   "kind": "official_body"
+  },
+  "lt2009": {
+   "title": "Landtagswahlen 2009: Ergebnisse Liechtenstein",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.landtagswahlen.li/resultat/7/14",
+   "kind": "official_body"
+  },
+  "lt2013": {
+   "title": "Landtagswahlen 2013: Ergebnisse Liechtenstein",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.landtagswahlen.li/resultat/8/14",
+   "kind": "official_body"
+  },
+  "lt2017": {
+   "title": "Landtagswahlen 2017: Ergebnisse Liechtenstein",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.landtagswahlen.li/resultat/10/14",
+   "kind": "official_body"
+  },
+  "lt2021": {
+   "title": "Landtagswahlen 2021: Ergebnisse Liechtenstein",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.landtagswahlen.li/resultat/12/14",
+   "kind": "official_body"
+  },
+  "lt2025": {
+   "title": "Landtagswahlen 2025: Ergebnisse Liechtenstein",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.landtagswahlen.li/resultat/16/14",
+   "kind": "official_body"
+  },
+  "gw2003": {
+   "title": "Gemeindewahlen 2003: Ergebnisse",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.gemeindewahlen.li/resultate/3",
+   "kind": "official_body"
+  },
+  "gw2007": {
+   "title": "Gemeindewahlen 2007: Ergebnisse",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.gemeindewahlen.li/resultate/2",
+   "kind": "official_body"
+  },
+  "gw2011": {
+   "title": "Gemeindewahlen 2011: Ergebnisse",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.gemeindewahlen.li/resultate/1",
+   "kind": "official_body"
+  },
+  "gw2015": {
+   "title": "Gemeindewahlen 2015: Ergebnisse",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.gemeindewahlen.li/resultate/9",
+   "kind": "official_body"
+  },
+  "gw2019": {
+   "title": "Gemeindewahlen 2019: Ergebnisse",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.gemeindewahlen.li/resultate/11",
+   "kind": "official_body"
+  },
+  "gw2023": {
+   "title": "Gemeindewahlen 2023: Ergebnisse",
+   "publisher": "Regierung des Fürstentums Liechtenstein",
+   "url": "https://www.gemeindewahlen.li/resultate/14",
+   "kind": "official_body"
+  },
+  "vb19450429": {
+   "title": "Liechtensteiner Volksblatt, 1945-05-01: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1945-05-01_19450501/",
+   "kind": "official_body"
+  },
+  "vb19490206": {
+   "title": "Liechtensteiner Volksblatt, 1949-02-10: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1949-02-10_19490210/",
+   "kind": "official_body"
+  },
+  "vb19530215": {
+   "title": "Liechtensteiner Volksblatt, 1953-02-17: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1953-02-17_19530217/",
+   "kind": "official_body"
+  },
+  "vb19530614": {
+   "title": "Liechtensteiner Volksblatt, 1953-06-16: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1953-06-16_19530616/",
+   "kind": "official_body"
+  },
+  "vb19570901": {
+   "title": "Liechtensteiner Volksblatt, 1957-09-03: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1957-09-03_19570903/",
+   "kind": "official_body"
+  },
+  "vb19580323": {
+   "title": "Liechtensteiner Volksblatt, 1958-03-25: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1958-03-25_19580325/",
+   "kind": "official_body"
+  },
+  "vb19620325": {
+   "title": "Liechtensteiner Volksblatt, 1962-03-27: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1962-03-27_19620327/",
+   "kind": "official_body"
+  },
+  "vb19660206": {
+   "title": "Liechtensteiner Volksblatt, 1966-02-08: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1966-02-08_19660208/",
+   "kind": "official_body"
+  },
+  "vb19700201": {
+   "title": "Liechtensteiner Volksblatt, 1970-02-04: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1970-02-04_19700204/",
+   "kind": "official_body"
+  },
+  "vb19740203": {
+   "title": "Liechtensteiner Volksblatt, 1974-02-05: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1974-02-05_19740205/",
+   "kind": "official_body"
+  },
+  "vb19780202": {
+   "title": "Liechtensteiner Volksblatt, 1978-02-09: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1978-02-09_19780209/",
+   "kind": "official_body"
+  },
+  "vb19820207": {
+   "title": "Liechtensteiner Volksblatt, 1982-02-08: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1982-02-08_19820208/",
+   "kind": "official_body"
+  },
+  "vb19860202": {
+   "title": "Liechtensteiner Volksblatt, 1986-02-06: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1986-02-06_19860206/",
+   "kind": "official_body"
+  },
+  "vb19890305": {
+   "title": "Liechtensteiner Volksblatt, 1989-03-09: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1989-03-09_19890309/",
+   "kind": "official_body"
+  },
+  "vb19930207": {
+   "title": "Liechtensteiner Volksblatt, 1993-02-13: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1993-02-13_19930213/",
+   "kind": "official_body"
+  },
+  "vb19931024": {
+   "title": "Liechtensteiner Volksblatt, 1993-10-25: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1993-10-25_19931025/",
+   "kind": "official_body"
+  },
+  "vb19970202": {
+   "title": "Liechtensteiner Volksblatt, 1997-02-03: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1997-02-03_19970203/",
+   "kind": "official_body"
+  },
+  "vb19180315": {
+   "title": "Liechtensteiner Volksblatt, 1918-03-15: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1918-03-15_19180315/",
+   "kind": "official_body"
+  },
+  "vb19180322": {
+   "title": "Liechtensteiner Volksblatt, 1918-03-22: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1918-03-22_19180322/",
+   "kind": "official_body"
+  },
+  "vb19220208": {
+   "title": "Liechtensteiner Volksblatt, 1922-02-08: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1922-02-08_19220208/",
+   "kind": "official_body"
+  },
+  "on19220218": {
+   "title": "Oberrheinische Nachrichten, 1922-02-18: Landtag election results",
+   "publisher": "Oberrheinische Nachrichten (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476558_1922-02-18_19220218/",
+   "kind": "official_body"
+  },
+  "ln19260113": {
+   "title": "Liechtensteiner Nachrichten, 1926-01-13: Landtag election results",
+   "publisher": "Liechtensteiner Nachrichten (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476556_1926-01-13_19260113/",
+   "kind": "official_body"
+  },
+  "ln19260127": {
+   "title": "Liechtensteiner Nachrichten, 1926-01-27: Landtag election results",
+   "publisher": "Liechtensteiner Nachrichten (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476556_1926-01-27_19260127/",
+   "kind": "official_body"
+  },
+  "ln19260407": {
+   "title": "Liechtensteiner Nachrichten, 1926-04-07: Landtag election results",
+   "publisher": "Liechtensteiner Nachrichten (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476556_1926-04-07_19260407/",
+   "kind": "official_body"
+  },
+  "vb19280719": {
+   "title": "Liechtensteiner Volksblatt, 1928-07-19: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1928-07-19_19280719/",
+   "kind": "official_body"
+  },
+  "vb19280731": {
+   "title": "Liechtensteiner Volksblatt, 1928-07-31: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1928-07-31_19280731/",
+   "kind": "official_body"
+  },
+  "vb19300318": {
+   "title": "Liechtensteiner Volksblatt, 1930-03-18: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1930-03-18_19300318/",
+   "kind": "official_body"
+  },
+  "vb19320308": {
+   "title": "Liechtensteiner Volksblatt, 1932-03-08: Landtag election results",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1932-03-08_19320308/",
+   "kind": "official_body"
+  },
+  "lv19360212": {
+   "title": "Liechtensteiner Vaterland, 1936-02-12: Landtag election results",
+   "publisher": "Liechtensteiner Vaterland (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000469834_1936-02-12_19360212/",
+   "kind": "official_body"
+  },
+  "vb19190305va": {
+   "title": "Liechtensteiner Volksblatt, 1919-03-05: result of the popular vote of 1919-03-02",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1919-03-05_19190305/75/",
+   "kind": "official_body"
+  },
+  "vb19210330va": {
+   "title": "Liechtensteiner Volksblatt, 1921-03-30: result of the popular vote of 1921-03-28",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1921-03-30_19210330/97/",
+   "kind": "official_body"
+  },
+  "vb19221230va": {
+   "title": "Liechtensteiner Volksblatt, 1922-12-30: result of the popular vote of 1922-12-24",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1922-12-30_19221230/412/",
+   "kind": "official_body"
+  },
+  "vb19240430va": {
+   "title": "Liechtensteiner Volksblatt, 1924-04-30: result of the popular vote of 1924-04-27",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1924-04-30_19240430/170/",
+   "kind": "official_body"
+  },
+  "vb19250916va": {
+   "title": "Liechtensteiner Volksblatt, 1925-09-16: result of the popular vote of 1925-09-13",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1925-09-16_19250916/344/",
+   "kind": "official_body"
+  },
+  "vb19251216va": {
+   "title": "Liechtensteiner Volksblatt, 1925-12-16: result of the popular vote of 1925-12-13",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1925-12-16_19251216/468/",
+   "kind": "official_body"
+  },
+  "ln19260210va": {
+   "title": "Liechtensteiner Nachrichten, 1926-02-10: result of the popular vote of 1926-02-07",
+   "publisher": "Liechtensteiner Nachrichten (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476556_1926-02-10_19260210/66/",
+   "kind": "official_body"
+  },
+  "vb19270205va": {
+   "title": "Liechtensteiner Volksblatt, 1927-02-05: result of the popular vote of 1927-01-30",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1927-02-05_19270205/63/",
+   "kind": "official_body"
+  },
+  "vb19270504va": {
+   "title": "Liechtensteiner Volksblatt, 1927-05-04: result of the popular vote of 1927-05-01",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1927-05-04_19270504/216/",
+   "kind": "official_body"
+  },
+  "vb19290528va": {
+   "title": "Liechtensteiner Volksblatt, 1929-05-28: result of the popular vote of 1929-05-26",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1929-05-28_19290528/342/",
+   "kind": "official_body"
+  },
+  "ln19300304va": {
+   "title": "Liechtensteiner Nachrichten, 1930-03-04: result of the popular vote of 1930-03-02",
+   "publisher": "Liechtensteiner Nachrichten (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476556_1930-03-04_19300304/102/",
+   "kind": "official_body"
+  },
+  "vb19301030va": {
+   "title": "Liechtensteiner Volksblatt, 1930-10-30: result of the popular vote of 1930-10-26",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1930-10-30_19301030/750/",
+   "kind": "official_body"
+  },
+  "vb19301216va": {
+   "title": "Liechtensteiner Volksblatt, 1930-12-16: result of the popular vote of 1930-12-14",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1930-12-16_19301216/870/",
+   "kind": "official_body"
+  },
+  "vb19311124va": {
+   "title": "Liechtensteiner Volksblatt, 1931-11-24: result of the popular vote of 1931-11-22",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1931-11-24_19311124/836/",
+   "kind": "official_body"
+  },
+  "vb19320218va": {
+   "title": "Liechtensteiner Volksblatt, 1932-02-18: result of the popular vote of 1932-02-14",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1932-02-18_19320218/120/",
+   "kind": "official_body"
+  },
+  "vb19350601va": {
+   "title": "Liechtensteiner Volksblatt, 1935-06-01: result of the popular vote of 1935-05-30",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1935-06-01_19350601/387/",
+   "kind": "official_body"
+  },
+  "vb19370824va": {
+   "title": "Liechtensteiner Volksblatt, 1937-08-24: result of the popular vote of 1937-08-22",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1937-08-24_19370824/518/",
+   "kind": "official_body"
+  },
+  "vb19450322va": {
+   "title": "Liechtensteiner Volksblatt, 1945-03-22: result of the popular vote of 1945-03-18",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1945-03-22_19450322/182/",
+   "kind": "official_body"
+  },
+  "vb19470121va": {
+   "title": "Liechtensteiner Volksblatt, 1947-01-21: result of the popular vote of 1947-01-19",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1947-01-21_19470121/40/",
+   "kind": "official_body"
+  },
+  "vb19470617va": {
+   "title": "Liechtensteiner Volksblatt, 1947-06-17: result of the popular vote of 1947-06-15",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1947-06-17_19470617/363/",
+   "kind": "official_body"
+  },
+  "vb19490615va": {
+   "title": "Liechtensteiner Volksblatt, 1949-06-15: result of the popular vote of 1949-06-12",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1949-06-15_19490615/368/",
+   "kind": "official_body"
+  },
+  "vb19500314va": {
+   "title": "Liechtensteiner Volksblatt, 1950-03-14: result of the popular vote of 1950-03-12",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1950-03-14_19500314/164/",
+   "kind": "official_body"
+  },
+  "vb19521216va": {
+   "title": "Liechtensteiner Volksblatt, 1952-12-16: result of the popular vote of 1952-12-14",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1952-12-16_19521216/973/",
+   "kind": "official_body"
+  },
+  "vb19541005va": {
+   "title": "Liechtensteiner Volksblatt, 1954-10-05: result of the popular vote of 1954-10-03",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1954-10-05_19541005/755/",
+   "kind": "official_body"
+  },
+  "vb19610314va": {
+   "title": "Liechtensteiner Volksblatt, 1961-03-14: result of the popular vote of 1961-03-12",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1961-03-14_19610314/209/",
+   "kind": "official_body"
+  },
+  "vb19610808va": {
+   "title": "Liechtensteiner Volksblatt, 1961-08-08: result of the popular vote of 1961-08-06",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1961-08-08_19610808/680/",
+   "kind": "official_body"
+  },
+  "vb19611212va": {
+   "title": "Liechtensteiner Volksblatt, 1961-12-12: result of the popular vote of 1961-12-08",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1961-12-12_19611212/1099/",
+   "kind": "official_body"
+  },
+  "vb19620303va": {
+   "title": "Liechtensteiner Volksblatt, 1962-03-03: result of the popular vote of 1962-02-25",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1962-03-03_19620303/215/",
+   "kind": "official_body"
+  },
+  "vb19641224va": {
+   "title": "Liechtensteiner Volksblatt, 1964-12-24: result of the popular vote of 1964-12-20",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1964-12-24_19641224/1760/",
+   "kind": "official_body"
+  },
+  "vb19650629va": {
+   "title": "Liechtensteiner Volksblatt, 1965-06-29: result of the popular vote of 1965-06-27",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1965-06-29_19650629/877/",
+   "kind": "official_body"
+  },
+  "vb19670124va": {
+   "title": "Liechtensteiner Volksblatt, 1967-01-24: result of the popular vote of 1967-01-22",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1967-01-24_19670124/135/",
+   "kind": "official_body"
+  },
+  "vb19680706va": {
+   "title": "Liechtensteiner Volksblatt, 1968-07-06: result of the popular vote of 1968-07-04",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1968-07-06_19680706/1079/",
+   "kind": "official_body"
+  },
+  "vb19681008va": {
+   "title": "Liechtensteiner Volksblatt, 1968-10-08: result of the popular vote of 1968-10-06",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1968-10-08_19681008/1619/",
+   "kind": "official_body"
+  },
+  "vb19700307va": {
+   "title": "Liechtensteiner Volksblatt, 1970-03-07: result of the popular vote of 1970-03-01",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1970-03-07_19700307/392/",
+   "kind": "official_body"
+  },
+  "vb19710309va": {
+   "title": "Liechtensteiner Volksblatt, 1971-03-09: result of the popular vote of 1971-02-28",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1971-03-09_19710309/387/",
+   "kind": "official_body"
+  },
+  "vb19720711va": {
+   "title": "Liechtensteiner Volksblatt, 1972-07-11: result of the popular vote of 1972-07-02",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1972-07-11_19720711/1200/",
+   "kind": "official_body"
+  },
+  "vb19730217va": {
+   "title": "Liechtensteiner Volksblatt, 1973-02-17: result of the popular vote of 1973-02-11",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1973-02-17_19730217/352/",
+   "kind": "official_body"
+  },
+  "vb19731020va": {
+   "title": "Liechtensteiner Volksblatt, 1973-10-20: result of the popular vote of 1973-10-14",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1973-10-20_19731020/2071/",
+   "kind": "official_body"
+  },
+  "vb19750306va": {
+   "title": "Liechtensteiner Volksblatt, 1975-03-06: result of the popular vote of 1975-03-02",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1975-03-06_19750306/444/",
+   "kind": "official_body"
+  },
+  "vb19751204va": {
+   "title": "Liechtensteiner Volksblatt, 1975-12-04: result of the popular vote of 1975-11-30",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1975-12-04_19751204/2354/",
+   "kind": "official_body"
+  },
+  "vb19760925va": {
+   "title": "Liechtensteiner Volksblatt, 1976-09-25: result of the popular vote of 1976-09-19",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1976-09-25_19760925/1877/",
+   "kind": "official_body"
+  },
+  "vb19771008va": {
+   "title": "Liechtensteiner Volksblatt, 1977-10-08: result of the popular vote of 1977-10-02",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1977-10-08_19771008/2326/",
+   "kind": "official_body"
+  },
+  "vb19800912va": {
+   "title": "Liechtensteiner Volksblatt, 1980-09-12: result of the popular vote of 1980-09-07",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1980-09-12_19800912/2166/",
+   "kind": "official_body"
+  },
+  "vb19810514va": {
+   "title": "Liechtensteiner Volksblatt, 1981-05-14: result of the popular vote of 1981-05-10",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1981-05-14_19810514/1172/",
+   "kind": "official_body"
+  },
+  "vb19840706va": {
+   "title": "Liechtensteiner Volksblatt, 1984-07-06: result of the popular vote of 1984-07-01",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1984-07-06_19840706/1685/",
+   "kind": "official_body"
+  },
+  "vb19850208va": {
+   "title": "Liechtensteiner Volksblatt, 1985-02-08: result of the popular vote of 1985-02-03",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1985-02-08_19850208/404/",
+   "kind": "official_body"
+  },
+  "vb19850608va": {
+   "title": "Liechtensteiner Volksblatt, 1985-06-08: result of the popular vote of 1985-06-02",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1985-06-08_19850608/1814/",
+   "kind": "official_body"
+  },
+  "vb19851206va": {
+   "title": "Liechtensteiner Volksblatt, 1985-12-06: result of the popular vote of 1985-12-01",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1985-12-06_19851206/3950/",
+   "kind": "official_body"
+  },
+  "vb19861211va": {
+   "title": "Liechtensteiner Volksblatt, 1986-12-11: result of the popular vote of 1986-12-07",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1986-12-11_19861211/3840/",
+   "kind": "official_body"
+  },
+  "vb19870917va": {
+   "title": "Liechtensteiner Volksblatt, 1987-09-17: result of the popular vote of 1987-09-13",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1987-09-17_19870917/2488/",
+   "kind": "official_body"
+  },
+  "vb19880130va": {
+   "title": "Liechtensteiner Volksblatt, 1988-01-30: result of the popular vote of 1988-01-24",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1988-01-30_19880130/308/",
+   "kind": "official_body"
+  },
+  "vb19881007va": {
+   "title": "Liechtensteiner Volksblatt, 1988-10-07: result of the popular vote of 1988-10-02",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1988-10-07_19881007/3332/",
+   "kind": "official_body"
+  },
+  "vb19890324va": {
+   "title": "Liechtensteiner Volksblatt, 1989-03-24: result of the popular vote of 1989-03-19",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1989-03-24_19890324/1106/",
+   "kind": "official_body"
+  },
+  "vb19891208va": {
+   "title": "Liechtensteiner Volksblatt, 1989-12-08: result of the popular vote of 1989-12-03",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1989-12-08_19891208/4224/",
+   "kind": "official_body"
+  },
+  "vb19901027va": {
+   "title": "Liechtensteiner Volksblatt, 1990-10-27: result of the popular vote of 1990-10-21",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1990-10-27_19901027/4194/",
+   "kind": "official_body"
+  },
+  "vb19910928va": {
+   "title": "Liechtensteiner Volksblatt, 1991-09-28: result of the popular vote of 1991-09-22",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1991-09-28_19910928/3478/",
+   "kind": "official_body"
+  },
+  "vb19920321va": {
+   "title": "Liechtensteiner Volksblatt, 1992-03-21: result of the popular vote of 1992-03-15",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1992-03-21_19920321/1018/",
+   "kind": "official_body"
+  },
+  "vb19920704va": {
+   "title": "Liechtensteiner Volksblatt, 1992-07-04: result of the popular vote of 1992-06-28",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1992-07-04_19920704/2376/",
+   "kind": "official_body"
+  },
+  "vb19921114va": {
+   "title": "Liechtensteiner Volksblatt, 1992-11-14: result of the popular vote of 1992-11-08",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1992-11-14_19921114/4398/",
+   "kind": "official_body"
+  },
+  "vb19921219va": {
+   "title": "Liechtensteiner Volksblatt, 1992-12-19: result of the popular vote of 1992-12-13",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1992-12-19_19921219/5066/",
+   "kind": "official_body"
+  },
+  "vb19930313va": {
+   "title": "Liechtensteiner Volksblatt, 1993-03-13: result of the popular vote of 1993-03-07",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1993-03-13_19930313/890/",
+   "kind": "official_body"
+  },
+  "vb19950415va": {
+   "title": "Liechtensteiner Volksblatt, 1995-04-15: result of the popular vote of 1995-04-09",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1995-04-15_19950415/1418/",
+   "kind": "official_body"
+  },
+  "vb19990206va": {
+   "title": "Liechtensteiner Volksblatt, 1999-02-06: result of the popular vote of 1999-01-31",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_1999-02-06_19990206/692/",
+   "kind": "official_body"
+  },
+  "vb20000304va": {
+   "title": "Liechtensteiner Volksblatt, 2000-03-04: result of the popular vote of 2000-02-27",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_2000-03-04_20000304/1510/",
+   "kind": "official_body"
+  },
+  "vb20000624va": {
+   "title": "Liechtensteiner Volksblatt, 2000-06-24: result of the popular vote of 2000-06-18",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_2000-06-24_20000624/4336/",
+   "kind": "official_body"
+  },
+  "vb20000930va": {
+   "title": "Liechtensteiner Volksblatt, 2000-09-30: result of the popular vote of 2000-09-24",
+   "publisher": "Liechtensteiner Volksblatt (eLiechtensteinensia, Liechtensteinische Landesbibliothek)",
+   "url": "https://www.eliechtensteinensia.li/viewer/image/000476564_2000-09-30_20000930/6820/",
+   "kind": "official_body"
+  }
+ },
+ "tiers": [
+  {
+   "key": "national",
+   "name": "Fürstentum Liechtenstein",
+   "name_en": "Principality of Liechtenstein",
+   "parent": null,
+   "polity_kind": "sovereign_state",
+   "scheme": "li.land",
+   "source": "verfassung"
+  },
+  {
+   "key": "landschaft",
+   "name": "Landschaften (Wahlkreise Oberland und Unterland)",
+   "name_en": "Landschaften (the Oberland and Unterland electoral districts)",
+   "parent": "national",
+   "elects": false,
+   "scheme": "li.wahlkreis",
+   "source": "verfassung",
+   "counts": [
+    {
+     "date": "2026-11-17",
+     "value": 2,
+     "source": "verfassung",
+     "locator": "https://www.gesetze.li/konso/1921015000 (Art. 1 Abs. 1: \"ein Staatsverband von zwei Landschaften mit elf Gemeinden\"; Art. 46 Abs. 1: each Landschaft is one electoral district; consolidated text as read 2026-11-17)"
+    }
+   ]
+  },
+  {
+   "key": "gemeinde",
+   "name": "Gemeinden",
+   "name_en": "Municipalities",
+   "parent": "landschaft",
+   "polity_kind": "municipality",
+   "scheme": "li.gemeinde",
+   "source": "gemg",
+   "counts": [
+    {
+     "date": "2026-11-17",
+     "value": 11,
+     "source": "verfassung",
+     "locator": "https://www.gesetze.li/konso/1921015000 (Art. 1 Abs. 1: Vaduz, Balzers, Planken, Schaan, Triesen and Triesenberg in the Oberland; Eschen, Gamprin, Mauren, Ruggell and Schellenberg in the Unterland; consolidated text as read 2026-11-17)"
+    },
+    {
+     "date": "2023-03-05",
+     "value": 11,
+     "source": "gw2023",
+     "locator": "https://www.gemeindewahlen.li/resultate/14 (results for all 11 municipalities)"
+    }
+   ]
+  }
+ ],
+ "classes": [
+  {
+   "key": "landtag",
+   "tier": "national",
+   "name": "Landtagswahlen",
+   "name_en": "Landtag elections",
+   "category": "legislature",
+   "goal": "national",
+   "measure": {
+    "unit": "constituency",
+    "schemes": [
+     "li.wahlkreis"
+    ],
+    "fine": [
+     "li.gemeinde"
+    ]
+   },
+   "finest_note": "Counted by municipality; the Oberland and Unterland districts are the contests. Postal and in-person votes are split in the protocol, not by station.",
+   "note": "25 members since 1989 (15 for the Oberland, 10 for the Unterland) and 15 before, elected by list PR in the two districts with a national 8% threshold; each voter has as many votes as the district has seats, unused ones count for the list as Zusatzstimmen (Verfassung Art. 46; VRG Art. 55-56). Each list also elects deputy members (stellvertretende Abgeordnete). Majority vote until PR was introduced in 1939; women vote since 1984.",
+   "source": "verfassung",
+   "locator": "https://www.gesetze.li/konso/1921015000 (Art. 46-50)",
+   "valid_from": "1918-01-01",
+   "earliest_record": "1918-03-11",
+   "contests_per_unit": 2,
+   "est_votes": 330000,
+   "effort": 1,
+   "cadence": [
+    {
+     "period_years": 4,
+     "phase": 2,
+     "term_years": 4,
+     "called": true,
+     "valid_from": "1958-01-01",
+     "valid_to": "1989-01-01",
+     "administered_by": "Regierung des Fürstentums Liechtenstein",
+     "source": "verfassung",
+     "locator": "https://www.gesetze.li/konso/1921015000 (Art. 47 Abs. 1 as amended by LGBl. 1958 Nr. 1; Art. 48 lets the Prince dissolve the Landtag)"
+    },
+    {
+     "period_years": 4,
+     "phase": 1,
+     "month": 2,
+     "term_years": 4,
+     "called": true,
+     "valid_from": "1989-01-01",
+     "administered_by": "Regierung des Fürstentums Liechtenstein",
+     "source": "verfassung",
+     "locator": "https://www.gesetze.li/konso/1921015000 (Art. 47 Abs. 1: four-year term, regular elections in February or March of the year the fourth year ends; Art. 48 and 50: dissolution and a new election within six weeks)",
+     "vacancy_rule": "The next unelected candidate of the same list takes the seat; a by-election (Ergänzungswahl) only when the list is exhausted (Verfassung Art. 53)"
+    }
+   ],
+   "access": [
+    {
+     "platform": "Landtagswahlen (landtagswahlen.li)",
+     "url": "https://www.landtagswahlen.li/resultat/{id}/{unit}",
+     "format": "html",
+     "access": "open",
+     "checked_at": "2026-11-17T00:00:00Z",
+     "first_date": "2001-02-11",
+     "finest": "li.gemeinde",
+     "role": "administers",
+     "evidence": "Result, protocol, and elected-member pages for the 2001-2025 Landtag elections, by municipality (units 1-11), electoral district (12-13), and country (14).",
+     "source": "lt_site"
+    },
+    {
+     "platform": "eLiechtensteinensia (Liechtensteinische Landesbibliothek)",
+     "url": "https://www.eliechtensteinensia.li/viewer/image/{issue}/{page}/",
+     "format": "xml",
+     "access": "open",
+     "checked_at": "2026-11-19T00:00:00Z",
+     "first_date": "1918-03-11",
+     "finest": "li.gemeinde",
+     "role": "publishes",
+     "evidence": "The Liechtensteiner Volksblatt, the official publication organ, and the other papers of the country print each Landtag result by municipality, from 1918 with each candidate's votes and from the 1970s as the government's own notice; the scans carry ALTO text.",
+     "source": "vb19450429"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "by_election",
+      "runoff"
+     ],
+     "body_kinds": [
+      "unicameral"
+     ],
+     "iso_pattern": "LI",
+     "valid_from": "1918-01-01"
+    }
+   ],
+   "dates": [
+    {
+     "date": "1919-01-01",
+     "precision": "year",
+     "through": "1938-12-31",
+     "election_kind": "by_election",
+     "note": "By-elections (Ergänzungswahlen) to fill vacant seats under majority vote, other than that of March 1930; not yet counted."
+    },
+    {
+     "date": "1939-01-01",
+     "precision": "year",
+     "through": "1939-12-31",
+     "election_kind": "general",
+     "note": "The silent election of 1939, in which the parties' agreed lists were declared elected without a ballot; not yet counted. The elections of 1918-1936 are counted from the results the country's newspapers printed, and those from 1945 from the Liechtensteiner Volksblatt."
+    },
+    {
+     "date": "1918-03-11",
+     "note": "The districts elected 12 of the 15 members (Oberland 7, Unterland 5); the prince appointed the other three.",
+     "contests": 2,
+     "seats": 12,
+     "source": "vb19180315",
+     "quote": "Kundmachung über das bisherige Ergebnis der Landtagswahlen"
+    },
+    {
+     "date": "1918-03-18",
+     "contests": 2,
+     "seats": 3,
+     "source": "vb19180322",
+     "quote": "Kundmachung über das Ergebnis der engeren Wahl und der Ersatzmännerwahl zum Landtage",
+     "election_kind": "runoff"
+    },
+    {
+     "date": "1922-02-05",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19220208",
+     "quote": "Die Landtagswahlen vom 5. Februar 1922"
+    },
+    {
+     "date": "1922-02-16",
+     "contests": 2,
+     "seats": 4,
+     "source": "on19220218",
+     "quote": "Stichwahlen für den Landtag am 16. Februar 1922",
+     "election_kind": "runoff"
+    },
+    {
+     "date": "1926-01-10",
+     "contests": 2,
+     "seats": 15,
+     "source": "ln19260113",
+     "quote": "Ergebnis der am 10. Jänner 1926 stattgefundenen Landtagswahlen"
+    },
+    {
+     "date": "1926-01-24",
+     "contests": 1,
+     "seats": 1,
+     "source": "ln19260127",
+     "quote": "Ergebnis der am 24. Jänner 1926 im Oberland stattgefundenen Landtags-Stichwahlen",
+     "election_kind": "runoff"
+    },
+    {
+     "date": "1926-04-05",
+     "contests": 2,
+     "seats": 15,
+     "source": "ln19260407",
+     "quote": "Ergebnis der am 5. April 1926 stattgefundenen Landtagswahlen"
+    },
+    {
+     "date": "1928-07-15",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19280719",
+     "quote": "Nach der Revision ist im Oberland ein Landtagsmandat noch durch Stichwahl zu besetzen"
+    },
+    {
+     "date": "1928-07-29",
+     "contests": 1,
+     "seats": 1,
+     "source": "vb19280731",
+     "quote": "Gewählt ist Herr Franz Amann, zum Adler in Vaduz, mit 518 Stimmen",
+     "election_kind": "runoff"
+    },
+    {
+     "date": "1930-03-16",
+     "note": "Four Oberland seats left vacant when the Volkspartei members resigned.",
+     "contests": 1,
+     "seats": 4,
+     "source": "vb19300318",
+     "quote": "Ergebnis der Ergänzungswahlen in den Landtag 16. März 1930",
+     "election_kind": "by_election"
+    },
+    {
+     "date": "1932-03-06",
+     "deferred": [
+      "1932-03-13"
+     ],
+     "note": "Ten municipal seats on 6 March and five seats elected by the whole country on 13 March.",
+     "contests": 11,
+     "seats": 15,
+     "source": "vb19320308",
+     "quote": "Ergebnis der Landtagswahlen vom 6. März 1932"
+    },
+    {
+     "date": "1936-02-09",
+     "deferred": [
+      "1936-02-16"
+     ],
+     "note": "Ten municipal seats on 9 February and five seats elected by the whole country on 16 February.",
+     "contests": 11,
+     "seats": 15,
+     "source": "lv19360212",
+     "quote": "Landtagswahlen vom 9. Februar 1936"
+    },
+    {
+     "date": "1945-04-29",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19450429",
+     "quote": "Das Wahlergebnis übersichtlich dargestellt zeigt folgendes Bild"
+    },
+    {
+     "date": "1949-02-06",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19490206",
+     "quote": "Das Wahlergebnis nach Gemeinden"
+    },
+    {
+     "date": "1953-02-15",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19530215",
+     "quote": "Wahlen zum Landtag"
+    },
+    {
+     "date": "1953-06-14",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19530614",
+     "quote": "Die amtlichen Zahlen"
+    },
+    {
+     "date": "1957-09-01",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19570901",
+     "quote": "Hauptstimmliste Wahlkreis Oberland"
+    },
+    {
+     "date": "1958-03-23",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19580323",
+     "quote": "Hauptstimmliste"
+    },
+    {
+     "date": "1962-03-25",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19620325",
+     "quote": "Hauptstimmliste"
+    },
+    {
+     "date": "1966-02-06",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19660206",
+     "quote": "Endergebnisse"
+    },
+    {
+     "date": "1970-02-01",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19700201",
+     "quote": "Hauptstimmliste"
+    },
+    {
+     "date": "1974-02-03",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19740203",
+     "quote": "Parteistimmen (Kandidaten- und Zusatzstimmen)"
+    },
+    {
+     "date": "1978-02-02",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19780202",
+     "quote": "Die Regierung gibt hiermit das Ergebnis der am 2. Februar 1978 durchgeführten Landtagswahlen"
+    },
+    {
+     "date": "1982-02-07",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19820207",
+     "quote": "Landtagswahl 82 ist entschieden"
+    },
+    {
+     "date": "1986-02-02",
+     "contests": 2,
+     "seats": 15,
+     "source": "vb19860202",
+     "quote": "Die Regierung gibt hiermit das Ergebnis der am 2. Februar 1986 durchgeführten Landtagswahlen"
+    },
+    {
+     "date": "1989-03-05",
+     "contests": 2,
+     "seats": 25,
+     "source": "vb19890305",
+     "quote": "Die Regierung gibt hiermit das Ergebnis der am 5. März 1989 durchgeführten Landtagswahlen"
+    },
+    {
+     "date": "1993-02-07",
+     "contests": 2,
+     "seats": 25,
+     "source": "vb19930207",
+     "quote": "Parteistimmen (Kandidaten- und Zusatzstimmen) haben erhalten"
+    },
+    {
+     "date": "1993-10-24",
+     "contests": 2,
+     "seats": 25,
+     "source": "vb19931024",
+     "quote": "Parteistimmen (Kandidaten- und Zusatzstimmen) haben erhalten"
+    },
+    {
+     "date": "1997-02-02",
+     "contests": 2,
+     "seats": 25,
+     "source": "vb19970202",
+     "quote": "Ergebnisse der Landtagwahlen vom 2. Februar 1997"
+    },
+    {
+     "date": "2001-02-11",
+     "contests": 2,
+     "seats": 25,
+     "source": "lt2001",
+     "quote": "Landtagswahlen 2001 Ergebnisse (11.02.2001)"
+    },
+    {
+     "date": "2005-03-13",
+     "contests": 2,
+     "seats": 25,
+     "source": "lt2005",
+     "quote": "Landtagswahlen 2005 Ergebnisse (13.03.2005)"
+    },
+    {
+     "date": "2009-02-08",
+     "contests": 2,
+     "seats": 25,
+     "source": "lt2009",
+     "quote": "Landtagswahlen 2009 Ergebnisse (08.02.2009)"
+    },
+    {
+     "date": "2013-02-03",
+     "contests": 2,
+     "seats": 25,
+     "source": "lt2013",
+     "quote": "Landtagswahlen 2013 Ergebnisse (03.02.2013)"
+    },
+    {
+     "date": "2017-02-05",
+     "contests": 2,
+     "seats": 25,
+     "source": "lt2017",
+     "quote": "Landtagswahlen 2017 Ergebnisse (05.02.2017)"
+    },
+    {
+     "date": "2021-02-07",
+     "contests": 2,
+     "seats": 25,
+     "source": "lt2021",
+     "quote": "Landtagswahlen 2021 Ergebnisse (07.02.2021)"
+    },
+    {
+     "date": "2025-02-09",
+     "contests": 2,
+     "seats": 25,
+     "source": "lt2025",
+     "quote": "Landtagswahlen 2025 ... Resultat vom 09.02.2025 ... Oberland 15 ... Unterland 10"
+    }
+   ]
+  },
+  {
+   "key": "landtag_1862",
+   "tier": "national",
+   "name": "Landtagswahlen nach der Konstitutionellen Verfassung von 1862",
+   "name_en": "Landtag elections under the 1862 constitution (indirect, through electors)",
+   "category": "legislature",
+   "goal": "national",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Under the constitution of 26 September 1862, which the 1921 constitution replaced, voters in each municipality chose electors (Wahlmänner) who elected 12 of the Landtag's 15 members; the Prince appointed the other three.",
+   "source": "verfassung",
+   "locator": "https://www.gesetze.li/konso/1921015000 (preamble: \"die Verfassung vom 26. September 1862 ... geändert\")",
+   "valid_from": "1862-09-26",
+   "valid_to": "1918-01-01",
+   "est_votes": 40000,
+   "effort": 5,
+   "disposition": "blocked",
+   "disposition_reason": "No official publisher of the returns answers online: the government's results sites begin in 2001, the Landesarchiv's e-archiv.li offers document editions without result tables, and the statistics portal (statistikportal.li) and the national administration's site (llv.li) refuse automated requests.",
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "indirect"
+     ],
+     "body_kinds": [
+      "unicameral"
+     ],
+     "iso_pattern": "LI",
+     "valid_to": "1918-01-01"
+    }
+   ],
+   "dates": [
+    {
+     "date": "1862-01-01",
+     "precision": "year",
+     "through": "1917-12-31",
+     "election_kind": "indirect",
+     "note": "Indirect Landtag elections from 1862 to 1914; not yet counted."
+    }
+   ]
+  },
+  {
+   "key": "volksabstimmung",
+   "tier": "national",
+   "name": "Volksabstimmungen",
+   "name_en": "National referendums and initiatives",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "contest",
+    "schemes": [
+     "li.land"
+    ],
+    "fine": [
+     "li.wahlkreis",
+     "li.gemeinde"
+    ]
+   },
+   "finest_note": "Counted by municipality.",
+   "note": "The votes of March 1919 and March 1921 came before the constitution, on the government's order. Optional referendums on laws, spending decisions and treaties (1,000 or 1,500 signatures or three or four municipalities), initiatives for laws and constitutional amendments, votes ordered by the Landtag, votes on dissolving the Landtag (Art. 48 Abs. 3), on a motion of no confidence in the Prince (Art. 13ter), and on abolishing the monarchy in two rounds (Art. 113). A counter-proposal or rival initiative is a separate ballot question. The Prince's sanction is still needed for a law passed by the people (Art. 65).",
+   "source": "verfassung",
+   "locator": "https://www.gesetze.li/konso/1921015000 (Art. 64, 66, 66bis, 13ter, 48 Abs. 3, 112, 113)",
+   "valid_from": "1919-03-02",
+   "earliest_record": "1919-03-02",
+   "est_votes": 1200000,
+   "effort": 1,
+   "access": [
+    {
+     "platform": "Abstimmungen (abstimmungen.li)",
+     "url": "https://www.abstimmungen.li/resultat/{id}/{unit}",
+     "format": "html",
+     "access": "open",
+     "checked_at": "2026-11-17T00:00:00Z",
+     "first_date": "2002-03-10",
+     "last_date": "2024-12-01",
+     "finest": "li.gemeinde",
+     "role": "administers",
+     "evidence": "Results pages 1-35 for every national vote from March 2002 to December 2024, by municipality, district, and country, with the voting protocol; pages above 35 are empty.",
+     "source": "va_site"
+    },
+    {
+     "platform": "eLiechtensteinensia (Liechtensteinische Landesbibliothek)",
+     "url": "https://www.eliechtensteinensia.li/viewer/image/{issue}/{page}/",
+     "format": "xml",
+     "access": "open",
+     "checked_at": "2026-11-19T00:00:00Z",
+     "first_date": "1919-03-02",
+     "last_date": "2000-09-24",
+     "finest": "li.gemeinde",
+     "role": "publishes",
+     "evidence": "The Liechtensteiner Volksblatt, the official publication organ, and the other papers of the country print each national vote's result by municipality, from the late 1940s as the government's own notice; the scans carry ALTO text.",
+     "source": "vb20000930va"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "referendum"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "iso_pattern": "LI"
+    }
+   ],
+   "dates": [
+    {
+     "date": "1919-03-02",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19190305va",
+     "quote": "Vaduz 183 76 100 74 102"
+    },
+    {
+     "date": "1921-03-28",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19210330va",
+     "quote": "Vaduz 213 129 56 1 186"
+    },
+    {
+     "date": "1922-12-24",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19221230va",
+     "quote": "Vaduz 249 218 210 4 3 173 37"
+    },
+    {
+     "date": "1924-04-27",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19240430va",
+     "quote": "Vaduz 253 208 198 1 9 166 32"
+    },
+    {
+     "date": "1925-09-13",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19250916va",
+     "quote": "Vaduz 268 224 207 1 16 137 70"
+    },
+    {
+     "date": "1925-12-13",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19251216va",
+     "quote": "Vaduz 268 216 207 6 3 8 184 157 39"
+    },
+    {
+     "date": "1926-02-07",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "ln19260210va",
+     "quote": "Vaduz 278 244 241 0 3 93 148"
+    },
+    {
+     "date": "1927-01-30",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19270205va",
+     "quote": "Vaduz 286 228 224 3 1 24 200 6 207 24 200 6 207 24 199 6 207"
+    },
+    {
+     "date": "1927-05-01",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19270504va",
+     "quote": "Vaduz 285 245 234 1 10 143 91"
+    },
+    {
+     "date": "1929-05-26",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19290528va",
+     "quote": "Vaduz 290 216 211 0 5 109 102"
+    },
+    {
+     "date": "1930-03-02",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "ln19300304va",
+     "quote": "Vaduz 289 259 258 0 1 104 154"
+    },
+    {
+     "date": "1930-10-26",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19301030va",
+     "quote": "Vaduz 301 271 262 1 8 128 134"
+    },
+    {
+     "date": "1930-12-14",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19301216va",
+     "quote": "Vaduz 301 275 264 4 7 179 85"
+    },
+    {
+     "date": "1931-11-22",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19311124va",
+     "quote": "Vaduz 298 228 211 0 17 113 98"
+    },
+    {
+     "date": "1932-02-14",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19320218va",
+     "quote": "Vaduz 316 286 281 3 2 146 135"
+    },
+    {
+     "date": "1935-05-30",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19350601va",
+     "quote": "Vaduz 351 336 330 1 5 164 166"
+    },
+    {
+     "date": "1937-08-22",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19370824va",
+     "quote": "Vaduz 182 86 5 2"
+    },
+    {
+     "date": "1945-03-18",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19450322va",
+     "quote": "Vaduz 437 316 303 11 2 69 234"
+    },
+    {
+     "date": "1947-01-19",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19470121va",
+     "quote": "Vaduz 484 362 344 1 17 169 175"
+    },
+    {
+     "date": "1947-06-15",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19470617va",
+     "quote": "Vaduz 480 300 280 2 18 270 10"
+    },
+    {
+     "date": "1949-06-12",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19490615va",
+     "quote": "Vaduz 554 357 331 0 26 115 216"
+    },
+    {
+     "date": "1950-03-12",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19500314va",
+     "quote": "Vaduz 496 345 302 0 43 128 174"
+    },
+    {
+     "date": "1952-12-14",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19521216va",
+     "quote": "Vaduz 526 455 429 0 26 275 154"
+    },
+    {
+     "date": "1954-10-03",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19541005va",
+     "quote": "Vaduz 546 332 279 4 49 169 79 31"
+    },
+    {
+     "date": "1961-03-12",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19610314va",
+     "quote": "Vaduz 567 451 427 1 23 299 128"
+    },
+    {
+     "date": "1961-08-06",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19610808va",
+     "quote": "Vaduz 572 362 333 3 26 153 180",
+     "note": "Voting ran from 4 August to 6 August 1961; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1961-12-08",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19611212va",
+     "quote": "Vaduz 579 416 402 1 13 86 316",
+     "note": "Voting ran from 7 December to 8 December 1961; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1962-02-25",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19620303va",
+     "quote": "Vaduz 578 417 389 3 25 152 237",
+     "note": "Voting ran from 23 February to 25 February 1962; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1964-12-20",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19641224va",
+     "quote": "Vaduz 601 459 23 5 431 114 317",
+     "note": "Voting ran from 19 December to 20 December 1964; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1965-06-27",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19650629va",
+     "quote": "Vaduz 600 419 404 0 15 243 161",
+     "note": "Voting ran from 25 June to 27 June 1965; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1967-01-22",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19670124va",
+     "quote": "Vaduz 605 509 493 1 15 251 242",
+     "note": "Voting ran from 20 January to 22 January 1967; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1968-07-04",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19680706va",
+     "quote": "Vaduz 470 261"
+    },
+    {
+     "date": "1968-10-06",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19681008va",
+     "quote": "Vaduz 638 392 380 6 6 198 182",
+     "note": "Voting ran from 4 October to 6 October 1968; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1970-03-01",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19700307va",
+     "quote": "Vaduz 681 507 483 5 19 223 246 14 210 244 29"
+    },
+    {
+     "date": "1971-02-28",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19710309va",
+     "quote": "Vaduz 682 576 567 0 9 360 207",
+     "note": "Voting ran from 26 February to 28 February 1971; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1972-07-02",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19720711va",
+     "quote": "Vaduz 702 456 437 3 16 263 174",
+     "note": "Voting ran from 30 June to 2 July 1972; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1973-02-11",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19730217va",
+     "quote": "Vaduz 696 582 572 0 10 331 241",
+     "note": "Voting ran from 9 February to 11 February 1973; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1973-10-14",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19731020va",
+     "quote": "Vaduz 704 472 431 20 21 230 201",
+     "note": "Voting ran from 12 October to 14 October 1973; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1975-03-02",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19750306va",
+     "quote": "Vaduz 719 539 535 524 0 11 247 277",
+     "note": "Voting ran from 28 February to 2 March 1975; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1975-11-30",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19751204va",
+     "quote": "Vaduz 728 595 595 577 2 16 315 262",
+     "note": "Voting ran from 28 November to 30 November 1975; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1976-09-19",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19760925va",
+     "quote": "Vaduz 731 593 593 583 1 9 218 365",
+     "note": "Voting ran from 17 September to 19 September 1976; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1977-10-02",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19771008va",
+     "quote": "Vaduz 762 564 564 554 2 8 470 84",
+     "note": "Voting ran from 30 September to 2 October 1977; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1980-09-07",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19800912va",
+     "quote": "Vaduz 784 610 609 599 1 10 371 228",
+     "note": "Voting ran from 5 September to 7 September 1980; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1981-05-10",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19810514va",
+     "quote": "Vaduz 807 716 716 701 1 14 361 340",
+     "note": "Voting ran from 8 May to 10 May 1981; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1984-07-01",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19840706va",
+     "quote": "Vaduz 841 684 684 673 3 8 402 271",
+     "note": "Voting ran from 29 June to 1 July 1984; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1985-02-03",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19850208va",
+     "quote": "Vaduz 1973 1250 1250 1189 5 56 474 715",
+     "note": "Voting ran from 1 February to 3 February 1985; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1985-06-02",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19850608va",
+     "quote": "Vaduz 1974 1361 1361 1301 32 28 446 620 235",
+     "note": "Voting ran from 31 May to 2 June 1985; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1985-12-01",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19851206va",
+     "quote": "Vaduz 2013 1294 1294 1247 19 28 419 318 510",
+     "note": "Voting ran from 29 November to 1 December 1985; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1986-12-07",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19861211va",
+     "quote": "Vaduz 2038 1486 1486 1371 8 107 830 541",
+     "note": "Voting ran from 5 December to 7 December 1986; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1987-09-13",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19870917va",
+     "quote": "Vaduz 2071 962 959 927 4 31 668 259",
+     "note": "Voting ran from 11 September to 13 September 1987; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1988-01-24",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19880130va",
+     "quote": "Vaduz 2093 1382 1381 1347 11 23 735 612",
+     "note": "Voting ran from 22 January to 24 January 1988; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1988-10-02",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19881007va",
+     "quote": "Vaduz 2121 1105 1105 1103 2 17 620 466",
+     "note": "Voting ran from 30 September to 2 October 1988; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1989-03-19",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19890324va",
+     "quote": "Vaduz 2141 1258 1256 1212 7 37 760 452",
+     "note": "Voting ran from 17 March to 19 March 1989; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1989-12-03",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19891208va",
+     "quote": "Vaduz 2152 884 860 798 13 49 399 399",
+     "note": "Voting ran from 1 December to 3 December 1989; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1990-10-21",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19901027va",
+     "quote": "Vaduz 2172 1378 1378 1337 2 39 288 1049",
+     "note": "Voting ran from 19 October to 21 October 1990; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1991-09-22",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19910928va",
+     "quote": "Vaduz 2137 1290 1288 1269 3 16 335 934",
+     "note": "Voting ran from 20 September to 22 September 1991; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1992-03-15",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19920321va",
+     "quote": "Vaduz 2131 1292 1292 1272 0 20 932 340",
+     "note": "Voting ran from 13 March to 15 March 1992; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1992-06-28",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19920704va",
+     "quote": "Vaduz 2151 690 690 680 0 10 326 354",
+     "note": "Voting ran from 26 June to 28 June 1992; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1992-11-08",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "vb19921114va",
+     "quote": "Vaduz 2163 1247 1245 1224 3 18 401 823",
+     "note": "Voting ran from 6 November to 8 November 1992; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1992-12-13",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19921219va",
+     "quote": "Vaduz 2167 1852 1852 1839 0 13 954 885",
+     "note": "Voting ran from 11 December to 13 December 1992; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1993-03-07",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19930313va",
+     "quote": "Vaduz 2158 1387 1387 1369 5 13 319 1050",
+     "note": "Voting ran from 5 March to 7 March 1993; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1995-04-09",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19950415va",
+     "quote": "Vaduz 2150 1723 1723 1692 1 30 931 761",
+     "note": "Voting ran from 7 April to 9 April 1995; the archive dates the vote by its last day."
+    },
+    {
+     "date": "1999-01-31",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb19990206va",
+     "quote": "Vaduz 2183 90 1747 1747 1693 4 50 563 1130",
+     "note": "Voting ran from 29 January to 31 January 1999; the archive dates the vote by its last day."
+    },
+    {
+     "date": "2000-02-27",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb20000304va",
+     "quote": "Vaduz 2257 1107 29 1107 1089 3 15 440 649",
+     "note": "Voting ran from 25 February to 27 February 2000; the archive dates the vote by its last day."
+    },
+    {
+     "date": "2000-06-18",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb20000624va",
+     "quote": "Vaduz 2232 970 25 970 954 2 14 613 341",
+     "note": "Voting ran from 16 June to 18 June 2000; the archive dates the vote by its last day."
+    },
+    {
+     "date": "2000-09-24",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "vb20000930va",
+     "quote": "Vaduz 2222 1081 51 1081 1066 5 10 799 267",
+     "note": "Voting ran from 22 September to 24 September 2000; the archive dates the vote by its last day."
+    },
+    {
+     "date": "2002-03-10",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "va_site",
+     "quote": "LBO-Referendum 8. / 10. März 2002 ... Verkehrsinitiative 8. / 10. März 2002",
+     "note": "Voting ran from 8 to 10 March; the archive dates each two- or three-day vote by its Sunday."
+    },
+    {
+     "date": "2002-09-29",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Raumplanungsreferendum 27. / 29. September 2002"
+    },
+    {
+     "date": "2003-03-16",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "va_site",
+     "quote": "Verfassungsinitiativen 14. / 16. März 2003 (Inititative des Fürsten und Erbprinzen; Initiative \"Verfassungsfrieden\")"
+    },
+    {
+     "date": "2004-04-04",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "va_site",
+     "quote": "Polizeigebäude 2. / 4. April 2004 ... NBU-Beitrag 2. / 4. April 2004"
+    },
+    {
+     "date": "2005-11-27",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "va_site",
+     "quote": "Für das Leben 25. / 27. November 2005 (Initiative \"Für das Leben\"; Gegenvorschlag Landtag)",
+     "note": "One ballot with the initiative and the Landtag's counter-proposal, each answered yes or no."
+    },
+    {
+     "date": "2006-11-05",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Hundegesetz 3. / 5. November 2006"
+    },
+    {
+     "date": "2009-03-29",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "va_site",
+     "quote": "SPES I 27./29. März 2009 ... Nichtraucherschutz 27./29. März 2009"
+    },
+    {
+     "date": "2009-12-06",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Mobilfunkanlagen 4./6. Dezember 2009"
+    },
+    {
+     "date": "2010-03-14",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Industriezubringer Schaan 12./14. März 2010"
+    },
+    {
+     "date": "2011-06-19",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Partnerschaftsgesetz 17. / 19. Juni 2011"
+    },
+    {
+     "date": "2011-09-18",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Hilfe statt Strafe 18. September 2011"
+    },
+    {
+     "date": "2011-10-30",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Neubau Landesspital 2011 30. Oktober 2011"
+    },
+    {
+     "date": "2012-07-01",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Ja - damit deine Stimme zählt 29. Juni / 01. Juli 2012",
+     "note": "Initiative to strip the Prince's veto over successful popular votes (Art. 65), rejected."
+    },
+    {
+     "date": "2014-06-15",
+     "election_kind": "referendum",
+     "contests": 2,
+     "source": "va_site",
+     "quote": "Pensionskasse 15. Juni 2014 (Pensionskasse win-win; WinWin50)"
+    },
+    {
+     "date": "2015-12-13",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Krankenversicherungsgesetz 13.12.2015"
+    },
+    {
+     "date": "2016-09-18",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Familienzulagengesetz 18. September 2016"
+    },
+    {
+     "date": "2018-11-25",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "«Tour de Ski» Sonntag, 25. November 2018"
+    },
+    {
+     "date": "2019-11-24",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Neubau Landesspital 24. November 2019"
+    },
+    {
+     "date": "2020-08-30",
+     "election_kind": "referendum",
+     "contests": 3,
+     "source": "va_site",
+     "quote": "HalbeHalbe 30. August 2020 ... Doppelte Staatsbürgerschaft 30. August 2020 ... S-Bahn 30. August 2020"
+    },
+    {
+     "date": "2022-06-26",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Franchisebefreiung im Rentenalter 26. Juni 2022"
+    },
+    {
+     "date": "2022-09-18",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Gesetzliche Grundlage für 2G-Regelung 18. September 2022"
+    },
+    {
+     "date": "2023-01-29",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Initiativbegehren \"Casino-Verbot\" ... Resultat vom 29.01.2023",
+     "note": "The archive list gives no date; the result page reports the result of 29.01.2023."
+    },
+    {
+     "date": "2024-01-21",
+     "election_kind": "referendum",
+     "contests": 3,
+     "source": "va_site",
+     "quote": "Photovoltaik-Pflicht 21. Januar 2024 ... Anpassung der Gebäudevorschriften 21. Januar 2024 ... Elektronisches Gesundheitsdossier 21. Januar 2024"
+    },
+    {
+     "date": "2024-02-25",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Einbezug des Volkes bei der Bestellung der Regierung 25. Februar 2024"
+    },
+    {
+     "date": "2024-06-16",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Ergänzungskredit Neubau Landesspital 16. Juni 2024"
+    },
+    {
+     "date": "2024-09-22",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Beitritt zum Internationalen Währungsfonds (IWF) 22. September 2024"
+    },
+    {
+     "date": "2024-10-27",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Aufhebung des Gesetzes über den „Liechtensteinischen Rundfunk“ 27. Oktober 2024"
+    },
+    {
+     "date": "2024-12-01",
+     "election_kind": "referendum",
+     "contests": 1,
+     "source": "va_site",
+     "quote": "Ergebnisse der Abstimmung vom 01. Dezember 2024 - Personalvorsorge des Staates (SBPVG)"
+    }
+   ]
+  },
+  {
+   "key": "richter_volkswahl",
+   "tier": "national",
+   "name": "Volksabstimmung über Richterkandidaten",
+   "name_en": "Popular vote on a judicial candidate",
+   "category": "judicial",
+   "goal": "national",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Judges are chosen by a panel the Prince chairs, elected by the Landtag, and appointed by the Prince. Only if the Landtag rejects the panel's candidate and no agreement follows within four weeks do voters choose between the panel's candidate, the Landtag's, and any nominated by initiative, in two rounds when there are more than two (Art. 96 Abs. 2, since the 2003 revision). No such vote has been held.",
+   "source": "verfassung",
+   "locator": "https://www.gesetze.li/konso/1921015000 (Art. 96)",
+   "est_votes": 0,
+   "effort": 2,
+   "match": [
+    {
+     "election_kinds": [
+      "special",
+      "runoff"
+     ],
+     "office_kinds": [
+      "other"
+     ],
+     "iso_pattern": "LI",
+     "name_pattern": "[Rr]ichter"
+    }
+   ],
+   "dates": []
+  },
+  {
+   "key": "landesfuerst",
+   "tier": "national",
+   "name": "Landesfürst",
+   "name_en": "Reigning Prince",
+   "category": "executive",
+   "goal": "national",
+   "measure": {},
+   "source": "verfassung",
+   "locator": "https://www.gesetze.li/konso/1921015000 (Art. 2-3)",
+   "disposition": "out_of_scope",
+   "disposition_reason": "The office is hereditary in the princely house under its house law (Art. 3); no one votes on it. A motion of no confidence in the Prince goes to a national vote, which the volksabstimmung class holds.",
+   "match": [
+    {
+     "office_kinds": [
+      "head_of_state"
+     ],
+     "iso_pattern": "LI"
+    }
+   ],
+   "dates": []
+  },
+  {
+   "key": "regierung",
+   "tier": "national",
+   "name": "Bestellung der Regierung",
+   "name_en": "Appointment of the government",
+   "category": "indirect",
+   "goal": "national",
+   "measure": {},
+   "source": "verfassung",
+   "locator": "https://www.gesetze.li/konso/1921015000 (Art. 79-80)",
+   "disposition": "out_of_scope",
+   "disposition_reason": "The Prince appoints the head of government and four ministers in agreement with the Landtag on its proposal (Art. 79 Abs. 2); there is no ballot by voters, and the 25 February 2024 initiative to involve the people in choosing the government was rejected.",
+   "match": [
+    {
+     "office_kinds": [
+      "head_of_government"
+     ],
+     "iso_pattern": "LI"
+    }
+   ],
+   "dates": []
+  },
+  {
+   "key": "landtag_intern",
+   "tier": "national",
+   "name": "Wahlen im Landtag",
+   "name_en": "Elections inside the Landtag",
+   "category": "indirect",
+   "goal": "national",
+   "measure": {},
+   "source": "verfassung",
+   "locator": "https://www.gesetze.li/konso/1921015000 (Art. 52, 72, 96)",
+   "disposition": "out_of_scope",
+   "disposition_reason": "The Landtag's elections of its president and vice-president, the Landesausschuss, and judges are votes of 25 members in session, recorded in the Landtag's minutes, not elections by voters.",
+   "dates": []
+  },
+  {
+   "key": "unterschriften",
+   "tier": "national",
+   "name": "Unterschriftensammlungen für Initiativen und Referenden",
+   "name_en": "Signature collections for initiatives and referendums",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {},
+   "source": "vrg",
+   "locator": "https://www.gesetze.li/konso/1973050000 (Art. 67-71: Gemeinde- and Sammelbegehren, signature checks and publication)",
+   "disposition": "out_of_scope",
+   "disposition_reason": "Voters sign in support and there is no choice between options, so a signature count is not an election result; abstimmungen.li lists the counts beside each vote. The archive keeps the votes that a successful collection triggers.",
+   "dates": []
+  },
+  {
+   "key": "nominierung",
+   "tier": "national",
+   "name": "Nominierung der Kandidaten",
+   "name_en": "Candidate nomination",
+   "category": "nominating",
+   "goal": "national",
+   "measure": {},
+   "source": "vrg",
+   "locator": "https://www.gesetze.li/konso/1973050000 (Art. 37: a nomination needs 30 voters' signatures in the district)",
+   "disposition": "out_of_scope",
+   "disposition_reason": "No nominating contest is run by the state: voter groups file lists with voters' signatures (VRG Art. 37; GemG Art. 73), and the parties choose their candidates at their own meetings.",
+   "dates": []
+  },
+  {
+   "key": "gemeinderat",
+   "tier": "gemeinde",
+   "name": "Gemeinderatswahlen",
+   "name_en": "Municipal council elections",
+   "category": "council",
+   "goal": "local",
+   "measure": {
+    "unit": "contest",
+    "schemes": [
+     "li.gemeinde"
+    ]
+   },
+   "finest_note": "Each of the 11 municipalities is one contest.",
+   "note": "Councils of 6 to 12 members besides the Vorsteher, set by each municipality's ordinance by population (GemG Art. 38), elected by list PR with candidate and additional votes and no threshold (GemG Art. 78-80). The 2003-2011 sites count 117 council seats with the 11 Vorsteher, 2015-2023 115.",
+   "source": "gemg",
+   "locator": "https://www.gesetze.li/konso/1996076000 (Art. 38, 44-47, 72-80)",
+   "earliest_record": "2003-02-02",
+   "est_votes": 450000,
+   "effort": 2,
+   "cadence": [
+    {
+     "period_years": 4,
+     "phase": 3,
+     "term_years": 4,
+     "called": false,
+     "valid_from": "2003-01-01",
+     "valid_to": "2015-01-01",
+     "administered_by": "The municipal electoral commissions, on the date the government sets",
+     "source": "gw_site",
+     "locator": "https://www.gemeindewahlen.li/ (archive: 2003, 2007, 2011)"
+    },
+    {
+     "period_years": 4,
+     "phase": 3,
+     "month": 3,
+     "term_years": 4,
+     "called": false,
+     "valid_from": "2015-01-01",
+     "administered_by": "The municipal electoral commissions, on the date the government sets",
+     "source": "gemg",
+     "locator": "https://www.gesetze.li/konso/1996076000 (Art. 44: the government sets the election day in March before the term ends; Art. 45: four-year term from 1 May)",
+     "vacancy_rule": "The next unelected candidate of the same list takes the seat; a by-election only when the list is exhausted (GemG Art. 46)"
+    }
+   ],
+   "access": [
+    {
+     "platform": "Gemeindewahlen (gemeindewahlen.li)",
+     "url": "https://www.gemeindewahlen.li/resultate/{id}",
+     "format": "html",
+     "access": "open",
+     "checked_at": "2026-11-17T00:00:00Z",
+     "first_date": "2003-02-02",
+     "finest": "li.gemeinde",
+     "evidence": "Council seats by party, the elected Vorsteher, candidates, and turnout per municipality for 2003, 2007, 2011, 2015, 2019, and 2023 (resultate/3, 2, 1, 9, 11, 14).",
+     "source": "gw_site"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "local",
+      "by_election"
+     ],
+     "body_kinds": [
+      "council"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ]
+    }
+   ],
+   "dates": [
+    {
+     "date": "1864-01-01",
+     "precision": "year",
+     "through": "2002-12-31",
+     "election_kind": "local",
+     "note": "Municipal council elections before 2003, under the municipal laws of 1864, 1959, and 1996; not yet counted, as gemeindewahlen.li begins in 2003."
+    },
+    {
+     "date": "2003-02-02",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 106,
+     "source": "gw2003",
+     "quote": "Wahlen 2003 Ergebnis vom 02.02.2003 Parteimandate"
+    },
+    {
+     "date": "2007-01-28",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 106,
+     "source": "gw2007",
+     "quote": "Wahlen 2007 Ergebnis vom 28.01.2007 Parteimandate"
+    },
+    {
+     "date": "2011-02-20",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 106,
+     "source": "gw2011",
+     "quote": "Wahlen 2011 Ergebnis vom 20.02.2011 Parteimandate"
+    },
+    {
+     "date": "2015-03-15",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 104,
+     "source": "gw2015",
+     "quote": "Wahlen 2015 Ergebnis vom 15.03.2015 Parteimandate"
+    },
+    {
+     "date": "2019-03-24",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 104,
+     "source": "gw2019",
+     "quote": "Wahlen 2019 Ergebnis vom 24.03.2019 Parteimandate"
+    },
+    {
+     "date": "2023-03-05",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 104,
+     "source": "gw2023",
+     "quote": "Wahlen 2023 Ergebnis vom 05.03.2023 Parteimandate"
+    }
+   ]
+  },
+  {
+   "key": "vorsteher",
+   "tier": "gemeinde",
+   "name": "Gemeindevorsteherwahlen",
+   "name_en": "Mayoral (Gemeindevorsteher) elections",
+   "category": "executive",
+   "goal": "local",
+   "measure": {
+    "unit": "contest",
+    "schemes": [
+     "li.gemeinde"
+    ]
+   },
+   "finest_note": "Each of the 11 municipalities is one contest.",
+   "note": "The Vorsteher heads the council and the municipality; elected by absolute majority, with a second round among the same candidates within four weeks decided by plurality (GemG Art. 71). The Vaduz Vorsteher is styled Bürgermeister.",
+   "source": "gemg",
+   "locator": "https://www.gesetze.li/konso/1996076000 (Art. 35, 71)",
+   "earliest_record": "2003-02-02",
+   "est_votes": 450000,
+   "effort": 2,
+   "cadence": [
+    {
+     "period_years": 4,
+     "phase": 3,
+     "month": 3,
+     "term_years": 4,
+     "called": false,
+     "valid_from": "2015-01-01",
+     "runoff": "majority",
+     "runoff_threshold": 0.5,
+     "runoff_rule": "Absolute majority of valid votes; otherwise a new round within four weeks among the same candidates, decided by plurality (GemG Art. 71 Abs. 2-3).",
+     "administered_by": "The municipal electoral commissions, on the date the government sets",
+     "source": "gemg",
+     "locator": "https://www.gesetze.li/konso/1996076000 (Art. 44-45, 71)"
+    }
+   ],
+   "access": [
+    {
+     "platform": "Gemeindewahlen (gemeindewahlen.li)",
+     "url": "https://www.gemeindewahlen.li/resultate/{id}",
+     "format": "html",
+     "access": "open",
+     "checked_at": "2026-11-17T00:00:00Z",
+     "first_date": "2003-02-02",
+     "finest": "li.gemeinde",
+     "evidence": "Council seats by party, the elected Vorsteher, candidates, and turnout per municipality for 2003, 2007, 2011, 2015, 2019, and 2023 (resultate/3, 2, 1, 9, 11, 14).",
+     "source": "gw_site"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "local",
+      "runoff",
+      "by_election"
+     ],
+     "office_kinds": [
+      "mayor"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ]
+    }
+   ],
+   "dates": [
+    {
+     "date": "1864-01-01",
+     "precision": "year",
+     "through": "2002-12-31",
+     "election_kind": "local",
+     "note": "Vorsteher elections before 2003; not yet counted."
+    },
+    {
+     "date": "2003-02-02",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 11,
+     "source": "gw2003",
+     "quote": "Wahlen 2003 Ergebnis vom 02.02.2003"
+    },
+    {
+     "date": "2007-01-28",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 11,
+     "source": "gw2007",
+     "quote": "Wahlen 2007 Ergebnis vom 28.01.2007"
+    },
+    {
+     "date": "2011-02-20",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 11,
+     "source": "gw2011",
+     "quote": "Wahlen 2011 Ergebnis vom 20.02.2011"
+    },
+    {
+     "date": "2015-03-15",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 11,
+     "source": "gw2015",
+     "quote": "Wahlen 2015 Ergebnis vom 15.03.2015"
+    },
+    {
+     "date": "2019-03-24",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 11,
+     "source": "gw2019",
+     "quote": "Wahlen 2019 Ergebnis vom 24.03.2019"
+    },
+    {
+     "date": "2023-03-05",
+     "election_kind": "local",
+     "contests": 11,
+     "seats": 11,
+     "source": "gw2023",
+     "quote": "Wahlen 2023 Ergebnis vom 05.03.2023",
+     "note": "The Schellenberg Vorsteher led with 46.4% in the first round, so a second round followed; second rounds are not on the site and are not yet counted."
+    }
+   ]
+  },
+  {
+   "key": "gpk",
+   "tier": "gemeinde",
+   "name": "Wahl der Geschäftsprüfungskommission",
+   "name_en": "Municipal audit committee elections",
+   "category": "special_purpose",
+   "goal": "local",
+   "measure": {
+    "unit": "contest",
+    "schemes": [
+     "li.gemeinde"
+    ]
+   },
+   "note": "Each municipality's voters elect a three-member audit committee by ballot within six months of the council election (GemG Art. 35, 56). The government's results sites do not carry these elections; each municipality announces its own.",
+   "source": "gemg",
+   "locator": "https://www.gesetze.li/konso/1996076000 (Art. 35, 56)",
+   "est_votes": 150000,
+   "effort": 4,
+   "cadence": [
+    {
+     "period_years": 4,
+     "phase": 3,
+     "term_years": 4,
+     "called": false,
+     "valid_from": "1996-01-01",
+     "administered_by": "The municipal electoral commissions",
+     "source": "gemg",
+     "locator": "https://www.gesetze.li/konso/1996076000 (Art. 56: elected within six months after the council election; three members)"
+    }
+   ],
+   "match": [
+    {
+     "polity_kinds": [
+      "municipality"
+     ],
+     "name_pattern": "Geschäftsprüfungskommission|GPK"
+    }
+   ],
+   "dates": []
+  },
+  {
+   "key": "gemeindeabstimmung",
+   "tier": "gemeinde",
+   "name": "Gemeindeabstimmungen",
+   "name_en": "Municipal votes",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "contest",
+    "schemes": [
+     "li.gemeinde"
+    ]
+   },
+   "note": "Ballot votes (Urnenabstimmungen) that a council orders in place of a municipal assembly, on spending, plans, ordinances, a sixth of voters' referendums and initiatives (GemG Art. 35-42), and a municipality's vote to start leaving the state (Verfassung Art. 4 Abs. 2). Each municipality runs and announces its own.",
+   "source": "gemg",
+   "locator": "https://www.gesetze.li/konso/1996076000 (Art. 35-43)",
+   "est_votes": 150000,
+   "effort": 5,
+   "match": [
+    {
+     "election_kinds": [
+      "referendum"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ],
+     "precedence": 1
+    }
+   ],
+   "dates": []
+  },
+  {
+   "key": "vizevorsteher",
+   "tier": "gemeinde",
+   "name": "Wahl des Vizevorstehers",
+   "name_en": "Election of the deputy mayor",
+   "category": "indirect",
+   "goal": "local",
+   "measure": {},
+   "source": "gemg",
+   "locator": "https://www.gesetze.li/konso/1996076000 (Art. 82)",
+   "disposition": "out_of_scope",
+   "disposition_reason": "The council elects the Vizevorsteher from its own members within four days of taking office (GemG Art. 82); there is no ballot by voters.",
+   "match": [
+    {
+     "office_kinds": [
+      "deputy_mayor"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ]
+    }
+   ],
+   "dates": []
+  }
+ ]
+}

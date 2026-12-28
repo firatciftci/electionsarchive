@@ -1,0 +1,2273 @@
+{
+  "polity": "TR",
+  "name": "Türkiye",
+  "region_schemes": [
+    "tr.il"
+  ],
+  "sources": {
+    "tuik": {
+      "title": "Milletvekili Genel Seçimleri, 1923-2011",
+      "publisher": "Türkiye İstatistik Kurumu (TÜİK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/1923-2011-MVSecimleri-Tuik.pdf",
+      "note": "TÜİK publication 3685, June 2012, hosted by YSK. The Dönem table gives polling days for the 9th to 24th terms. Table 3 gives total seats per election. Constituency counts are from the narrative (Açıklama section). The 1954 narrative says 542 seats, but Table 3 says 541; Table 3 is used. Province-level data for 1946 is not available per the text.",
+      "kind": "official_body"
+    },
+    "ysk2023": {
+      "title": "14 Mayıs 2023 Cumhurbaşkanı ve 28. Dönem Milletvekili Genel Seçimleri İstatistikleri",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/14%20May%C4%B1s%202023%20Cumhurba%C5%9Fkan%C4%B1%20ve%2025.%20D%C3%B6nem%20MV%20Genel%20Se%C3%A7imleri%20%C4%B0statistikleri.pdf",
+      "note": "Section 2.6 gives seats per province for 2018 and 2023 (TOPLAM 600 in both). Section 4.3.3 is the constituency table for 2023: 87 rows, with 81 provinces and Ankara, Bursa, İstanbul, and İzmir split into 3, 2, 3, and 2 constituencies. The Kahramanmaraş row shows 5 in its İL TOPLAM cell, but its party cells and section 2.6 both give 8; 8 is used, and the column then sums to 600.",
+      "kind": "official_body"
+    },
+    "ysk-1963-bb": {
+      "title": "17 Kasım 1963 Belediye Başkanlığı Seçim Sonuçları",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/Mahalli/1963/KesinSecimSonuclari/1963_Belediye_Baskanligi_Secimleri_Sonucu.pdf",
+      "kind": "official_body"
+    },
+    "ysk-1968-bb": {
+      "title": "2 Haziran 1968 Belediye Başkanlığı Seçim Sonuçları",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/Mahalli/1968/KesinSecimSonuclari/1968_Belediye_Ba%C5%9Fkanligi_Secimleri_Sonucu.pdf",
+      "kind": "official_body"
+    },
+    "ysk-1973-bb": {
+      "title": "9 Aralık 1973 Belediye Başkanlığı Seçim Sonuçları",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/Mahalli/1973/KesinSecimSonuclari/1973_Belediye_Baskanl%C4%B1g%C4%B1_Secimleri_Sonucu.pdf",
+      "kind": "official_body"
+    },
+    "ysk-1977-bb": {
+      "title": "11 Aralık 1977 Belediye Başkanlığı Seçim Sonuçları",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/Mahalli/1977/KesinSecimSonuclari/1977_Belediye_Baskanligi_Secimleri_Sonucu.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2004-bb": {
+      "title": "28 Mart 2004, Belediye Başkanlığı ve Belediye Meclisi Üyeliği Seçimleri",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/2004MahalliIdareler/belediyebsk/Belediyebsk.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2004-bsb": {
+      "title": "28 Mart 2004, Büyükşehir Belediyesi Başkanlığı Seçimi Sonucu (Liste 2)",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/2004MahalliIdareler/buyuksehir/Buyuksehir.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2009-bb": {
+      "title": "29 Mart 2009, Belediye Başkanlığı Seçimleri Sonucu",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/2009MahalliIdareler/ResmiGazete/BelediyeBaskanligi.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2009-bsb": {
+      "title": "29 Mart 2009, Büyükşehir Belediye Başkanlığı Seçimleri (Liste 2)",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/2009MahalliIdareler/ResmiGazete/Buyuksehir.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2014-bb": {
+      "title": "30 Mart 2014, Belediye Başkanlığı Seçimleri Sonucu (Liste 3)",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/2014MahalliIdareler/BelediyeBaskanligi2014.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2014-bsb": {
+      "title": "30 Mart 2014, Büyükşehir Belediye Başkanlığı Seçimleri Sonucu (Liste 2)",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/2014MahalliIdareler/Buyuksehir2014.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2019-bb": {
+      "title": "31 Mart 2019, Belediye Başkanlığı Seçimleri Sonucu (Liste 3)",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/2019MahalliIdareler/KesinSecimSonuclari/2019Mahalli-Liste-3.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2019-bsb": {
+      "title": "31 Mart 2019, Büyükşehir Belediye Başkanlığı Seçimleri Sonucu (Liste 2)",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/2019MahalliIdareler/KesinSecimSonuclari/2019Mahalli-Liste-2.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2024-bb": {
+      "title": "31 Mart 2024, Belediye Başkanlığı Seçimleri Sonucu",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/2024MahalliIdareler/2024KesinSecimSonucları/BELEDIYEBASKANLIGI.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2024-bsb": {
+      "title": "31 Mart 2024, Büyükşehir Belediye Başkanlığı Seçimleri Sonucu",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/2024MahalliIdareler/2024KesinSecimSonucları/BUYUKSEHIRBELEDIYEBASKANLIGI.pdf",
+      "kind": "official_body"
+    },
+    "tr-nat-1": {
+      "title": "Yüksek Seçim Kurulu Kararı 3719 (15/8/2014), 10 Ağustos 2014 Cumhurbaşkanı Seçimi kesin sonuçları",
+      "publisher": "Yüksek Seçim Kurulu (published in Resmî Gazete, 28 August 2014)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2014/08/20140828M1.htm",
+      "kind": "official_body"
+    },
+    "tr-nat-2": {
+      "title": "24 Haziran 2018 Seçimleri (Cumhurbaşkanı Seçimi ve 27. Dönem Milletvekili Genel Seçimi)",
+      "publisher": "Yüksek Seçim Kurulu",
+      "url": "https://ysk.gov.tr/tr/24-haziran-2018-secimleri/77536",
+      "kind": "official_body"
+    },
+    "tr-nat-3": {
+      "title": "Yüksek Seçim Kurulu Karar No: 2023/254 (Cumhurbaşkanı adayları ve seçim tarihleri)",
+      "publisher": "Yüksek Seçim Kurulu",
+      "url": "https://www.ysk.gov.tr/doc/karar/dosya/82595/2023-254.pdf",
+      "kind": "official_body"
+    },
+    "tr-nat-4": {
+      "title": "28 Mayıs 2023 Cumhurbaşkanı Seçimi 2. Oylama Bülteni",
+      "publisher": "Yüksek Seçim Kurulu, Seçmen Kütüğü Genel Müdürlüğü",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/28%20May%C4%B1s%202023%20Cumhurba%C5%9Fkan%C4%B1%20Se%C3%A7imi%202.%20Oylama%20B%C3%BClteni.pdf",
+      "kind": "official_body"
+    },
+    "tr-nat-5": {
+      "title": "1961 Anayasası (Türkiye Büyük Millet Meclisi, 1961 Anayasası genel bilgiler)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www.tbmm.gov.tr/anayasa/altmis-bir-anayasasi",
+      "kind": "official_body"
+    },
+    "tr-nat-6": {
+      "title": "7 Kasım 1982 Anayasa Değişikliği Halk Oylaması",
+      "publisher": "Yüksek Seçim Kurulu, Halkoylaması Arşivi",
+      "url": "https://ysk.gov.tr/tr/halkoylamasi-arsivi/2648",
+      "kind": "official_body"
+    },
+    "tr-nat-7": {
+      "title": "Yüksek Seçim Kurulu Karar No: 873 (30/10/2007), 21 Ekim 2007 halkoylaması sonuçları",
+      "publisher": "Yüksek Seçim Kurulu (published in Resmî Gazete, 31 October 2007)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2007/10/20071031-16.htm",
+      "kind": "official_body"
+    },
+    "tr-nat-8": {
+      "title": "Cumhuriyet Senatosu Seçimleri ve Kastamonu Senatörleri (1961-1980)",
+      "publisher": "Emine Pür, Karadeniz Araştırmaları Enstitüsü Dergisi (KTÜ), DOI 10.31765/karen.1126846",
+      "url": "https://www.ktu.edu.tr/dosyalar/karendergi_a7c78.pdf",
+      "kind": "academic"
+    },
+    "tr-nat-9": {
+      "title": "Açık Parlamento Üyeliklerinin Ara Seçimleri yoluyla ya da Yedeklerle Doldurulması",
+      "publisher": "Doç. Dr. Hikmet Sami Türk (academic article, DergiPark)",
+      "url": "https://dergipark.org.tr/tr/download/article-file/630540",
+      "kind": "academic"
+    },
+    "tr-nat-10": {
+      "title": "1966 Cumhuriyet Senatosu üyeleri kısmî seçim sonuçları",
+      "publisher": "HathiTrust catalog record (publication of Türkiye İstatistik Kurumu / DİE results)",
+      "url": "https://catalog.hathitrust.org/Record/003539600",
+      "kind": "compendium"
+    },
+    "tbmm-sc": {
+      "title": "Türkiye Cumhuriyeti Milletvekili Genel Seçimleri: Seçim Çevreleri ve Kullanılan Oy Sayıları",
+      "publisher": "Türkiye Büyük Millet Meclisi (TBMM)",
+      "url": "https://www5.tbmm.gov.tr/develop/owa/secim_sorgu.secim_cevreleri?p_secim_yili=1999",
+      "note": "One page per election year (p_secim_yili); each row is a constituency. Pages exist for 1950 to 1999; 1946 and every year from 2002 return an empty table. The 1983 to 1995 counts match TÜİK's narrative.",
+      "kind": "official_body"
+    },
+    "ysk-2002-mv": {
+      "title": "3 Kasım 2002 Milletvekili Genel Seçimi Sonuçları",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/2002MilletvekiliSecimi/2002_secim%20_sonuclari.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2007-222": {
+      "title": "Yüksek Seçim Kurulu Kararı 2007/222 (4 Mayıs 2007)",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://ysk.gov.tr/doc/dosyalar/docs/Kararlar/2007Pdf/2007-222.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2011-119": {
+      "title": "Yüksek Seçim Kurulu Kararı 2011/119 (26 Şubat 2011)",
+      "publisher": "Resmî Gazete",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2011/03/20110302-15.htm",
+      "kind": "official_body"
+    },
+    "ysk-2015-115": {
+      "title": "Yüksek Seçim Kurulu Kararı 2015/115 (2 Şubat 2015)",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/karar/dosya/2258/2015-115.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2018-263": {
+      "title": "Yüksek Seçim Kurulu Kararı 2018/263 (21 Nisan 2018)",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://www.ysk.gov.tr/doc/karar/dosya/77539/2018-263.pdf",
+      "kind": "official_body"
+    },
+    "ysk-2019-4379": {
+      "title": "Yüksek Seçim Kurulu Karar No: 2019/4379 (İstanbul Büyükşehir Belediye Başkanlığı yenileme seçimi)",
+      "publisher": "Yüksek Seçim Kurulu",
+      "url": "https://www.ysk.gov.tr/doc/karar/dosya/78043/2019-4379.pdf",
+      "kind": "official_body"
+    },
+    "tesav-ara": {
+      "title": "Çok Partili Dönemde Yapılan Milletvekili Ara Seçimi Sonuçları (Osmanlı'dan Günümüze Seçimler 1877–2002)",
+      "publisher": "TESAV, reproducing DİE (State Institute of Statistics) publications",
+      "url": "https://www.tesav.org.tr/wp-content/uploads/2018/02/8.-milletvekiliarasecimsonuclari.pdf",
+      "kind": "academic"
+    },
+    "rg-12318": {
+      "title": "Resmî Gazete, 9 Haziran 1966, sayı 12318: Yüksek Seçim Kurulu bildirisi (milletvekili ara seçimi)",
+      "publisher": "Resmî Gazete (T.C. Cumhurbaşkanlığı)",
+      "url": "https://www.resmigazete.gov.tr/arsiv/12318.pdf",
+      "kind": "official_body"
+    },
+    "rg-12922": {
+      "title": "Resmî Gazete, 12 Haziran 1968, sayı 12922: Yüksek Seçim Kurulu bildirisi (milletvekili ara seçimi)",
+      "publisher": "Resmî Gazete (T.C. Cumhurbaşkanlığı)",
+      "url": "https://www.resmigazete.gov.tr/arsiv/12922.pdf",
+      "kind": "official_body"
+    },
+    "rg-16803": {
+      "title": "Resmî Gazete, 8 Kasım 1979, sayı 16803: Yüksek Seçim Kurulu bildirisi (milletvekili ara seçimi)",
+      "publisher": "Resmî Gazete (T.C. Cumhurbaşkanlığı)",
+      "url": "https://www.resmigazete.gov.tr/arsiv/16803.pdf",
+      "kind": "official_body"
+    },
+    "rg-19247": {
+      "title": "Resmî Gazete, 10 Ekim 1986, sayı 19247: Yüksek Seçim Kurulu bildirisi (milletvekili ara seçimi)",
+      "publisher": "Resmî Gazete (T.C. Cumhurbaşkanlığı)",
+      "url": "https://www.resmigazete.gov.tr/arsiv/19247.pdf",
+      "kind": "official_body"
+    },
+    "tbmm-4918": {
+      "title": "4918 sayılı Milletvekilleri Seçimi Kanunu (kabul 5 Haziran 1946)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc028/kanuntbmmc028/kanuntbmmc02804918.pdf",
+      "kind": "official_body"
+    },
+    "moi_envanter": {
+      "title": "Türkiye Mülki İdare Bölümleri Envanteri",
+      "publisher": "T.C. İçişleri Bakanlığı",
+      "url": "https://web.archive.org/web/20250201033916/https://www.e-icisleri.gov.tr/Anasayfa/MulkiIdariBolumleri.aspx",
+      "note": "The ministry's live inventory of administrative units, read from the Wayback copy of 1 February 2025: 81 provinces, 30 metropolitan municipalities, 922 districts, 51 provincial municipalities, 519 metropolitan district municipalities, 403 other district municipalities, 398 town (belde) municipalities, 1,401 municipalities in all, 32,270 mahalles, 18,248 köys, and 23,748 bağlıs.",
+      "kind": "official_body"
+    },
+    "anayasa_1982": {
+      "title": "Türkiye Cumhuriyeti Anayasası (Kanun 2709)",
+      "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf",
+      "kind": "official_body"
+    },
+    "anayasa_1961": {
+      "title": "1961 Anayasası",
+      "publisher": "Anayasa Mahkemesi",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/onceki-anayasalar/1961-anayasasi/",
+      "kind": "official_body"
+    },
+    "anayasa_1924": {
+      "title": "1924 Anayasası (Teşkilât-ı Esasiye Kanunu)",
+      "publisher": "Anayasa Mahkemesi",
+      "url": "https://www.anayasa.gov.tr/tr/mevzuat/onceki-anayasalar/1924-anayasasi/",
+      "kind": "official_body"
+    },
+    "k2972": {
+      "title": "Mahalli İdareler ile Mahalle Muhtarlıkları ve İhtiyar Heyetleri Seçimi Hakkında Kanun (Kanun 2972)",
+      "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2972.pdf",
+      "kind": "official_body"
+    },
+    "k2839": {
+      "title": "Milletvekili Seçimi Kanunu (Kanun 2839)",
+      "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2839.pdf",
+      "kind": "official_body"
+    },
+    "k6271": {
+      "title": "Cumhurbaşkanı Seçimi Kanunu (Kanun 6271)",
+      "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6271.pdf",
+      "kind": "official_body"
+    },
+    "k2820": {
+      "title": "Siyasi Partiler Kanunu (Kanun 2820)",
+      "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2820.pdf",
+      "kind": "official_body"
+    },
+    "ysk_secsis": {
+      "title": "Seçim Sonuçları (SEÇSİS sonuç sistemi), seçim listesi",
+      "publisher": "Yüksek Seçim Kurulu (YSK)",
+      "url": "https://sonuc.ysk.gov.tr/api/getSecimList?secimSayi=100&araSecim=0&yenilemeSecimi=0",
+      "note": "Lists 17 elections, from the general election of 22 July 2007 to the reruns of 2 June 2024; each has ballot-box results through the same API.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-1993": {
+      "title": "TBMM Tutanak Dergisi, dönem 19, cilt 35, 101. Birleşim (8 May 1993)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d19/c035/tbmm19035101.pdf",
+      "note": "Records the first round on 8 May 1993 (422 voting) and sets the second for 12 May 1993. Dönem 19, cilt 35, birleşimler 102 and 103 record the second round on 12 May and the third on 16 May.",
+      "kind": "official_body"
+    },
+    "tbmm-mbk-158": {
+      "title": "Temsilciler Meclisi Seçimi Kanunu (Law 158, 13 December 1960), Millî Birlik Komitesi minutes",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/MBK_/d00/c004/mbk_00004052.pdf",
+      "note": "Article 4 sets the district delegate boards within 10 days of publication and the provincial boards, which choose the representatives, within 15 days.",
+      "kind": "official_body"
+    },
+    "tbmm-zabit-1923": {
+      "title": "TBMM Zabıt Ceridesi, devre 2, cilt 3, 43. İçtima (29 Teşrinievvel 1339)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d02/c003/tbmm02003043.pdf",
+      "note": "Reisicumhur intihabı, Mustafa Kemal Paşa.",
+      "kind": "official_body"
+    },
+    "tbmm-zabit-1927": {
+      "title": "TBMM Zabıt Ceridesi, devre 3, cilt 1, 1. İnikat (1 Teşrinisani 1927)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d03/c001/tbmm03001001.pdf",
+      "note": "Reisicumhur intihabatı at the first sitting of the term.",
+      "kind": "official_body"
+    },
+    "tbmm-zabit-1931": {
+      "title": "TBMM Zabıt Ceridesi, devre 4, cilt 1, 1. İnikat (4 May 1931)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d04/c001/tbmm04001001.pdf",
+      "note": "Reisicumhur intihabı at the first sitting of the term.",
+      "kind": "official_body"
+    },
+    "tbmm-zabit-1935": {
+      "title": "TBMM Zabıt Ceridesi, devre 5, cilt 1, 1. İnikat (1 Mart 1935)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d05/c001/tbmm05001001.pdf",
+      "note": "Reiscümhur intihabı at the first sitting of the term.",
+      "kind": "official_body"
+    },
+    "tbmm-zabit-1938": {
+      "title": "TBMM Zabıt Ceridesi, devre 5, cilt 27, 4. İçtima (11 Teşrinisani 1938)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d05/c027/tbmm05027003.pdf",
+      "note": "Reisicumhur seçimi after Atatürk's death.",
+      "kind": "official_body"
+    },
+    "tbmm-zabit-1939": {
+      "title": "TBMM Zabıt Ceridesi, devre 6, cilt 1, 1. İnikat (3 Nisan 1939)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d06/c001/tbmm06001001.pdf",
+      "note": "Reisicumhur intihabı at the first sitting of the term; the second sitting's summary records İnönü elected with 413 votes.",
+      "kind": "official_body"
+    },
+    "tbmm-zabit-1943": {
+      "title": "TBMM Zabıt Ceridesi, devre 7, cilt 1, 1. İnikat (8 Mart 1943)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d07/c001/tbmm07001001.pdf",
+      "note": "Reisicumhur seçimi at the first sitting of the term.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-1946": {
+      "title": "TBMM Tutanak Dergisi, dönem 8, cilt 1, 1. Birleşim (5 Ağustos 1946)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d08/c001/tbmm08001001.pdf",
+      "note": "Cumhurbaşkanı seçimi at the first sitting; the next sitting's summary records İnönü elected with 386 votes.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-1950": {
+      "title": "TBMM Tutanak Dergisi, dönem 9, cilt 1, 1. Birleşim (22 Mayıs 1950)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d09/c001/tbmm09001001.pdf",
+      "note": "Cumhurbaşkanı seçimi at the first sitting of the term.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-1954": {
+      "title": "TBMM Tutanak Dergisi, dönem 10, cilt 1, 1. Birleşim (14 Mayıs 1954)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d10/c001/tbmm10001001.pdf",
+      "note": "Reisicumhur intihabı at the first sitting of the term.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-1957": {
+      "title": "TBMM Tutanak Dergisi, dönem 11, cilt 1, 1. Birleşim (1 Kasım 1957)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d11/c001/tbmm11001001.pdf",
+      "note": "Reisicumhur intihabı at the first sitting; Bayar elected with 413 votes.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-1961": {
+      "title": "TBMM Tutanak Dergisi, term 1, cilt 1, 2. Birleşim (26 Ekim 1961)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/t01/c001/tbmm01001002.pdf",
+      "note": "Cumhurbaşkanı seçimi; the 3rd sitting's summary (tbmm01001003.pdf) records Gürsel elected with 434 votes of 607.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-1966": {
+      "title": "TBMM Tutanak Dergisi, term 5, cilt 5, 5. Birleşim (28 Mart 1966)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/t05/c005/tbmm05005005.pdf",
+      "note": "Cumhurbaşkanı seçimi in the joint sitting.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-1973": {
+      "title": "TBMM Tutanak Dergisi, term 12, cilt 12, Birleşik Toplantı 4.-16. Birleşim (13 Mart-6 Nisan 1973)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/t12/c012/tbmm12012004.pdf",
+      "note": "Joint sitting of the Senate and the National Assembly; files tbmm12012004 to tbmm12012016 hold the 15 rounds, four on 13 March and two on 16 March.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-1980": {
+      "title": "TBMM Tutanak Dergisi, term 19, cilt 19, Birleşik Toplantı 7.-109. Birleşim (25 Mart-21 Ağustos 1980)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/t19/c019/tbmm19019007.pdf",
+      "note": "Round numbers are read from each sitting's Tasnif Komisyonu report and the next sitting's summary; 115 rounds were held, and the last round was the 115th on 21 August 1980. Later sittings to 11 September 1980 had no quorum.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-1989": {
+      "title": "TBMM Tutanak Dergisi, dönem 18, cilt 33, birleşimler 20, 21, and 24 (20, 24, and 31 Ekim 1989)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d18/c033/tbmm18033020.pdf",
+      "note": "Rounds one to three: 285 voting on 20 October, 284 on 24 October, and 285 on 31 October.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-2000": {
+      "title": "TBMM Tutanak Dergisi, dönem 21, yasama yılı 2, birleşimler 86 to 89 (25 Nisan-5 Mayıs 2000)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://cdn.tbmm.gov.tr/TbmmWeb/Tutanak20230120/21/2/86/abd23ca0-8a96-4856-b278-a0ea748c8ff8.pdf",
+      "note": "The 25 April summary records the first round on 27 April; the 1 May sitting records the second (532 voting) and sets the third for 5 May.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-2007-04": {
+      "title": "TBMM Tutanak Dergisi, dönem 22, cilt 155, 96. Birleşim (27 Nisan 2007)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d22/c155/tbmm22155096.pdf",
+      "note": "First round: 361 members voting, 367 votes needed; the Constitutional Court later annulled the round.",
+      "kind": "official_body"
+    },
+    "tbmm-tutanak-2007": {
+      "title": "TBMM Tutanak Dergisi, dönem 23, cilt 1, birleşimler 4 to 6 (20, 24, and 28 Ağustos 2007)",
+      "publisher": "Türkiye Büyük Millet Meclisi",
+      "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d23/c001/tbmm23001004.pdf",
+      "note": "Rounds one to three: 448 voting on 20 August, 446 on 24 August, and 448 on 28 August.",
+      "kind": "official_body"
+    }
+  },
+  "tiers": [
+    {
+      "key": "national",
+      "name": "Türkiye Cumhuriyeti",
+      "name_en": "Republic of Türkiye",
+      "parent": null,
+      "polity_kind": "sovereign_state",
+      "scheme": "tr.nation",
+      "source": "anayasa_1982"
+    },
+    {
+      "key": "il",
+      "name": "İller",
+      "name_en": "Provinces",
+      "parent": "national",
+      "scheme": "tr.il",
+      "source": "moi_envanter",
+      "counts": [
+        {
+          "date": "2025-02-01",
+          "value": 81,
+          "source": "moi_envanter",
+          "locator": "Wayback 2025-02-01: \"İl Sayısı: 81\""
+        }
+      ]
+    },
+    {
+      "key": "buyuksehir",
+      "name": "Büyükşehir belediyeleri",
+      "name_en": "Metropolitan municipalities, coextensive with their provinces since 2014",
+      "parent": "il",
+      "polity_kind": "municipality",
+      "scheme": "tr.buyuksehir",
+      "source": "moi_envanter",
+      "counts": [
+        {
+          "date": "2025-02-01",
+          "value": 30,
+          "source": "moi_envanter",
+          "locator": "Wayback 2025-02-01: \"Büyükşehir Belediyesi Sayısı: 30\""
+        }
+      ]
+    },
+    {
+      "key": "ilce",
+      "name": "İlçeler",
+      "name_en": "Districts",
+      "parent": "il",
+      "elects": false,
+      "scheme": "tr.ilce",
+      "source": "moi_envanter",
+      "counts": [
+        {
+          "date": "2025-02-01",
+          "value": 922,
+          "source": "moi_envanter",
+          "locator": "Wayback 2025-02-01: \"İlçe Sayısı: 922\""
+        }
+      ]
+    },
+    {
+      "key": "belediye",
+      "name": "Belediyeler",
+      "name_en": "Municipalities: metropolitan, provincial, district, and town (belde)",
+      "parent": "ilce",
+      "polity_kind": "municipality",
+      "source": "moi_envanter",
+      "counts": [
+        {
+          "date": "2025-02-01",
+          "value": 1401,
+          "source": "moi_envanter",
+          "locator": "Wayback 2025-02-01: \"Toplam Belediye Sayısı 1401\" (30 metropolitan, 51 provincial, 519 metropolitan district, 403 district, and 398 belde)"
+        }
+      ]
+    },
+    {
+      "key": "muhtarlik",
+      "name": "Mahalle ve köy muhtarlıkları",
+      "name_en": "Neighborhoods (mahalle) and villages (köy), each electing a muhtar",
+      "parent": "ilce",
+      "scheme": "tr.mahalle",
+      "source": "moi_envanter",
+      "counts": [
+        {
+          "date": "2025-02-01",
+          "value": 50518,
+          "source": "moi_envanter",
+          "locator": "Wayback 2025-02-01: \"Mahalle Sayısı: 32270\" plus \"Köy Sayısı: 18248\""
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "key": "tbmm",
+      "tier": "national",
+      "name": "General elections",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "schemes": [
+          "tr.il",
+          "tr.secim_cevresi"
+        ],
+        "fine": [
+          "tr.ilce",
+          "tr.belde",
+          "tr.mahalle",
+          "tr.okul",
+          "tr.sandik"
+        ]
+      },
+      "source": "tuik",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "body_kinds": [
+            "unicameral",
+            "lower_house"
+          ],
+          "iso_pattern": "TR"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1946-07-21",
+          "contests": 63,
+          "seats": 465,
+          "note": "Counted as 63 constituencies. The 1946 election law made each province one constituency, and TÜİK's table of seats by province lists 63 provinces. TÜİK has no votes by province for 1946.",
+          "source": "tuik",
+          "quote": "Tablo 6, \"Siyasi parti ve bağımsızlara göre illerin çıkardığı milletvekili sayısı, 1946\": 63 province rows (Adana (Seyhan) to Zonguldak), Toplam 465; Law 4918, art. 1: \"Her il bir seçim çevresidir.\""
+        },
+        {
+          "date": "1950-05-14",
+          "contests": 63,
+          "seats": 487,
+          "note": "Seats from TÜİK: Table 3, row 1950: Toplam milletvekili sayısı 487; Dönem table: 9.Dönem 14 Mayıs 1950.",
+          "source": "tbmm-sc",
+          "quote": "p_secim_yili=1950: 63 constituency rows under \"1950 Yılı Genel Seçimlerinde Seçim Çevreleri ve Kullanılan Oy Sayıları\""
+        },
+        {
+          "date": "1954-05-02",
+          "contests": 64,
+          "seats": 541,
+          "note": "Seats from TÜİK: Table 3, row 1954: Toplam milletvekili sayısı 541; Dönem table: 10.Dönem 2 Mayıs 1954.",
+          "source": "tbmm-sc",
+          "quote": "p_secim_yili=1954: 64 constituency rows under \"1954 Yılı Genel Seçimlerinde Seçim Çevreleri ve Kullanılan Oy Sayıları\""
+        },
+        {
+          "date": "1957-10-27",
+          "contests": 67,
+          "seats": 610,
+          "note": "Seats from TÜİK: Table 3, row 1957: Toplam milletvekili sayısı 610; Dönem table: 11.Dönem 27 Ekim 1957.",
+          "source": "tbmm-sc",
+          "quote": "p_secim_yili=1957: 67 constituency rows under \"1957 Yılı Genel Seçimlerinde Seçim Çevreleri ve Kullanılan Oy Sayıları\""
+        },
+        {
+          "date": "1961-10-15",
+          "contests": 67,
+          "seats": 450,
+          "note": "Seats from TÜİK: Table 3, row 1961: Toplam milletvekili sayısı 450; Dönem table: 12.Dönem 15 Ekim 1961.",
+          "source": "tbmm-sc",
+          "quote": "p_secim_yili=1961: 67 constituency rows under \"1961 Yılı Genel Seçimlerinde Seçim Çevreleri ve Kullanılan Oy Sayıları\""
+        },
+        {
+          "date": "1965-10-10",
+          "contests": 67,
+          "seats": 450,
+          "note": "Seats from TÜİK: Table 3, row 1965: Toplam milletvekili sayısı 450; Dönem table: 13.Dönem 10 Ekim 1965.",
+          "source": "tbmm-sc",
+          "quote": "p_secim_yili=1965: 67 constituency rows under \"1965 Yılı Genel Seçimlerinde Seçim Çevreleri ve Kullanılan Oy Sayıları\""
+        },
+        {
+          "date": "1969-10-12",
+          "contests": 67,
+          "seats": 450,
+          "note": "Seats from TÜİK: Table 3, row 1969: Toplam milletvekili sayısı 450; Dönem table: 14.Dönem 12 Ekim 1969.",
+          "source": "tbmm-sc",
+          "quote": "p_secim_yili=1969: 67 constituency rows under \"1969 Yılı Genel Seçimlerinde Seçim Çevreleri ve Kullanılan Oy Sayıları\""
+        },
+        {
+          "date": "1973-10-14",
+          "contests": 67,
+          "seats": 450,
+          "note": "Seats from TÜİK: Table 3, row 1973: Toplam milletvekili sayısı 450; Dönem table: 15.Dönem 14 Ekim 1973.",
+          "source": "tbmm-sc",
+          "quote": "p_secim_yili=1973: 67 constituency rows under \"1973 Yılı Genel Seçimlerinde Seçim Çevreleri ve Kullanılan Oy Sayıları\""
+        },
+        {
+          "date": "1977-06-05",
+          "contests": 67,
+          "seats": 450,
+          "note": "Seats from TÜİK: Table 3, row 1977: Toplam milletvekili sayısı 450; Dönem table: 16.Dönem 5 Haziran 1977.",
+          "source": "tbmm-sc",
+          "quote": "p_secim_yili=1977: 67 constituency rows under \"1977 Yılı Genel Seçimlerinde Seçim Çevreleri ve Kullanılan Oy Sayıları\""
+        },
+        {
+          "date": "1983-11-06",
+          "contests": 83,
+          "seats": 399,
+          "source": "tuik",
+          "quote": "Table 3, row 1983: Toplam milletvekili sayısı 399; narrative: 1983 seçiminde 83 seçim çevresi oluşturulmuştur"
+        },
+        {
+          "date": "1987-11-29",
+          "contests": 104,
+          "seats": 450,
+          "source": "tuik",
+          "quote": "Table 3, row 1987: Toplam milletvekili sayısı 450; narrative: Buna göre 1987 seçiminde, 104 seçim çevresi oluşturulmuştur"
+        },
+        {
+          "date": "1991-10-20",
+          "contests": 107,
+          "seats": 450,
+          "source": "tuik",
+          "quote": "Table 3, row 1991: Toplam milletvekili sayısı 450; narrative: Buna göre toplam 107 seçim çevresi oluşturulmuştur"
+        },
+        {
+          "date": "1995-12-24",
+          "contests": 83,
+          "seats": 550,
+          "source": "tuik",
+          "quote": "Table 3, row 1995: Toplam milletvekili sayısı 550; narrative: Buna göre 1995 seçiminde toplam 83 seçim çevresi oluşturulmuştur"
+        },
+        {
+          "date": "1999-04-18",
+          "contests": 84,
+          "seats": 550,
+          "note": "Seats from TÜİK: Table 3, row 1999: Toplam milletvekili sayısı 550; narrative: 1999, 2002, 2007 ve 2011 yıllarında ... 1995 yılı seçimindeki uygulamalar aynen devam etmiştir.",
+          "source": "tbmm-sc",
+          "quote": "p_secim_yili=1999: 84 constituency rows under \"1999 Yılı Genel Seçimlerinde Seçim Çevreleri ve Kullanılan Oy Sayıları\""
+        },
+        {
+          "date": "2002-11-03",
+          "contests": 85,
+          "seats": 550,
+          "note": "Seats from tuik: Table 3, row 2002: Toplam milletvekili sayısı 550; Dönem table: 22.Dönem 3 Kasım 2002.",
+          "source": "ysk-2002-mv",
+          "quote": "85 constituency rows: 81 provinces, with ANKARA 1-2, İSTANBUL 1-3, and İZMİR 1-2"
+        },
+        {
+          "date": "2007-07-22",
+          "contests": 85,
+          "seats": 550,
+          "note": "Seats from tuik: Table 3, row 2007: Toplam milletvekili sayısı 550; Dönem table: 23.Dönem 22 Temmuz 2007. Constituencies: 81 provinces plus the extra constituencies of the split provinces.",
+          "source": "ysk-2007-222",
+          "quote": "550 milletvekilinin (81) İl'e dağılımı yapılmış, ... Ankara'nın 2; ... İzmir'in 2; ... İstanbul'un 3 seçim çevresine bölünmesi gerekli görülmüştür"
+        },
+        {
+          "date": "2011-06-12",
+          "contests": 85,
+          "seats": 550,
+          "note": "Seats from tuik: Table 3, row 2011: Toplam milletvekili sayısı 550; Dönem table: 24.Dönem 12 Haziran 2011. Constituencies: 81 provinces plus the extra constituencies of the split provinces.",
+          "source": "ysk-2011-119",
+          "quote": "550 milletvekilinin (81) İl'e dağılımı yapılmıştır ... Ankara İl'inin 2, ... İstanbul İl'inin 3, ... İzmir İl'inin ise 2, seçim çevresine bölünmesi gerekli görülmüştür"
+        },
+        {
+          "date": "2015-06-07",
+          "contests": 85,
+          "seats": 550,
+          "note": "Constituencies: 81 provinces plus the extra constituencies of the split provinces.",
+          "source": "ysk-2015-115",
+          "quote": "550 milletvekilinin (81) il'e dağılımı yapılmıştır ... Ankara İlinin 2, ... İstanbul İlinin 3, ... İzmir İlinin ise 2, seçim çevresine bölünmesi gerekli görülmüştür"
+        },
+        {
+          "date": "2015-11-01",
+          "contests": 85,
+          "seats": 550,
+          "note": "The snap election ran on the February 2015 apportionment; the next one, decision 2016/260, came in June 2016.",
+          "source": "ysk-2015-115",
+          "quote": "550 milletvekilinin (81) il'e dağılımı yapılmıştır ... Ankara İlinin 2, ... İstanbul İlinin 3, ... İzmir İlinin ise 2, seçim çevresine bölünmesi gerekli görülmüştür"
+        },
+        {
+          "date": "2018-06-24",
+          "contests": 87,
+          "seats": 600,
+          "note": "Seats from ysk2023: Section 2.6, TOPLAM 600 in the 2018 column; date: (24 Haziran 2018). Constituencies: 81 provinces plus the extra constituencies of the split provinces.",
+          "source": "ysk-2018-263",
+          "quote": "600 milletvekilinin (81) il'e dağılımı yapılmıştır ... Ankara İlinin 3, ... Bursa İlinin 2, ... İstanbul İlinin 3, ... İzmir İlinin ise 2, seçim çevresine bölünmesi gerekli görülmüştür"
+        },
+        {
+          "date": "2023-05-14",
+          "contests": 87,
+          "seats": 600,
+          "note": "Count of constituency rows in section 4.3.3 (Kahramanmaraş total corrected to 8, see source note).",
+          "source": "ysk2023",
+          "quote": "Section 4.3.3 (SEÇİM ÇEVRESİ table): 87 rows, 81 provinces with Ankara, Bursa, İstanbul, and İzmir split; TOPLAM 600"
+        }
+      ],
+      "name_en": "Grand National Assembly of Türkiye",
+      "valid_from": "1920-04-23",
+      "first_held": "1923-06-01",
+      "earliest_record": "1923-06-01",
+      "note": "The First Assembly met on 23 April 1920, elected two-stage under Ottoman rules. Systems: two-stage majority voting by province (1923-1943); direct plurality (block) voting by province (1946-1957); D'Hondt PR by province (1961-1977, with a national remainder in 1965); D'Hondt in provinces and split constituencies with a 10 percent national threshold (1983-2018), lowered to 7 percent from 2023. Since 2018 elected for five years on the same day as the President (Constitution art. 77; Law 2839 art. 6), on the last Sunday before the joint term ends (Law 6271 art. 3), earlier when the Assembly or the President renews the elections (art. 116).",
+      "cadence": [
+        {
+          "source": "anayasa_1924",
+          "locator": "https://www.anayasa.gov.tr/tr/mevzuat/onceki-anayasalar/1924-anayasasi/ (art. 13: \"dört senede bir\")",
+          "period_years": 4,
+          "term_years": 4,
+          "called": true,
+          "valid_from": "1924-04-20",
+          "valid_to": "1960-05-27"
+        },
+        {
+          "source": "anayasa_1961",
+          "locator": "https://www.anayasa.gov.tr/tr/mevzuat/onceki-anayasalar/1961-anayasasi/ (art. 69: \"dört yılda bir\")",
+          "period_years": 4,
+          "term_years": 4,
+          "called": true,
+          "administered_by": "Yüksek Seçim Kurulu",
+          "valid_from": "1961-07-20",
+          "valid_to": "1980-09-12"
+        },
+        {
+          "source": "anayasa_1982",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf (art. 77 as adopted: five years; Law 5678 of 2007: four years)",
+          "period_years": 5,
+          "term_years": 5,
+          "called": true,
+          "administered_by": "Yüksek Seçim Kurulu",
+          "vacancy_rule": "By-election once per term, not within 30 months of a general election nor in its last year, and within three months once 5 percent of seats are vacant (Constitution art. 78; Law 2839 art. 7).",
+          "valid_from": "1982-11-09",
+          "valid_to": "2007-10-31"
+        },
+        {
+          "source": "k2839",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2839.pdf (art. 6, \"dört yılda bir\" from Law 5678 of 2007 until Law 7140 of 2018)",
+          "period_years": 4,
+          "term_years": 4,
+          "called": true,
+          "administered_by": "Yüksek Seçim Kurulu",
+          "valid_from": "2007-10-31",
+          "valid_to": "2018-04-25"
+        },
+        {
+          "source": "anayasa_1982",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf (art. 77, as amended by Law 6771: \"beş yılda bir aynı günde\"; art. 116)",
+          "period_years": 5,
+          "phase": 3,
+          "term_years": 5,
+          "called": true,
+          "administered_by": "Yüksek Seçim Kurulu",
+          "vacancy_rule": "By-election once per term, not within 30 months of a general election nor in its last year, and within three months once 5 percent of seats are vacant; a province left with no member votes on the first Sunday 90 days after (Constitution art. 78; Law 2839 art. 7).",
+          "valid_from": "2018-04-25"
+        }
+      ],
+      "access": [
+        {
+          "platform": "TÜİK, Milletvekili Genel Seçimleri 1923-2011 (hosted by YSK)",
+          "url": "https://www.ysk.gov.tr/doc/dosyalar/1923-2011-MVSecimleri-Tuik.pdf",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "first_date": "1923-06-01",
+          "last_date": "2011-06-12",
+          "finest": "tr.il",
+          "source": "tuik",
+          "evidence": "Seats by province from 1923, votes by province and party from 1950"
+        },
+        {
+          "platform": "YSK SEÇSİS results (sonuc.ysk.gov.tr)",
+          "url": "https://sonuc.ysk.gov.tr/api/",
+          "format": "json API, xlsx",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "finest": "tr.sandik",
+          "source": "ysk_secsis",
+          "first_date": "2007-07-22",
+          "last_date": "2023-05-14",
+          "evidence": "One election entry per general election from 2007; ballot-box results by party"
+        }
+      ]
+    },
+    {
+      "key": "tbmm_by",
+      "tier": "national",
+      "name": "By-elections",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "Held once per term at most (Constitution art. 78; Law 2839 art. 7); none since 2003 although seats fell vacant.",
+      "source": "tesav-ara",
+      "match": [
+        {
+          "election_kinds": [
+            "by_election"
+          ],
+          "body_kinds": [
+            "unicameral",
+            "lower_house"
+          ],
+          "iso_pattern": "TR"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1951-09-16",
+          "contests": 17,
+          "note": "These counts come from a TESAV compilation that reproduces the State Institute of Statistics' published results.",
+          "source": "tesav-ara",
+          "quote": "16 Eylül 1951 Milletvekili Ara Seçimi Sonuçları ... Seçim Yapılan İl Sayısı 17 İl"
+        },
+        {
+          "date": "1966-06-05",
+          "contests": 1,
+          "source": "rg-12318",
+          "quote": "Hatay İlinde boşalmış bir milletvekilliği için bu seçim çevresinde 5/6/1966 Pazar gününde yapılan ara seçimi"
+        },
+        {
+          "date": "1968-06-02",
+          "contests": 5,
+          "source": "rg-12922",
+          "quote": "2/6/1968 Pazar günü 5 ilde yapılan Milletvekili ara seçimi kesin sonuçları"
+        },
+        {
+          "date": "1975-10-12",
+          "contests": 6,
+          "note": "These counts come from a TESAV compilation that reproduces the State Institute of Statistics' published results.",
+          "source": "tesav-ara",
+          "quote": "12 Ekim 1975 Milletvekili Ara Seçimi Sonuçları ... Seçim Yapılan İl Sayısı 6 İl ... (YSK Bildirisi : 25 Ekim 1975 tarih ve 15394 sayılı Resmi Gazete)"
+        },
+        {
+          "date": "1979-10-14",
+          "contests": 5,
+          "source": "rg-16803",
+          "quote": "14 Ekim 1979 Pazar günü 26 İlde yapılmış olan Cumhuriyet Senatosu üyeliği (C) Grubu İlleri Seçimi ile Cumhuriyet Senatosu ve 5 İldeki Milletvekili Ara seçimleri sonuçları"
+        },
+        {
+          "date": "1986-09-28",
+          "contests": 11,
+          "source": "rg-19247",
+          "quote": "28 Eylül 1986 Pazar günü onbir seçim çevresinde yapılan Türkiye Büyük Millet Meclisi XVII. Dönem Milletvekili Ara Seçiminde"
+        },
+        {
+          "date": "2003-03-09",
+          "contests": 1,
+          "note": "Siirt's 2002 general election was annulled on appeal, and the province voted again on March 9, 2003.",
+          "source": "tesav-ara",
+          "quote": "9 Mart 2003 Siirt İli Yenileme Seçimi Sonuçları ... Kaynak: Yüksek Seçim Kurulu'nun, 11 Mart 2003 günlü ve 212 sayılı Kararı."
+        }
+      ],
+      "name_en": "Grand National Assembly by-elections",
+      "first_held": "1951-09-16",
+      "cadence": [
+        {
+          "source": "k2839",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2839.pdf (art. 7)",
+          "called": true,
+          "administered_by": "Yüksek Seçim Kurulu",
+          "vacancy_rule": "Once per term, not within 30 months of a general election nor in its last year; within three months once 5 percent of seats are vacant; a province with no member left votes on the first Sunday 90 days after the vacancy."
+        }
+      ],
+      "access": [
+        {
+          "platform": "YSK election archive (Kesin Seçim Sonuçları and Resmî Gazete decisions)",
+          "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "first_date": "1951-09-16",
+          "last_date": "2003-03-09",
+          "finest": "tr.il",
+          "evidence": "By-election results by province in TÜİK and YSK compilations"
+        }
+      ]
+    },
+    {
+      "key": "president",
+      "tier": "national",
+      "name": "Presidential elections",
+      "category": "executive",
+      "goal": "national",
+      "measure": {
+        "unit": "contest",
+        "grain": [
+          "tr.il"
+        ]
+      },
+      "note": "Elected directly since the 2007 amendment (Law 5678), first on 10 August 2014; five-year term, at most two (Constitution art. 101). Since 2018 on the same day as the Assembly. A candidate needs an absolute majority, else a runoff between the top two on the second Sunday after (Law 6271 art. 16).",
+      "source": "tr-nat-1",
+      "match": [
+        {
+          "election_kinds": [
+            "general",
+            "runoff"
+          ],
+          "office_kinds": [
+            "head_of_state"
+          ],
+          "iso_pattern": "TR"
+        }
+      ],
+      "dates": [
+        {
+          "date": "2014-08-10",
+          "contests": 1,
+          "source": "tr-nat-1",
+          "quote": "10 Ağustos 2014 Pazar günü yapılan Cumhurbaşkanı Seçimi geçici sonuçları"
+        },
+        {
+          "date": "2018-06-24",
+          "contests": 1,
+          "source": "tr-nat-2",
+          "quote": "24 Haziran 2018 Pazar günü birlikte yapılacak olan Cumhurbaşkanı Seçimi ile 27. Dönem Milletvekili Genel Seçiminde uygulanacak Seçim Takvimi"
+        },
+        {
+          "date": "2023-05-14",
+          "contests": 1,
+          "source": "tr-nat-3",
+          "quote": "14 Mayıs 2023 Pazar günü, Cumhurbaşkanı Seçiminin ikinci oylamaya kalması durumunda 28 Mayıs 2023 Pazar günü yapılmasına karar verilmiştir."
+        },
+        {
+          "date": "2023-05-28",
+          "contests": 1,
+          "source": "tr-nat-4",
+          "quote": "Hazırlamış olduğumuz bu bülten 28 Mayıs 2023 Cumhurbaşkanı 2. Oylama Seçimi sonuçlarını ve bu seçime ilişkin istatistikleri içermektedir."
+        }
+      ],
+      "name_en": "President of Türkiye, by popular vote",
+      "valid_from": "2007-10-31",
+      "first_held": "2014-08-10",
+      "earliest_record": "2014-08-10",
+      "cadence": [
+        {
+          "source": "k6271",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6271.pdf (art. 3: \"beş yılda bir aynı günde\"; the last Sunday before the joint term ends)",
+          "period_years": 5,
+          "phase": 3,
+          "term_years": 5,
+          "called": true,
+          "runoff": "majority",
+          "runoff_threshold": 0.5,
+          "runoff_rule": "Absolute majority of valid votes, else a runoff between the top two on the second Sunday after the first vote.",
+          "administered_by": "Yüksek Seçim Kurulu",
+          "valid_from": "2018-04-25"
+        }
+      ],
+      "access": [
+        {
+          "platform": "YSK SEÇSİS results (sonuc.ysk.gov.tr)",
+          "url": "https://sonuc.ysk.gov.tr/api/",
+          "format": "json API, xlsx",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "finest": "tr.sandik",
+          "source": "ysk_secsis",
+          "first_date": "2014-08-10",
+          "last_date": "2023-05-28",
+          "evidence": "Each presidential vote, the 2023 runoff included, with ballot-box results"
+        }
+      ]
+    },
+    {
+      "key": "president_tbmm",
+      "tier": "national",
+      "name": "TBMM tarafından Cumhurbaşkanı seçimi",
+      "name_en": "President elected by the Grand National Assembly",
+      "category": "indirect",
+      "goal": "national",
+      "valid_from": "1923-10-29",
+      "valid_to": "2014-08-10",
+      "first_held": "1923-10-29",
+      "earliest_record": "1923-10-29",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "The Assembly elected the President for its own term under the 1924 Constitution (art. 31), for seven years by two-thirds majority in the first two rounds under 1961 art. 95 and 1982 art. 102, until the 2007 amendment moved the office to a popular vote. Counted per round of voting. Dates come from the Assembly's minutes for every election from 1923 to 2007 except 1982, when Evren became President by the constitutional referendum of 7 November 1982 rather than by an Assembly vote and no round is counted. The annulled round of 27 April 2007 is counted.",
+      "source": "anayasa_1924",
+      "match": [
+        {
+          "election_kinds": [
+            "indirect"
+          ],
+          "office_kinds": [
+            "head_of_state"
+          ],
+          "iso_pattern": "TR"
+        }
+      ],
+      "cadence": [
+        {
+          "source": "anayasa_1924",
+          "locator": "https://www.anayasa.gov.tr/tr/mevzuat/onceki-anayasalar/1924-anayasasi/ (art. 31)",
+          "called": true,
+          "administered_by": "Türkiye Büyük Millet Meclisi",
+          "valid_from": "1924-04-20",
+          "valid_to": "1960-05-27"
+        },
+        {
+          "source": "anayasa_1961",
+          "locator": "https://www.anayasa.gov.tr/tr/mevzuat/onceki-anayasalar/1961-anayasasi/ (art. 95)",
+          "period_years": 7,
+          "term_years": 7,
+          "called": false,
+          "administered_by": "Türkiye Büyük Millet Meclisi",
+          "valid_from": "1961-07-20",
+          "valid_to": "1980-09-12"
+        },
+        {
+          "source": "anayasa_1982",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf (art. 102 as adopted)",
+          "period_years": 7,
+          "term_years": 7,
+          "called": false,
+          "administered_by": "Türkiye Büyük Millet Meclisi",
+          "valid_from": "1982-11-09",
+          "valid_to": "2007-10-31"
+        }
+      ],
+      "access": [
+        {
+          "platform": "TBMM Tutanak Dergisi",
+          "url": "https://www.tbmm.gov.tr/tutanaklar/TUTANAK/",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "first_date": "1923-10-29",
+          "last_date": "2007-08-28",
+          "evidence": "Round-by-round votes in the Assembly's minutes"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1923-10-29",
+          "contests": 1,
+          "source": "tbmm-zabit-1923"
+        },
+        {
+          "date": "1927-11-01",
+          "contests": 1,
+          "source": "tbmm-zabit-1927"
+        },
+        {
+          "date": "1931-05-04",
+          "contests": 1,
+          "source": "tbmm-zabit-1931"
+        },
+        {
+          "date": "1935-03-01",
+          "contests": 1,
+          "source": "tbmm-zabit-1935"
+        },
+        {
+          "date": "1938-11-11",
+          "contests": 1,
+          "source": "tbmm-zabit-1938"
+        },
+        {
+          "date": "1939-04-03",
+          "contests": 1,
+          "source": "tbmm-zabit-1939"
+        },
+        {
+          "date": "1943-03-08",
+          "contests": 1,
+          "source": "tbmm-zabit-1943"
+        },
+        {
+          "date": "1946-08-05",
+          "contests": 1,
+          "source": "tbmm-tutanak-1946"
+        },
+        {
+          "date": "1950-05-22",
+          "contests": 1,
+          "source": "tbmm-tutanak-1950"
+        },
+        {
+          "date": "1954-05-14",
+          "contests": 1,
+          "source": "tbmm-tutanak-1954"
+        },
+        {
+          "date": "1957-11-01",
+          "contests": 1,
+          "source": "tbmm-tutanak-1957"
+        },
+        {
+          "date": "1961-10-26",
+          "contests": 1,
+          "source": "tbmm-tutanak-1961"
+        },
+        {
+          "date": "1966-03-28",
+          "contests": 1,
+          "source": "tbmm-tutanak-1966"
+        },
+        {
+          "date": "1973-03-13",
+          "contests": 4,
+          "source": "tbmm-tutanak-1973"
+        },
+        {
+          "date": "1973-03-16",
+          "contests": 2,
+          "source": "tbmm-tutanak-1973"
+        },
+        {
+          "date": "1973-03-21",
+          "contests": 1,
+          "source": "tbmm-tutanak-1973"
+        },
+        {
+          "date": "1973-03-23",
+          "contests": 1,
+          "source": "tbmm-tutanak-1973"
+        },
+        {
+          "date": "1973-03-26",
+          "contests": 1,
+          "source": "tbmm-tutanak-1973"
+        },
+        {
+          "date": "1973-03-27",
+          "contests": 1,
+          "source": "tbmm-tutanak-1973"
+        },
+        {
+          "date": "1973-03-28",
+          "contests": 1,
+          "source": "tbmm-tutanak-1973"
+        },
+        {
+          "date": "1973-03-30",
+          "contests": 1,
+          "source": "tbmm-tutanak-1973"
+        },
+        {
+          "date": "1973-04-02",
+          "contests": 1,
+          "source": "tbmm-tutanak-1973"
+        },
+        {
+          "date": "1973-04-04",
+          "contests": 1,
+          "source": "tbmm-tutanak-1973"
+        },
+        {
+          "date": "1973-04-06",
+          "contests": 1,
+          "source": "tbmm-tutanak-1973"
+        },
+        {
+          "date": "1980-03-25",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-03-26",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-03-27",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-03-28",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-03-31",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-01",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-02",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-03",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-04",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-07",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-08",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-09",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-10",
+          "contests": 3,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-11",
+          "contests": 3,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-12",
+          "contests": 1,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-14",
+          "contests": 3,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-15",
+          "contests": 3,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-16",
+          "contests": 3,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-17",
+          "contests": 3,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-21",
+          "contests": 1,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-24",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-25",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-28",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-29",
+          "contests": 3,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-04-30",
+          "contests": 3,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-01",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-02",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-06",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-07",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-08",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-12",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-13",
+          "contests": 3,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-14",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-15",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-20",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-21",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-22",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-28",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-05-29",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-06-02",
+          "contests": 1,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-06-03",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-06-04",
+          "contests": 4,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-06-05",
+          "contests": 4,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-06-06",
+          "contests": 3,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-06-09",
+          "contests": 1,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-06-11",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-06-12",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-06-16",
+          "contests": 1,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-06-18",
+          "contests": 1,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-06-24",
+          "contests": 1,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-07-02",
+          "contests": 1,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-07-03",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-07-16",
+          "contests": 1,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-07-23",
+          "contests": 1,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-08-18",
+          "contests": 1,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1980-08-21",
+          "contests": 2,
+          "source": "tbmm-tutanak-1980"
+        },
+        {
+          "date": "1989-10-20",
+          "contests": 1,
+          "source": "tbmm-tutanak-1989"
+        },
+        {
+          "date": "1989-10-24",
+          "contests": 1,
+          "source": "tbmm-tutanak-1989"
+        },
+        {
+          "date": "1989-10-31",
+          "contests": 1,
+          "source": "tbmm-tutanak-1989"
+        },
+        {
+          "date": "1993-05-08",
+          "contests": 1,
+          "source": "tbmm-tutanak-1993",
+          "quote": "Cumhurbaşkanı seçimi için yapılan birinci tur oylamaya 422 üye katılmış"
+        },
+        {
+          "date": "1993-05-12",
+          "contests": 1,
+          "source": "tbmm-tutanak-1993",
+          "quote": "ikinci oylama, 12 Mayıs 1993 Çarşamba günkü birleşimde yapılacaktır"
+        },
+        {
+          "date": "1993-05-16",
+          "contests": 1,
+          "source": "tbmm-tutanak-1993"
+        },
+        {
+          "date": "2000-04-27",
+          "contests": 1,
+          "source": "tbmm-tutanak-2000"
+        },
+        {
+          "date": "2000-05-01",
+          "contests": 1,
+          "source": "tbmm-tutanak-2000"
+        },
+        {
+          "date": "2000-05-05",
+          "contests": 1,
+          "source": "tbmm-tutanak-2000"
+        },
+        {
+          "date": "2007-04-27",
+          "contests": 1,
+          "source": "tbmm-tutanak-2007-04"
+        },
+        {
+          "date": "2007-08-20",
+          "contests": 1,
+          "source": "tbmm-tutanak-2007"
+        },
+        {
+          "date": "2007-08-24",
+          "contests": 1,
+          "source": "tbmm-tutanak-2007"
+        },
+        {
+          "date": "2007-08-28",
+          "contests": 1,
+          "source": "tbmm-tutanak-2007"
+        }
+      ]
+    },
+    {
+      "key": "senate",
+      "tier": "national",
+      "name": "Senate elections",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "schemes": [
+          "tr.il",
+          "tr.senato_cevresi"
+        ]
+      },
+      "note": "150 senators elected by province under the 1961 Constitution (art. 70), for six years with a third renewed every two years (art. 73), plus appointed and life members. Dissolved by the 1980 coup.",
+      "source": "tr-nat-8",
+      "match": [
+        {
+          "election_kinds": [
+            "general",
+            "by_election"
+          ],
+          "body_kinds": [
+            "upper_house"
+          ],
+          "iso_pattern": "TR"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1961-10-15",
+          "contests": 67,
+          "note": "The article says the election covered all provinces (Bütün illerde). The count of 67 comes from the YSK 9 July 1961 referendum result, which lists 67 provinces (https://ysk.gov.tr/doc/dosyalar/docs/1961Referandum/9-Temmuz-1961-Halk-Oylaması.pdf), so it is derived, not stated.",
+          "source": "tr-nat-8",
+          "quote": "Cumhuriyet Senatosu seçimleri, 15 Ekim 1961 Pazar günü ülke genelinde yapılmıştır."
+        },
+        {
+          "date": "1964-06-07",
+          "contests": 26,
+          "note": "Derived: 24 C Group provinces (names listed in footnote 15 of Çakırbaş 2020, https://doi.org/10.9737/hist.2020.889, counted) plus Çorum and Eskişehir Senate by-elections (Türk, Tablo 7). Wikipedia's 1964 article describes one by-election seat, which conflicts with Türk's two; the count follows Türk.",
+          "source": "tr-nat-9",
+          "quote": "7 Haziran 1964 günü Cumhuriyet Senatosu C Grubu illeri üçte bir yenileme seçimleri ile birlikte Cumhuriyet Senatosu ara seçimi yapılan illerden"
+        },
+        {
+          "date": "1964-09-20",
+          "contests": 1,
+          "note": "Artvin only. The 7 June 1964 Artvin Senate vote was annulled by YSK decision of 8.7.1964 and re-run on this date (Resmî Gazete, 16.7.1964, per Türk's note 1).",
+          "source": "tr-nat-9",
+          "quote": "20.9.1964 günü bu ilde yeniden seçim yapılmıştır"
+        },
+        {
+          "date": "1966-06-05",
+          "contests": 22,
+          "note": "Derived: 20 B Group provinces (names in Çakırbaş 2020 footnote 15, counted) plus Istanbul and Kahramanmaraş Senate by-elections (Türk, Tablo 7; the catalog record also names them).",
+          "source": "tr-nat-10",
+          "quote": "İstanbul ve Maraş illerinde boş bulunan birer Cumhuriyet Senatosu üyeliği seçimi sonuçları"
+        },
+        {
+          "date": "1968-06-02",
+          "contests": 24,
+          "note": "Stated number. It equals 22 A Group provinces plus Balıkesir and Bitlis Senate by-elections (Türk, Tablo 7). Armağan, Memleketimizde Son Parlamento Seçimleri (DergiPark iuhfm/issue/9112), also says 24 provinces, citing Resmî Gazete, 12 June 1968.",
+          "source": "tr-nat-8",
+          "quote": "2 Haziran 1968 Pazar günü yapılmıştır. 24 ilde kayıtlı 5.416.153 seçmenden"
+        },
+        {
+          "date": "1973-10-14",
+          "contests": 27,
+          "note": "Derived: 24 C Group provinces plus Eskişehir, Sivas, and Urfa Senate by-elections (Türk, Tablo 7). Wikipedia's 1973 article says two by-election seats; Türk's table lists three, and Armağan names only Sivas and Urfa because it lists only seats that changed party.",
+          "source": "tr-nat-9",
+          "quote": "14 Ekim 1973 günü Millet Meclisi genel ve Cumhuriyet Senatosu üçte bir yenileme seçimleri ile birlikte Cumhuriyet Senatosu ara seçimi yapılan illerden Sivas'ta"
+        },
+        {
+          "date": "1975-10-12",
+          "contests": 24,
+          "note": "Derived: 20 B Group provinces plus Balıkesir (a renewal of one seat, Türk's note 2) plus Istanbul, Konya, and Samsun Senate by-elections (Türk, Tablo 7). Wikipedia's 1975 article describes four vacant seats, which matches these four.",
+          "source": "tr-nat-9",
+          "quote": "12 Ekim 1975 günü Cumhuriyet Senatosu B Grubu illeri üçte bir yenileme seçimleri"
+        },
+        {
+          "date": "1977-06-05",
+          "contests": 22,
+          "note": "Stated number. The article heads this election 5 Haziran 1977. The TBMM biographies volume gives 5 Ekim 1977, which looks like a typo. Türk's table lists no Senate by-election on this date.",
+          "source": "tr-nat-8",
+          "quote": "A Grubu illeri kapsayan 22 ilde yapılan bu seçimde"
+        },
+        {
+          "date": "1979-10-14",
+          "contests": 25,
+          "note": "Derived: 24 C Group provinces plus Manisa Senate by-election (Türk, Tablo 7 and intro).",
+          "source": "tr-nat-9",
+          "quote": "14 Ekim 1979 günü Cumhuriyet Senatosu C Grubu illeri üçte bir yenileme seçimleri ile birlikte Manisa'da bir Cumhuriyet Senatosu üyeliği"
+        }
+      ],
+      "name_en": "Senate of the Republic",
+      "valid_from": "1961-07-20",
+      "valid_to": "1980-09-12",
+      "first_held": "1961-10-15",
+      "earliest_record": "1961-10-15",
+      "cadence": [
+        {
+          "source": "anayasa_1961",
+          "locator": "https://www.anayasa.gov.tr/tr/mevzuat/onceki-anayasalar/1961-anayasasi/ (art. 73: \"üçte biri her iki yılda bir yenilenir\")",
+          "period_years": 2,
+          "term_years": 6,
+          "called": false,
+          "classes": 3,
+          "administered_by": "Yüksek Seçim Kurulu",
+          "valid_from": "1961-07-20",
+          "valid_to": "1980-09-12"
+        }
+      ]
+    },
+    {
+      "key": "referendums",
+      "tier": "national",
+      "name": "Referendums",
+      "category": "direct_democracy",
+      "goal": "referendums",
+      "measure": {
+        "unit": "contest",
+        "grain": [
+          "tr.il"
+        ]
+      },
+      "note": "Constitutional amendments go to a referendum when passed by three fifths but less than two thirds of the Assembly, or when the President refers them (Constitution art. 175); the 1961 and 1982 constitutions were themselves approved by referendum.",
+      "source": "tr-nat-5",
+      "match": [
+        {
+          "election_kinds": [
+            "referendum"
+          ],
+          "contest_kinds": [
+            "ballot_question"
+          ],
+          "iso_pattern": "TR"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1961-07-09",
+          "contests": 1,
+          "source": "tr-nat-5",
+          "quote": "Daha sonra 9 Temmuz 1961 tarihinde halkoyuna sunulan Anayasa, % 61,5 oranında kabul edilerek yürürlüğe girmiştir."
+        },
+        {
+          "date": "1982-11-07",
+          "contests": 1,
+          "source": "tr-nat-6",
+          "quote": "7 Kasım 1982 Anayasa Değişikliği Halk Oylaması"
+        },
+        {
+          "date": "1987-09-06",
+          "contests": 1,
+          "source": "tr-nat-6",
+          "quote": "6 Eylül 1987 Anayasa Değişikliği Halk Oylaması"
+        },
+        {
+          "date": "1988-09-25",
+          "contests": 1,
+          "source": "tr-nat-6",
+          "quote": "25 Eylül 1988 Anayasa Değişikliği Halk Oylaması"
+        },
+        {
+          "date": "2007-10-21",
+          "contests": 1,
+          "source": "tr-nat-7",
+          "quote": "21/10/2007 tarihinde yapılan halkoylaması sonuçları aynı gün Kurulumuza ulaşmaya başlamış olup"
+        },
+        {
+          "date": "2010-09-12",
+          "contests": 1,
+          "source": "tr-nat-6",
+          "quote": "12 Eylül 2010 Anayasa Değişikliği Halkoylaması"
+        },
+        {
+          "date": "2017-04-16",
+          "contests": 1,
+          "source": "tr-nat-6",
+          "quote": "16 Nisan 2017 Anayasa Değişikliği Halkoylaması"
+        }
+      ],
+      "name_en": "National referendums",
+      "first_held": "1961-07-09",
+      "earliest_record": "1961-07-09",
+      "cadence": [
+        {
+          "source": "anayasa_1982",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf (art. 175)",
+          "called": true,
+          "administered_by": "Yüksek Seçim Kurulu"
+        }
+      ],
+      "access": [
+        {
+          "platform": "YSK SEÇSİS results (sonuc.ysk.gov.tr)",
+          "url": "https://sonuc.ysk.gov.tr/api/",
+          "format": "json API, xlsx",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "finest": "tr.sandik",
+          "source": "ysk_secsis",
+          "first_date": "2007-10-21",
+          "last_date": "2017-04-16",
+          "evidence": "The 2007, 2010, and 2017 referendums"
+        }
+      ]
+    },
+    {
+      "key": "temsilciler_meclisi",
+      "tier": "national",
+      "name": "Temsilciler Meclisi seçimi",
+      "name_en": "House of Representatives of the 1961 Constituent Assembly",
+      "category": "indirect",
+      "goal": "national",
+      "valid_from": "1960-12-13",
+      "valid_to": "1961-10-25",
+      "first_held": "1961-01-01",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "Indirectly elected in December 1960 and January 1961 by provincial electoral colleges and named bodies under Law 157 on the Constituent Assembly; it drafted the 1961 Constitution. The archive holds its members (TBMM Albümü), not the votes.",
+      "source": "anayasa_1961",
+      "match": [
+        {
+          "election_kinds": [
+            "indirect",
+            "general"
+          ],
+          "body_kinds": [
+            "constituent_assembly"
+          ],
+          "iso_pattern": "TR"
+        }
+      ],
+      "est_votes": 10000,
+      "effort": 4,
+      "dates": [
+        {
+          "date": "1960-12-13",
+          "through": "1961-01-05",
+          "source": "tbmm-mbk-158",
+          "quote": "il temsilci seçme kurulları ... bu kanunun yayımı tarihinden başlıyarak en geç 15 gün içinde o ili temsil edecek temsilci veya temsilcileri seçerler",
+          "note": "Law 158 was dated 13 December 1960; district delegates and provincial representatives were chosen board by board before the first sitting on 6 January 1961, and no official table of the per-province days is held."
+        }
+      ]
+    },
+    {
+      "key": "danisma_meclisi",
+      "tier": "national",
+      "name": "Danışma Meclisi",
+      "name_en": "Consultative Assembly (1981-1983)",
+      "category": "legislature",
+      "goal": "national",
+      "valid_from": "1981-10-23",
+      "valid_to": "1983-12-06",
+      "measure": {
+        "unit": "contest"
+      },
+      "source": "anayasa_1982",
+      "disposition": "out_of_scope",
+      "disposition_reason": "Appointed by the National Security Council from governors' shortlists, not elected.",
+      "match": [],
+      "dates": []
+    },
+    {
+      "key": "meclisi_mebusan",
+      "tier": "national",
+      "name": "Meclis-i Mebusan seçimleri",
+      "name_en": "Ottoman Chamber of Deputies (1877-1919)",
+      "category": "legislature",
+      "goal": "national",
+      "valid_from": "1876-12-23",
+      "valid_to": "1920-03-18",
+      "measure": {
+        "unit": "contest"
+      },
+      "source": "anayasa_1924",
+      "disposition": "out_of_scope",
+      "disposition_reason": "The Ottoman Empire's parliament, a predecessor state: two-stage elections with no surviving vote counts; it belongs under an Ottoman polity if the archive adds one.",
+      "match": [],
+      "dates": []
+    },
+    {
+      "key": "onsecim",
+      "tier": "national",
+      "name": "Önseçim",
+      "name_en": "Party primaries under judicial supervision",
+      "category": "nominating",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "A party may pick candidates by a primary of its members, run under the district election board's supervision (Law 2820 arts. 37-41); parties have mostly used central nomination instead.",
+      "source": "k2820",
+      "disposition": "blocked",
+      "disposition_reason": "Results stay with the district election boards and the parties; YSK has never compiled or published them.",
+      "match": [
+        {
+          "election_kinds": [
+            "primary"
+          ],
+          "iso_pattern": "TR*"
+        }
+      ],
+      "dates": []
+    },
+    {
+      "key": "kurum_ici",
+      "tier": "national",
+      "name": "Kurum içi seçimler",
+      "name_en": "Party congresses, professional chambers, bar associations, unions, universities, and the judges' council",
+      "category": "non_territorial",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "source": "k2820",
+      "disposition": "out_of_scope",
+      "disposition_reason": "Internal votes of parties, professional and trade bodies, universities (rectors until 2016), and judges (HSYK/HSK members until 2017); not public elections.",
+      "match": [],
+      "dates": []
+    },
+    {
+      "key": "il_genel_meclisi",
+      "tier": "il",
+      "name": "İl genel meclisi",
+      "name_en": "Provincial general councils",
+      "category": "legislature",
+      "goal": "local",
+      "valid_from": "1963-07-05",
+      "first_held": "1963-11-17",
+      "earliest_record": "1963-11-17",
+      "measure": {
+        "unit": "polity",
+        "fine": [
+          "tr.sandik"
+        ]
+      },
+      "note": "Elected with the mayors, each district a constituency, by D'Hondt with a 10 percent threshold (Law 2972 arts. 5 and 23). Since Law 6360 took effect in 2014 only the 51 non-metropolitan provinces elect one; the 30 metropolitan provinces' councils were abolished. The archive holds only the nationwide seat totals by party (13 elections, 1963-2024), not results by province or district.",
+      "source": "k2972",
+      "match": [
+        {
+          "election_kinds": [
+            "local",
+            "by_election"
+          ],
+          "name_pattern": "(Provincial council|İl Genel Meclisi)",
+          "within": null
+        }
+      ],
+      "cadence": [
+        {
+          "source": "k2972",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2972.pdf (art. 8, as amended by Law 3507 of 7 December 1988)",
+          "period_years": 5,
+          "phase": 4,
+          "month": 3,
+          "day_rule": "mar_last_sunday",
+          "term_years": 5,
+          "called": false,
+          "administered_by": "Yüksek Seçim Kurulu through the provincial and district election boards",
+          "valid_from": "1988-12-07",
+          "vacancy_rule": "Seats pass to the list's substitutes; a by-election follows when membership falls below half (Law 2972 art. 29)."
+        }
+      ],
+      "access": [
+        {
+          "platform": "YSK SEÇSİS results (sonuc.ysk.gov.tr)",
+          "url": "https://sonuc.ysk.gov.tr/api/",
+          "format": "json API, xlsx",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "finest": "tr.sandik",
+          "source": "ysk_secsis",
+          "first_date": "2009-03-29",
+          "last_date": "2024-06-02",
+          "evidence": "secim_DETAY_SAYI 4 for each general local election: metropolitan mayor, mayor, municipal council, and provincial council, by ballot box"
+        },
+        {
+          "platform": "YSK election archive (Kesin Seçim Sonuçları and Resmî Gazete decisions)",
+          "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "first_date": "1963-11-17",
+          "last_date": "2024-03-31",
+          "finest": "tr.ilce",
+          "evidence": "Provincial council results in the YSK and DİE local-election books"
+        }
+      ],
+      "est_votes": 225000000,
+      "effort": 3,
+      "dates": []
+    },
+    {
+      "key": "local",
+      "tier": "belediye",
+      "name": "Mayoral elections",
+      "category": "executive",
+      "goal": "local",
+      "measure": {
+        "unit": "polity"
+      },
+      "note": "Elected directly by plurality since 1963 (Law 2972 art. 22 today), with the councils, every five years on the last Sunday of March; before 1963 each council chose its mayor. Metropolitan mayors since 1984 (3 then, 30 since 2014). Reruns (yenileme) follow annulled or new-municipality elections (art. 29).",
+      "source": "ysk-1963-bb",
+      "match": [
+        {
+          "election_kinds": [
+            "local",
+            "by_election"
+          ],
+          "office_kinds": [
+            "mayor"
+          ],
+          "within": null
+        }
+      ],
+      "dates": [
+        {
+          "date": "1963-11-17",
+          "contests": 1028,
+          "source": "ysk-1963-bb",
+          "quote": "Seçim Yapılan Belde Sayısı: 1.028"
+        },
+        {
+          "date": "1968-06-02",
+          "contests": 1238,
+          "source": "ysk-1968-bb",
+          "quote": "Seçimi Yapılan Belediye Başkanlığı Sayısı: 1.238"
+        },
+        {
+          "date": "1973-12-09",
+          "contests": 1620,
+          "source": "ysk-1973-bb",
+          "quote": "Seçimi Yapılan Başkanlık Sayısı: 1.620"
+        },
+        {
+          "date": "1977-12-11",
+          "contests": 1710,
+          "source": "ysk-1977-bb",
+          "quote": "Seçimi Yapılan Başkanlık Sayısı: 1.710"
+        },
+        {
+          "date": "2004-03-28",
+          "contests": 3209,
+          "source": "ysk-2004-bb",
+          "quote": "SEÇİMİ YAPILAN BAŞKANLIK SAYISI 3.193 (Belediyebsk.pdf), plus SEÇİMİ YAPILAN BAŞKANLIK SAYISI 16 (Buyuksehir.pdf, metropolitan mayors)."
+        },
+        {
+          "date": "2009-03-29",
+          "contests": 2919,
+          "source": "ysk-2009-bb",
+          "quote": "SEÇİMİ YAPILAN BAŞKANLIK SAYISI 2903 (BelediyeBaskanligi.pdf), plus SEÇİMİ YAPILAN BAŞKANLIK SAYISI 16 (Buyuksehir.pdf, metropolitan mayors)."
+        },
+        {
+          "date": "2014-03-30",
+          "contests": 1381,
+          "source": "ysk-2014-bb",
+          "quote": "SEÇİMİ YAPILAN BAŞKANLIK SAYISI 1.351 (Liste 3), plus SEÇİMİ YAPILAN BAŞKANLIK SAYISI 30 (Liste 2, metropolitan mayors)."
+        },
+        {
+          "date": "2019-03-31",
+          "contests": 1384,
+          "source": "ysk-2019-bb",
+          "quote": "SEÇİMİ YAPILAN BAŞKANLIK SAYISI 1.355 (Liste 3), plus SEÇİMİ YAPILAN BAŞKANLIK SAYISI 29 (Liste 2, metropolitan mayors; Istanbul annulled and not included)."
+        },
+        {
+          "date": "2019-06-23",
+          "contests": 1,
+          "note": "The mayoral election of the Istanbul metropolitan municipality on March 31, 2019 was annulled, and the rerun on June 23 counts as its own race.",
+          "source": "ysk-2019-4379",
+          "quote": "Yüksek Seçim Kurulunun 06/05/2019 tarih ve 2019/4219 sayılı kararı ile İstanbul Büyükşehir Belediye Başkanlığı seçiminin iptaline ve 23/06/2019 tarihinde yenilenmesine karar verilmiştir."
+        },
+        {
+          "date": "2024-03-31",
+          "contests": 1386,
+          "source": "ysk-2024-bb",
+          "quote": "SEÇİMİ YAPILAN BAŞKANLIK SAYISI 1.356 (BELEDIYEBASKANLIGI.pdf), plus SEÇİMİ YAPILAN BAŞKANLIK SAYISI 30 (BUYUKSEHIRBELEDIYEBASKANLIGI.pdf, metropolitan mayors)."
+        },
+        {
+          "date": "1984-01-01",
+          "precision": "year",
+          "through": "1999-12-31",
+          "note": "YSK's results for these elections give votes by province but not the number of mayoralties, so they aren't counted yet."
+        }
+      ],
+      "name_en": "Mayors: metropolitan, provincial, district, and town (belde)",
+      "valid_from": "1963-07-05",
+      "first_held": "1963-11-17",
+      "earliest_record": "1963-11-17",
+      "cadence": [
+        {
+          "source": "k2972",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2972.pdf (art. 8, as amended by Law 3507 of 7 December 1988)",
+          "period_years": 5,
+          "phase": 4,
+          "month": 3,
+          "day_rule": "mar_last_sunday",
+          "term_years": 5,
+          "called": false,
+          "administered_by": "Yüksek Seçim Kurulu through the provincial and district election boards",
+          "valid_from": "1988-12-07",
+          "vacancy_rule": "A vacant mayoralty is filled by the council from its members; a rerun follows an annulment, a council falling below half its members, or a new municipality, on the first Sunday 60 days after notice, unless the next general local election is within a year (Law 2972 art. 29).",
+          "government_kind": "local"
+        }
+      ],
+      "access": [
+        {
+          "platform": "YSK election archive (Kesin Seçim Sonuçları and Resmî Gazete decisions)",
+          "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "first_date": "1963-11-17",
+          "last_date": "2024-03-31",
+          "finest": "tr.belde",
+          "evidence": "Kesin sonuç PDFs of mayoral results by municipality for 1963-1977 and 2004-2024 (the sources of the dates listed here)"
+        },
+        {
+          "platform": "YSK SEÇSİS results (sonuc.ysk.gov.tr)",
+          "url": "https://sonuc.ysk.gov.tr/api/",
+          "format": "json API, xlsx",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "finest": "tr.sandik",
+          "source": "ysk_secsis",
+          "first_date": "2009-03-29",
+          "last_date": "2024-06-02",
+          "evidence": "Mayoral and metropolitan mayoral results by ballot box from 2009"
+        }
+      ]
+    },
+    {
+      "key": "belediye_meclisi",
+      "tier": "belediye",
+      "name": "Belediye meclisi",
+      "name_en": "Municipal councils",
+      "category": "council",
+      "goal": "local",
+      "valid_from": "1930-04-14",
+      "first_held": "1930-10-01",
+      "earliest_record": "1963-11-17",
+      "measure": {
+        "unit": "polity",
+        "fine": [
+          "tr.sandik"
+        ]
+      },
+      "note": "Every municipality elects a council by D'Hondt with a 10 percent threshold, plus quota (kontenjan) seats for the leading party (Law 2972 arts. 23 and 10). A metropolitan council is not elected separately: it is the metropolitan mayor, the district mayors, and a fifth of each district council (art. 6). Councils were elected under Law 1580 from 1930. The archive holds nationwide seat totals by party (13 elections, 1963-2024), five rerun councils, and each council's ballot-box votes for 2009, 2014, 2019, and 2024, without the seats each party won.",
+      "source": "k2972",
+      "match": [
+        {
+          "election_kinds": [
+            "local",
+            "by_election"
+          ],
+          "name_pattern": "(Municipal council|Belediye Meclisi)",
+          "within": null
+        },
+        {
+          "election_kinds": [
+            "local",
+            "by_election"
+          ],
+          "contest_kinds": [
+            "body_seats"
+          ],
+          "polity_kinds": [
+            "municipality"
+          ],
+          "within": null
+        }
+      ],
+      "cadence": [
+        {
+          "source": "k2972",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2972.pdf (art. 8, as amended by Law 3507 of 7 December 1988)",
+          "period_years": 5,
+          "phase": 4,
+          "month": 3,
+          "day_rule": "mar_last_sunday",
+          "term_years": 5,
+          "called": false,
+          "administered_by": "Yüksek Seçim Kurulu through the provincial and district election boards",
+          "valid_from": "1988-12-07",
+          "vacancy_rule": "Seats pass to the list's substitutes; a by-election follows when membership falls below half (Law 2972 art. 29).",
+          "government_kind": "local"
+        }
+      ],
+      "access": [
+        {
+          "platform": "YSK SEÇSİS results (sonuc.ysk.gov.tr)",
+          "url": "https://sonuc.ysk.gov.tr/api/",
+          "format": "json API, xlsx",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "finest": "tr.sandik",
+          "source": "ysk_secsis",
+          "first_date": "2009-03-29",
+          "last_date": "2024-06-02",
+          "evidence": "Municipal council results by ballot box from 2009"
+        },
+        {
+          "platform": "YSK election archive (Kesin Seçim Sonuçları and Resmî Gazete decisions)",
+          "url": "https://www.ysk.gov.tr/doc/dosyalar/docs/",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "license": "none stated",
+          "first_date": "1963-11-17",
+          "last_date": "2024-03-31",
+          "finest": "tr.belde",
+          "evidence": "Municipal council results in the YSK and DİE local-election books"
+        }
+      ],
+      "est_votes": 450000000,
+      "effort": 3,
+      "dates": []
+    },
+    {
+      "key": "muhtar",
+      "tier": "muhtarlik",
+      "name": "Muhtar",
+      "name_en": "Muhtars of mahalles and köys",
+      "category": "executive",
+      "goal": "local",
+      "first_held": "1924-03-18",
+      "earliest_record": "1963-11-17",
+      "measure": {
+        "unit": "polity"
+      },
+      "finest_note": "One muhtarlık per contest; no candidacy (Law 2972 art. 31) and no published vote counts, so winners only",
+      "note": "Each mahalle and köy elects a muhtar by plurality with the local elections, without candidacies (Law 2972 arts. 30-33; köy muhtars since the Köy Kanunu, Law 442 of 1924). Since 2014 the köys of the 30 metropolitan provinces are mahalles. Held: 2024 winners from the district governorates' lists and the 1963 national total; the research is in tr-muhtar.md.",
+      "source": "k2972",
+      "match": [
+        {
+          "election_kinds": [
+            "local",
+            "by_election"
+          ],
+          "office_kinds": [
+            "other"
+          ],
+          "name_pattern": "^Muhtar",
+          "within": null
+        }
+      ],
+      "cadence": [
+        {
+          "source": "k2972",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2972.pdf (arts. 8 and 30-33)",
+          "period_years": 5,
+          "phase": 4,
+          "month": 3,
+          "day_rule": "mar_last_sunday",
+          "term_years": 5,
+          "called": false,
+          "administered_by": "Yüksek Seçim Kurulu through the provincial and district election boards",
+          "valid_from": "1988-12-07",
+          "vacancy_rule": "A vacant muhtarlık is filled by the senior member of the ihtiyar heyeti or meclisi until a by-election on the first Sunday 60 days after notice (Law 2972 art. 33)."
+        }
+      ],
+      "access": [
+        {
+          "platform": "District governorates' (kaymakamlık) winner lists",
+          "url": "https://www.e-icisleri.gov.tr/",
+          "format": "html, pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "first_date": "2024-03-31",
+          "last_date": "2024-03-31",
+          "finest": "tr.mahalle",
+          "evidence": "Lists of elected muhtars per district; no vote counts (tr-muhtar.md)"
+        }
+      ],
+      "dates": []
+    },
+    {
+      "key": "ihtiyar_heyeti",
+      "tier": "muhtarlik",
+      "name": "Mahalle ihtiyar heyeti ve köy ihtiyar meclisi",
+      "name_en": "Neighborhood and village councils of elders",
+      "category": "council",
+      "goal": "local",
+      "measure": {
+        "unit": "polity"
+      },
+      "note": "Eight members per mahalle; 8, 10, or 12 per köy by population, elected with the muhtar on a separate ballot (Law 2972 art. 30).",
+      "source": "k2972",
+      "disposition": "blocked",
+      "disposition_reason": "No list or vote count is published: the result exists only in each district election board's minutes (Law 2972 arts. 25 and 34), and no ministry or YSK compilation exists for any year.",
+      "match": [
+        {
+          "election_kinds": [
+            "local",
+            "by_election"
+          ],
+          "name_pattern": "(ihtiyar|council of elders)",
+          "within": null
+        }
+      ],
+      "cadence": [
+        {
+          "source": "k2972",
+          "locator": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2972.pdf (arts. 8 and 30)",
+          "period_years": 5,
+          "phase": 4,
+          "month": 3,
+          "day_rule": "mar_last_sunday",
+          "term_years": 5,
+          "called": false,
+          "administered_by": "Yüksek Seçim Kurulu through the provincial and district election boards",
+          "valid_from": "1988-12-07"
+        }
+      ],
+      "dates": []
+    }
+  ]
+}

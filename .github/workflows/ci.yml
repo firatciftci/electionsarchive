@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "work/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run compile-paraglide
+      - run: pnpm run skill && git diff --exit-code skills
+      - if: github.ref == 'refs/heads/main'
+        run: pnpm run i18n:check
+      - run: pnpm run check
+      - run: pnpm run test
+      - run: pnpm run format
+      - run: pnpm run lint
+        continue-on-error: true
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+
+  pipelines:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pipelines
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+      - run: uv sync --locked
+      - run: uv run ea --help > /dev/null
+      - run: uv run python -c "from ea.coverage import registry; registry()"
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run ty check

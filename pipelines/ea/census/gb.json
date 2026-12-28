@@ -1,0 +1,4964 @@
+{
+ "polity": "GB",
+ "name": "United Kingdom",
+ "sources": {
+  "scotact1998-sch1": {
+   "title": "Scotland Act 1998, Schedule 1 (Scottish Parliament: constituencies and regional members)",
+   "publisher": "legislation.gov.uk (National Archives)",
+   "url": "https://www.legislation.gov.uk/ukpga/1998/46/schedule/1",
+   "note": "Current revised text. Quotes are from paragraphs 1(1), 2(1), and 2(3). Not checked paragraph by paragraph against each election's order.",
+   "kind": "official_body"
+  },
+  "asc2024-s1": {
+   "title": "Senedd Cymru (Members and Elections) Act 2024, section 1",
+   "publisher": "legislation.gov.uk (National Archives)",
+   "url": "https://www.legislation.gov.uk/asc/2024/4/section/1",
+   "kind": "official_body"
+  },
+  "senedd-research-2021": {
+   "title": "Senedd Election 2021: Research Briefing",
+   "publisher": "Senedd Research (Senedd Cymru)",
+   "url": "https://senedd.wales/media/gp0hueyu/21-008-senedd-election-2021-web.pdf",
+   "kind": "official_body"
+  },
+  "hoc-cbp7529": {
+   "title": "UK Election Statistics: 1918-2023, A Long Century of Elections (CBP-7529, 9 August 2023)",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-7529/",
+   "kind": "official_body"
+  },
+  "uksi-2023-1230": {
+   "title": "The Parliamentary Constituencies Order 2023 (SI 2023/1230)",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/uksi/2023/1230/made",
+   "kind": "official_body"
+  },
+  "ni-1973": {
+   "title": "CAIN: Politics: Elections: Results of Elections Held in Northern Ireland Since 1968",
+   "publisher": "CAIN, Ulster University",
+   "url": "https://www.cain.ulster.ac.uk/issues/politics/election/elect.htm",
+   "kind": "academic"
+  },
+  "ni-1977": {
+   "title": "Local Government Elections (NI) Wednesday 18 May 1977",
+   "publisher": "CAIN, Ulster University",
+   "url": "https://cain.ulster.ac.uk/issues/politics/election/rd1977.htm",
+   "kind": "academic"
+  },
+  "ni-1981": {
+   "title": "CAIN: Politics: Elections: Results of Elections Held in Northern Ireland Since 1968",
+   "publisher": "CAIN, Ulster University",
+   "url": "https://www.cain.ulster.ac.uk/issues/politics/election/elect.htm",
+   "kind": "academic"
+  },
+  "ni-1985": {
+   "title": "CAIN: Politics: Elections: Local Government Election (NI) Wednesday 15 May 1985",
+   "publisher": "CAIN, Ulster University",
+   "url": "https://www.cain.ulster.ac.uk/issues/politics/election/rd1985.htm",
+   "kind": "academic"
+  },
+  "ni-1989": {
+   "title": "CAIN: Politics: Elections: Local Government Election (NI) Wednesday 17 May 1989",
+   "publisher": "CAIN, Ulster University",
+   "url": "https://www.cain.ulster.ac.uk/issues/politics/election/rd1989.htm",
+   "kind": "academic"
+  },
+  "ni-1993": {
+   "title": "Local Government Elections 1993",
+   "publisher": "ARK (Access Research Knowledge), Queen's University Belfast, Nicholas Whyte",
+   "url": "https://www.ark.ac.uk/elections/flg93.htm",
+   "kind": "academic"
+  },
+  "ni-1997": {
+   "title": "Local Government Elections 1997",
+   "publisher": "ARK (Access Research Knowledge), Queen's University Belfast, Nicholas Whyte",
+   "url": "https://www.ark.ac.uk/elections/flg97.htm",
+   "kind": "academic"
+  },
+  "ni-2001": {
+   "title": "Local Government Elections 2001",
+   "publisher": "ARK (Access Research Knowledge), Queen's University Belfast, Nicholas Whyte",
+   "url": "https://www.ark.ac.uk/elections/flg01.htm",
+   "kind": "academic"
+  },
+  "leh-2002": {
+   "title": "Local Elections Handbook 2002",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre (LGC Elections Centre, University of Plymouth)",
+   "url": "https://www.electionscentre.co.uk/wp-content/uploads/2015/07/Local-Elections-Handbook-2002-complete.pdf",
+   "kind": "academic"
+  },
+  "leh-2003": {
+   "title": "Local Elections Handbook 2003",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre (LGC Elections Centre, University of Plymouth)",
+   "url": "https://www.electionscentre.co.uk/wp-content/uploads/2015/07/Local-Elections-Handbook-2003-complete.pdf",
+   "kind": "academic"
+  },
+  "leh-2004": {
+   "title": "Local Elections Handbook 2004",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre (LGC Elections Centre, University of Plymouth)",
+   "url": "https://www.electionscentre.co.uk/wp-content/uploads/2015/07/Local-Elections-Handbook-2004-complete.pdf",
+   "kind": "academic"
+  },
+  "leh-2005": {
+   "title": "Local Elections Handbook 2005",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre (LGC Elections Centre, University of Plymouth)",
+   "url": "https://www.electionscentre.co.uk/wp-content/uploads/2015/07/Local-Elections-Handbook-2005-complete.pdf",
+   "kind": "academic"
+  },
+  "leh-2006": {
+   "title": "Local Elections Handbook 2006",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre (LGC Elections Centre, University of Plymouth)",
+   "url": "http://www.electionscentre.co.uk/wp-content/uploads/2015/07/Local-Elections-Handbook-2006-complete.pdf",
+   "kind": "academic"
+  },
+  "leh-2007": {
+   "title": "Local Elections Handbook 2007",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre (LGC Elections Centre, University of Plymouth)",
+   "url": "http://www.electionscentre.co.uk/wp-content/uploads/2015/07/Local-Elections-Handbook-2007-complete.pdf",
+   "kind": "academic"
+  },
+  "leh-2008": {
+   "title": "Local Elections Handbook 2008",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre (LGC Elections Centre, University of Plymouth)",
+   "url": "https://www.electionscentre.co.uk/wp-content/uploads/2015/07/Local-Elections-Handbook-2008complete.pdf",
+   "kind": "academic"
+  },
+  "leh-2009": {
+   "title": "Local Elections Handbook 2009",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre (LGC Elections Centre, University of Plymouth)",
+   "url": "https://www.electionscentre.co.uk/wp-content/uploads/2015/07/Local-Elections-Handbook-2009-complete.pdf",
+   "kind": "academic"
+  },
+  "leh-2010": {
+   "title": "Local Elections Handbook 2010",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre (LGC Elections Centre, University of Plymouth)",
+   "url": "https://www.electionscentre.co.uk/wp-content/uploads/2015/07/Local-Elections-Handbook-2010-complete.pdf",
+   "kind": "academic"
+  },
+  "leh-2011": {
+   "title": "Local Elections Handbook 2011",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre (LGC Elections Centre, University of Plymouth)",
+   "url": "https://www.electionscentre.co.uk/wp-content/uploads/2015/07/Local-Elections-Handbook-2011-complete.pdf",
+   "kind": "academic"
+  },
+  "ec-2012": {
+   "title": "Results and turnout at the 2012 Greater London Authority elections (summary of the Rallings and Thrasher local elections report)",
+   "publisher": "Electoral Commission",
+   "url": "https://www.electoralcommission.org.uk/research-reports-and-data/our-reports-and-data-past-elections-and-referendums/results-and-turnout-2012-greater-london-authority-elections",
+   "kind": "official_body"
+  },
+  "hocl-2013": {
+   "title": "Local Elections 2013 (RP 13/30)",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/rp13-30/",
+   "kind": "official_body"
+  },
+  "hocl-2014": {
+   "title": "Local elections 2014 (RP 14/33)",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/rp14-33/",
+   "kind": "official_body"
+  },
+  "ec-2015": {
+   "title": "Local Elections in England May 2015 (including Mayoral elections)",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre, published by the Electoral Commission",
+   "url": "https://www.electoralcommission.org.uk/sites/default/files/pdf_file/Plymouth-locals-electoral-data-report-final-WEB.pdf",
+   "kind": "academic"
+  },
+  "hocl-2016": {
+   "title": "Local Elections 2016 (CBP 7596)",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-7596/",
+   "kind": "official_body"
+  },
+  "ec-2017": {
+   "title": "Local Elections in England, May 2017",
+   "publisher": "Electoral Commission",
+   "url": "https://www.electoralcommission.org.uk/sites/default/files/pdf_file/May-2017-England-locals-electoral-data-report.pdf",
+   "kind": "official_body"
+  },
+  "hocl-2018": {
+   "title": "Local Elections 2018 (CBP 8306)",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-8306/",
+   "kind": "official_body"
+  },
+  "leh-2019": {
+   "title": "Local Elections Handbook 2019",
+   "publisher": "Colin Rallings and Michael Thrasher, The Elections Centre",
+   "url": "https://www.electionscentre.co.uk/wp-content/uploads/2021/02/LEH2019-complete.pdf",
+   "kind": "academic"
+  },
+  "hocl-2021": {
+   "title": "May 2021 local elections (Briefing Paper CBP 9228)",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-9228/",
+   "kind": "official_body"
+  },
+  "hocl-2022": {
+   "title": "Local Elections 2022: Results and analysis (CBP 9545)",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-9545/",
+   "kind": "official_body"
+  },
+  "hocl-2023": {
+   "title": "2023 Local Elections Handbook and dataset",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/2023-local-elections-handbook-and-dataset/",
+   "kind": "official_body"
+  },
+  "hocl-2024": {
+   "title": "2024 Local Elections Handbook and dataset",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/2024-local-elections-handbook-and-dataset/",
+   "kind": "official_body"
+  },
+  "hocl-2025": {
+   "title": "Local elections 2025: Results and analysis (CBP 10272)",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10272/",
+   "kind": "official_body"
+  },
+  "ec-2026": {
+   "title": "Report on the 2026 England mayoral and local government elections",
+   "publisher": "Electoral Commission",
+   "url": "https://www.electoralcommission.org.uk/sites/default/files/2026-09/Report%20on%20the%202026%20England%20mayoral%20and%20local%20government%20elections.pdf",
+   "kind": "official_body"
+  },
+  "hoc-cbp9225": {
+   "title": "By-elections in the 2019 Parliament (CBP-9225, 3 May 2024)",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-9225/",
+   "kind": "official_body"
+  },
+  "hoc-cbp10268": {
+   "title": "By-elections in the 2024 Parliament (CBP-10268, 9 October 2026)",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10268/",
+   "kind": "official_body"
+  },
+  "hoc-cbp8647": {
+   "title": "General election results from 1918 to 2019 (CBP-8647), constituency results workbook",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-8647/",
+   "kind": "official_body"
+  },
+  "ukparl-ge": {
+   "title": "UK General Elections Results 1832–2019",
+   "publisher": "UK Parliament",
+   "url": "https://api.parliament.uk/uk-general-elections/general-elections",
+   "kind": "official_body"
+  },
+  "goi-1920": {
+   "title": "Government of Ireland Act 1920, Fifth Schedule (constituencies in Southern Ireland and Northern Ireland)",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/Geo5/10-11/67/enacted",
+   "kind": "official_body"
+  },
+  "ark-nihoc": {
+   "title": "The Northern Ireland House of Commons, 1921-1972",
+   "publisher": "ARK (Queen's University Belfast and Ulster University)",
+   "url": "https://www.ark.ac.uk/elections/hnihoc.htm",
+   "kind": "academic"
+  },
+  "ni-ela-1968": {
+   "title": "Electoral Law Act (Northern Ireland) 1968",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/apni/1968/20",
+   "kind": "official_body"
+  },
+  "ark-fa73": {
+   "title": "Northern Ireland Assembly Elections 1973",
+   "publisher": "ARK (Queen's University Belfast and Ulster University)",
+   "url": "https://www.ark.ac.uk/elections/fa73.htm",
+   "kind": "academic"
+  },
+  "ark-fc75": {
+   "title": "Northern Ireland Constitutional Convention Elections 1975",
+   "publisher": "ARK (Queen's University Belfast and Ulster University)",
+   "url": "https://www.ark.ac.uk/elections/fc75.htm",
+   "kind": "academic"
+  },
+  "ark-fa82": {
+   "title": "Northern Ireland Assembly Elections 1982",
+   "publisher": "ARK (Queen's University Belfast and Ulster University)",
+   "url": "https://www.ark.ac.uk/elections/fa82.htm",
+   "kind": "academic"
+  },
+  "ark-ff96": {
+   "title": "Northern Ireland Forum Elections 1996",
+   "publisher": "ARK (Queen's University Belfast and Ulster University)",
+   "url": "https://www.ark.ac.uk/elections/ff96.htm",
+   "kind": "academic"
+  },
+  "lga-1972-s16": {
+   "title": "Local Government Act 1972, section 16",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1972/70/section/16",
+   "kind": "official_body"
+  },
+  "dcpa-2022-s4": {
+   "title": "Dissolution and Calling of Parliament Act 2022, section 4",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2022/11/section/4",
+   "kind": "official_body"
+  },
+  "ftpa-2011": {
+   "title": "Fixed-term Parliaments Act 2011",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2011/14/contents",
+   "kind": "official_body"
+  },
+  "pa-1911-s7": {
+   "title": "Parliament Act 1911, section 7",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/Geo5/1-2/13/section/7",
+   "kind": "official_body"
+  },
+  "rpa-1983-s37": {
+   "title": "Representation of the People Act 1983, section 37",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1983/2/section/37",
+   "kind": "official_body"
+  },
+  "sa-1998-s2": {
+   "title": "Scotland Act 1998, section 2",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1998/46/section/2",
+   "kind": "official_body"
+  },
+  "sa-1998-s9": {
+   "title": "Scotland Act 1998, section 9",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1998/46/section/9",
+   "kind": "official_body"
+  },
+  "gowa-2006-s3": {
+   "title": "Government of Wales Act 2006, section 3",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2006/32/section/3",
+   "kind": "official_body"
+  },
+  "gowa-2006-s10": {
+   "title": "Government of Wales Act 2006, section 10",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2006/32/section/10",
+   "kind": "official_body"
+  },
+  "nia-1998-s31": {
+   "title": "Northern Ireland Act 1998, section 31",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1998/47/section/31",
+   "kind": "official_body"
+  },
+  "lga-1972-s7": {
+   "title": "Local Government Act 1972, section 7",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1972/70/section/7",
+   "kind": "official_body"
+  },
+  "lga-1972-s35": {
+   "title": "Local Government Act 1972, section 35",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1972/70/section/35",
+   "kind": "official_body"
+  },
+  "lga-1972-sch12": {
+   "title": "Local Government Act 1972, Schedule 12",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1972/70/schedule/12",
+   "kind": "official_body"
+  },
+  "lga-1972": {
+   "title": "Local Government Act 1972",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1972/70/contents",
+   "kind": "official_body"
+  },
+  "lgsa-1994-s5": {
+   "title": "Local Government etc. (Scotland) Act 1994, section 5",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1994/39/section/5",
+   "kind": "official_body"
+  },
+  "lgsa-1973": {
+   "title": "Local Government (Scotland) Act 1973",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1973/65/contents",
+   "kind": "official_body"
+  },
+  "lgsa-1973-s51": {
+   "title": "Local Government (Scotland) Act 1973, section 51",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1973/65/section/51",
+   "kind": "official_body"
+  },
+  "lgewa-2021": {
+   "title": "Local Government and Elections (Wales) Act 2021",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/asc/2021/1/contents",
+   "kind": "official_body"
+  },
+  "elani-1962-s11": {
+   "title": "Electoral Law Act (Northern Ireland) 1962, section 11",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/apni/1962/14/section/11",
+   "kind": "official_body"
+  },
+  "lgani-1972": {
+   "title": "Local Government Act (Northern Ireland) 1972",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/apni/1972/9/contents",
+   "kind": "official_body"
+  },
+  "glaa-1999-s3": {
+   "title": "Greater London Authority Act 1999, section 3",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1999/29/section/3",
+   "kind": "official_body"
+  },
+  "prsra-2011-s50": {
+   "title": "Police Reform and Social Responsibility Act 2011, section 50",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2011/13/section/50",
+   "kind": "official_body"
+  },
+  "gov-pcc-2025": {
+   "title": "Police and crime commissioners to be scrapped",
+   "publisher": "Home Office",
+   "url": "https://www.gov.uk/government/news/police-and-crime-commissioners-to-be-scrapped",
+   "kind": "official_body"
+  },
+  "ldedca-2009-sch5b": {
+   "title": "Local Democracy, Economic Development and Construction Act 2009, Schedule 5B",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2009/20/schedule/5B",
+   "kind": "official_body"
+  },
+  "lga-2000-s9m": {
+   "title": "Local Government Act 2000, section 9M",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2000/22/section/9M",
+   "kind": "official_body"
+  },
+  "lgfa-1992-s52zb": {
+   "title": "Local Government Finance Act 1992, section 52ZB",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1992/14/section/52ZB",
+   "kind": "official_body"
+  },
+  "tcpa-1990-sch4b": {
+   "title": "Town and Country Planning Act 1990, Schedule 4B",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1990/8/schedule/4B",
+   "kind": "official_body"
+  },
+  "uksi-2012-2031": {
+   "title": "The Neighbourhood Planning (Referendums) Regulations 2012 (SI 2012/2031)",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/uksi/2012/2031/regulation/2",
+   "kind": "official_body"
+  },
+  "hlhpa-2026-s1": {
+   "title": "House of Lords (Hereditary Peers) Act 2026, section 1",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2026/12/section/1",
+   "kind": "official_body"
+  },
+  "hla-1999-s2": {
+   "title": "House of Lords Act 1999, section 2",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1999/34/section/2",
+   "kind": "official_body"
+  },
+  "npsa-2000-sch1": {
+   "title": "National Parks (Scotland) Act 2000, Schedule 1",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/asp/2000/10/schedule/1",
+   "kind": "official_body"
+  },
+  "ssi-2002-201": {
+   "title": "The Loch Lomond and The Trossachs National Park Elections (Scotland) Order 2002 (SSI 2002/201)",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ssi/2002/201/made",
+   "kind": "official_body"
+  },
+  "hbmesa-2009": {
+   "title": "Health Boards (Membership and Elections) (Scotland) Act 2009",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/asp/2009/5",
+   "kind": "official_body"
+  },
+  "sg-hb-pilots": {
+   "title": "Health Board Elections and Alternative Pilots: Final Report, 1 Introduction (2012)",
+   "publisher": "Scottish Government",
+   "url": "https://www.gov.scot/publications/health-board-elections-alternative-pilots-final-report-statutory-evaluation/pages/2/",
+   "kind": "official_body"
+  },
+  "la-1964-s66": {
+   "title": "Licensing Act 1964, section 66",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1964/26/section/66",
+   "kind": "official_body"
+  },
+  "epea-2002": {
+   "title": "European Parliamentary Elections Act 2002",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2002/24",
+   "kind": "official_body"
+  },
+  "ppera-2000-s101": {
+   "title": "Political Parties, Elections and Referendums Act 2000, section 101",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2000/41/section/101",
+   "kind": "official_body"
+  },
+  "ppera-2000": {
+   "title": "Political Parties, Elections and Referendums Act 2000",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2000/41/contents",
+   "kind": "official_body"
+  },
+  "rmpa-2015": {
+   "title": "Recall of MPs Act 2015",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/2015/25/contents",
+   "kind": "official_body"
+  },
+  "hocl-sn05000": {
+   "title": "Directly-elected mayors (SN05000)",
+   "publisher": "House of Commons Library",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/sn05000/",
+   "kind": "official_body"
+  },
+  "lga-1888": {
+   "title": "Local Government Act 1888",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/Vict/51-52/41/contents",
+   "kind": "official_body"
+  },
+  "mca-1835": {
+   "title": "Municipal Corporations Act 1835",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/Will4/5-6/76/contents",
+   "kind": "official_body"
+  },
+  "lgsa-1889": {
+   "title": "Local Government (Scotland) Act 1889",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/Vict/52-53/50/contents",
+   "kind": "official_body"
+  },
+  "lga-1963": {
+   "title": "London Government Act 1963",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1963/33/contents",
+   "kind": "official_body"
+  },
+  "lga-1985": {
+   "title": "Local Government Act 1985",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/1985/51/contents",
+   "kind": "official_body"
+  },
+  "eea-1870": {
+   "title": "Elementary Education Act 1870",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/Vict/33-34/75/contents",
+   "kind": "official_body"
+  },
+  "esa-1918": {
+   "title": "Education (Scotland) Act 1918",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/Geo5/8-9/48/contents",
+   "kind": "official_body"
+  },
+  "plaa-1834": {
+   "title": "Poor Law Amendment Act 1834",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/ukpga/Will4/4-5/76/contents",
+   "kind": "official_body"
+  },
+  "crsa-2010": {
+   "title": "Crofting Reform (Scotland) Act 2010",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/asp/2010/14/contents",
+   "kind": "official_body"
+  },
+  "uksi-2004-2443": {
+   "title": "The Business Improvement Districts (England) Regulations 2004 (SI 2004/2443)",
+   "publisher": "legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/uksi/2004/2443/contents",
+   "kind": "official_body"
+  },
+  "ons-ctry-2025": {
+   "title": "Countries (December 2025) Names and Codes in the UK",
+   "publisher": "Office for National Statistics",
+   "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/CTRY_DEC_2025_UK_NC/FeatureServer/0",
+   "kind": "official_body"
+  },
+  "ons-cty-2025": {
+   "title": "Counties (December 2025) Names and Codes in England",
+   "publisher": "Office for National Statistics",
+   "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/CTY_DEC_2025_EN_NC/FeatureServer/0",
+   "kind": "official_body"
+  },
+  "ons-lad-2025": {
+   "title": "Local Authority Districts (April 2025) Names and Codes in the UK v2",
+   "publisher": "Office for National Statistics",
+   "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/LAD_APR_2025_UK_NC_v2/FeatureServer/0",
+   "kind": "official_body"
+  },
+  "ons-cauth-2025": {
+   "title": "Combined Authorities (May 2025) Names and Codes in England",
+   "publisher": "Office for National Statistics",
+   "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/CAUTH_MAY_2025_EN_NC/FeatureServer/0",
+   "kind": "official_body"
+  },
+  "ons-pfa-2025": {
+   "title": "Police Force Areas (December 2025) Names and Codes in the UK",
+   "publisher": "Office for National Statistics",
+   "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/PFA_DEC_2025_UK_NC/FeatureServer/0",
+   "kind": "official_body"
+  },
+  "ons-npark-2025": {
+   "title": "National Parks (December 2025) Names and Codes in Great Britain",
+   "publisher": "Office for National Statistics",
+   "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/NPARK_DEC_2025_GB_NC/FeatureServer/0",
+   "kind": "official_body"
+  },
+  "ons-par-2026": {
+   "title": "Parishes (April 2026) Names and Codes in England and Wales",
+   "publisher": "Office for National Statistics",
+   "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/PAR_APR_2026_EW_NC/FeatureServer/0",
+   "kind": "official_body"
+  }
+ },
+ "tiers": [
+  {
+   "key": "national",
+   "name": "United Kingdom of Great Britain and Northern Ireland",
+   "name_en": "United Kingdom",
+   "parent": null,
+   "polity_kind": "sovereign_state",
+   "scheme": "gb.nation",
+   "source": "dcpa-2022-s4"
+  },
+  {
+   "key": "nation",
+   "name": "England, Scotland, Wales, and Northern Ireland",
+   "name_en": "The four nations; Scotland, Wales, and Northern Ireland have devolved legislatures, England has none",
+   "parent": "national",
+   "polity_kind": "region",
+   "scheme": "gb.country",
+   "source": "ons-ctry-2025",
+   "counts": [
+    {
+     "date": "2025-12-01",
+     "value": 4,
+     "source": "ons-ctry-2025"
+    }
+   ]
+  },
+  {
+   "key": "greater_london",
+   "name": "Greater London",
+   "name_en": "Greater London (the Greater London Authority since 2000, the Greater London Council from 1965 to 1986)",
+   "parent": "nation",
+   "within": "GB-ENG",
+   "polity_kind": "region",
+   "scheme": "gb.region",
+   "source": "glaa-1999-s3",
+   "valid_from": "1965-04-01"
+  },
+  {
+   "key": "county_of_london",
+   "name": "Administrative County of London",
+   "name_en": "County of London, governed by the London County Council from 1889 to 1965",
+   "parent": "nation",
+   "within": "GB-ENG",
+   "polity_kind": "region",
+   "source": "lga-1888",
+   "valid_from": "1889-04-01",
+   "valid_to": "1965-04-01"
+  },
+  {
+   "key": "combined_authority",
+   "name": "Combined authorities and combined county authorities",
+   "name_en": "Combined and combined county authorities in England, 13 of them with a directly elected mayor",
+   "parent": "nation",
+   "within": "GB-ENG",
+   "polity_kind": "region",
+   "scheme": "gb.cauth",
+   "source": "ons-cauth-2025",
+   "valid_from": "2011-04-01",
+   "counts": [
+    {
+     "date": "2025-05-01",
+     "value": 15,
+     "source": "ons-cauth-2025",
+     "within": "GB-ENG"
+    }
+   ]
+  },
+  {
+   "key": "county",
+   "name": "County councils",
+   "name_en": "Non-metropolitan county councils in England's two-tier areas",
+   "parent": "nation",
+   "within": "GB-ENG",
+   "polity_kind": "county",
+   "scheme": "gb.lad",
+   "source": "ons-cty-2025",
+   "counts": [
+    {
+     "date": "2025-12-01",
+     "value": 21,
+     "source": "ons-cty-2025",
+     "within": "GB-ENG"
+    }
+   ]
+  },
+  {
+   "key": "local",
+   "name": "Principal councils",
+   "name_en": "Districts, unitary authorities, metropolitan boroughs, London boroughs and the City of London, the Isles of Scilly, Scottish councils, Welsh principal councils, and Northern Ireland's district councils",
+   "parent": "nation",
+   "polity_kind": "municipality",
+   "scheme": "gb.lad",
+   "source": "ons-lad-2025",
+   "counts": [
+    {
+     "date": "2025-04-01",
+     "value": 296,
+     "source": "ons-lad-2025",
+     "within": "GB-ENG"
+    },
+    {
+     "date": "2025-04-01",
+     "value": 32,
+     "source": "ons-lad-2025",
+     "within": "GB-SCT"
+    },
+    {
+     "date": "2025-04-01",
+     "value": 22,
+     "source": "ons-lad-2025",
+     "within": "GB-WLS"
+    },
+    {
+     "date": "2025-04-01",
+     "value": 11,
+     "source": "ons-lad-2025",
+     "within": "GB-NIR"
+    }
+   ]
+  },
+  {
+   "key": "parish",
+   "name": "Civil parishes and communities",
+   "name_en": "Civil parishes in England and communities in Wales, with parish, town, or community councils or parish meetings",
+   "parent": "local",
+   "polity_kind": "submunicipal",
+   "scheme": "gb.parish",
+   "source": "ons-par-2026",
+   "counts": [
+    {
+     "date": "2026-04-01",
+     "value": 10464,
+     "source": "ons-par-2026",
+     "within": "GB-ENG"
+    },
+    {
+     "date": "2026-04-01",
+     "value": 878,
+     "source": "ons-par-2026",
+     "within": "GB-WLS"
+    }
+   ]
+  },
+  {
+   "key": "community_council",
+   "name": "Community council areas (Scotland)",
+   "name_en": "Scottish community council areas, set by each council's scheme of establishment",
+   "parent": "local",
+   "within": "GB-SCT",
+   "polity_kind": "submunicipal",
+   "scheme": "gb.community_council",
+   "source": "lgsa-1973-s51"
+  },
+  {
+   "key": "police_area",
+   "name": "Police areas",
+   "name_en": "Police areas of England and Wales outside London",
+   "parent": "nation",
+   "polity_kind": "special_district",
+   "scheme": "gb.pfa",
+   "source": "ons-pfa-2025",
+   "valid_from": "2012-11-22",
+   "counts": [
+    {
+     "date": "2025-12-01",
+     "value": 39,
+     "source": "ons-pfa-2025",
+     "within": "GB-ENG"
+    },
+    {
+     "date": "2025-12-01",
+     "value": 4,
+     "source": "ons-pfa-2025",
+     "within": "GB-WLS"
+    }
+   ]
+  },
+  {
+   "key": "national_park",
+   "name": "National parks (Scotland)",
+   "name_en": "Scotland's two national parks, whose authorities have directly elected members",
+   "parent": "nation",
+   "within": "GB-SCT",
+   "polity_kind": "special_district",
+   "scheme": "gb.npa",
+   "source": "ons-npark-2025",
+   "valid_from": "2002-07-19",
+   "counts": [
+    {
+     "date": "2025-12-01",
+     "value": 2,
+     "source": "ons-npark-2025",
+     "within": "GB-SCT"
+    }
+   ]
+  },
+  {
+   "key": "health_board",
+   "name": "Health boards (Scotland)",
+   "name_en": "Scottish NHS health boards; two elected members by pilot in 2010",
+   "parent": "nation",
+   "within": "GB-SCT",
+   "polity_kind": "special_district",
+   "source": "hbmesa-2009"
+  },
+  {
+   "key": "met_county",
+   "name": "Metropolitan counties",
+   "name_en": "The six metropolitan county councils of England, abolished in 1986",
+   "parent": "nation",
+   "within": "GB-ENG",
+   "polity_kind": "county",
+   "source": "lga-1985",
+   "valid_from": "1974-04-01",
+   "valid_to": "1986-04-01",
+   "counts": [
+    {
+     "date": "1974-04-01",
+     "value": 6,
+     "source": "lga-1972",
+     "within": "GB-ENG"
+    }
+   ]
+  },
+  {
+   "key": "scot_region",
+   "name": "Regions, islands areas, and districts (Scotland)",
+   "name_en": "Scotland's regional, islands, and district councils of 1975 to 1996",
+   "parent": "nation",
+   "within": "GB-SCT",
+   "polity_kind": "county",
+   "source": "lgsa-1973",
+   "valid_from": "1975-05-16",
+   "valid_to": "1996-04-01"
+  },
+  {
+   "key": "pre1974",
+   "name": "Counties, county boroughs, boroughs, burghs, urban and rural districts",
+   "name_en": "Local authorities before the reorganizations of 1973 to 1975 in England, Wales, Scotland, and Northern Ireland",
+   "parent": "nation",
+   "polity_kind": "municipality",
+   "source": "lga-1972",
+   "valid_to": "1975-05-16"
+  },
+  {
+   "key": "ad_hoc_district",
+   "name": "School board districts and poor law unions",
+   "name_en": "Single-purpose districts of school boards (1870 to 1903) and boards of guardians (1834 to 1930)",
+   "parent": "nation",
+   "polity_kind": "special_district",
+   "source": "plaa-1834",
+   "valid_to": "1930-04-01"
+  }
+ ],
+ "classes": [
+  {
+   "key": "commons",
+   "tier": "national",
+   "name": "House of Commons general elections",
+   "category": "legislature",
+   "goal": "national",
+   "measure": {
+    "schemes": [
+     "gb.pcon"
+    ]
+   },
+   "finest_note": "Returning officers declare Westminster results by constituency only, so there is no finer official count to collect.",
+   "source": "ukparl-ge",
+   "match": [
+    {
+     "election_kinds": [
+      "general"
+     ],
+     "body_kinds": [
+      "lower_house"
+     ],
+     "iso_pattern": "GB",
+     "within": null
+    }
+   ],
+   "dates": [
+    {
+     "date": "1832-12-08",
+     "contests": 401,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/1 (1832 General Election): \"There are 401 elections.\""
+    },
+    {
+     "date": "1835-01-06",
+     "contests": 401,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/2 (1835 General Election): \"There are 401 elections.\""
+    },
+    {
+     "date": "1837-07-24",
+     "contests": 401,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/3 (1837 General Election): \"There are 401 elections.\""
+    },
+    {
+     "date": "1841-06-29",
+     "contests": 401,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/4 (1841 General Election): \"There are 401 elections.\""
+    },
+    {
+     "date": "1847-07-29",
+     "contests": 400,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/5 (1847 General Election): \"There are 400 elections.\""
+    },
+    {
+     "date": "1852-07-07",
+     "contests": 399,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/6 (1852 General Election): \"There are 399 elections.\""
+    },
+    {
+     "date": "1857-03-27",
+     "contests": 399,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/7 (1857 General Election): \"There are 399 elections.\""
+    },
+    {
+     "date": "1859-04-28",
+     "contests": 399,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/8 (1859 General Election): \"There are 399 elections.\""
+    },
+    {
+     "date": "1865-07-11",
+     "contests": 401,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/9 (1865 General Election): \"There are 401 elections.\""
+    },
+    {
+     "date": "1868-11-17",
+     "contests": 420,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/10 (1868 General Election): \"There are 420 elections.\""
+    },
+    {
+     "date": "1874-01-31",
+     "contests": 416,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/11 (1874 General Election): \"There are 416 elections.\""
+    },
+    {
+     "date": "1880-03-31",
+     "contests": 416,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/12 (1880 General Election): \"There are 416 elections.\""
+    },
+    {
+     "date": "1885-11-24",
+     "contests": 643,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/13 (1885 General Election): \"There are 643 elections.\""
+    },
+    {
+     "date": "1886-07-01",
+     "contests": 643,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/14 (1886 General Election): \"There are 643 elections.\""
+    },
+    {
+     "date": "1892-07-04",
+     "contests": 643,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/15 (1892 General Election): \"There are 643 elections.\""
+    },
+    {
+     "date": "1895-07-13",
+     "contests": 643,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/16 (1895 General Election): \"There are 643 elections.\""
+    },
+    {
+     "date": "1900-09-26",
+     "contests": 643,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/17 (1900 General Election): \"There are 643 elections.\""
+    },
+    {
+     "date": "1906-01-12",
+     "contests": 643,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/18 (1906 General Election): \"There are 643 elections.\""
+    },
+    {
+     "date": "1910-01-15",
+     "contests": 643,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/19 (January 1910 General Election): \"There are 643 elections.\""
+    },
+    {
+     "date": "1910-12-03",
+     "contests": 643,
+     "note": "Counted from UK Parliament's results site for general elections since 1832, which lists one election per constituency, including the two-member boroughs and the university seats. The site doesn't say which nation each constituency was in, so these years aren't split by nation.",
+     "source": "ukparl-ge",
+     "quote": "general-elections/20 (December 1910 General Election): \"There are 643 elections.\""
+    },
+    {
+     "date": "1918-12-14",
+     "contests": 688,
+     "seats": 707,
+     "regions": {
+      "ENG": 478,
+      "WLS": 36,
+      "SCT": 71,
+      "IRL": 103
+     },
+     "note": "Counted from the House of Commons Library's constituency results (CBP-8647): one race per constituency, including the two-member boroughs and the university seats.",
+     "source": "hoc-cbp8647",
+     "quote": "Sheet 1918: 688 constituency rows (territorial sheet rows plus the university seats), whose Seats column sums to 707"
+    },
+    {
+     "date": "1922-11-15",
+     "contests": 595,
+     "seats": 615,
+     "regions": {
+      "ENG": 478,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 10
+     },
+     "note": "Counted from the House of Commons Library's constituency results (CBP-8647): one race per constituency, including the two-member boroughs and the university seats.",
+     "source": "hoc-cbp8647",
+     "quote": "Sheet 1922: 595 constituency rows (territorial sheet rows plus the university seats), whose Seats column sums to 615"
+    },
+    {
+     "date": "1923-12-06",
+     "contests": 595,
+     "seats": 615,
+     "regions": {
+      "ENG": 478,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 10
+     },
+     "note": "Counted from the House of Commons Library's constituency results (CBP-8647): one race per constituency, including the two-member boroughs and the university seats.",
+     "source": "hoc-cbp8647",
+     "quote": "Sheet 1923: 595 constituency rows (territorial sheet rows plus the university seats), whose Seats column sums to 615"
+    },
+    {
+     "date": "1924-10-29",
+     "contests": 595,
+     "seats": 615,
+     "regions": {
+      "ENG": 478,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 10
+     },
+     "note": "Counted from the House of Commons Library's constituency results (CBP-8647): one race per constituency, including the two-member boroughs and the university seats.",
+     "source": "hoc-cbp8647",
+     "quote": "Sheet 1924: 595 constituency rows (territorial sheet rows plus the university seats), whose Seats column sums to 615"
+    },
+    {
+     "date": "1929-05-30",
+     "contests": 595,
+     "seats": 615,
+     "regions": {
+      "ENG": 478,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 10
+     },
+     "note": "Counted from the House of Commons Library's constituency results (CBP-8647): one race per constituency, including the two-member boroughs and the university seats.",
+     "source": "hoc-cbp8647",
+     "quote": "Sheet 1929: 595 constituency rows (territorial sheet rows plus the university seats), whose Seats column sums to 615"
+    },
+    {
+     "date": "1931-10-27",
+     "contests": 595,
+     "seats": 615,
+     "regions": {
+      "ENG": 478,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 10
+     },
+     "note": "Counted from the House of Commons Library's constituency results (CBP-8647): one race per constituency, including the two-member boroughs and the university seats.",
+     "source": "hoc-cbp8647",
+     "quote": "Sheet 1931: 595 constituency rows (territorial sheet rows plus the university seats), whose Seats column sums to 615"
+    },
+    {
+     "date": "1935-11-14",
+     "contests": 595,
+     "seats": 615,
+     "regions": {
+      "ENG": 478,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 10
+     },
+     "note": "Counted from the House of Commons Library's constituency results (CBP-8647): one race per constituency, including the two-member boroughs and the university seats.",
+     "source": "hoc-cbp8647",
+     "quote": "Sheet 1935: 595 constituency rows (territorial sheet rows plus the university seats), whose Seats column sums to 615"
+    },
+    {
+     "date": "1945-07-05",
+     "contests": 620,
+     "seats": 640,
+     "regions": {
+      "ENG": 503,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 10
+     },
+     "note": "Counted from the House of Commons Library's constituency results (CBP-8647): one race per constituency, including the two-member boroughs and the university seats.",
+     "source": "hoc-cbp8647",
+     "quote": "Sheet 1945: 620 constituency rows (territorial sheet rows plus the university seats), whose Seats column sums to 640"
+    },
+    {
+     "date": "1950-02-23",
+     "contests": 625,
+     "seats": 625,
+     "regions": {
+      "ENG": 506,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 12
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1950: UK 625, GB 613, England 506, Wales 36, Scotland 71; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1951-10-25",
+     "contests": 625,
+     "seats": 625,
+     "regions": {
+      "ENG": 506,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 12
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1951: UK 625, GB 613, England 506, Wales 36, Scotland 71; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1955-05-26",
+     "contests": 630,
+     "seats": 630,
+     "regions": {
+      "ENG": 511,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 12
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1955: UK 630, GB 618, England 511, Wales 36, Scotland 71; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1959-10-08",
+     "contests": 630,
+     "seats": 630,
+     "regions": {
+      "ENG": 511,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 12
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1959: UK 630, GB 618, England 511, Wales 36, Scotland 71; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1964-10-15",
+     "contests": 630,
+     "seats": 630,
+     "regions": {
+      "ENG": 511,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 12
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1964: UK 630, GB 618, England 511, Wales 36, Scotland 71; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1966-03-31",
+     "contests": 630,
+     "seats": 630,
+     "regions": {
+      "ENG": 511,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 12
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1966: UK 630, GB 618, England 511, Wales 36, Scotland 71; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1970-06-18",
+     "contests": 630,
+     "seats": 630,
+     "regions": {
+      "ENG": 511,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 12
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1970: UK 630, GB 618, England 511, Wales 36, Scotland 71; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1974-02-28",
+     "contests": 635,
+     "seats": 635,
+     "regions": {
+      "ENG": 516,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 12
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1974 Feb: UK 635, GB 623, England 516, Wales 36, Scotland 71; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1974-10-10",
+     "contests": 635,
+     "seats": 635,
+     "regions": {
+      "ENG": 516,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 12
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1974 Oct: UK 635, GB 623, England 516, Wales 36, Scotland 71; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1979-05-03",
+     "contests": 635,
+     "seats": 635,
+     "regions": {
+      "ENG": 516,
+      "WLS": 36,
+      "SCT": 71,
+      "NIR": 12
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1979: UK 635, GB 623, England 516, Wales 36, Scotland 71; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1983-06-09",
+     "contests": 650,
+     "seats": 650,
+     "regions": {
+      "ENG": 523,
+      "WLS": 38,
+      "SCT": 72,
+      "NIR": 17
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1983: UK 650, GB 633, England 523, Wales 38, Scotland 72; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1987-06-11",
+     "contests": 650,
+     "seats": 650,
+     "regions": {
+      "ENG": 523,
+      "WLS": 38,
+      "SCT": 72,
+      "NIR": 17
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1987: UK 650, GB 633, England 523, Wales 38, Scotland 72; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1992-04-09",
+     "contests": 651,
+     "seats": 651,
+     "regions": {
+      "ENG": 524,
+      "WLS": 38,
+      "SCT": 72,
+      "NIR": 17
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1992: UK 651, GB 634, England 524, Wales 38, Scotland 72; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "1997-05-01",
+     "contests": 659,
+     "seats": 659,
+     "regions": {
+      "ENG": 529,
+      "WLS": 40,
+      "SCT": 72,
+      "NIR": 18
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 1997: UK 659, GB 641, England 529, Wales 40, Scotland 72; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "2001-06-07",
+     "contests": 659,
+     "seats": 659,
+     "regions": {
+      "ENG": 529,
+      "WLS": 40,
+      "SCT": 72,
+      "NIR": 18
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 2001: UK 659, GB 641, England 529, Wales 40, Scotland 72; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "2005-05-05",
+     "contests": 646,
+     "seats": 646,
+     "regions": {
+      "ENG": 529,
+      "WLS": 40,
+      "SCT": 59,
+      "NIR": 18
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 2005: UK 646, GB 628, England 529, Wales 40, Scotland 59; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "2010-05-06",
+     "contests": 650,
+     "seats": 650,
+     "regions": {
+      "ENG": 533,
+      "WLS": 40,
+      "SCT": 59,
+      "NIR": 18
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 2010: UK 650, GB 632, England 533, Wales 40, Scotland 59; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "2015-05-07",
+     "contests": 650,
+     "seats": 650,
+     "regions": {
+      "ENG": 533,
+      "WLS": 40,
+      "SCT": 59,
+      "NIR": 18
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 2015: UK 650, GB 632, England 533, Wales 40, Scotland 59; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "2017-06-08",
+     "contests": 650,
+     "seats": 650,
+     "regions": {
+      "ENG": 533,
+      "WLS": 40,
+      "SCT": 59,
+      "NIR": 18
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 2017: UK 650, GB 632, England 533, Wales 40, Scotland 59; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "2019-12-12",
+     "contests": 650,
+     "seats": 650,
+     "regions": {
+      "ENG": 533,
+      "WLS": 40,
+      "SCT": 59,
+      "NIR": 18
+     },
+     "source": "hoc-cbp7529",
+     "quote": "Tables 1a, 1c, 1e, 1g, and 1i, Total seats, 2019: UK 650, GB 632, England 533, Wales 40, Scotland 59; every constituency has returned one member since 1950, and Northern Ireland is the UK total less the GB total"
+    },
+    {
+     "date": "2024-07-04",
+     "contests": 650,
+     "seats": 650,
+     "regions": {
+      "ENG": 543,
+      "WLS": 32,
+      "SCT": 57,
+      "NIR": 18
+     },
+     "source": "uksi-2023-1230",
+     "quote": "Schedules 1 to 4 name 543 constituencies in England, 18 in Northern Ireland, 57 in Scotland, and 32 in Wales"
+    }
+   ],
+   "name_en": "House of Commons general elections",
+   "first_held": "1801-01-01",
+   "earliest_record": "1832-12-08",
+   "est_votes": 28800000,
+   "effort": 1,
+   "cadence": [
+    {
+     "called": true,
+     "period_years": 5,
+     "term_years": 5,
+     "valid_from": "1911-08-18",
+     "valid_to": "2011-09-15",
+     "source": "pa-1911-s7",
+     "administered_by": "Acting returning officers in each constituency",
+     "vacancy_rule": "By-election on a writ moved in the House"
+    },
+    {
+     "called": true,
+     "period_years": 5,
+     "term_years": 5,
+     "valid_from": "2011-09-15",
+     "valid_to": "2022-03-24",
+     "day_rule": "may_first_thursday",
+     "phase": 0,
+     "month": 5,
+     "source": "ftpa-2011",
+     "administered_by": "Acting returning officers in each constituency",
+     "vacancy_rule": "By-election on a writ moved in the House"
+    },
+    {
+     "called": true,
+     "period_years": 5,
+     "term_years": 5,
+     "valid_from": "2022-03-24",
+     "source": "dcpa-2022-s4",
+     "administered_by": "Acting returning officers in each constituency; the Electoral Commission oversees",
+     "vacancy_rule": "By-election on a writ moved in the House"
+    }
+   ],
+   "access": [
+    {
+     "platform": "UK Parliament election results",
+     "url": "https://electionresults.parliament.uk/",
+     "format": "HTML and CSV",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "2010-05-06",
+     "finest": "gb.pcon",
+     "evidence": "Candidate results for every constituency at general elections and by-elections since 2010.",
+     "license": "Open Parliament Licence"
+    },
+    {
+     "platform": "House of Commons Library, general election results from 1918 (CBP-8647)",
+     "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-8647/",
+     "format": "XLSX and CSV",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "1918-12-14",
+     "finest": "gb.pcon",
+     "evidence": "Constituency results workbook for every general election from 1918.",
+     "license": "Open Parliament Licence"
+    }
+   ]
+  },
+  {
+   "key": "commons_by",
+   "tier": "national",
+   "name": "House of Commons by-elections",
+   "category": "legislature",
+   "goal": "national",
+   "first_held": "1801-01-01",
+   "earliest_record": "1833-02-27",
+   "note": "By-elections began with the first Parliament of the United Kingdom in 1801 (the year only). As with general elections, the record starts after the 1832 general election: Resul Umit's By-elections to the UK House of Commons (Durham University) begins with the by-election of 27 February 1833.",
+   "measure": {
+    "unit": "contest"
+   },
+   "source": "hoc-cbp7529",
+   "match": [
+    {
+     "election_kinds": [
+      "by_election"
+     ],
+     "body_kinds": [
+      "lower_house"
+     ],
+     "iso_pattern": "GB",
+     "within": null
+    }
+   ],
+   "dates": [
+    {
+     "date": "1946-01-01",
+     "precision": "year",
+     "contests": 18,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 18 by-elections dated 1946"
+    },
+    {
+     "date": "1947-01-01",
+     "precision": "year",
+     "contests": 8,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 8 by-elections dated 1947"
+    },
+    {
+     "date": "1948-01-01",
+     "precision": "year",
+     "contests": 11,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 11 by-elections dated 1948"
+    },
+    {
+     "date": "1949-01-01",
+     "precision": "year",
+     "contests": 6,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 6 by-elections dated 1949"
+    },
+    {
+     "date": "1950-01-01",
+     "precision": "year",
+     "contests": 10,
+     "note": "The tables give 9; Table 14a omits the uncontested Belfast East by-election of 29 November 1950. The missing by-elections are in Resul Umit's by-election dataset (the archive's gb.byelections source) and were checked against the archive's results.",
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 9 by-elections dated 1950"
+    },
+    {
+     "date": "1951-01-01",
+     "precision": "year",
+     "contests": 6,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 6 by-elections dated 1951"
+    },
+    {
+     "date": "1952-01-01",
+     "precision": "year",
+     "contests": 10,
+     "note": "The tables give 9; Table 14a omits the Belfast South by-election of 4 November 1952. The missing by-elections are in Resul Umit's by-election dataset (the archive's gb.byelections source) and were checked against the archive's results.",
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 9 by-elections dated 1952"
+    },
+    {
+     "date": "1953-01-01",
+     "precision": "year",
+     "contests": 14,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 14 by-elections dated 1953"
+    },
+    {
+     "date": "1954-01-01",
+     "precision": "year",
+     "contests": 18,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 18 by-elections dated 1954"
+    },
+    {
+     "date": "1955-01-01",
+     "precision": "year",
+     "contests": 10,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 10 by-elections dated 1955"
+    },
+    {
+     "date": "1956-01-01",
+     "precision": "year",
+     "contests": 12,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 12 by-elections dated 1956"
+    },
+    {
+     "date": "1957-01-01",
+     "precision": "year",
+     "contests": 15,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 15 by-elections dated 1957"
+    },
+    {
+     "date": "1958-01-01",
+     "precision": "year",
+     "contests": 14,
+     "note": "The tables give 15, but one is the Galloway by-election of 9 April 1959, which Table 13 misdates to 1958; it is counted in 1959.",
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 15 by-elections dated 1958"
+    },
+    {
+     "date": "1959-01-01",
+     "precision": "year",
+     "contests": 7,
+     "note": "The tables give 5; Table 14a omits the Belfast East by-election of 19 March 1959, and Table 13 misdates the Galloway by-election of 9 April 1959 to 1958. The missing by-elections are in Resul Umit's by-election dataset (the archive's gb.byelections source) and were checked against the archive's results.",
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 5 by-elections dated 1959"
+    },
+    {
+     "date": "1960-01-01",
+     "precision": "year",
+     "contests": 11,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 11 by-elections dated 1960"
+    },
+    {
+     "date": "1961-01-01",
+     "precision": "year",
+     "contests": 12,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 12 by-elections dated 1961"
+    },
+    {
+     "date": "1962-01-01",
+     "precision": "year",
+     "contests": 17,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 17 by-elections dated 1962"
+    },
+    {
+     "date": "1963-01-01",
+     "precision": "year",
+     "contests": 16,
+     "note": "The tables give 15; Table 14a omits the Belfast South by-election of 22 October 1963. The missing by-elections are in Resul Umit's by-election dataset (the archive's gb.byelections source) and were checked against the archive's results.",
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 15 by-elections dated 1963"
+    },
+    {
+     "date": "1964-01-01",
+     "precision": "year",
+     "contests": 6,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 6 by-elections dated 1964"
+    },
+    {
+     "date": "1965-01-01",
+     "precision": "year",
+     "contests": 12,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 12 by-elections dated 1965"
+    },
+    {
+     "date": "1966-01-01",
+     "precision": "year",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 2 by-elections dated 1966"
+    },
+    {
+     "date": "1967-01-01",
+     "precision": "year",
+     "contests": 11,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 11 by-elections dated 1967"
+    },
+    {
+     "date": "1968-01-01",
+     "precision": "year",
+     "contests": 11,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 11 by-elections dated 1968"
+    },
+    {
+     "date": "1969-01-01",
+     "precision": "year",
+     "contests": 13,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 13 by-elections dated 1969"
+    },
+    {
+     "date": "1970-01-01",
+     "precision": "year",
+     "contests": 4,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 4 by-elections dated 1970"
+    },
+    {
+     "date": "1971-01-01",
+     "precision": "year",
+     "contests": 10,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 10 by-elections dated 1971"
+    },
+    {
+     "date": "1972-01-01",
+     "precision": "year",
+     "contests": 6,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 6 by-elections dated 1972"
+    },
+    {
+     "date": "1973-01-01",
+     "precision": "year",
+     "contests": 12,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 12 by-elections dated 1973"
+    },
+    {
+     "date": "1974-01-01",
+     "precision": "year",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 1 by-elections dated 1974"
+    },
+    {
+     "date": "1975-01-01",
+     "precision": "year",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 1 by-elections dated 1975"
+    },
+    {
+     "date": "1976-01-01",
+     "precision": "year",
+     "contests": 9,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 9 by-elections dated 1976"
+    },
+    {
+     "date": "1977-01-01",
+     "precision": "year",
+     "contests": 7,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 7 by-elections dated 1977"
+    },
+    {
+     "date": "1978-01-01",
+     "precision": "year",
+     "contests": 10,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 10 by-elections dated 1978"
+    },
+    {
+     "date": "1979-01-01",
+     "precision": "year",
+     "contests": 5,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 5 by-elections dated 1979"
+    },
+    {
+     "date": "1980-01-01",
+     "precision": "year",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 2 by-elections dated 1980"
+    },
+    {
+     "date": "1981-01-01",
+     "precision": "year",
+     "contests": 5,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 5 by-elections dated 1981"
+    },
+    {
+     "date": "1982-01-01",
+     "precision": "year",
+     "contests": 9,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 9 by-elections dated 1982"
+    },
+    {
+     "date": "1983-01-01",
+     "precision": "year",
+     "contests": 3,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 3 by-elections dated 1983"
+    },
+    {
+     "date": "1984-01-01",
+     "precision": "year",
+     "contests": 6,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 6 by-elections dated 1984"
+    },
+    {
+     "date": "1985-01-01",
+     "precision": "year",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 2 by-elections dated 1985"
+    },
+    {
+     "date": "1986-01-01",
+     "precision": "year",
+     "contests": 20,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 20 by-elections dated 1986"
+    },
+    {
+     "date": "1987-01-01",
+     "precision": "year",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 2 by-elections dated 1987"
+    },
+    {
+     "date": "1988-01-01",
+     "precision": "year",
+     "contests": 3,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 3 by-elections dated 1988"
+    },
+    {
+     "date": "1989-01-01",
+     "precision": "year",
+     "contests": 5,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 5 by-elections dated 1989"
+    },
+    {
+     "date": "1990-01-01",
+     "precision": "year",
+     "contests": 9,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 9 by-elections dated 1990"
+    },
+    {
+     "date": "1991-01-01",
+     "precision": "year",
+     "contests": 7,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 7 by-elections dated 1991"
+    },
+    {
+     "date": "1992-01-01",
+     "precision": "year",
+     "contests": 0,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 0 by-elections dated 1992"
+    },
+    {
+     "date": "1993-01-01",
+     "precision": "year",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 2 by-elections dated 1993"
+    },
+    {
+     "date": "1994-01-01",
+     "precision": "year",
+     "contests": 8,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 8 by-elections dated 1994"
+    },
+    {
+     "date": "1995-01-01",
+     "precision": "year",
+     "contests": 4,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 4 by-elections dated 1995"
+    },
+    {
+     "date": "1996-01-01",
+     "precision": "year",
+     "contests": 3,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 3 by-elections dated 1996"
+    },
+    {
+     "date": "1997-01-01",
+     "precision": "year",
+     "contests": 5,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 5 by-elections dated 1997"
+    },
+    {
+     "date": "1998-01-01",
+     "precision": "year",
+     "contests": 0,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 0 by-elections dated 1998"
+    },
+    {
+     "date": "1999-01-01",
+     "precision": "year",
+     "contests": 5,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 5 by-elections dated 1999"
+    },
+    {
+     "date": "2000-01-01",
+     "precision": "year",
+     "contests": 8,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 8 by-elections dated 2000"
+    },
+    {
+     "date": "2001-01-01",
+     "precision": "year",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 1 by-elections dated 2001"
+    },
+    {
+     "date": "2002-01-01",
+     "precision": "year",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 1 by-elections dated 2002"
+    },
+    {
+     "date": "2003-01-01",
+     "precision": "year",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 1 by-elections dated 2003"
+    },
+    {
+     "date": "2004-01-01",
+     "precision": "year",
+     "contests": 3,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 3 by-elections dated 2004"
+    },
+    {
+     "date": "2005-01-01",
+     "precision": "year",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 2 by-elections dated 2005"
+    },
+    {
+     "date": "2006-01-01",
+     "precision": "year",
+     "contests": 3,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 3 by-elections dated 2006"
+    },
+    {
+     "date": "2007-01-01",
+     "precision": "year",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 2 by-elections dated 2007"
+    },
+    {
+     "date": "2008-01-01",
+     "precision": "year",
+     "contests": 5,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 5 by-elections dated 2008"
+    },
+    {
+     "date": "2009-01-01",
+     "precision": "year",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 2 by-elections dated 2009"
+    },
+    {
+     "date": "2010-01-01",
+     "precision": "year",
+     "contests": 0,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 0 by-elections dated 2010"
+    },
+    {
+     "date": "2011-01-01",
+     "precision": "year",
+     "contests": 6,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 6 by-elections dated 2011"
+    },
+    {
+     "date": "2012-01-01",
+     "precision": "year",
+     "contests": 7,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 7 by-elections dated 2012"
+    },
+    {
+     "date": "2013-01-01",
+     "precision": "year",
+     "contests": 3,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 3 by-elections dated 2013"
+    },
+    {
+     "date": "2014-01-01",
+     "precision": "year",
+     "contests": 5,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 5 by-elections dated 2014"
+    },
+    {
+     "date": "2015-01-01",
+     "precision": "year",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 1 by-elections dated 2015"
+    },
+    {
+     "date": "2016-01-01",
+     "precision": "year",
+     "contests": 7,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 7 by-elections dated 2016"
+    },
+    {
+     "date": "2017-01-01",
+     "precision": "year",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 2 by-elections dated 2017"
+    },
+    {
+     "date": "2018-01-01",
+     "precision": "year",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 2 by-elections dated 2018"
+    },
+    {
+     "date": "2019-01-01",
+     "precision": "year",
+     "contests": 3,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 3 by-elections dated 2019"
+    },
+    {
+     "date": "2020-01-01",
+     "precision": "year",
+     "contests": 0,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 0 by-elections dated 2020"
+    },
+    {
+     "date": "2021-01-01",
+     "precision": "year",
+     "contests": 6,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 6 by-elections dated 2021"
+    },
+    {
+     "date": "2022-01-01",
+     "precision": "year",
+     "contests": 6,
+     "source": "hoc-cbp7529",
+     "quote": "Tables 13, 14a, and 14b list 6 by-elections dated 2022"
+    },
+    {
+     "date": "2023-01-01",
+     "precision": "year",
+     "contests": 7,
+     "source": "hoc-cbp9225",
+     "quote": "Results listed for West Lancashire – 9 February 2023; Uxbridge and South Ruislip, Selby and Ainsty, and Somerton and Frome – 20 July 2023; Rutherglen and Hamilton West – 5 October 2023; Mid Bedfordshire and Tamworth – 19 October 2023"
+    },
+    {
+     "date": "2024-01-01",
+     "precision": "year",
+     "contests": 4,
+     "source": "hoc-cbp9225",
+     "quote": "Results listed for Kingswood and Wellingborough – 15 Feb 2024; Rochdale – 29 Feb 2024; Blackpool South – 2 May 2024; the 2024 Parliament briefing (CBP-10268) lists none in 2024"
+    },
+    {
+     "date": "2025-01-01",
+     "precision": "year",
+     "contests": 1,
+     "source": "hoc-cbp10268",
+     "quote": "Results listed for Runcorn and Helsby – 1 May 2025"
+    },
+    {
+     "date": "2026-01-01",
+     "precision": "year",
+     "contests": 6,
+     "source": "hoc-cbp10268",
+     "quote": "Results listed for Gorton and Denton (26 February 2026); Makerfield, Aberdeen South, and Arbroath and Broughty Ferry (18 June 2026); Clacton (13 August 2026); Holborn and St Pancras (8 October 2026)"
+    },
+    {
+     "date": "1832-01-01",
+     "precision": "year",
+     "through": "1945-12-31",
+     "note": "The House of Commons Library lists every by-election only from 1945 on, and Northern Ireland's from 1922."
+    }
+   ],
+   "name_en": "House of Commons by-elections",
+   "est_votes": 500000,
+   "effort": 2,
+   "cadence": [
+    {
+     "called": true,
+     "source": "rmpa-2015",
+     "vacancy_rule": "A seat falls vacant on death, resignation (appointment to an office of profit), disqualification, or a successful recall petition; the House moves the writ.",
+     "administered_by": "Acting returning officer for the constituency"
+    }
+   ],
+   "access": [
+    {
+     "platform": "UK Parliament election results",
+     "url": "https://electionresults.parliament.uk/",
+     "format": "HTML and CSV",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "2010-05-06",
+     "finest": "gb.pcon",
+     "evidence": "Candidate results for every constituency at general elections and by-elections since 2010.",
+     "license": "Open Parliament Licence"
+    }
+   ]
+  },
+  {
+   "key": "holyrood",
+   "tier": "nation",
+   "name": "Scottish Parliament elections",
+   "category": "legislature",
+   "goal": "subnational",
+   "measure": {
+    "schemes": [
+     "gb.spc",
+     "gb.spr"
+    ]
+   },
+   "source": "scotact1998-sch1",
+   "match": [
+    {
+     "election_kinds": [
+      "general"
+     ],
+     "body_kinds": [
+      "unicameral"
+     ],
+     "iso_pattern": "GB-SCT",
+     "within": null
+    }
+   ],
+   "dates": [
+    {
+     "date": "1999-05-06",
+     "contests": 81,
+     "seats": 129,
+     "note": "Contests = 73 constituencies + 8 regions. Seats = 73 + (8 x 7), derived from the quoted provisions. The date is not quoted from a fetched source.",
+     "source": "scotact1998-sch1",
+     "quote": "There are to be 73 constituencies for the purposes of this Act. There are to be eight regions for the purposes of this Act. Seven regional members are to be returned for each region."
+    },
+    {
+     "date": "2003-05-01",
+     "contests": 81,
+     "seats": 129,
+     "note": "Same structure as the current revised text. Per-election check not made. The date is not quoted from a fetched source.",
+     "source": "scotact1998-sch1",
+     "quote": "There are to be 73 constituencies for the purposes of this Act. There are to be eight regions for the purposes of this Act. Seven regional members are to be returned for each region."
+    },
+    {
+     "date": "2007-05-03",
+     "contests": 81,
+     "seats": 129,
+     "note": "Same structure as the current revised text. Per-election check not made. The date is not quoted from a fetched source.",
+     "source": "scotact1998-sch1",
+     "quote": "There are to be 73 constituencies for the purposes of this Act. There are to be eight regions for the purposes of this Act. Seven regional members are to be returned for each region."
+    },
+    {
+     "date": "2011-05-05",
+     "contests": 81,
+     "seats": 129,
+     "note": "Same structure as the current revised text. Per-election check not made. The date is not quoted from a fetched source.",
+     "source": "scotact1998-sch1",
+     "quote": "There are to be 73 constituencies for the purposes of this Act. There are to be eight regions for the purposes of this Act. Seven regional members are to be returned for each region."
+    },
+    {
+     "date": "2016-05-05",
+     "contests": 81,
+     "seats": 129,
+     "note": "Same structure as the current revised text. Per-election check not made. The date is not quoted from a fetched source.",
+     "source": "scotact1998-sch1",
+     "quote": "There are to be 73 constituencies for the purposes of this Act. There are to be eight regions for the purposes of this Act. Seven regional members are to be returned for each region."
+    },
+    {
+     "date": "2021-05-06",
+     "contests": 81,
+     "seats": 129,
+     "note": "Same structure as the current revised text. Per-election check not made. The date is not quoted from a fetched source.",
+     "source": "scotact1998-sch1",
+     "quote": "There are to be 73 constituencies for the purposes of this Act. There are to be eight regions for the purposes of this Act. Seven regional members are to be returned for each region."
+    },
+    {
+     "date": "2026-05-07",
+     "contests": 81,
+     "seats": 129,
+     "note": "Seats corroborated by the six party totals on parl-scot-2026 (58, 17, 17, 15, 12, 10, summing to 129). The date is not quoted from a fetched source.",
+     "source": "scotact1998-sch1",
+     "quote": "There are to be 73 constituencies for the purposes of this Act. There are to be eight regions for the purposes of this Act. Seven regional members are to be returned for each region."
+    },
+    {
+     "date": "2031-05-01",
+     "source": "sa-1998-s2",
+     "quote": "the first Thursday in May in the fifth calendar year following that in which the previous ordinary general election was held",
+     "note": "Next ordinary general election, five years after 7 May 2026."
+    }
+   ],
+   "name_en": "Scottish Parliament elections",
+   "first_held": "1999-05-06",
+   "earliest_record": "1999-05-06",
+   "est_votes": 2700000,
+   "effort": 1,
+   "note": "Additional member system: 73 constituency members by first past the post and 56 regional members, seven in each of eight regions, by the d'Hondt method. The Presiding Officer can propose a date up to a month either side, and an extraordinary election follows a two-thirds dissolution vote or a failure to nominate a First Minister.",
+   "cadence": [
+    {
+     "period_years": 4,
+     "phase": 3,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "1999-05-06",
+     "valid_to": "2011-05-06",
+     "source": "sa-1998-s2",
+     "administered_by": "Constituency and regional returning officers; Electoral Management Board for Scotland"
+    },
+    {
+     "period_years": 5,
+     "phase": 1,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 5,
+     "valid_from": "2016-05-05",
+     "source": "sa-1998-s2",
+     "administered_by": "Constituency and regional returning officers; Electoral Management Board for Scotland",
+     "vacancy_rule": "Constituency vacancies go to a by-election; a regional vacancy goes to the next on the party's list (s.9 and s.10)."
+    }
+   ],
+   "access": [
+    {
+     "platform": "Scottish Parliament Information Centre (SPICe), election results briefings",
+     "url": "https://www.parliament.scot/chamber-and-committees/research-prepared-for-parliament",
+     "format": "PDF",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "1999-05-06",
+     "finest": "gb.spc",
+     "evidence": "Constituency and regional results for each election."
+    }
+   ]
+  },
+  {
+   "key": "senedd",
+   "tier": "nation",
+   "name": "Senedd elections",
+   "category": "legislature",
+   "goal": "subnational",
+   "measure": {
+    "schemes": [
+     "gb.senc",
+     "gb.senr"
+    ]
+   },
+   "source": "senedd-research-2021",
+   "match": [
+    {
+     "election_kinds": [
+      "general"
+     ],
+     "body_kinds": [
+      "unicameral"
+     ],
+     "iso_pattern": "GB-WLS",
+     "within": null
+    }
+   ],
+   "dates": [
+    {
+     "date": "2021-05-06",
+     "contests": 45,
+     "seats": 60,
+     "note": "Contests = 40 constituencies + 5 regions. Seats from the table row 'All Regions' with total 60 (second table on the Senedd Research PDF, line 1116). Quote for 'five regions' from the same PDF: 'Only one out of the five regions saw a decrease in turnout from the 2016 election.' The date is not quoted from a fetched source.",
+     "source": "senedd-research-2021",
+     "quote": "In 14 of the 40 constituencies, more than 50% of the electorate cast valid votes."
+    },
+    {
+     "date": "2026-05-07",
+     "contests": 16,
+     "seats": 96,
+     "note": "Seats 96 = 16 x 6 (derived from the quoted provisions). The 2026 date is not quoted from a fetched source. The Act's schedule applies to the first election after 6 April 2026.",
+     "source": "asc2024-s1",
+     "quote": "(a)16 Senedd constituencies, and (b)six seats for each constituency, and"
+    },
+    {
+     "date": "1999-05-06",
+     "contests": 45,
+     "seats": 60,
+     "source": "hoc-cbp7529",
+     "quote": "Table 16, Constituency seats Total 40; section 9.4: 40 constituencies across five regions"
+    },
+    {
+     "date": "2003-05-01",
+     "contests": 45,
+     "seats": 60,
+     "source": "hoc-cbp7529",
+     "quote": "Table 16, Constituency seats Total 40; section 9.4: 40 constituencies across five regions"
+    },
+    {
+     "date": "2007-05-03",
+     "contests": 45,
+     "seats": 60,
+     "source": "hoc-cbp7529",
+     "quote": "Table 16, Constituency seats Total 40; section 9.4: 40 constituencies across five regions"
+    },
+    {
+     "date": "2011-05-05",
+     "contests": 45,
+     "seats": 60,
+     "source": "hoc-cbp7529",
+     "quote": "Table 16, Constituency seats Total 40; section 9.4: 40 constituencies across five regions"
+    },
+    {
+     "date": "2016-05-05",
+     "contests": 45,
+     "seats": 60,
+     "source": "hoc-cbp7529",
+     "quote": "Table 16, Constituency seats Total 40; section 9.4: 40 constituencies across five regions"
+    },
+    {
+     "date": "2030-05-02",
+     "source": "gowa-2006-s3",
+     "quote": "the first Thursday in May in the fourth calendar year following that in which the previous ordinary general election was held",
+     "note": "The Senedd Cymru (Members and Elections) Act 2024 returns the Senedd to four-year terms after the election of 7 May 2026."
+    }
+   ],
+   "name_en": "Senedd elections",
+   "first_held": "1999-05-06",
+   "earliest_record": "1999-05-06",
+   "est_votes": 1100000,
+   "effort": 1,
+   "note": "National Assembly for Wales until 2020. From 1999 to 2021, 40 constituency members by first past the post and 20 regional members, four in each of five regions, by the d'Hondt method. From 2026, 96 members in 16 six-member constituencies by closed-list d'Hondt (Senedd Cymru (Members and Elections) Act 2024).",
+   "cadence": [
+    {
+     "period_years": 4,
+     "phase": 3,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "1999-05-06",
+     "valid_to": "2011-05-06",
+     "source": "gowa-2006-s3",
+     "administered_by": "Constituency and regional returning officers"
+    },
+    {
+     "period_years": 5,
+     "phase": 1,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 5,
+     "valid_from": "2016-05-05",
+     "valid_to": "2026-05-08",
+     "source": "gowa-2006-s3",
+     "administered_by": "Constituency and regional returning officers",
+     "vacancy_rule": "Constituency vacancies went to a by-election until 2026 (s.10); regional ones to the next on the list."
+    },
+    {
+     "period_years": 4,
+     "phase": 2,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "2026-05-08",
+     "source": "gowa-2006-s3",
+     "administered_by": "Constituency returning officers; Electoral Management Board for Wales",
+     "vacancy_rule": "A vacancy goes to the next candidate on the party's list; no by-elections."
+    }
+   ],
+   "access": [
+    {
+     "platform": "Senedd Research, election results",
+     "url": "https://research.senedd.wales/",
+     "format": "PDF and HTML",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "1999-05-06",
+     "finest": "gb.senc",
+     "evidence": "Results briefings for each Senedd election."
+    }
+   ]
+  },
+  {
+   "key": "ni_assembly",
+   "tier": "nation",
+   "name": "Northern Ireland Assembly elections",
+   "category": "legislature",
+   "goal": "subnational",
+   "measure": {
+    "schemes": [
+     "gb.pcon",
+     "gb.nia"
+    ]
+   },
+   "source": "ark-fa73",
+   "match": [
+    {
+     "election_kinds": [
+      "general"
+     ],
+     "body_kinds": [
+      "unicameral"
+     ],
+     "iso_pattern": "GB-NIR",
+     "within": null
+    }
+   ],
+   "dates": [
+    {
+     "date": "1973-06-28",
+     "contests": 12,
+     "seats": 78,
+     "note": "Counted as 12 constituencies, Northern Ireland's Westminster seats as drawn in 1970, which together elected 78 members by single transferable vote.",
+     "source": "ark-fa73",
+     "quote": "\"the 52 members of the old Stormont House of Commons and the 26 members of the Senate; they were elected by proportional respresentation from the existing Westminster seats, or rather from the new boundaries that had been approved shortly after the 1970 Westminster election\""
+    },
+    {
+     "date": "1975-05-01",
+     "contests": 12,
+     "seats": 78,
+     "note": "The Constitutional Convention. Counted as 12 constituencies, with the same seats and the same 78 members as the 1973 Assembly.",
+     "source": "ark-fc75",
+     "quote": "\"The 78 members were elected on the same basis as the 1973 Assembly, with the same distribution of members among the 12 parliamentary seats.\""
+    },
+    {
+     "date": "1982-10-20",
+     "contests": 12,
+     "seats": 78,
+     "note": "Counted as 12 constituencies, the Westminster seats drawn in 1970, electing 78 members by single transferable vote.",
+     "source": "ark-fa82",
+     "quote": "\"The Assembly elections on 20 October 1982\"; \"the last full elections held on the boundaries that had been set at the end of 1970\" (12 seats, 78 members)"
+    },
+    {
+     "date": "1996-05-30",
+     "contests": 19,
+     "seats": 110,
+     "note": "The Northern Ireland Forum. Counted as 19 contests: 18 constituencies electing five members each from party lists, plus one Northern Ireland-wide count that gave two more seats to each of the ten parties with the most votes.",
+     "source": "ark-ff96",
+     "quote": "\"Each of the 18 new constituencies elected five representatives from closed party lists using the d'Hondt formula. In addition, each of the ten parties with the most votes across Northern Ireland elected another two representatives. The total number of potential delegates/Forum members was thus 110.\""
+    },
+    {
+     "date": "1998-06-25",
+     "contests": 18,
+     "seats": 108,
+     "source": "hoc-cbp7529",
+     "quote": "Table 18, seats won total 108; section 9.4: eighteen constituencies"
+    },
+    {
+     "date": "2003-11-26",
+     "contests": 18,
+     "seats": 108,
+     "source": "hoc-cbp7529",
+     "quote": "Table 18, seats won total 108; section 9.4: eighteen constituencies"
+    },
+    {
+     "date": "2007-03-07",
+     "contests": 18,
+     "seats": 108,
+     "source": "hoc-cbp7529",
+     "quote": "Table 18, seats won total 108; section 9.4: eighteen constituencies"
+    },
+    {
+     "date": "2011-05-05",
+     "contests": 18,
+     "seats": 108,
+     "source": "hoc-cbp7529",
+     "quote": "Table 18, seats won total 108; section 9.4: eighteen constituencies"
+    },
+    {
+     "date": "2016-05-05",
+     "contests": 18,
+     "seats": 108,
+     "source": "hoc-cbp7529",
+     "quote": "Table 18, seats won total 108; section 9.4: eighteen constituencies"
+    },
+    {
+     "date": "2017-03-02",
+     "contests": 18,
+     "seats": 90,
+     "source": "hoc-cbp7529",
+     "quote": "Table 18, seats won total 90; section 9.4: eighteen constituencies"
+    },
+    {
+     "date": "2022-05-05",
+     "contests": 18,
+     "seats": 90,
+     "source": "hoc-cbp7529",
+     "quote": "Table 18, seats won total 90; section 9.4: eighteen constituencies"
+    },
+    {
+     "date": "2027-05-06",
+     "source": "nia-1998-s31",
+     "quote": "the first Thursday in May in the fifth calendar year following that in which its predecessor was elected",
+     "note": "Next ordinary election, five years after 5 May 2022."
+    }
+   ],
+   "name_en": "Northern Ireland Assembly elections",
+   "first_held": "1973-06-28",
+   "earliest_record": "1973-06-28",
+   "est_votes": 850000,
+   "effort": 1,
+   "note": "Single transferable vote in Northern Ireland's Westminster constituencies: 18 of five members since 2017, six members from 1998 to 2016. The class also covers the assemblies of 1973 and 1982, the Constitutional Convention of 1975, and the Forum of 1996, whose 18 constituencies elected five each plus two top-up seats for the ten leading parties. Vacancies are filled by the party's nominee, not by-election.",
+   "cadence": [
+    {
+     "called": true,
+     "valid_from": "1973-06-28",
+     "valid_to": "1998-06-25",
+     "source": "ark-fa73",
+     "administered_by": "Chief Electoral Officer for Northern Ireland"
+    },
+    {
+     "period_years": 4,
+     "phase": 3,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "1998-06-25",
+     "valid_to": "2016-05-05",
+     "called": false,
+     "source": "nia-1998-s31",
+     "administered_by": "Chief Electoral Officer for Northern Ireland"
+    },
+    {
+     "period_years": 5,
+     "phase": 2,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 5,
+     "valid_from": "2022-05-05",
+     "source": "nia-1998-s31",
+     "administered_by": "Chief Electoral Officer for Northern Ireland",
+     "vacancy_rule": "The party nominates a replacement; extraordinary elections follow a two-thirds dissolution vote or a failure to fill the First Minister and deputy First Minister posts."
+    }
+   ],
+   "access": [
+    {
+     "platform": "Electoral Office for Northern Ireland, results and statistics",
+     "url": "https://www.eoni.org.uk/results-and-statistics",
+     "format": "PDF and XLSX",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "finest": "gb.dea",
+     "evidence": "Count sheets for Assembly, council, and Westminster elections.",
+     "license": "Open Government Licence v3.0",
+     "within": "GB-NIR"
+    },
+    {
+     "platform": "ARK Northern Ireland elections",
+     "url": "https://www.ark.ac.uk/elections/",
+     "format": "HTML",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "1973-06-28",
+     "finest": "gb.pcon",
+     "evidence": "Results by constituency for every Assembly, Convention, and Forum election."
+    }
+   ]
+  },
+  {
+   "key": "stormont",
+   "tier": "nation",
+   "name": "Parliament of Northern Ireland elections",
+   "category": "legislature",
+   "goal": "subnational",
+   "measure": {
+    "schemes": [
+     "gb.stormont"
+    ]
+   },
+   "source": "goi-1920",
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "by_election"
+     ],
+     "body_kinds": [
+      "lower_house"
+     ],
+     "iso_pattern": "GB-NIR",
+     "within": null
+    }
+   ],
+   "dates": [
+    {
+     "date": "1921-01-01",
+     "precision": "year",
+     "contests": 10,
+     "seats": 52,
+     "note": "Counted as 10 constituencies, from the Government of Ireland Act 1920: Belfast's four divisions, five county constituencies, and Queen's University, electing 52 members by single transferable vote.",
+     "source": "goi-1920",
+     "quote": "Fifth Schedule, Part II: East, North, South, and West Belfast (4 each); Antrim 7, Armagh 4, Fermanagh and Tyrone 8, Londonderry 5, Down 8; Queen's University of Belfast 4; \"Total members 52\""
+    },
+    {
+     "date": "1925-01-01",
+     "precision": "year",
+     "contests": 10,
+     "seats": 52,
+     "note": "Counted as 10 constituencies, from the Government of Ireland Act 1920: Belfast's four divisions, five county constituencies, and Queen's University, electing 52 members by single transferable vote.",
+     "source": "goi-1920",
+     "quote": "Fifth Schedule, Part II: East, North, South, and West Belfast (4 each); Antrim 7, Armagh 4, Fermanagh and Tyrone 8, Londonderry 5, Down 8; Queen's University of Belfast 4; \"Total members 52\""
+    },
+    {
+     "date": "1929-01-01",
+     "precision": "year",
+     "contests": 49,
+     "seats": 52,
+     "note": "Counted as 49 constituencies: the 48 single-member seats drawn in 1929, and Queen's University, which elected four members.",
+     "source": "ark-nihoc",
+     "quote": "\"For the 1929 election the Unionist government abolished PR and carved out 48 single-member seats from the city and county constituencies\"; Queen's University kept its four seats until 1968"
+    },
+    {
+     "date": "1933-01-01",
+     "precision": "year",
+     "contests": 49,
+     "seats": 52,
+     "note": "Counted as 49 constituencies: the 48 single-member seats drawn in 1929, and Queen's University, which elected four members.",
+     "source": "ark-nihoc",
+     "quote": "\"For the 1929 election the Unionist government abolished PR and carved out 48 single-member seats from the city and county constituencies\"; Queen's University kept its four seats until 1968"
+    },
+    {
+     "date": "1938-01-01",
+     "precision": "year",
+     "contests": 49,
+     "seats": 52,
+     "note": "Counted as 49 constituencies: the 48 single-member seats drawn in 1929, and Queen's University, which elected four members.",
+     "source": "ark-nihoc",
+     "quote": "\"For the 1929 election the Unionist government abolished PR and carved out 48 single-member seats from the city and county constituencies\"; Queen's University kept its four seats until 1968"
+    },
+    {
+     "date": "1945-01-01",
+     "precision": "year",
+     "contests": 49,
+     "seats": 52,
+     "note": "Counted as 49 constituencies: the 48 single-member seats drawn in 1929, and Queen's University, which elected four members.",
+     "source": "ark-nihoc",
+     "quote": "\"For the 1929 election the Unionist government abolished PR and carved out 48 single-member seats from the city and county constituencies\"; Queen's University kept its four seats until 1968"
+    },
+    {
+     "date": "1949-01-01",
+     "precision": "year",
+     "contests": 49,
+     "seats": 52,
+     "note": "Counted as 49 constituencies: the 48 single-member seats drawn in 1929, and Queen's University, which elected four members.",
+     "source": "ark-nihoc",
+     "quote": "\"For the 1929 election the Unionist government abolished PR and carved out 48 single-member seats from the city and county constituencies\"; Queen's University kept its four seats until 1968"
+    },
+    {
+     "date": "1953-01-01",
+     "precision": "year",
+     "contests": 49,
+     "seats": 52,
+     "note": "Counted as 49 constituencies: the 48 single-member seats drawn in 1929, and Queen's University, which elected four members.",
+     "source": "ark-nihoc",
+     "quote": "\"For the 1929 election the Unionist government abolished PR and carved out 48 single-member seats from the city and county constituencies\"; Queen's University kept its four seats until 1968"
+    },
+    {
+     "date": "1958-01-01",
+     "precision": "year",
+     "contests": 49,
+     "seats": 52,
+     "note": "Counted as 49 constituencies: the 48 single-member seats drawn in 1929, and Queen's University, which elected four members.",
+     "source": "ark-nihoc",
+     "quote": "\"For the 1929 election the Unionist government abolished PR and carved out 48 single-member seats from the city and county constituencies\"; Queen's University kept its four seats until 1968"
+    },
+    {
+     "date": "1962-01-01",
+     "precision": "year",
+     "contests": 49,
+     "seats": 52,
+     "note": "Counted as 49 constituencies: the 48 single-member seats drawn in 1929, and Queen's University, which elected four members.",
+     "source": "ark-nihoc",
+     "quote": "\"For the 1929 election the Unionist government abolished PR and carved out 48 single-member seats from the city and county constituencies\"; Queen's University kept its four seats until 1968"
+    },
+    {
+     "date": "1965-01-01",
+     "precision": "year",
+     "contests": 49,
+     "seats": 52,
+     "note": "Counted as 49 constituencies: the 48 single-member seats drawn in 1929, and Queen's University, which elected four members.",
+     "source": "ark-nihoc",
+     "quote": "\"For the 1929 election the Unionist government abolished PR and carved out 48 single-member seats from the city and county constituencies\"; Queen's University kept its four seats until 1968"
+    },
+    {
+     "date": "1969-01-01",
+     "precision": "year",
+     "contests": 52,
+     "seats": 52,
+     "note": "Counted as 52 single-member constituencies. The Electoral Law Act (Northern Ireland) 1968 abolished the university seats and created four new constituencies.",
+     "source": "ni-ela-1968",
+     "quote": "Long title: \"An Act to abolish the university constituency for the purposes of elections to the Parliament of Northern Ireland; to create four new constituencies\" (48 + 4)"
+    }
+   ],
+   "name_en": "Parliament of Northern Ireland elections",
+   "first_held": "1921-05-24",
+   "earliest_record": "1921-05-24",
+   "valid_from": "1921-05-24",
+   "valid_to": "1973-07-18",
+   "est_votes": 500000,
+   "effort": 2,
+   "note": "House of Commons of Northern Ireland, 52 members: single transferable vote in 1921 and 1925, then first past the post in single-member seats except Queen's University. Prorogued in 1972 and abolished by the Northern Ireland Constitution Act 1973. By-elections are counted here too.",
+   "cadence": [
+    {
+     "called": true,
+     "period_years": 5,
+     "term_years": 5,
+     "valid_from": "1921-05-24",
+     "valid_to": "1973-07-18",
+     "source": "goi-1920",
+     "vacancy_rule": "By-election"
+    }
+   ],
+   "access": [
+    {
+     "platform": "ARK, the Northern Ireland House of Commons 1921-1972",
+     "url": "https://www.ark.ac.uk/elections/hnihoc.htm",
+     "format": "HTML",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "1921-05-24",
+     "last_date": "1970-11-12",
+     "finest": "gb.stormont",
+     "evidence": "Results by constituency for every general election and by-election."
+    }
+   ]
+  },
+  {
+   "key": "stormont_senate",
+   "tier": "nation",
+   "name": "Senate of Northern Ireland elections",
+   "name_en": "Senate of Northern Ireland elections",
+   "category": "indirect",
+   "goal": "subnational",
+   "first_held": "1921-06-11",
+   "earliest_record": "1921-06-11",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "24 senators elected by the members of the House of Commons of Northern Ireland by single transferable vote, half every four years, plus the Lord Mayor of Belfast and the Mayor of Londonderry ex officio. Results are in the Stormont Hansard. The first 24 senators were elected by the House of Commons of Northern Ireland on 11 June 1921, as recorded in its Parliamentary Debates (Official Report).",
+   "source": "goi-1920",
+   "valid_from": "1921-06-07",
+   "valid_to": "1973-07-18",
+   "est_votes": 600,
+   "effort": 3,
+   "cadence": [
+    {
+     "selection": "elected",
+     "period_years": 4,
+     "term_years": 8,
+     "classes": 2,
+     "valid_from": "1921-06-07",
+     "valid_to": "1973-07-18",
+     "source": "goi-1920"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "indirect"
+     ],
+     "body_kinds": [
+      "upper_house"
+     ],
+     "iso_pattern": "GB-NIR",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "devolved_by",
+   "tier": "nation",
+   "name": "Scottish Parliament and Senedd constituency by-elections",
+   "name_en": "Scottish Parliament and Senedd constituency by-elections",
+   "category": "legislature",
+   "goal": "subnational",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "A vacant constituency seat at Holyrood or (until 2026) in the Senedd is filled by a by-election within three months unless an ordinary election is due within six; regional vacancies go to the next on the list. About fifteen have been held, from Ayr in 2000 to Hamilton, Larkhall and Stonehouse in June 2025 and Caerphilly in October 2025.",
+   "source": "sa-1998-s9",
+   "first_held": "2000-03-16",
+   "est_votes": 300000,
+   "effort": 2,
+   "cadence": [
+    {
+     "called": true,
+     "within": "GB-SCT",
+     "source": "sa-1998-s9",
+     "vacancy_rule": "By-election within three months of the vacancy unless the next ordinary election is within six months."
+    },
+    {
+     "called": true,
+     "within": "GB-WLS",
+     "source": "gowa-2006-s10",
+     "valid_to": "2026-05-08",
+     "vacancy_rule": "By-election within three months unless the next ordinary election is within six months; ended with the closed-list system of 2026."
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "by_election"
+     ],
+     "body_kinds": [
+      "unicameral"
+     ],
+     "iso_pattern": "GB-SCT",
+     "within": null
+    },
+    {
+     "election_kinds": [
+      "by_election"
+     ],
+     "body_kinds": [
+      "unicameral"
+     ],
+     "iso_pattern": "GB-WLS",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "lords_peers",
+   "tier": "national",
+   "name": "House of Lords peers' elections",
+   "name_en": "Elections of representative and hereditary peers to the House of Lords",
+   "category": "indirect",
+   "goal": "national",
+   "first_held": "1800-08-02",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Scottish representative peers (16, elected by the Scottish peers each Parliament, 1708 to 1963) and Irish representative peers (28, for life, 1801 to 1922); then the 92 hereditary peers kept by the House of Lords Act 1999: the 1999 elections and about 60 by-elections from 2003, by alternative vote among the peers of the party group or the whole House, with results published by the Clerk of the Parliaments. The House of Lords (Hereditary Peers) Act 2026 omitted section 2 of the 1999 Act from 29 April 2026, ending them. The first election was of the 28 Irish representative peers on 2 August 1800, under the Union with Ireland Act 1800 (https://www.legislation.gov.uk/apgb/Geo3/39-40/67).",
+   "source": "hla-1999-s2",
+   "valid_to": "2026-04-29",
+   "est_votes": 20000,
+   "effort": 3,
+   "cadence": [
+    {
+     "called": true,
+     "valid_from": "1999-11-11",
+     "valid_to": "2026-04-29",
+     "source": "hlhpa-2026-s1",
+     "vacancy_rule": "A by-election among the hereditary peers of the vacating peer's group within three months, under Standing Order 10."
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "indirect",
+      "by_election"
+     ],
+     "body_kinds": [
+      "upper_house"
+     ],
+     "iso_pattern": "GB",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "referendums",
+   "tier": "national",
+   "name": "UK-wide referendums",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "contest",
+    "grain": [
+     "gb.counting_area",
+     "gb.lad",
+     "gb.country",
+     "gb.ep_constituency"
+    ]
+   },
+   "source": "hoc-cbp7529",
+   "match": [
+    {
+     "election_kinds": [
+      "referendum"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "iso_pattern": "GB",
+     "within": null
+    }
+   ],
+   "dates": [
+    {
+     "date": "1975-01-01",
+     "precision": "year",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "quote": "Table 31: Referendum on membership of the European Community"
+    },
+    {
+     "date": "2011-01-01",
+     "precision": "year",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "quote": "Table 36: Results of the referendum on the Alternative Vote"
+    },
+    {
+     "date": "2016-01-01",
+     "precision": "year",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "quote": "Table 30: EU referendum results by region"
+    }
+   ],
+   "name_en": "UK-wide referendums",
+   "first_held": "1975-06-05",
+   "earliest_record": "1975-06-05",
+   "est_votes": 33500000,
+   "effort": 1,
+   "note": "Each referendum needs its own Act of Parliament; the Political Parties, Elections and Referendums Act 2000 sets the rules for those held since 2001. Three have been held across the UK: 1975 (European Communities), 2011 (alternative vote), and 2016 (European Union).",
+   "cadence": [
+    {
+     "called": true,
+     "source": "ppera-2000-s101",
+     "administered_by": "Chief Counting Officer (the Electoral Commission's chair since 2001) and counting officers in each counting area"
+    }
+   ],
+   "access": [
+    {
+     "platform": "Electoral Commission, results of past referendums",
+     "url": "https://www.electoralcommission.org.uk/research-reports-and-data/our-reports-and-data-past-elections-and-referendums",
+     "format": "CSV and PDF",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "2011-05-05",
+     "finest": "gb.counting_area",
+     "evidence": "Counting-area results for the 2011 and 2016 referendums.",
+     "license": "Open Government Licence v3.0"
+    }
+   ]
+  },
+  {
+   "key": "devolved_referendums",
+   "tier": "nation",
+   "name": "Devolution, sovereignty, and regional referendums",
+   "name_en": "Referendums in one nation or region of the UK",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "contest",
+    "grain": [
+     "gb.lad",
+     "gb.counting_area",
+     "gb.country"
+    ]
+   },
+   "note": "Held under their own Acts: the Northern Ireland border poll (1973), Scottish and Welsh devolution (1979 and 1997, two questions in Scotland in 1997), the Greater London Authority and the Good Friday Agreement (1998), the North East regional assembly (2004), Welsh Assembly powers (2011), and Scottish independence (2014).",
+   "source": "hoc-cbp7529",
+   "first_held": "1973-03-08",
+   "est_votes": 4000000,
+   "effort": 1,
+   "dates": [
+    {
+     "date": "1973-03-08",
+     "contests": 1,
+     "source": "hoc-cbp7529"
+    },
+    {
+     "date": "1979-03-01",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "note": "Scotland and Wales."
+    },
+    {
+     "date": "1997-09-11",
+     "contests": 2,
+     "source": "hoc-cbp7529",
+     "note": "Scotland: a Scottish Parliament, and tax-varying powers."
+    },
+    {
+     "date": "1997-09-18",
+     "contests": 1,
+     "source": "hoc-cbp7529"
+    },
+    {
+     "date": "1998-05-07",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "note": "Greater London Authority."
+    },
+    {
+     "date": "1998-05-22",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "note": "Northern Ireland, the Good Friday Agreement."
+    },
+    {
+     "date": "2004-11-04",
+     "contests": 1,
+     "source": "hoc-cbp7529",
+     "note": "North East regional assembly, an all-postal ballot."
+    },
+    {
+     "date": "2011-03-03",
+     "contests": 1,
+     "source": "hoc-cbp7529"
+    },
+    {
+     "date": "2014-09-18",
+     "contests": 1,
+     "source": "hoc-cbp7529"
+    }
+   ],
+   "cadence": [
+    {
+     "called": true,
+     "source": "ppera-2000-s101"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "referendum"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "polity_kinds": [
+      "region"
+     ],
+     "iso_pattern": "GB-*",
+     "within": null
+    },
+    {
+     "election_kinds": [
+      "referendum"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "iso_pattern": "GB",
+     "schemes": [
+      "gb.country"
+     ],
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "ep",
+   "tier": "national",
+   "name": "European Parliament elections in the UK",
+   "category": "legislature",
+   "goal": "ep",
+   "measure": {
+    "schemes": [
+     "gb.euc",
+     "gb.ep_constituency"
+    ]
+   },
+   "source": "hoc-cbp7529",
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "by_election"
+     ],
+     "body_kinds": [
+      "unicameral"
+     ],
+     "iso_pattern": "EU",
+     "within": null,
+     "precedence": 3
+    }
+   ],
+   "dates": [
+    {
+     "date": "1979-06-07",
+     "contests": 79,
+     "seats": 81,
+     "source": "hoc-cbp7529",
+     "quote": "Table 15a: Great Britain total 78, Northern Ireland total 3; section 9.3: before 1999 Great Britain elected by First Past the Post from constituencies, Northern Ireland by STV"
+    },
+    {
+     "date": "1984-06-14",
+     "contests": 79,
+     "seats": 81,
+     "source": "hoc-cbp7529",
+     "quote": "Table 15a: Great Britain total 78, Northern Ireland total 3; section 9.3"
+    },
+    {
+     "date": "1989-06-15",
+     "contests": 79,
+     "seats": 81,
+     "source": "hoc-cbp7529",
+     "quote": "Table 15a: Great Britain total 78, Northern Ireland total 3; section 9.3"
+    },
+    {
+     "date": "1994-06-09",
+     "contests": 85,
+     "seats": 87,
+     "source": "hoc-cbp7529",
+     "quote": "Table 15a: Great Britain total 84, Northern Ireland total 3; section 9.3"
+    },
+    {
+     "date": "1999-06-10",
+     "contests": 12,
+     "seats": 87,
+     "source": "hoc-cbp7529",
+     "quote": "Section 9.3: 12 regions, Scotland, Wales, Northern Ireland and the nine English regions"
+    },
+    {
+     "date": "2004-06-10",
+     "contests": 12,
+     "seats": 78,
+     "source": "hoc-cbp7529",
+     "quote": "Section 9.3: 12 regions"
+    },
+    {
+     "date": "2009-06-04",
+     "contests": 12,
+     "seats": 72,
+     "source": "hoc-cbp7529",
+     "quote": "Section 9.3: 12 regions"
+    },
+    {
+     "date": "2014-05-22",
+     "contests": 12,
+     "seats": 73,
+     "source": "hoc-cbp7529",
+     "quote": "Section 9.3: 12 regions"
+    },
+    {
+     "date": "2019-05-23",
+     "contests": 12,
+     "seats": 73,
+     "source": "hoc-cbp7529",
+     "quote": "Section 9.3: 12 regions"
+    }
+   ],
+   "name_en": "European Parliament elections in the UK",
+   "first_held": "1979-06-07",
+   "earliest_record": "1979-06-07",
+   "valid_from": "1979-06-07",
+   "valid_to": "2020-01-31",
+   "est_votes": 17000000,
+   "effort": 1,
+   "cadence": [
+    {
+     "period_years": 5,
+     "phase": 4,
+     "month": 6,
+     "term_years": 5,
+     "valid_from": "1979-06-07",
+     "valid_to": "2020-01-31",
+     "source": "epea-2002",
+     "administered_by": "Regional returning officers"
+    }
+   ],
+   "note": "Great Britain voted by first past the post in single-member Euro-constituencies from 1979 to 1994 and by closed-list d'Hondt in 11 regions from 1999; Northern Ireland always elected three members by single transferable vote. By-elections under first past the post are counted here too. UK members left at withdrawal on 31 January 2020."
+  },
+  {
+   "key": "london_mayor",
+   "tier": "greater_london",
+   "name": "Mayor of London elections",
+   "name_en": "Mayor of London elections",
+   "category": "executive",
+   "goal": "subnational",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Supplementary vote from 2000 to 2021, first past the post from 2024 (Elections Act 2022). The 2020 election was postponed to 2021.",
+   "source": "glaa-1999-s3",
+   "first_held": "2000-05-04",
+   "earliest_record": "2000-05-04",
+   "est_votes": 2500000,
+   "effort": 1,
+   "dates": [
+    {
+     "date": "2000-05-04",
+     "source": "glaa-1999-s3",
+     "contests": 1
+    },
+    {
+     "date": "2004-06-10",
+     "source": "glaa-1999-s3",
+     "contests": 1
+    },
+    {
+     "date": "2008-05-01",
+     "source": "glaa-1999-s3",
+     "contests": 1
+    },
+    {
+     "date": "2012-05-03",
+     "source": "glaa-1999-s3",
+     "contests": 1
+    },
+    {
+     "date": "2016-05-05",
+     "source": "glaa-1999-s3",
+     "contests": 1
+    },
+    {
+     "date": "2021-05-06",
+     "source": "glaa-1999-s3",
+     "contests": 1
+    },
+    {
+     "date": "2024-05-02",
+     "source": "glaa-1999-s3",
+     "contests": 1
+    },
+    {
+     "date": "2028-05-04",
+     "source": "glaa-1999-s3",
+     "quote": "the first Thursday in May in the fourth calendar year following that in which the previous ordinary election was held"
+    }
+   ],
+   "cadence": [
+    {
+     "period_years": 4,
+     "phase": 0,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "2000-05-04",
+     "source": "glaa-1999-s3",
+     "administered_by": "Greater London Returning Officer (London Elects)",
+     "vacancy_rule": "By-election within 35 working days unless the vacancy arises within six months of an ordinary election."
+    }
+   ],
+   "access": [
+    {
+     "platform": "London Datastore, London elections results",
+     "url": "https://data.london.gov.uk/elections/",
+     "format": "XLSX, CSV, and PDF",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "1964-04-09",
+     "finest": "gb.ward",
+     "evidence": "GLA results by constituency and ward since 2000, and the Greater London Council's and London boroughs' election reports from 1964.",
+     "license": "Open Government Licence v3.0"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "by_election"
+     ],
+     "office_kinds": [
+      "mayor"
+     ],
+     "name_pattern": "^Mayor of London$",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "london_assembly",
+   "tier": "greater_london",
+   "name": "London Assembly elections",
+   "name_en": "London Assembly elections",
+   "category": "legislature",
+   "goal": "subnational",
+   "measure": {
+    "schemes": [
+     "gb.lac",
+     "gb.region"
+    ]
+   },
+   "note": "Additional member system: 14 constituency members by first past the post and 11 London-wide members by d'Hondt, so 15 contests an election.",
+   "source": "glaa-1999-s3",
+   "first_held": "2000-05-04",
+   "earliest_record": "2000-05-04",
+   "est_votes": 2500000,
+   "effort": 1,
+   "dates": [
+    {
+     "date": "2000-05-04",
+     "source": "glaa-1999-s3",
+     "contests": 15
+    },
+    {
+     "date": "2004-06-10",
+     "source": "glaa-1999-s3",
+     "contests": 15
+    },
+    {
+     "date": "2008-05-01",
+     "source": "glaa-1999-s3",
+     "contests": 15
+    },
+    {
+     "date": "2012-05-03",
+     "source": "glaa-1999-s3",
+     "contests": 15
+    },
+    {
+     "date": "2016-05-05",
+     "source": "glaa-1999-s3",
+     "contests": 15
+    },
+    {
+     "date": "2021-05-06",
+     "source": "glaa-1999-s3",
+     "contests": 15
+    },
+    {
+     "date": "2024-05-02",
+     "source": "glaa-1999-s3",
+     "contests": 15
+    },
+    {
+     "date": "2028-05-04",
+     "source": "glaa-1999-s3",
+     "quote": "the first Thursday in May in the fourth calendar year following that in which the previous ordinary election was held"
+    }
+   ],
+   "cadence": [
+    {
+     "period_years": 4,
+     "phase": 0,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "2000-05-04",
+     "source": "glaa-1999-s3",
+     "administered_by": "Greater London Returning Officer (London Elects)",
+     "vacancy_rule": "Constituency vacancies go to a by-election; London-wide ones to the next on the list."
+    }
+   ],
+   "access": [
+    {
+     "platform": "London Datastore, London elections results",
+     "url": "https://data.london.gov.uk/elections/",
+     "format": "XLSX, CSV, and PDF",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "1964-04-09",
+     "finest": "gb.ward",
+     "evidence": "GLA results by constituency and ward since 2000, and the Greater London Council's and London boroughs' election reports from 1964.",
+     "license": "Open Government Licence v3.0"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "by_election"
+     ],
+     "body_kinds": [
+      "unicameral"
+     ],
+     "name_pattern": "^London Assembly$",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "glc",
+   "tier": "greater_london",
+   "name": "Greater London Council and Inner London Education Authority elections",
+   "name_en": "Greater London Council elections",
+   "category": "council",
+   "goal": "local",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Elected by borough, several members each, in 1964, 1967, and 1970, then single-member divisions matching the Commons constituencies in 1973, 1977, and 1981; abolished on 1 April 1986. The directly elected Inner London Education Authority of 1986 to 1990 and the GLC's by-elections are counted here too.",
+   "source": "lga-1963",
+   "valid_from": "1964-04-09",
+   "valid_to": "1990-04-01",
+   "first_held": "1964-04-09",
+   "earliest_record": "1964-04-09",
+   "est_votes": 2300000,
+   "effort": 2,
+   "dates": [
+    {
+     "date": "1964-04-09",
+     "source": "lga-1963"
+    },
+    {
+     "date": "1967-04-13",
+     "source": "lga-1963"
+    },
+    {
+     "date": "1970-04-09",
+     "source": "lga-1963"
+    },
+    {
+     "date": "1973-04-12",
+     "source": "lga-1963"
+    },
+    {
+     "date": "1977-05-05",
+     "source": "lga-1963"
+    },
+    {
+     "date": "1981-05-07",
+     "source": "lga-1963"
+    },
+    {
+     "date": "1986-05-08",
+     "source": "lga-1963"
+    }
+   ],
+   "cadence": [
+    {
+     "period_years": 3,
+     "phase": 2,
+     "month": 4,
+     "term_years": 3,
+     "valid_from": "1964-04-09",
+     "valid_to": "1973-01-01",
+     "source": "lga-1963"
+    },
+    {
+     "period_years": 4,
+     "phase": 1,
+     "month": 5,
+     "term_years": 4,
+     "valid_from": "1973-01-01",
+     "valid_to": "1986-04-01",
+     "source": "lga-1972"
+    }
+   ],
+   "access": [
+    {
+     "platform": "London Datastore, London elections results",
+     "url": "https://data.london.gov.uk/elections/",
+     "format": "XLSX, CSV, and PDF",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "1964-04-09",
+     "finest": "gb.ward",
+     "evidence": "GLA results by constituency and ward since 2000, and the Greater London Council's and London boroughs' election reports from 1964.",
+     "license": "Open Government Licence v3.0"
+    }
+   ],
+   "match": [
+    {
+     "body_kinds": [
+      "unicameral"
+     ],
+     "name_pattern": "^(Greater London Council|Inner London Education Authority)$",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "lcc",
+   "tier": "county_of_london",
+   "name": "London County Council elections",
+   "name_en": "London County Council elections",
+   "category": "council",
+   "goal": "local",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "Triennial elections from 1889 to 1961 (none from 1940 to 1945), two members for each parliamentary division of the County of London, plus aldermen chosen by the council. The council printed its own election statistics in London Statistics and its election reports.",
+   "source": "lga-1888",
+   "valid_from": "1889-01-17",
+   "valid_to": "1965-04-01",
+   "first_held": "1889-01-17",
+   "est_votes": 900000,
+   "effort": 4,
+   "cadence": [
+    {
+     "period_years": 3,
+     "phase": 1,
+     "term_years": 3,
+     "valid_from": "1889-01-17",
+     "valid_to": "1965-04-01",
+     "source": "lga-1888"
+    }
+   ],
+   "match": [
+    {
+     "body_kinds": [
+      "council",
+      "unicameral"
+     ],
+     "name_pattern": "^London County Council$",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "cauth_mayors",
+   "tier": "combined_authority",
+   "name": "Combined authority mayor elections",
+   "name_en": "Combined and combined county authority mayors",
+   "category": "executive",
+   "goal": "subnational",
+   "measure": {
+    "unit": "contest",
+    "grain": [
+     "gb.lad"
+    ]
+   },
+   "note": "Supplementary vote until 2021, first past the post from 2024. Mayors of Greater Manchester, West Yorkshire, South Yorkshire, and York and North Yorkshire also hold the police and crime commissioner's powers. Lancashire and Devon and Torbay have no mayor.",
+   "source": "ldedca-2009-sch5b",
+   "first_held": "2017-05-04",
+   "earliest_record": "2017-05-04",
+   "est_votes": 4500000,
+   "effort": 1,
+   "dates": [
+    {
+     "date": "2017-05-04",
+     "contests": 6,
+     "source": "hocl-sn05000",
+     "note": "Cambridgeshire and Peterborough, Greater Manchester, Liverpool City Region, Tees Valley, West Midlands, and West of England."
+    },
+    {
+     "date": "2018-05-03",
+     "contests": 1,
+     "source": "hocl-sn05000",
+     "note": "Sheffield City Region."
+    },
+    {
+     "date": "2019-05-02",
+     "contests": 1,
+     "source": "hocl-sn05000",
+     "note": "North of Tyne."
+    },
+    {
+     "date": "2021-05-06",
+     "contests": 7,
+     "source": "hocl-sn05000",
+     "note": "The six of 2017 and West Yorkshire."
+    },
+    {
+     "date": "2022-05-05",
+     "contests": 1,
+     "source": "hocl-sn05000",
+     "note": "South Yorkshire."
+    },
+    {
+     "date": "2024-05-02",
+     "contests": 9,
+     "source": "hocl-sn05000",
+     "note": "East Midlands, Greater Manchester, Liverpool City Region, North East, South Yorkshire, Tees Valley, West Midlands, West Yorkshire, and York and North Yorkshire."
+    },
+    {
+     "date": "2025-05-01",
+     "contests": 4,
+     "source": "hocl-sn05000",
+     "note": "Cambridgeshire and Peterborough, Greater Lincolnshire, Hull and East Yorkshire, and West of England."
+    },
+    {
+     "date": "2028-05-04",
+     "source": "ldedca-2009-sch5b",
+     "quote": "The term of office of a mayor is to be four years",
+     "note": "The nine mayors elected in 2024, and the first mayors of Greater Essex, Norfolk and Suffolk, Hampshire and the Solent, and Sussex and Brighton, whose elections were put back from 2026."
+    }
+   ],
+   "cadence": [
+    {
+     "within": "GB-ENG",
+     "period_years": 4,
+     "phase": 0,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "2017-05-04",
+     "source": "ldedca-2009-sch5b",
+     "administered_by": "Combined authority returning officer"
+    },
+    {
+     "within": "GB-ENG",
+     "period_years": 4,
+     "phase": 1,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "2017-05-04",
+     "source": "ldedca-2009-sch5b",
+     "administered_by": "Combined authority returning officer",
+     "government_kind": "combined_authority_2025_cycle"
+    }
+   ],
+   "access": [
+    {
+     "platform": "Combined authority returning officers' declarations",
+     "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-9237/",
+     "format": "PDF and HTML",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "2017-05-04",
+     "finest": "gb.lad",
+     "evidence": "Each combined authority's returning officer declares results by constituent council; the Commons Library collects them.",
+     "license": "Open Parliament Licence"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "by_election",
+      "local"
+     ],
+     "office_kinds": [
+      "mayor"
+     ],
+     "polity_kinds": [
+      "region"
+     ],
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "council_mayors",
+   "tier": "local",
+   "name": "Council mayor elections",
+   "name_en": "Directly elected mayors of English councils",
+   "category": "executive",
+   "goal": "local",
+   "measure": {
+    "unit": "contest",
+    "grain": [
+     "gb.ward"
+    ]
+   },
+   "note": "Mayor-and-cabinet councils created by referendum or resolution under the Local Government Act 2000: 13 in office in 2026 (Bedford, Croydon, Doncaster, Hackney, Leicester, Lewisham, Mansfield, Middlesbrough, Newham, North Tyneside, Salford, Tower Hamlets, and Watford), 19 have existed. Elected with the council for four-year terms; supplementary vote until 2022, first past the post since.",
+   "source": "hocl-sn05000",
+   "first_held": "2002-05-02",
+   "earliest_record": "2002-05-02",
+   "est_votes": 900000,
+   "effort": 1,
+   "cadence": [
+    {
+     "within": "GB-ENG",
+     "period_years": 4,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "2002-05-02",
+     "source": "lga-2000-s9m",
+     "administered_by": "The council's returning officer",
+     "vacancy_rule": "By-election"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "local",
+      "by_election",
+      "general"
+     ],
+     "office_kinds": [
+      "mayor"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ],
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "pcc",
+   "tier": "police_area",
+   "name": "Police and crime commissioner elections",
+   "name_en": "Police and crime commissioners",
+   "category": "law_enforcement",
+   "goal": "local",
+   "measure": {
+    "unit": "contest",
+    "grain": [
+     "gb.lad"
+    ]
+   },
+   "note": "41 police areas outside London in 2012; Greater Manchester (2017), West Yorkshire (2021), South Yorkshire, and York and North Yorkshire (2024) passed to their mayors. Supplementary vote until 2021, first past the post in 2024. The government announced that commissioners end at the close of the electoral cycle in 2028, so 2024 was the last round.",
+   "source": "prsra-2011-s50",
+   "first_held": "2012-11-15",
+   "earliest_record": "2012-11-15",
+   "valid_from": "2012-11-15",
+   "est_votes": 7000000,
+   "effort": 2,
+   "dates": [
+    {
+     "date": "2012-11-15",
+     "contests": 41,
+     "source": "prsra-2011-s50",
+     "note": "Police areas with an elected commissioner that year, as listed in the Commons Library's papers."
+    },
+    {
+     "date": "2016-05-05",
+     "contests": 40,
+     "source": "prsra-2011-s50",
+     "note": "Police areas with an elected commissioner that year, as listed in the Commons Library's papers."
+    },
+    {
+     "date": "2021-05-06",
+     "contests": 39,
+     "source": "prsra-2011-s50",
+     "note": "Police areas with an elected commissioner that year, as listed in the Commons Library's papers."
+    },
+    {
+     "date": "2024-05-02",
+     "contests": 37,
+     "source": "prsra-2011-s50",
+     "note": "Police areas with an elected commissioner that year, as listed in the Commons Library's papers."
+    }
+   ],
+   "cadence": [
+    {
+     "period_years": 4,
+     "phase": 0,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "2012-11-15",
+     "valid_to": "2028-05-01",
+     "source": "gov-pcc-2025",
+     "administered_by": "Police area returning officer",
+     "vacancy_rule": "By-election within 35 working days unless the vacancy arises within six months of an ordinary election."
+    }
+   ],
+   "access": [
+    {
+     "platform": "Police area returning officers' declarations",
+     "url": "https://www.choosemypcc.org.uk/",
+     "format": "PDF and HTML",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "2012-11-15",
+     "finest": "gb.lad",
+     "evidence": "The police area returning officer declares results with first and second preferences by local authority."
+    }
+   ],
+   "match": [
+    {
+     "office_kinds": [
+      "other"
+     ],
+     "schemes": [
+      "gb.pfa"
+     ],
+     "within": null
+    },
+    {
+     "office_kinds": [
+      "other"
+     ],
+     "polity_kinds": [
+      "special_district"
+     ],
+     "name_pattern": "Crime Commissioner$",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "councils",
+   "tier": "local",
+   "name": "Principal council elections",
+   "category": "council",
+   "goal": "local",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "Counted per council: each council that held its scheduled elections on the year's local polling day counts once, whether it elected every member or a third of them. By-elections don't count. England's figures come from the House of Commons Library, the Electoral Commission, and the Elections Centre's Local Elections Handbooks; Scotland's 32 councils, Wales's 22, and Northern Ireland's 26 (11 from 2014) are added in the years they voted. In 2012 Wales counts 21, because Anglesey's election was moved to 2013. The class covers every principal council created by the reorganizations of 1965 (London boroughs), 1973 to 1975 (English and Welsh counties and districts, and Northern Ireland's districts), and 1995 to 1996 (Scottish and Welsh unitary councils), with the City of London's Common Council and the Isles of Scilly, and their by-elections. England elects by thirds, halves, or all-out by first past the post; Scotland by single transferable vote in multi-member wards since 2007; Northern Ireland by single transferable vote in district electoral areas.",
+   "source": "ni-1973",
+   "match": [
+    {
+     "body_kinds": [
+      "council"
+     ],
+     "within": null
+    }
+   ],
+   "dates": [
+    {
+     "date": "1973-05-30",
+     "contests": 26,
+     "note": "Northern Ireland's 26 district councils.",
+     "source": "ni-1973",
+     "quote": "1973 Local Government Election (Wednesday 30 May 1973)"
+    },
+    {
+     "date": "1977-05-18",
+     "contests": 26,
+     "note": "Northern Ireland's 26 district councils.",
+     "source": "ni-1977",
+     "quote": "The elections were held to elect 526 councillors to the 26 District Councils of Northern Ireland."
+    },
+    {
+     "date": "1981-05-20",
+     "contests": 26,
+     "note": "Northern Ireland's 26 district councils.",
+     "source": "ni-1981",
+     "quote": "1981 Local Government Election (Wednesday 20 May 1981)"
+    },
+    {
+     "date": "1985-05-15",
+     "contests": 26,
+     "note": "Northern Ireland's 26 district councils.",
+     "source": "ni-1985",
+     "quote": "The elections on 15 May 1985 were held to elect 566 councilors to the 26 District Councils of Northern Ireland."
+    },
+    {
+     "date": "1989-05-17",
+     "contests": 26,
+     "note": "Northern Ireland's 26 district councils.",
+     "source": "ni-1989",
+     "quote": "The following is a first draft (v1) of the results of the 1989 District Council (local government) elections held in Northern Ireland on Wednesday 17 May 1989."
+    },
+    {
+     "date": "1993-05-19",
+     "contests": 26,
+     "note": "Northern Ireland's 26 district councils.",
+     "source": "ni-1993",
+     "quote": "The elections for Northern Ireland's 26 local councils took place on 19 May 1993."
+    },
+    {
+     "date": "1997-05-21",
+     "contests": 26,
+     "note": "Northern Ireland's 26 district councils.",
+     "source": "ni-1997",
+     "quote": "The elections for Northern Ireland's 26 local councils took place on May 21, 1997"
+    },
+    {
+     "date": "2001-06-07",
+     "contests": 26,
+     "note": "Northern Ireland's 26 district councils.",
+     "source": "ni-2001",
+     "quote": "The elections for Northern Ireland's 26 local councils took place on 7 June, 2001"
+    },
+    {
+     "date": "2002-05-02",
+     "contests": 174,
+     "note": "England 174. Academic research centre, not an official source. No Commons Library or Electoral Commission count for 2002 was found.",
+     "source": "leh-2002",
+     "quote": "The headline figures, shown in Table 1, show that there were elections for 5,914 seats in 3,342 wards across 174 councils in England."
+    },
+    {
+     "date": "2003-05-01",
+     "contests": 340,
+     "note": "England 308; Scotland 32 (Boundaries Scotland: 'The Local Government etc. (Scotland) Act 1994 created the 32 single-tier local government areas that cover Scotland.'). Academic research centre, not an official source.",
+     "source": "leh-2003",
+     "quote": "In 2003 there were elections in England for a total of 308 local authorities comprising 36 metropolitan boroughs, 40 unitary councils and 232 shire district councils."
+    },
+    {
+     "date": "2004-06-10",
+     "contests": 166,
+     "note": "England 144; Wales 22 (Senedd Research: 'A single tier of 22 unitary authorities was created'). Count is the sum of the three categories in the quoted sentence (36 + 89 + 19). Election held 10 June 2004 alongside the European Parliament election. Academic research centre, not an official source.",
+     "source": "leh-2004",
+     "quote": "Local elections in 2004 were held in England for the 36 metropolitan boroughs, for 89 shire districts and 19 unitary councils."
+    },
+    {
+     "date": "2005-05-05",
+     "contests": 63,
+     "note": "England 37; Northern Ireland 26 (ni-2005: 'The elections for Northern Ireland's 26 local councils took place on 5 May, 2005'). Count is the sum of the two categories in the quoted sentence (34 + 3). The handbook's Using the Handbook section repeats the 37 figure but labels it 2004, which looks like a typo. Academic research centre, not an official source.",
+     "source": "leh-2005",
+     "quote": "Local elections in 2005 were held in England for 34 county and 3 unitary councils."
+    },
+    {
+     "date": "2006-05-04",
+     "contests": 176,
+     "note": "England 176. Academic research centre, not an official source. The same count appears in Rallings and Thrasher, Representation (2006).",
+     "source": "leh-2006",
+     "quote": "In 2006 there were elections in England for a total of 176 local authorities comprising 32 London boroughs, 36 metropolitan boroughs, 20 unitary authorities and 88 shire districts."
+    },
+    {
+     "date": "2007-05-03",
+     "contests": 344,
+     "note": "England 312; Scotland 32 (Boundaries Scotland: 'The Local Government etc. (Scotland) Act 1994 created the 32 single-tier local government areas that cover Scotland.'). Academic research centre, not an official source. The handbook's introduction says England and Scotland voted on 3 May 2007.",
+     "source": "leh-2007",
+     "quote": "In England, 312 local authorities held elections, the majority of which were of the whole council."
+    },
+    {
+     "date": "2008-05-01",
+     "contests": 159,
+     "note": "England 137; Wales 22 (Senedd Research: 'A single tier of 22 unitary authorities was created'). Academic research centre, not an official source.",
+     "source": "leh-2008",
+     "quote": "In 2008 there were elections in England for a total of 137 local authorities comprising 36 metropolitan boroughs, 19 current and 4 ‘shadow’ unitary authorities and 78 shire districts."
+    },
+    {
+     "date": "2009-06-04",
+     "contests": 34,
+     "note": "England 34. Held 4 June 2009 alongside the European Parliament election. Academic research centre, not an official source.",
+     "source": "leh-2009",
+     "quote": "In 2009 there were elections in England for a total of 34 local authorities comprising 27 counties and 7 unitary authorities, three of which, Cornwall, Shropshire and Wiltshire, were replacing former counties."
+    },
+    {
+     "date": "2010-05-06",
+     "contests": 164,
+     "note": "England 164. Academic research centre, not an official source. The House of Commons Library briefing Local elections 2010 (rp10-44, https://commonslibrary.parliament.uk/research-briefings/rp10-44/) lists the same categories (32 + 36 + 20 + 76 = 164) but states no total.",
+     "source": "leh-2010",
+     "quote": "In 2010 there were elections in England for a total of 164 local authorities comprising 32 London boroughs, 36 metropolitan boroughs, 20 unitary authorities and 76 shire districts."
+    },
+    {
+     "date": "2011-05-05",
+     "contests": 305,
+     "note": "England 279; Northern Ireland 26 (ni-2011: 'The elections for Northern Ireland's 26 local councils took place on 5 May, 2011'). Academic research centre, not an official source. The same date is the UK referendum on voting reform.",
+     "source": "leh-2011",
+     "quote": "In 2011 there were elections in England for a total of 279 local authorities comprising 36 metropolitan boroughs, 49 unitary authorities and 194 shire districts."
+    },
+    {
+     "date": "2012-05-03",
+     "contests": 181,
+     "note": "England 128; Scotland 32 (Boundaries Scotland: 'The Local Government etc. (Scotland) Act 1994 created the 32 single-tier local government areas that cover Scotland.'); Wales 21 (22 unitary authorities less Anglesey, postponed to 2013 by SI 2012/686). Conflict: the Electoral Commission's Local elections and referendums in England 2012 report (July 2012, https://www.markpack.org.uk/files/2016/05/Electoral-Commission-Report-Into-May-2012-Elections.pdf, hosted copy) states 'On 3 May 2012 there were local elections to 103 local authorities in England.' The House of Commons Library briefing SN06194 (January 2012) gives 128 before the poll. The 128 figure is used here; the 103 figure is unexplained and should be checked against the report's data.",
+     "source": "ec-2012",
+     "quote": "Local elections were held for just under 2,400 seats in 128 authorities in England."
+    },
+    {
+     "date": "2013-05-02",
+     "contests": 35,
+     "note": "England 34; Wales 1 (the Isle of Anglesey, per the same Commons Library paper). Count is the sum of 27 county councils and 7 unitary authorities named in the briefing. Wikipedia's figure of 35 includes one Welsh council (Anglesey), which is excluded here.",
+     "source": "hocl-2013",
+     "quote": "Elections were held in all 27 shire counties in England (all seats) and seven English unitary authorities"
+    },
+    {
+     "date": "2014-05-22",
+     "contests": 172,
+     "note": "England 161; Northern Ireland 11 (cain-2014: 'held to choose 462 councillors for the new 11 District Councils in Northern Ireland.'). Count is the sum of the four categories in the quoted sentence (32 + 36 + 19 + 74). The Electoral Commission's report on the 22 May 2014 elections says local elections covered 'approximately one third of English local authority areas', which is not a count.",
+     "source": "hocl-2014",
+     "quote": "In England, elections were held in all 32 London boroughs, 36 metropolitan boroughs, 19 unitary authorities, and 74 shire districts."
+    },
+    {
+     "date": "2015-05-07",
+     "contests": 279,
+     "note": "England 279. The Electoral Commission's 2015 UK general election administration report gives the 7 May 2015 English local authority areas as 36 metropolitan boroughs, 194 district authorities and 49 unitary authorities, which sums to 279.",
+     "source": "ec-2015",
+     "quote": "Local elections were held for just over 9,200 seats in 279 authorities in England."
+    },
+    {
+     "date": "2016-05-05",
+     "contests": 124,
+     "note": "England 124. Components in the briefing: 70 district councils, 19 unitary authorities, and 35 metropolitan boroughs (sums to 124).",
+     "source": "hocl-2016",
+     "quote": "Local elections were held for 2,782 seats on 124 local councils in England on 5 May 2016."
+    },
+    {
+     "date": "2017-05-04",
+     "contests": 88,
+     "note": "England 34; Scotland 32 (Boundaries Scotland: 'The Local Government etc. (Scotland) Act 1994 created the 32 single-tier local government areas that cover Scotland.'); Wales 22 (Senedd Research: 'A single tier of 22 unitary authorities was created'). Commons Library Local Elections 2017 (CBP 7975, https://commonslibrary.parliament.uk/research-briefings/cbp-7975/) gives 27 county councils, 6 unitary authorities, and 1 metropolitan borough in England, which also sums to 34.",
+     "source": "ec-2017",
+     "quote": "Local elections were scheduled in 27 counties and seven unitary and metropolitan authorities on 4 May 2017."
+    },
+    {
+     "date": "2018-05-03",
+     "contests": 150,
+     "note": "England 150. The Electoral Commission's Results and turnout 2018 May England local elections report gives 67 district, 17 unitary, 34 metropolitan, and 32 London borough councils, which also sums to 150.",
+     "source": "hocl-2018",
+     "quote": "Elections were held for 4,404 seats in 150 local councils in England on 3 May 2018."
+    },
+    {
+     "date": "2019-05-02",
+     "contests": 259,
+     "note": "England 248; Northern Ireland 11 (ark-2019: 'The 11 District Councils.'). Academic research centre, not an official source. No Commons Library or Electoral Commission total for 2019 was found in the search.",
+     "source": "leh-2019",
+     "quote": "In 2019 there were elections in England for a total of 248 local authorities comprising 33 Metropolitan boroughs, 47 Unitary councils and 168 shire district councils."
+    },
+    {
+     "date": "2021-05-06",
+     "contests": 143,
+     "note": "England 143. The election was held on 6 May 2021, not in June as the brief stated. The Elections Centre Local Elections Handbook 2021 gives the same total (143 = 21 county + 28 unitary + 35 metropolitan + 59 district).",
+     "source": "hocl-2021",
+     "quote": "143 councils in England held local elections on 6 May 2021, along with some that held by-elections to fill seats that had fallen vacant."
+    },
+    {
+     "date": "2022-05-05",
+     "contests": 200,
+     "note": "England 146; Scotland 32 (Boundaries Scotland: 'The Local Government etc. (Scotland) Act 1994 created the 32 single-tier local government areas that cover Scotland.'); Wales 22 (Senedd Research: 'A single tier of 22 unitary authorities was created'). Conflict: the Electoral Commission's Report on the May 2022 local elections in England (https://www.electoralcommission.org.uk/research-reports-and-data/our-reports-and-data-past-elections-and-referendums/report-may-2022-local-elections-england) says 'Elections took place in 165 local authorities in England'. The Commons Library and the Elections Centre handbook (32 + 33 + 21 + 60 = 146) agree on 146, so 146 is used here.",
+     "source": "hocl-2022",
+     "quote": "England held elections in 146 councils, while all 32 councils in Scotland and 22 Welsh councils were up for election."
+    },
+    {
+     "date": "2023-05-04",
+     "contests": 241,
+     "note": "England 230; Northern Ireland 11 (ec-ni-2023: 'A total of 807 candidates contested 462 seats across the 11 councils in Northern Ireland.'). The same page gives 152 district councils, 32 metropolitan districts, and 46 unitary authorities, which sums to 230.",
+     "source": "hocl-2023",
+     "quote": "Elections were held in 230 councils in England on 4 May 2023."
+    },
+    {
+     "date": "2024-05-02",
+     "contests": 107,
+     "note": "England 107",
+     "source": "hocl-2024",
+     "quote": "In 2024 there were elections for a total of 107 local authorities across England."
+    },
+    {
+     "date": "2025-05-01",
+     "contests": 23,
+     "note": "England 23. The 2025 cycle was reduced because the government postponed nine county council elections to 2026. The Electoral Commission's Report on the May 2025 local elections in England gives 14 county councils, eight unitary authorities, and one metropolitan borough, which also sums to 23.",
+     "source": "hocl-2025",
+     "quote": "On 1 May 2025, local elections were held in 23 of England's councils."
+    },
+    {
+     "date": "2026-05-07",
+     "contests": 136,
+     "note": "England 136. Published 14 September 2026. The Commons Library has not yet published a 2026 local elections briefing that was found in the search.",
+     "source": "ec-2026",
+     "quote": "In England, scheduled elections were held for 136 authorities with metropolitan, unitary, district, London borough and county council elections taking place."
+    },
+    {
+     "date": "1973-01-01",
+     "precision": "year",
+     "through": "2001-12-31",
+     "note": "Before 2002, only Northern Ireland's council elections are counted. Counts of the councils that voted each year in England, Scotland, and Wales before 2002 haven't been compiled yet."
+    },
+    {
+     "date": "2027-05-06",
+     "source": "lgsa-1994-s5",
+     "quote": "After the ordinary election of councillors in 2017 the next ordinary election shall take place in 2022, and ordinary elections shall take place every fifth year after that.",
+     "note": "Every Scottish and Welsh council, Northern Ireland's eleven, and the English councils due that year (RPA 1983 s.37; Local Government and Elections (Wales) Act 2021; Electoral Law Act (Northern Ireland) 1962 s.11)."
+    }
+   ],
+   "name_en": "Principal council elections",
+   "first_held": "1973-04-12",
+   "earliest_record": "1964-04-09",
+   "est_votes": 12000000,
+   "effort": 2,
+   "cadence": [
+    {
+     "within": "GB-ENG",
+     "period_years": 1,
+     "phase": 0,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "1983-02-08",
+     "source": "rpa-1983-s37",
+     "administered_by": "Each council's returning officer",
+     "vacancy_rule": "By-election within 35 working days of notice from two electors (s.89 and RPA 1983 s.39)."
+    },
+    {
+     "within": "GB-SCT",
+     "period_years": 5,
+     "phase": 2,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 5,
+     "valid_from": "2007-05-03",
+     "source": "lgsa-1994-s5",
+     "administered_by": "Each council's returning officer; Electoral Management Board for Scotland",
+     "vacancy_rule": "By-election by single transferable vote with one seat."
+    },
+    {
+     "within": "GB-WLS",
+     "period_years": 5,
+     "phase": 2,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 5,
+     "valid_from": "2022-05-05",
+     "source": "lgewa-2021",
+     "administered_by": "Each council's returning officer",
+     "vacancy_rule": "By-election"
+    },
+    {
+     "within": "GB-NIR",
+     "period_years": 4,
+     "phase": 3,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "valid_from": "2019-05-02",
+     "source": "elani-1962-s11",
+     "administered_by": "Chief Electoral Officer for Northern Ireland",
+     "vacancy_rule": "Co-option by the party; a by-election only when no co-option is made."
+    }
+   ],
+   "access": [
+    {
+     "platform": "House of Commons Library, local elections handbooks and datasets",
+     "url": "https://commonslibrary.parliament.uk/2024-local-elections-handbook-and-dataset/",
+     "format": "XLSX",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "2021-05-06",
+     "finest": "gb.ward",
+     "evidence": "Ward results for English, Scottish, and Welsh councils each year from the Elections Centre.",
+     "license": "Open Parliament Licence"
+    },
+    {
+     "platform": "London Datastore, London elections results",
+     "url": "https://data.london.gov.uk/elections/",
+     "format": "XLSX, CSV, and PDF",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "1964-04-09",
+     "finest": "gb.ward",
+     "evidence": "GLA results by constituency and ward since 2000, and the Greater London Council's and London boroughs' election reports from 1964.",
+     "license": "Open Government Licence v3.0"
+    },
+    {
+     "platform": "Electoral Office for Northern Ireland, results and statistics",
+     "url": "https://www.eoni.org.uk/results-and-statistics",
+     "format": "PDF and XLSX",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "finest": "gb.dea",
+     "evidence": "Count sheets for Assembly, council, and Westminster elections.",
+     "license": "Open Government Licence v3.0",
+     "within": "GB-NIR"
+    }
+   ]
+  },
+  {
+   "key": "city_aldermen",
+   "tier": "local",
+   "name": "City of London aldermanic elections",
+   "name_en": "Aldermen of the City of London",
+   "category": "council",
+   "goal": "local",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "25 aldermen, one per ward, elected by the ward's residents and business voters and standing again at least every six years, so ward polls fall in most years.",
+   "source": "lga-1972",
+   "first_held": "2007-02-07",
+   "earliest_record": "2007-02-07",
+   "est_votes": 3000,
+   "effort": 1,
+   "cadence": [
+    {
+     "called": true,
+     "term_years": 6,
+     "source": "lga-1972",
+     "administered_by": "The Town Clerk of the City of London"
+    }
+   ],
+   "access": [
+    {
+     "platform": "City of London Corporation, election results",
+     "url": "https://www.cityoflondon.gov.uk/about-us/voting-elections",
+     "format": "HTML and PDF",
+     "access": "open",
+     "checked_at": "2026-11-13T00:00:00Z",
+     "first_date": "2007-02-07",
+     "finest": "gb.ward",
+     "evidence": "Ward results for Common Council and aldermanic elections."
+    }
+   ],
+   "match": [
+    {
+     "office_kinds": [
+      "other"
+     ],
+     "name_pattern": "^Alderman of ",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "met_counties",
+   "tier": "met_county",
+   "name": "Metropolitan county council elections",
+   "name_en": "Metropolitan county councils",
+   "category": "council",
+   "goal": "local",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "Greater Manchester, Merseyside, South Yorkshire, Tyne and Wear, West Midlands, and West Yorkshire, elected in 1973, 1977, and 1981 and abolished with the Greater London Council on 1 April 1986 (Local Government Act 1985).",
+   "source": "lga-1985",
+   "valid_from": "1973-04-12",
+   "valid_to": "1986-04-01",
+   "first_held": "1973-04-12",
+   "est_votes": 3500000,
+   "effort": 4,
+   "dates": [
+    {
+     "date": "1973-04-12",
+     "contests": 6,
+     "source": "lga-1972"
+    },
+    {
+     "date": "1977-05-05",
+     "contests": 6,
+     "source": "lga-1972"
+    },
+    {
+     "date": "1981-05-07",
+     "contests": 6,
+     "source": "lga-1972"
+    }
+   ],
+   "cadence": [
+    {
+     "within": "GB-ENG",
+     "period_years": 4,
+     "phase": 1,
+     "month": 5,
+     "term_years": 4,
+     "valid_from": "1973-04-12",
+     "valid_to": "1986-04-01",
+     "source": "lga-1972-s7"
+    }
+   ],
+   "match": [
+    {
+     "body_kinds": [
+      "council"
+     ],
+     "name_pattern": "^(Greater Manchester|Merseyside|South Yorkshire|Tyne and Wear|West Midlands|West Yorkshire) County Council$",
+     "valid_to": "1986-04-01",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "scot_regions",
+   "tier": "scot_region",
+   "name": "Scottish regional, islands, and district council elections",
+   "name_en": "Scottish regions, islands areas, and districts, 1974 to 1994",
+   "category": "council",
+   "goal": "local",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "Nine regional councils, three islands councils, and 53 district councils, by first past the post: regions and islands in 1974, 1978, 1982, 1986, 1990, and 1994, districts in 1974, 1977, 1980, 1984, 1988, and 1992. Replaced by 32 unitary councils elected in April 1995.",
+   "source": "lgsa-1973",
+   "valid_from": "1974-05-07",
+   "valid_to": "1995-04-06",
+   "first_held": "1974-05-07",
+   "est_votes": 1800000,
+   "effort": 4,
+   "cadence": [
+    {
+     "within": "GB-SCT",
+     "period_years": 4,
+     "phase": 2,
+     "month": 5,
+     "term_years": 4,
+     "valid_from": "1974-05-07",
+     "valid_to": "1995-04-06",
+     "source": "lgsa-1973"
+    }
+   ],
+   "match": [
+    {
+     "body_kinds": [
+      "council"
+     ],
+     "within": "GB-SCT",
+     "valid_from": "1974-05-01",
+     "valid_to": "1995-04-01",
+     "precedence": 1
+    }
+   ]
+  },
+  {
+   "key": "councils_pre1974",
+   "tier": "pre1974",
+   "name": "Council elections before the 1970s reorganizations",
+   "name_en": "Borough, county, burgh, and district councils before 1974",
+   "category": "council",
+   "goal": "local",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "Municipal boroughs from 1835 (annual elections by thirds each November), county councils from 1889 in England and Wales and 1890 in Scotland (triennial), urban and rural district and parish councils from 1894, burghs and Scottish county councils to 1975, and Northern Ireland's counties, boroughs, and districts to 1973. No national series was ever compiled; results survive in council minutes, local newspapers, and the municipal year books.",
+   "source": "lga-1972",
+   "valid_to": "1975-05-16",
+   "first_held": "1835-12-26",
+   "est_votes": 8000000,
+   "effort": 5,
+   "disposition": "blocked",
+   "disposition_reason": "No official or compiled series exists before 1973: each council's results are in its own minutes and the local press, so the class waits until a national compilation is found.",
+   "cadence": [
+    {
+     "within": "GB-ENG",
+     "period_years": 1,
+     "month": 11,
+     "term_years": 3,
+     "valid_from": "1835-12-26",
+     "valid_to": "1949-01-01",
+     "source": "mca-1835",
+     "government_kind": "borough"
+    },
+    {
+     "within": "GB-ENG",
+     "period_years": 3,
+     "month": 4,
+     "term_years": 3,
+     "valid_from": "1889-01-17",
+     "valid_to": "1974-04-01",
+     "source": "lga-1888",
+     "government_kind": "county"
+    },
+    {
+     "within": "GB-SCT",
+     "period_years": 3,
+     "term_years": 3,
+     "valid_from": "1890-02-01",
+     "valid_to": "1975-05-16",
+     "source": "lgsa-1889"
+    },
+    {
+     "within": "GB-NIR",
+     "period_years": 3,
+     "term_years": 3,
+     "valid_to": "1973-05-30",
+     "source": "lgani-1972"
+    }
+   ]
+  },
+  {
+   "key": "ad_hoc_boards",
+   "tier": "ad_hoc_district",
+   "name": "School board, education authority, and poor law guardian elections",
+   "name_en": "School boards, Scottish education authorities, boards of guardians, and Scottish parish councils",
+   "category": "special_purpose",
+   "goal": "local",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "School boards in England and Wales (1870 to 1903, cumulative vote) and Scotland (1873 to 1919); Scottish education authorities (1919 to 1928, single transferable vote); boards of guardians of the poor (1834 to 1930) and Scotland's parish councils (1895 to 1930). All were abolished by the Education Act 1902 and the Local Government Acts of 1929.",
+   "source": "plaa-1834",
+   "valid_to": "1930-04-01",
+   "first_held": "1835-01-01",
+   "est_votes": 3000000,
+   "effort": 5,
+   "disposition": "blocked",
+   "disposition_reason": "Results survive only in board minutes and local newspapers; no official compilation exists.",
+   "cadence": [
+    {
+     "period_years": 3,
+     "term_years": 3,
+     "valid_from": "1870-11-29",
+     "valid_to": "1903-03-26",
+     "source": "eea-1870",
+     "government_kind": "school_board"
+    },
+    {
+     "period_years": 3,
+     "term_years": 3,
+     "valid_from": "1919-04-01",
+     "valid_to": "1930-05-15",
+     "within": "GB-SCT",
+     "source": "esa-1918",
+     "government_kind": "education_authority"
+    },
+    {
+     "period_years": 1,
+     "term_years": 1,
+     "valid_from": "1835-01-01",
+     "valid_to": "1930-04-01",
+     "source": "plaa-1834",
+     "government_kind": "poor_law_union"
+    }
+   ],
+   "match": [
+    {
+     "body_kinds": [
+      "council"
+     ],
+     "name_pattern": "(School Board|Education Authority|Board of Guardians|Parish Council)$",
+     "valid_to": "1930-05-16",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "parish",
+   "tier": "parish",
+   "name": "Parish, town, and Welsh community council elections",
+   "category": "council",
+   "goal": "local",
+   "note": "About 10,000 parish and town councils in England and 735 community and town councils in Wales, usually elected with the principal council; most seats are filled without a poll. No national results file exists: notices of uncontested elections and declarations of results sit on each principal council's site. Northern Ireland has no parish tier.",
+   "source": "lga-1972-s16",
+   "match": [
+    {
+     "body_kinds": [
+      "council"
+     ],
+     "schemes": [
+      "gb.parish",
+      "gb.parish_ward"
+     ],
+     "within": null
+    },
+    {
+     "body_kinds": [
+      "council"
+     ],
+     "polity_kinds": [
+      "submunicipal"
+     ],
+     "within": "GB-ENG"
+    },
+    {
+     "body_kinds": [
+      "council"
+     ],
+     "polity_kinds": [
+      "submunicipal"
+     ],
+     "within": "GB-WLS"
+    }
+   ],
+   "dates": [],
+   "name_en": "Parish and town councils in England, community and town councils in Wales",
+   "first_held": "1894-12-15",
+   "est_votes": 1500000,
+   "effort": 5,
+   "cadence": [
+    {
+     "within": "GB-ENG",
+     "period_years": 1,
+     "phase": 0,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 4,
+     "source": "lga-1972-s16",
+     "administered_by": "The principal council's returning officer",
+     "vacancy_rule": "By-election if ten electors ask within 14 days of notice, otherwise co-option."
+    },
+    {
+     "within": "GB-WLS",
+     "period_years": 5,
+     "phase": 2,
+     "month": 5,
+     "day_rule": "may_first_thursday",
+     "term_years": 5,
+     "valid_from": "2022-05-05",
+     "source": "lga-1972-s35",
+     "administered_by": "The principal council's returning officer"
+    }
+   ],
+   "measure": {
+    "unit": "polity"
+   }
+  },
+  {
+   "key": "community_councils",
+   "tier": "community_council",
+   "name": "Scottish community council elections",
+   "name_en": "Community councils in Scotland",
+   "category": "council",
+   "goal": "local",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "About 1,200 active community councils, each formed under its council's scheme of establishment, with cycles of three or four years that differ by council; nearly all form without a ballot. Councils publish notices of uncontested elections and, rarely, declarations of results.",
+   "source": "lgsa-1973-s51",
+   "first_held": "1976-05-16",
+   "earliest_record": "2015-11-18",
+   "est_votes": 20000,
+   "effort": 4,
+   "cadence": [
+    {
+     "within": "GB-SCT",
+     "called": true,
+     "source": "lgsa-1973-s51",
+     "administered_by": "Each council under its scheme for community councils"
+    }
+   ],
+   "match": [
+    {
+     "body_kinds": [
+      "council"
+     ],
+     "schemes": [
+      "gb.community_council",
+      "gb.community_group"
+     ],
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "npa",
+   "tier": "national_park",
+   "name": "National park authority elections (Scotland)",
+   "name_en": "Elected members of the Cairngorms and Loch Lomond and The Trossachs national park authorities",
+   "category": "special_purpose",
+   "goal": "local",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Five members of each authority are elected by the park's residents in five wards, by first past the post; the Cairngorms poll is run by the Highland Council (next on 25 March 2027), Loch Lomond and The Trossachs by Stirling Council as a postal ballot. The other English and Welsh national park authorities are appointed.",
+   "source": "npsa-2000-sch1",
+   "first_held": "2002-06-27",
+   "earliest_record": "2014-01-01",
+   "est_votes": 10000,
+   "effort": 2,
+   "cadence": [
+    {
+     "within": "GB-SCT",
+     "period_years": 4,
+     "phase": 3,
+     "month": 3,
+     "term_years": 4,
+     "valid_from": "2003-03-06",
+     "source": "npsa-2000-sch1",
+     "administered_by": "The Highland Council (Cairngorms)",
+     "government_kind": "cairngorms"
+    },
+    {
+     "within": "GB-SCT",
+     "period_years": 4,
+     "phase": 2,
+     "term_years": 4,
+     "valid_from": "2002-06-27",
+     "source": "ssi-2002-201",
+     "administered_by": "Stirling Council (Loch Lomond and The Trossachs)",
+     "government_kind": "loch_lomond_trossachs"
+    }
+   ],
+   "match": [
+    {
+     "body_kinds": [
+      "council"
+     ],
+     "schemes": [
+      "gb.npa_ward",
+      "gb.npa"
+     ],
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "health_boards",
+   "tier": "health_board",
+   "name": "Health board elections (Scotland)",
+   "name_en": "Directly elected members of NHS Dumfries and Galloway and NHS Fife",
+   "category": "special_purpose",
+   "goal": "local",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "A pilot under the Health Boards (Membership and Elections) (Scotland) Act 2009: one board-wide election in each of the two boards on 10 June 2010, by single transferable vote with postal and online voting, for four-year terms. The pilots were not extended.",
+   "source": "hbmesa-2009",
+   "valid_from": "2010-06-10",
+   "valid_to": "2015-01-01",
+   "first_held": "2010-06-10",
+   "earliest_record": "2010-06-10",
+   "est_votes": 70000,
+   "effort": 1,
+   "dates": [
+    {
+     "date": "2010-06-10",
+     "contests": 2,
+     "source": "sg-hb-pilots"
+    }
+   ],
+   "cadence": [
+    {
+     "within": "GB-SCT",
+     "valid_from": "2010-06-10",
+     "valid_to": "2015-01-01",
+     "term_years": 4,
+     "called": true,
+     "source": "hbmesa-2009"
+    }
+   ],
+   "match": [
+    {
+     "body_kinds": [
+      "council"
+     ],
+     "polity_kinds": [
+      "special_district"
+     ],
+     "name_pattern": "^NHS .* Board$",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "governance_referendums",
+   "tier": "local",
+   "name": "Council governance and mayoral referendums",
+   "name_en": "Referendums on a directly elected mayor or a council's governance",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Held on a petition of 5 percent of electors, a council resolution, or a government direction, under the Local Government Act 2000 and the Localism Act 2011; the 2012 round in ten cities was ordered by the government.",
+   "source": "hocl-sn05000",
+   "first_held": "2001-06-07",
+   "earliest_record": "2001-06-07",
+   "est_votes": 2500000,
+   "effort": 1,
+   "cadence": [
+    {
+     "called": true,
+     "source": "lga-2000-s9m",
+     "administered_by": "The council's counting officer"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "referendum",
+      "local",
+      "by_election"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ],
+     "schemes": [
+      "gb.lad"
+     ],
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "council_tax",
+   "tier": "local",
+   "name": "Council tax referendums",
+   "name_en": "Council tax referendums (England)",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Required when a billing or precepting authority sets an increase above the principles the government sets each year. Only one has been held: the Bedfordshire police and crime commissioner's precept on 7 May 2015, which was rejected.",
+   "source": "lgfa-1992-s52zb",
+   "first_held": "2015-05-07",
+   "earliest_record": "2015-05-07",
+   "est_votes": 300000,
+   "effort": 1,
+   "dates": [
+    {
+     "date": "2015-05-07",
+     "contests": 1,
+     "source": "lgfa-1992-s52zb",
+     "note": "Bedfordshire police and crime commissioner's precept."
+    }
+   ],
+   "cadence": [
+    {
+     "within": "GB-ENG",
+     "called": true,
+     "source": "lgfa-1992-s52zb"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "referendum"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "schemes": [
+      "gb.pfa"
+     ],
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "neighborhood_plans",
+   "tier": "parish",
+   "name": "Neighbourhood planning referendums",
+   "name_en": "Neighborhood planning referendums (England)",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "A neighborhood development plan, order, or community right to build order takes effect only after a referendum in its area, with a second business referendum where the area is mainly commercial. About 1,800 plans were in force by March 2025; no central register of results exists, so each planning authority's pages are the source.",
+   "source": "tcpa-1990-sch4b",
+   "first_held": "2012-09-06",
+   "earliest_record": "2014-01-24",
+   "est_votes": 1000000,
+   "effort": 4,
+   "cadence": [
+    {
+     "within": "GB-ENG",
+     "called": true,
+     "source": "uksi-2012-2031",
+     "administered_by": "The local planning authority's counting officer"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "referendum",
+      "local",
+      "by_election"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ],
+     "within": null
+    },
+    {
+     "election_kinds": [
+      "referendum",
+      "local",
+      "by_election"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "schemes": [
+      "gb.parish",
+      "gb.neighborhood_area"
+     ],
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "parish_polls",
+   "tier": "parish",
+   "name": "Parish and community polls",
+   "name_en": "Parish polls in England and community polls in Wales",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "A poll demanded at a parish meeting (Local Government Act 1972, Schedule 12, paragraph 18) or a community meeting in Wales, run by the district council; advisory, held on any question, dozens a year. Notices of poll and results are on the principal councils' sites only.",
+   "source": "lga-1972-sch12",
+   "est_votes": 30000,
+   "effort": 5,
+   "cadence": [
+    {
+     "called": true,
+     "source": "lga-1972-sch12"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "referendum",
+      "local"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "polity_kinds": [
+      "submunicipal"
+     ],
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "advisory_polls",
+   "tier": "local",
+   "name": "Council-run advisory polls",
+   "name_en": "Advisory polls run by councils and authorities",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Non-binding polls a council or authority chose to hold, such as Strathclyde's water poll (1994), Milton Keynes's council tax poll (1999), Edinburgh's congestion charge (2005), and Greater Manchester's congestion charge (2008).",
+   "source": "lga-1972",
+   "first_held": "1994-03-22",
+   "earliest_record": "1994-03-22",
+   "est_votes": 2000000,
+   "effort": 2,
+   "cadence": [
+    {
+     "called": true,
+     "source": "lga-1972"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "referendum"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "schemes": [
+      "gb.cauth"
+     ],
+     "within": null
+    },
+    {
+     "election_kinds": [
+      "referendum"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "iso_pattern": "GB",
+     "schemes": [
+      "gb.counting_area"
+     ],
+     "within": null
+    },
+    {
+     "election_kinds": [
+      "referendum"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ],
+     "within": "GB-SCT",
+     "schemes": [
+      "gb.lad"
+     ],
+     "precedence": 1
+    }
+   ]
+  },
+  {
+   "key": "sunday_polls",
+   "tier": "local",
+   "name": "Welsh Sunday opening polls",
+   "name_en": "Local polls on Sunday opening of public houses in Wales",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "Every seven years from 1961 to 1996, each Welsh county or district voted on whether its public houses could open on Sundays; by 1996 only Dwyfor stayed dry. The polls ended when the Licensing Act 2003 repealed sections 66 and 67 of the Licensing Act 1964.",
+   "source": "la-1964-s66",
+   "valid_from": "1961-11-08",
+   "valid_to": "2003-07-17",
+   "first_held": "1961-11-08",
+   "est_votes": 900000,
+   "effort": 3,
+   "cadence": [
+    {
+     "within": "GB-WLS",
+     "period_years": 7,
+     "phase": 1,
+     "month": 11,
+     "valid_from": "1961-11-08",
+     "valid_to": "2003-07-17",
+     "source": "la-1964-s66"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "referendum",
+      "local"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "within": "GB-WLS",
+     "schemes": [
+      "gb.lad",
+      "gb.ward"
+     ],
+     "valid_to": "1997-01-01",
+     "precedence": 1
+    }
+   ]
+  },
+  {
+   "key": "recall_petitions",
+   "tier": "national",
+   "name": "Recall petitions",
+   "name_en": "Recall petitions against MPs",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Opened by the Speaker after a custodial sentence, a suspension of ten sitting days or more, or an expenses conviction; the MP loses the seat if 10 percent of the constituency's electors sign within six weeks. The petition officer publishes the number of signatures. Six petitions were held from 2018 to 2023 (North Antrim, Brecon and Radnorshire, Peterborough, Rutherglen and Hamilton West, Wellingborough, and one ended by resignation).",
+   "source": "rmpa-2015",
+   "first_held": "2018-08-08",
+   "est_votes": 70000,
+   "effort": 1,
+   "cadence": [
+    {
+     "called": true,
+     "source": "rmpa-2015",
+     "administered_by": "The petition officer (the constituency's acting returning officer)"
+    }
+   ],
+   "match": [
+    {
+     "election_kinds": [
+      "recall"
+     ],
+     "iso_pattern": "GB",
+     "within": null
+    }
+   ]
+  },
+  {
+   "key": "party_ballots",
+   "tier": "national",
+   "name": "Party leadership and candidate selection ballots",
+   "name_en": "Party leadership and candidate selection ballots",
+   "category": "nominating",
+   "goal": "national",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Includes the open primaries some parties tried for parliamentary candidates in 2009 and 2010, which the parties ran and paid for.",
+   "source": "ppera-2000",
+   "disposition": "out_of_scope",
+   "disposition_reason": "Parties run their own leadership elections and candidate selections; no authority administers or certifies them, and the UK has no state-run primaries."
+  },
+  {
+   "key": "crofting",
+   "tier": "nation",
+   "name": "Crofting Commission elections",
+   "name_en": "Crofting Commission elections",
+   "category": "special_purpose",
+   "goal": "subnational",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Six of the nine commissioners are elected by crofters in six areas every five years (2012, 2017, 2022).",
+   "source": "crsa-2010",
+   "disposition": "out_of_scope",
+   "disposition_reason": "Only crofters vote, so the electorate is a sectoral roll, not the register of electors (scope decision of 2026-11-11)."
+  },
+  {
+   "key": "sectoral_ballots",
+   "tier": "local",
+   "name": "Business improvement district and other sectoral ballots",
+   "name_en": "Business improvement district and other sectoral ballots",
+   "category": "non_territorial",
+   "goal": "local",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "About 70 business improvement district ballots a year; results are on the councils' sites if they are ever wanted.",
+   "source": "uksi-2004-2443",
+   "disposition": "out_of_scope",
+   "disposition_reason": "Business improvement district ballots (non-domestic ratepayers voting on a levy), Common Hall (liverymen electing the Lord Mayor and sheriffs), housing transfer and tenant ballots, school parent ballots, NHS foundation trust governors, and youth parliaments are not polls of the register of electors (scope decision of 2026-11-11)."
+  }
+ ]
+}

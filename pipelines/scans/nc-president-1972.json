@@ -1,0 +1,87 @@
+{
+  "polity": "US-NC",
+  "publisher": "North Carolina Secretary of State",
+  "title": "North Carolina Manual, vote for President by county, general election 1972-11-07",
+  "license": "Public record",
+  "file": {
+    "url": "https://archive.org/download/northcarolinama1973nort/page/n{page}_w2000.jpg",
+    "item": "https://archive.org/details/northcarolinama1973nort"
+  },
+  "raw_source": "us.scans",
+  "contests": {
+    "president": {
+      "year": 1972,
+      "chamber": "president",
+      "day": "1972-11-07",
+      "special": false,
+      "state": "NC",
+      "district": null
+    }
+  },
+  "pages": [
+    {
+      "page": 345,
+      "id": "345-0",
+      "columns": [
+        {
+          "label": "George S. McGovern Democrat",
+          "contest": "president",
+          "candidate": "McGovern (Democratic)"
+        },
+        {
+          "label": "Richard M. Nixon Republican",
+          "contest": "president",
+          "candidate": "Nixon (Republican)"
+        },
+        {
+          "label": "John G. Schmitz American",
+          "contest": "president",
+          "candidate": "Schmitz (American Independent)"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.099,
+        0.146,
+        0.881,
+        1.0
+      ],
+      "hint": "Read only the table headed 'VOTE FOR PRESIDENT BY COUNTIES'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.1206
+      ]
+    },
+    {
+      "page": 346,
+      "id": "346-0",
+      "columns": [
+        {
+          "label": "George S. McGovern Democrat",
+          "contest": "president",
+          "candidate": "McGovern (Democratic)"
+        },
+        {
+          "label": "Richard M. Nixon Republican",
+          "contest": "president",
+          "candidate": "Nixon (Republican)"
+        },
+        {
+          "label": "John G. Schmitz American",
+          "contest": "president",
+          "candidate": "Schmitz (American Independent)"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.104,
+        0.242,
+        0.914,
+        0.735
+      ],
+      "hint": "Read only the table headed 'VOTE FOR PRESIDENT BY COUNTIES 1972\u2014Continued'; ignore any other table visible in the image. Every row before the Totals row is a North Carolina county in alphabetical order; the Totals row is not a county.",
+      "bands": 2
+    }
+  ]
+}

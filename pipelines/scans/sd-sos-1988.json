@@ -1,0 +1,106 @@
+{
+  "polity": "US-SD",
+  "publisher": "South Dakota Secretary of State",
+  "title": "Official election returns and registration figures for South Dakota, general election November 8, 1988",
+  "license": "Public record",
+  "file": {
+    "url": "https://sdsos.gov/elections-voting/assets/historicalelectiondata/1988G.pdf"
+  },
+  "raw_source": "us.scans",
+  "contests": {
+    "president": {
+      "year": 1988,
+      "chamber": "president",
+      "day": "1988-11-08",
+      "special": false,
+      "state": "SD",
+      "district": null
+    },
+    "house": {
+      "year": 1988,
+      "chamber": "house",
+      "day": "1988-11-08",
+      "special": false,
+      "state": "SD",
+      "district": 0,
+      "create": true
+    }
+  },
+  "pages": [
+    {
+      "page": 2,
+      "id": "2-0",
+      "columns": [
+        {
+          "label": "BUSH/ QUAYLE-R",
+          "contest": "president",
+          "candidate": "George Bush"
+        },
+        {
+          "label": "DUKAKIS/ BENTSEN-D",
+          "contest": "president",
+          "candidate": "Michael S. Dukakis"
+        },
+        {
+          "label": "FULANI/ MOORE-I",
+          "contest": "president",
+          "candidate": "Lenora B. Fulani"
+        },
+        {
+          "label": "PAUL/ MARROU-I",
+          "contest": "president",
+          "candidate": "Ronald E. Paul"
+        },
+        {
+          "label": "WARREN/ MICKELLS-I",
+          "contest": "president",
+          "candidate": "James Mac Warren"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.148,
+        0.062,
+        0.811,
+        0.909
+      ],
+      "hint": "Read only the table headed 'PRESIDENTIAL ELECTORS'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.0496
+      ]
+    },
+    {
+      "page": 3,
+      "id": "3-0",
+      "columns": [
+        {
+          "label": "DAVID VOLK-R",
+          "contest": "house",
+          "candidate": "David Volk",
+          "party": "R"
+        },
+        {
+          "label": "TIM JOHNSON-D",
+          "contest": "house",
+          "candidate": "Tim Johnson",
+          "party": "D"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.131,
+        0.067,
+        0.799,
+        0.897
+      ],
+      "hint": "Read only the table headed 'UNITED STATES HOUSE OF REPRESENTATIVES'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.0313
+      ]
+    }
+  ]
+}

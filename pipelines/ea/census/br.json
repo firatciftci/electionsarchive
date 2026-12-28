@@ -1,0 +1,2930 @@
+{
+  "polity": "BR",
+  "name": "Brazil",
+  "sources": {
+    "cf88": {
+      "title": "Constituição da República Federativa do Brasil de 1988",
+      "publisher": "Presidência da República (Planalto)",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "kind": "official_body"
+    },
+    "tse-vagas": {
+      "title": "Consulta vagas (seats by office and state for each election), 1994–2026",
+      "publisher": "Tribunal Superior Eleitoral, Portal de Dados Abertos",
+      "url": "https://dadosabertos.tse.jus.br/dataset/?q=vagas",
+      "note": "One file per election, https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_vagas/consulta_vagas_{year}.zip; counted by distinct SG_UF per DS_CARGO, deduplicating the national file.",
+      "kind": "official_body"
+    },
+    "tse-cand": {
+      "title": "Consulta candidatos (candidates and their result by round), 1994–2026",
+      "publisher": "Tribunal Superior Eleitoral, Portal de Dados Abertos",
+      "url": "https://dadosabertos.tse.jus.br/dataset/?q=candidatos",
+      "note": "consulta_cand_{year}.zip, BRASIL file, DS_CARGO Presidente: NR_TURNO and DS_SIT_TOT_TURNO.",
+      "kind": "official_body"
+    },
+    "tse-detalhe-2006": {
+      "title": "Detalhe da apuração por município e zona, 2006",
+      "publisher": "Tribunal Superior Eleitoral, Portal de Dados Abertos",
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/detalhe_votacao_munzona/detalhe_votacao_munzona_2006.zip",
+      "kind": "official_body"
+    },
+    "tse-mun-1996": {
+      "title": "A evolução da urna eletrônica",
+      "publisher": "Tribunal Superior Eleitoral (Revista Eletrônica da EJE, n. 6)",
+      "url": "https://www.tse.jus.br/o-tse/escola-judiciaria-eleitoral/publicacoes/revistas-da-eje/artigos/revista-eletronica-eje-n.-6-ano-2/a-evolucao-da-urna-eletronica",
+      "kind": "official_body"
+    },
+    "senado-2004": {
+      "title": "Eleições 2004 em números (Fonte: Tribunal Superior Eleitoral)",
+      "publisher": "Agência Senado",
+      "url": "https://www12.senado.leg.br/noticias/materias/2004/10/01/eleicoes-2004-em-numeros",
+      "kind": "official_body"
+    },
+    "tse-mun-2008": {
+      "title": "Revista Eletrônica da EJE ano II, n. 5, ago./set. 2012",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://www.tse.jus.br/institucional/escola-judiciaria-eleitoral/publicacoes/revistas-da-eje/revista-eletronica-da-eje",
+      "kind": "official_body"
+    },
+    "tse-mun-2016": {
+      "title": "TSE realizou maior eleição municipal da história em 2016",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://www.tse.jus.br/comunicacao/noticias/2017/Julho/tse-realizou-maior-eleicao-municipal-da-historia-em-2016",
+      "kind": "official_body"
+    },
+    "tse-mun-2020": {
+      "title": "Diplomação do prefeito eleito em Macapá (AP) será dia 29 de dezembro",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://www.tse.jus.br/comunicacao/noticias/2020/Dezembro/diplomacao-do-prefeito-eleito-em-macapa-ap-sera-dia-29-de-dezembro",
+      "kind": "official_body"
+    },
+    "tse-mun-2024": {
+      "title": "Retrospectiva 2024: números confirmam a realização do maior pleito municipal da história",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://www.tse.jus.br/comunicacao/noticias/2024/Dezembro/retrospectiva-2024-numeros-confirmam-a-realizacao-do-maior-pleito-municipal-da-historia",
+      "kind": "official_body"
+    },
+    "tse-cronologia": {
+      "title": "Cronologia das eleições",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://www.tse.jus.br/eleicoes/historia/cronologia-das-eleicoes",
+      "kind": "official_body"
+    },
+    "tse-dados-1945": {
+      "title": "Dados estatísticos: eleições federal, estadual e municipal, realizadas no Brasil a partir de 1945 (v. 1)",
+      "publisher": "Tribunal Superior Eleitoral; Departamento de Imprensa Nacional (digitized by the Câmara dos Deputados library)",
+      "url": "http://bd.camara.gov.br/bd/handle/bdcamara/12956",
+      "kind": "official_body"
+    },
+    "ibge-1953-1950": {
+      "title": "Anuário Estatístico do Brasil: Representação Política VII-VIII: Constituição do Congresso Nacional, 1950 (Câmara dos Deputados); Constituição das assembleias legislativas estaduais, 1950",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1953/rep_polit_1953m_aeb_102_1.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1970": {
+      "title": "Anuário Estatístico do Brasil 1970: Número de deputados federais e estaduais fixados para as eleições de 15-11-1970",
+      "publisher": "IBGE (source: Tribunal Superior Eleitoral)",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1970/rep_polit_1970_aeb_03_1.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1975": {
+      "title": "Anuário Estatístico do Brasil 1975: Número de deputados federais e estaduais eleitos, 15-11-1974",
+      "publisher": "IBGE (source: Tribunal Superior Eleitoral)",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1975/rep_polit_1975_aeb_07_1.pdf",
+      "kind": "official_body"
+    },
+    "senado-noticias": {
+      "title": "Todas as eleições para o Senado na história da República",
+      "publisher": "Agência Senado, Senado Federal",
+      "url": "https://www12.senado.leg.br/noticias/infomaterias/2026/09/todas-as-eleicoes-para-o-senado-na-historia-da-republica",
+      "kind": "official_body"
+    },
+    "ibge-1947-gov": {
+      "title": "Anuário Estatístico do Brasil: Representação Política: Resultado das eleições estaduais, 19-I-1947",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1947/rep_polit1947aeb_01.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1950-gov": {
+      "title": "Anuário Estatístico do Brasil: Representação Política IV-V: Resultados das eleições para governadores, 3-X-1950; Constituição do Congresso Nacional, 1950 (Senado)",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1950/rep_polit_1950aeb_04_1.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1955-gov": {
+      "title": "Anuário Estatístico do Brasil: Representação Política V: Resultados das eleições para governadores, 3-X-1954",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1955/rep_polit_1955aeb_4.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1957-gov": {
+      "title": "Anuário Estatístico do Brasil: Representação Política V: Resultados das eleições para governadores, 3-X-1954 e 3-X-1955",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1957/rep_polit_1957m_aeb_150_3.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1963-gov": {
+      "title": "Anuário Estatístico do Brasil: Representação Política: Resultados das eleições para governador, 1960/62; Constituição do Congresso Nacional, 1963 (Senado)",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1963/rep_polit_1963m_aeb_83.pdf",
+      "kind": "official_body"
+    },
+    "cf46": {
+      "title": "Constituição dos Estados Unidos do Brasil de 1946, with its Ato das Disposições Constitucionais Transitórias",
+      "publisher": "Presidência da República (Planalto)",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao46.htm",
+      "kind": "official_body"
+    },
+    "ibge-1948-cn": {
+      "title": "Anuário Estatístico do Brasil 1948: Representação Política V: Constituição do Congresso Nacional, 1947",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1948/rep_polit_1948m_aeb_89.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1949-ae": {
+      "title": "Anuário Estatístico do Brasil 1949: Representação Política: Resultado das eleições para as câmaras estaduais, 19-I-1947",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1949/rep_polit1949m_aeb_93_1a95.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1954-cn": {
+      "title": "Anuário Estatístico do Brasil 1954: Representação Política VII–VIII: Constituição do Congresso Nacional (Câmara dos Deputados) e das assembleias legislativas estaduais, 1950",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1954/rep_polit_1954m_aeb_210_1.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1954-sen": {
+      "title": "Anuário Estatístico do Brasil 1954: Representação Política VII: Constituição do Congresso Nacional, 1950 (Senado)",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1954/rep_polit_1954m_aeb_209.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1955-sen": {
+      "title": "Anuário Estatístico do Brasil 1955: Representação Política VII: Constituição do Congresso Nacional, 1954 (Senado)",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1955/rep_polit_1955aeb_5.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1955-cam": {
+      "title": "Anuário Estatístico do Brasil 1955: Representação Política VII: Constituição do Congresso Nacional, 1954 (Câmara dos Deputados)",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1955/rep_polit_1955aeb_6.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1955-ae": {
+      "title": "Anuário Estatístico do Brasil 1955: Representação Política VIII: Constituição das assembleias legislativas estaduais, 1954",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1955/rep_polit_1955aeb_7.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1959-cn": {
+      "title": "Anuário Estatístico do Brasil 1959: Representação Política VI: Constituição do Congresso Nacional, 1954/58",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1959/rep_polit_1959m_aeb_136_1.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1959-ae": {
+      "title": "Anuário Estatístico do Brasil 1959: Representação Política VII: Constituição das assembleias legislativas estaduais, 1958",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1959/rep_polit_1959m_aeb_137.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1963-cn": {
+      "title": "Anuário Estatístico do Brasil 1963: Representação Política: Constituição do Congresso Nacional (Câmara dos Deputados) e das assembleias estaduais, 1963",
+      "publisher": "IBGE",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1963/rep_polit_1963m_aeb_84.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1969-cn": {
+      "title": "Anuário Estatístico do Brasil 1969: Resultado das eleições para o Congresso Nacional (Câmara Federal) e para a Assembleia Legislativa, por Unidades da Federação, 1966",
+      "publisher": "IBGE (source: Tribunal Superior Eleitoral)",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1969/rep_polit_1969_aeb_03_1.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1969-sen": {
+      "title": "Anuário Estatístico do Brasil 1969: Resultado das eleições para o Congresso Nacional (Senado Federal), por Unidades da Federação, 1966",
+      "publisher": "IBGE (source: Tribunal Superior Eleitoral)",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1969/rep_polit_1969_aeb_02_1.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1971-sen": {
+      "title": "Anuário Estatístico do Brasil 1971: Número de Senadores eleitos, segundo as siglas partidárias, por Unidades da Federação, 15-11-1970",
+      "publisher": "IBGE (source: Tribunal Superior Eleitoral)",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1971/rep_polit_m1971aeb_243_1.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1975-sen": {
+      "title": "Anuário Estatístico do Brasil 1975: Número de Senadores eleitos, segundo as siglas partidárias, por Unidades da Federação, 15-11-1974",
+      "publisher": "IBGE (source: Tribunal Superior Eleitoral)",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1975/rep_polit_1975_aeb_06_1.pdf",
+      "kind": "official_body"
+    },
+    "ibge-1983": {
+      "title": "Anuário Estatístico do Brasil 1983: Candidatos eleitos por partido político, segundo as Unidades da Federação, 1982",
+      "publisher": "IBGE (source: Tribunal Superior Eleitoral)",
+      "url": "https://seculoxx.ibge.gov.br/images/seculoxx/arquivos_download/representacao_politica/1983/rep_polit_1983m_aeb_262.pdf",
+      "kind": "official_body"
+    },
+    "ibge-dtb-2025": {
+      "title": "Divisão Territorial Brasileira 2025 (DTB_2025.zip, RELATORIO_DTB_BRASIL_2025_MUNICIPIOS), data base 31/12/2025",
+      "publisher": "IBGE",
+      "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/divisao_territorial/2025/DTB_2025.zip",
+      "note": "The municipal report lists 5,571 codes in 27 federal units: 5,569 municipalities, plus Brasília (the Federal District, code 5300108) and the state district of Fernando de Noronha (2605459).",
+      "kind": "official_body"
+    },
+    "lei-9504": {
+      "title": "Lei nº 9.504, de 30 de setembro de 1997 (Lei das Eleições)",
+      "publisher": "Presidência da República (Planalto)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9504.htm",
+      "kind": "official_body"
+    },
+    "eca": {
+      "title": "Lei nº 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente), art. 139",
+      "publisher": "Presidência da República (Planalto)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8069.htm",
+      "kind": "official_body"
+    },
+    "cf91": {
+      "title": "Constituição da República dos Estados Unidos do Brasil de 1891",
+      "publisher": "Presidência da República (Planalto)",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm",
+      "kind": "official_body"
+    },
+    "tse-suplementares": {
+      "title": "Eleições suplementares (calendars of supplementary elections, 2007 to 2026)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://www.tse.jus.br/eleicoes/eleicoes-suplementares",
+      "kind": "official_body"
+    },
+    "tse-plebiscitos": {
+      "title": "Plebiscito e referendo (Plebiscitos 2018, Plebiscitos 2016, Plebiscitos no Estado do Pará, Plebiscito 1993, Referendo 2005, Referendo 1963)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://www.tse.jus.br/eleicoes/plebiscitos-e-referendos/plebiscito-e-referendo",
+      "kind": "official_body"
+    },
+    "tse-plebiscitos-2016": {
+      "title": "Plebiscitos 2016 (municipal plebiscites held with the 2016 municipal elections)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://www.tse.jus.br/eleicoes/plebiscitos-e-referendos/plebiscito-2016/plebiscitos-2016",
+      "kind": "official_body"
+    },
+    "tse-glossario-referendo": {
+      "title": "Glossário Eleitoral: Referendo",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://www.tse.jus.br/servicos-eleitorais/glossario/termos/referendo",
+      "kind": "official_body"
+    },
+    "tse-glossario-plebiscito": {
+      "title": "Glossário Eleitoral: Plebiscito",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://www.tse.jus.br/servicos-eleitorais/glossario/termos/plebiscito",
+      "kind": "official_body"
+    },
+    "tse-res-23355": {
+      "title": "Resolução nº 23.355, de 18 de agosto de 2011 (propaganda in the plebiscites on dividing Pará)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://sintse.tse.jus.br/documentos/2011/Ago/24/diario-da-justica-eletronico-tse/resolucao-no-23-355-de-18-de-agosto-de-2011-dispoe",
+      "kind": "official_body"
+    },
+    "tre-ac-referendo-2010": {
+      "title": "Plebiscitos e referendos: Referendo 2010, fuso horário no Acre",
+      "publisher": "Tribunal Regional Eleitoral do Acre",
+      "url": "http://www.tre-ac.jus.br/eleicoes/plebiscitos-e-referendos",
+      "kind": "official_body"
+    },
+    "tse-noronha-2026": {
+      "title": "Eleitores de Fernando de Noronha elegem 7 conselheiros distritais",
+      "publisher": "Tribunal Regional Eleitoral de Pernambuco",
+      "url": "https://www.tre-pe.jus.br/comunicacao/noticias/2026/Outubro/eleitores-de-fernando-de-noronha-elegem-7-conselheiros-distritais",
+      "kind": "official_body"
+    },
+    "tse-dados-abertos": {
+      "title": "Portal de Dados Abertos do TSE (resultados, candidatos, eleitorado)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://dadosabertos.tse.jus.br/",
+      "note": "Licensed CC BY. Results by municipality and zone from 1994 (general) and 1996 (municipal); by polling section from 2008 for municipal and 2010 for general elections in every state, earlier for some.",
+      "kind": "official_body"
+    },
+    "tse-early": {
+      "title": "Repositório de dados eleitorais: votacao_candidato_uf, votacao_partido_uf, and detalhe_votacao_uf, 1945 to 1990",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_uf/",
+      "kind": "official_body"
+    },
+    "tse-munzona-2004": {
+      "title": "detalhe_votacao_munzona_2004.zip (municipal cycle 2004, with the supplementary elections of its term)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/detalhe_votacao_munzona/detalhe_votacao_munzona_2004.zip",
+      "kind": "official_body"
+    },
+    "tse-munzona-2008": {
+      "title": "detalhe_votacao_munzona_2008.zip (municipal cycle 2008, with the supplementary elections of its term)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/detalhe_votacao_munzona/detalhe_votacao_munzona_2008.zip",
+      "kind": "official_body"
+    },
+    "tse-munzona-2012": {
+      "title": "detalhe_votacao_munzona_2012.zip (municipal cycle 2012, with the supplementary elections of its term)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/detalhe_votacao_munzona/detalhe_votacao_munzona_2012.zip",
+      "kind": "official_body"
+    },
+    "tse-munzona-2016": {
+      "title": "detalhe_votacao_munzona_2016.zip (municipal cycle 2016, with the supplementary elections of its term)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/detalhe_votacao_munzona/detalhe_votacao_munzona_2016.zip",
+      "kind": "official_body"
+    },
+    "tse-munzona-2020": {
+      "title": "detalhe_votacao_munzona_2020.zip (municipal cycle 2020, with the supplementary elections of its term)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/detalhe_votacao_munzona/detalhe_votacao_munzona_2020.zip",
+      "kind": "official_body"
+    },
+    "tse-munzona-2024": {
+      "title": "detalhe_votacao_munzona_2024.zip (municipal cycle 2024, with the supplementary elections of its term)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/detalhe_votacao_munzona/detalhe_votacao_munzona_2024.zip",
+      "kind": "official_body"
+    },
+    "tse-munzona-2018": {
+      "title": "detalhe_votacao_munzona_2018.zip (general cycle 2018, with the supplementary state elections of its term)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/detalhe_votacao_munzona/detalhe_votacao_munzona_2018.zip",
+      "kind": "official_body"
+    },
+    "tse-munzona-2022": {
+      "title": "detalhe_votacao_munzona_2022.zip (general cycle 2022, with the supplementary state elections of its term)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/detalhe_votacao_munzona/detalhe_votacao_munzona_2022.zip",
+      "kind": "official_body"
+    },
+    "wp-eleicao-1891": {
+      "title": "Eleição presidencial no Brasil em 1891",
+      "publisher": "Wikipedia",
+      "url": "https://pt.wikipedia.org/wiki/Elei%C3%A7%C3%A3o_presidencial_no_Brasil_em_1891",
+      "kind": "community"
+    },
+    "wp-eleicao-1934": {
+      "title": "Eleição presidencial no Brasil em 1934",
+      "publisher": "Wikipedia",
+      "url": "https://pt.wikipedia.org/wiki/Elei%C3%A7%C3%A3o_presidencial_no_Brasil_em_1934",
+      "kind": "community"
+    },
+    "wp-eleicoes-br": {
+      "title": "Eleições no Brasil (navigation template listing each general election year)",
+      "publisher": "Wikipedia",
+      "url": "https://pt.wikipedia.org/wiki/Predefini%C3%A7%C3%A3o:Elei%C3%A7%C3%B5es_no_Brasil",
+      "kind": "community"
+    },
+    "tse-almanaque-1r": {
+      "title": "Almanaque de dados eleitorais: Primeira República, 1889-1930 (Quadro 2.1, Calendário eleitoral federal; Tabelas 1.1 and 1.2)",
+      "publisher": "Tribunal Superior Eleitoral",
+      "url": "https://www.tse.jus.br/institucional/catalogo-de-publicacoes/lista-do-catalogo-de-publicacoes/publicacoes/a/almanaque-de-dados-eleitorais-primeira-republica-1889-1930",
+      "note": "Read from the Internet Archive copy of the PDF at https://www.tse.jus.br/institucional/catalogo-de-publicacoes/arquivos/almanaque-de-dados-eleitorais-primeira-republica-1889-1930/@@display-file/file/almanaque_primeira_republica_final.pdf; the live file refuses scripted requests.",
+      "kind": "official_body"
+    },
+    "camara-cronologia": {
+      "title": "Cronologia do funcionamento da Câmara dos Deputados: 1826-1992 (notes 25, 27, 32, 41, 43, 46, 48, 51 and the decrees reproduced in its annex)",
+      "publisher": "Câmara dos Deputados, Coordenação de Arquivo",
+      "url": "http://bd.camara.leg.br/bd/handle/bdcamara/31679",
+      "kind": "official_body"
+    },
+    "decreto-1832-06-16": {
+      "title": "Decreto de 16 de junho de 1832 (declares that the elections of deputies for the 1834 to 1837 legislature be held between 1 January and 30 June 1833), Collecção das Leis do Imperio do Brazil 1832, parte 1, Actos do Poder Legislativo",
+      "publisher": "Coleção das Leis do Império, via Câmara dos Deputados, Biblioteca Digital",
+      "url": "https://bd.camara.leg.br/bd/handle/bdcamara/18299",
+      "kind": "official_body"
+    },
+    "circular-imperio-1856": {
+      "title": "Circular of the Ministry of the Empire of 30 September 1856 (N. 321, the day on which the electoral colleges meet and the deputies are elected), Collecção das Leis do Imperio do Brazil 1856, parte 3, pp. 329-330",
+      "publisher": "Coleção das Leis do Império, via Câmara dos Deputados, Biblioteca Digital",
+      "url": "https://bd.camara.leg.br/bd/handle/bdcamara/18299",
+      "kind": "official_body"
+    },
+    "decreto-157-1842": {
+      "title": "Decreto n. 157 de 4 de maio de 1842 (instructions for the general and provincial elections), art. 34, Collecção das Leis do Império do Brasil 1842, tomo 5, parte 2, p. 261",
+      "publisher": "Coleção das Leis do Império, via Câmara dos Deputados, Biblioteca Digital",
+      "url": "https://bd.camara.leg.br/bd/handle/bdcamara/18299",
+      "kind": "official_body"
+    },
+    "lei-387-1846": {
+      "title": "Lei n. 387 de 19 de agosto de 1846 (regulates the elections of senators, deputies, and provincial assembly members), art. 40, Collecção das Leis do Império do Brasil 1846, tomo 8, parte 1, p. 21",
+      "publisher": "Coleção das Leis do Império, via Câmara dos Deputados, Biblioteca Digital",
+      "url": "https://bd.camara.leg.br/bd/handle/bdcamara/18299",
+      "kind": "official_body"
+    },
+    "aviso-imperio-1849": {
+      "title": "Aviso of the Ministry of the Empire of 30 April 1849 on the qualification for the first-stage election, Collecção das Leis do Império do Brasil 1849, parte 1, p. 166",
+      "publisher": "Coleção das Leis do Império, via Câmara dos Deputados, Biblioteca Digital",
+      "url": "https://bd.camara.leg.br/bd/handle/bdcamara/18299",
+      "kind": "official_body"
+    },
+    "decreto-1082-1860": {
+      "title": "Decreto n. 1.082 de 18 de agosto de 1860 (alters Lei 387 of 1846 and Decreto 842 of 1855), art. 1, par. 16",
+      "publisher": "Coleção das Leis do Império, via Câmara dos Deputados, Legislação Informatizada",
+      "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-1082-18-agosto-1860-554666-publicacaooriginal-73531-pl.html",
+      "kind": "official_body"
+    },
+    "lei-1355-1866": {
+      "title": "Lei n. 1.355 de 19 de setembro de 1866, art. 1",
+      "publisher": "Coleção das Leis do Império, via Câmara dos Deputados, Legislação Informatizada",
+      "url": "https://www2.camara.leg.br/legin/fed/leimp/1824-1899/lei-1355-19-setembro-1866-554057-publicacaooriginal-72494-pl.html",
+      "kind": "official_body"
+    }
+  },
+  "tiers": [
+    {
+      "key": "national",
+      "name": "Federative Republic of Brazil",
+      "parent": null,
+      "polity_kind": "sovereign_state",
+      "source": "tse-cronologia"
+    },
+    {
+      "key": "state",
+      "name": "States and Federal District",
+      "parent": "national",
+      "polity_kind": "federal_unit",
+      "source": "ibge-dtb-2025",
+      "counts": [
+        {
+          "date": "2025-12-31",
+          "value": 27,
+          "source": "ibge-dtb-2025"
+        }
+      ]
+    },
+    {
+      "key": "state_district",
+      "name": "State district of Fernando de Noronha",
+      "parent": "state",
+      "within": "BR-PE",
+      "source": "ibge-dtb-2025",
+      "counts": [
+        {
+          "date": "2025-12-31",
+          "value": 1,
+          "source": "ibge-dtb-2025",
+          "within": "BR-PE"
+        }
+      ]
+    },
+    {
+      "key": "municipality",
+      "name": "Municipalities",
+      "parent": "state",
+      "polity_kind": "municipality",
+      "source": "ibge-dtb-2025",
+      "counts": [
+        {
+          "date": "2025-12-31",
+          "value": 5569,
+          "source": "ibge-dtb-2025"
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "key": "president",
+      "tier": "national",
+      "name": "Presidential elections",
+      "category": "executive",
+      "goal": "national",
+      "measure": {
+        "unit": "contest",
+        "grain": [
+          "br.uf"
+        ],
+        "fine": [
+          "br.municipality",
+          "br.zona",
+          "br.secao"
+        ]
+      },
+      "source": "tse-cronologia",
+      "match": [
+        {
+          "election_kinds": [
+            "general",
+            "runoff"
+          ],
+          "office_kinds": [
+            "head_of_state"
+          ],
+          "iso_pattern": "BR",
+          "valid_from": "1945-01-01"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1945-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "tse-cronologia",
+          "quote": "1945 [3] | Eleição direta 2 de dezembro | Eleição direta 2 de dezembro | _ | _ | _"
+        },
+        {
+          "date": "1950-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "tse-cronologia",
+          "quote": "1950 [5] | Eleição direta 3 de outubro | Eleição direta 3 de outubro | Eleição direta 3 de outubro | Eleição direta 3 de outubro | Eleição direta [6] 3 de outubro"
+        },
+        {
+          "date": "1955-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "tse-cronologia",
+          "quote": "1955 [8] | Eleição direta 3 de outubro | _ | Eleição direta 3 de outubro | _ | Eleição direta [9] 3 de outubro"
+        },
+        {
+          "date": "1960-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "tse-cronologia",
+          "quote": "1960 [11] | Eleição direta 3 de outubro | _ | Eleição direta 3 de outubro | _ | Eleição direta [12] 3 de outubro"
+        },
+        {
+          "date": "1989-01-01",
+          "precision": "year",
+          "contests": 2,
+          "note": "Counted as two contests, one for each round.",
+          "source": "tse-cronologia",
+          "quote": "1989 | Eleição direta [38] 15 de novembro (1º turno) 17 de dezembro (2º turno)"
+        },
+        {
+          "date": "1994-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "tse-cand",
+          "quote": "consulta_cand_1994, DS_CARGO Presidente: only NR_TURNO 1, one candidate 'ELEITO'"
+        },
+        {
+          "date": "1998-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "tse-cand",
+          "quote": "consulta_cand_1998, DS_CARGO Presidente: only NR_TURNO 1, one candidate 'ELEITO'"
+        },
+        {
+          "date": "2002-01-01",
+          "precision": "year",
+          "contests": 2,
+          "source": "tse-cand",
+          "quote": "consulta_cand_2002, DS_CARGO Presidente: two candidates '2º TURNO' in round 1, and NR_TURNO 2 rows with 'ELEITO' and 'NÃO ELEITO'"
+        },
+        {
+          "date": "2006-01-01",
+          "precision": "year",
+          "contests": 2,
+          "source": "tse-detalhe-2006",
+          "quote": "DS_CARGO Presidente, BRASIL file: NR_TURNO 1 on 01/10/2006 and NR_TURNO 2 on 29/10/2006"
+        },
+        {
+          "date": "2010-01-01",
+          "precision": "year",
+          "contests": 2,
+          "source": "tse-cand",
+          "quote": "consulta_cand_2010, DS_CARGO Presidente: two candidates '2º TURNO' in round 1, and NR_TURNO 2 rows with 'ELEITO' and 'NÃO ELEITO'"
+        },
+        {
+          "date": "2014-01-01",
+          "precision": "year",
+          "contests": 2,
+          "source": "tse-cand",
+          "quote": "consulta_cand_2014, DS_CARGO Presidente: two candidates '2º TURNO' in round 1, and NR_TURNO 2 rows with 'ELEITO' and 'NÃO ELEITO'"
+        },
+        {
+          "date": "2018-01-01",
+          "precision": "year",
+          "contests": 2,
+          "source": "tse-cand",
+          "quote": "consulta_cand_2018, DS_CARGO Presidente: two candidates '2º TURNO' in round 1, and NR_TURNO 2 rows with 'ELEITO' and 'NÃO ELEITO'"
+        },
+        {
+          "date": "2022-01-01",
+          "precision": "year",
+          "contests": 2,
+          "source": "tse-cand",
+          "quote": "consulta_cand_2022, DS_CARGO Presidente: two candidates '2º TURNO' in round 1, and NR_TURNO 2 rows with 'ELEITO' and 'NÃO ELEITO'"
+        },
+        {
+          "date": "2026-01-01",
+          "precision": "year",
+          "contests": 2,
+          "source": "tse-cand",
+          "quote": "consulta_cand_2026, DS_CARGO Presidente: two candidates '2º TURNO' in round 1, and two NR_TURNO 2 rows"
+        }
+      ],
+      "first_held": "1945-12-02",
+      "note": "Direct, two rounds since 1989 (an absolute majority of valid votes, or a runoff on the last Sunday of October between the top two). Terms of five years from 1946 and 1988, four since 1994. Earlier presidents are the classes president_1891 (direct, 1894 to 1930) and president_indirect.",
+      "cadence": [
+        {
+          "source": "cf88",
+          "period_years": 4,
+          "phase": 2,
+          "month": 10,
+          "day_rule": "oct_first_sunday",
+          "term_years": 4,
+          "valid_from": "1998-01-01",
+          "called": false,
+          "administered_by": "Tribunal Superior Eleitoral and the regional electoral courts",
+          "runoff": "majority",
+          "runoff_rule": "oct_last_sunday",
+          "locator": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art77"
+        }
+      ],
+      "access": [
+        {
+          "url": "https://dadosabertos.tse.jus.br/",
+          "platform": "TSE Portal de Dados Abertos",
+          "format": "csv",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "tse-dados-abertos",
+          "license": "CC BY",
+          "first_date": "1945-12-02",
+          "finest": "br.secao",
+          "evidence": "votes by state from 1945 (votacao_candidato_uf), by municipality and zone from 1994, and by polling section from 2002"
+        }
+      ],
+      "finest_note": "polling section (seção eleitoral)"
+    },
+    {
+      "key": "camara",
+      "tier": "national",
+      "name": "Chamber of Deputies elections",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "schemes": [
+          "br.uf"
+        ],
+        "fine": [
+          "br.municipality",
+          "br.zona",
+          "br.secao"
+        ]
+      },
+      "source": "tse-dados-1945",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "body_kinds": [
+            "lower_house"
+          ],
+          "iso_pattern": "BR",
+          "valid_from": "1945-01-01"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1945-12-02",
+          "contests": 22,
+          "seats": 286,
+          "note": "Counted per unit of the federation that elected members: the states, the federal district, and the federal territories that had seats.",
+          "source": "tse-dados-1945",
+          "quote": "I - ELEIÇÕES REALIZADAS EM 2 DE DEZEMBRO DE 1945 ... Acre............................... 1.968 6.895 ... Mato Grosso........................ 8.788 59.121"
+        },
+        {
+          "date": "1950-10-03",
+          "contests": 25,
+          "seats": 304,
+          "note": "Counted per unit of the federation that elected members: the states, the federal district, and the federal territories that had seats.",
+          "source": "ibge-1953-1950",
+          "quote": "2. CAMARA DOS DEPUTADOS NUMERO DE DEPUTADOS ... Guaporé. . 1 ... Acre, .. 2 ... Amazonas 7 ... Rio Brauco. 1 ... Pari... 9 ... Amapa 1 ... Distrito Federal. 7 3 4 8 ... FONTE - Secretaria do Tribunal Superior Eleitoral"
+        },
+        {
+          "date": "1954-10-03",
+          "contests": 25,
+          "seats": 340,
+          "note": "IBGE's table gives the chamber's makeup at the start of the legislature, with one row for each unit that elected members.",
+          "source": "ibge-1955-cam",
+          "quote": "p. 616, VII — Constituição do Congresso Nacional — 1954, 2. Câmara dos Deputados: 25 rows (Guaporé to Goiás), BRASIL 340"
+        },
+        {
+          "date": "1958-10-03",
+          "contests": 25,
+          "seats": 326,
+          "note": "IBGE's table gives the chamber's makeup at the start of the legislature, with one row for each unit that elected members.",
+          "source": "ibge-1959-cn",
+          "quote": "p. 475, VI — Constituição do Congresso Nacional — 1954/58, 2. Câmara dos Deputados: 25 rows (Rondônia to Goiás), BRASIL 326"
+        },
+        {
+          "date": "1962-10-07",
+          "contests": 25,
+          "seats": 409,
+          "note": "IBGE's table gives the chamber's makeup at the start of the legislature, with one row for each unit that elected members.",
+          "source": "ibge-1963-cn",
+          "quote": "p. 428, Constituição do Congresso Nacional — 1963, 2. Câmara dos Deputados: 25 rows (Rondônia to Goiás), BRASIL 409"
+        },
+        {
+          "date": "1966-11-15",
+          "contests": 25,
+          "note": "For this election IBGE prints votes by unit, not seats, so seats are left out.",
+          "source": "ibge-1969-cn",
+          "quote": "p. 703, 6.4.1.5 Resultado das eleições para o Congresso Nacional — 1966, b) Câmara Federal: 25 rows (Rondônia to Goiás), votos BRASIL 17 285 556"
+        },
+        {
+          "date": "1970-11-15",
+          "contests": 25,
+          "seats": 310,
+          "note": "Counted per unit of the federation that elected members: the states, the federal district, and the federal territories that had seats.",
+          "source": "ibge-1970",
+          "quote": "Tablo 6.4.1.5 (15-11-1970): 25 Unidades da Federação rows (Rondônia to Goiás), BRASIL 310"
+        },
+        {
+          "date": "1974-11-15",
+          "contests": 25,
+          "seats": 364,
+          "note": "Counted per unit of the federation that elected members: the states, the federal district, and the federal territories that had seats.",
+          "source": "ibge-1975",
+          "quote": "Tablo 6.4.1.7 (15-11-1974): 25 Unidades da Federação rows (Rondônia to Goiás), BRASIL 364"
+        },
+        {
+          "date": "1982-11-15",
+          "contests": 25,
+          "seats": 479,
+          "note": "Counted per unit of the federation that elected members: the states, the federal district, and the federal territories that had seats.",
+          "source": "ibge-1983",
+          "quote": "p. 354, Candidatos eleitos em 15-11 — 1982, Deputados federais: 25 rows (Rondônia to Goiás), BRASIL 479"
+        },
+        {
+          "date": "1994-10-03",
+          "contests": 27,
+          "note": "TSE's 1994 seat file has no Deputado Federal rows; its other offices list the same 27 units (26 states and the Distrito Federal).",
+          "source": "cf88",
+          "quote": "Art. 45. A Câmara dos Deputados compõe-se de representantes do povo, eleitos, pelo sistema proporcional, em cada Estado, em cada Território e no Distrito Federal."
+        },
+        {
+          "date": "1998-10-04",
+          "contests": 27,
+          "seats": 513,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_1998: DS_CARGO Deputado Federal in 27 SG_UF, QT_VAGA summing to 513"
+        },
+        {
+          "date": "2002-10-06",
+          "contests": 27,
+          "seats": 513,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2002: DS_CARGO Deputado Federal in 27 SG_UF, QT_VAGA summing to 513"
+        },
+        {
+          "date": "2006-10-01",
+          "contests": 27,
+          "seats": 513,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2006: DS_CARGO Deputado Federal in 27 SG_UF, QT_VAGA summing to 513"
+        },
+        {
+          "date": "2010-10-03",
+          "contests": 27,
+          "seats": 513,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2010: DS_CARGO Deputado Federal in 27 SG_UF, QT_VAGA summing to 513"
+        },
+        {
+          "date": "2014-10-05",
+          "contests": 27,
+          "seats": 513,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2014: DS_CARGO Deputado Federal in 27 SG_UF, QT_VAGA summing to 513"
+        },
+        {
+          "date": "2018-10-07",
+          "contests": 27,
+          "seats": 513,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2018: DS_CARGO Deputado Federal in 27 SG_UF, QT_VAGA summing to 513"
+        },
+        {
+          "date": "2022-10-02",
+          "contests": 27,
+          "seats": 513,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2022: DS_CARGO Deputado Federal in 27 SG_UF, QT_VAGA summing to 513"
+        },
+        {
+          "date": "2026-10-04",
+          "contests": 27,
+          "seats": 513,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2026: DS_CARGO Deputado Federal in 27 SG_UF, QT_VAGA summing to 513"
+        },
+        {
+          "date": "1978-01-01",
+          "precision": "year",
+          "through": "1978-12-31",
+          "note": "This election isn't counted yet. IBGE's statistical yearbooks don't print seats or results for it."
+        },
+        {
+          "date": "1986-01-01",
+          "precision": "year",
+          "through": "1990-12-31",
+          "note": "These elections aren't counted yet. IBGE's statistical yearbooks don't print seats or results for them. The TSE's 1986 results volume is in the Câmara dos Deputados library, and the TSE's 1990 seat resolution covers 1990."
+        }
+      ],
+      "first_held": "1945-12-02",
+      "cadence": [
+        {
+          "source": "lei-9504",
+          "period_years": 4,
+          "phase": 2,
+          "month": 10,
+          "day_rule": "oct_first_sunday",
+          "term_years": 4,
+          "valid_from": "1998-01-01",
+          "called": false,
+          "administered_by": "Tribunal Superior Eleitoral and the regional electoral courts"
+        }
+      ],
+      "access": [
+        {
+          "url": "https://dadosabertos.tse.jus.br/",
+          "platform": "TSE Portal de Dados Abertos",
+          "format": "csv",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "tse-dados-abertos",
+          "license": "CC BY",
+          "first_date": "1945-12-02",
+          "finest": "br.secao",
+          "evidence": "candidate and party votes by state from 1945, by municipality and zone from 1994, and by polling section"
+        }
+      ],
+      "finest_note": "polling section (seção eleitoral)"
+    },
+    {
+      "key": "senado",
+      "tier": "national",
+      "name": "Senate elections",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "schemes": [
+          "br.uf"
+        ],
+        "fine": [
+          "br.municipality",
+          "br.zona",
+          "br.secao"
+        ]
+      },
+      "source": "senado-noticias",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "body_kinds": [
+            "upper_house"
+          ],
+          "iso_pattern": "BR",
+          "valid_from": "1945-01-01"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1945-12-02",
+          "contests": 21,
+          "seats": 42,
+          "note": "Counted per unit of the federation that elected members: the states, the federal district, and the federal territories that had seats.",
+          "source": "senado-noticias",
+          "quote": "Em dezembro daquele ano, cada estado escolheu dois senadores para a Assembleia Nacional Constituinte."
+        },
+        {
+          "date": "1947-01-19",
+          "contests": 21,
+          "seats": 21,
+          "note": "The 1946 Constitution's transitional provisions (art. 11, § 2) called this election in every state and the federal district to fill each one's third Senate seat.",
+          "source": "ibge-1948-cn",
+          "quote": "p. 545, V — Constituição do Congresso Nacional — 1947, 1. Senado: 21 units with 3 each (Amazonas to Goiás, Distrito Federal included; Acre none), BRASIL 63"
+        },
+        {
+          "date": "1950-10-03",
+          "contests": 21,
+          "note": "IBGE's table gives the whole Senate, three members per unit. Under the 1946 Constitution (art. 60, § 3), each unit renewed one or two of its three seats at every election, so each unit with senators counts as one contest.",
+          "source": "ibge-1954-sen",
+          "quote": "p. 541, VII — Constituição do Congresso Nacional — 1950, 1. Senado: 21 units with 3 each, BRASIL 63"
+        },
+        {
+          "date": "1954-10-03",
+          "contests": 21,
+          "note": "IBGE's table gives the whole Senate, three members per unit. Under the 1946 Constitution (art. 60, § 3), each unit renewed one or two of its three seats at every election, so each unit with senators counts as one contest.",
+          "source": "ibge-1955-sen",
+          "quote": "p. 615, VII — Constituição do Congresso Nacional — 1954, 1. Senado: 21 units with 3 each (Guaporé, Acre, Rio Branco, and Amapá none), BRASIL 63"
+        },
+        {
+          "date": "1958-10-03",
+          "contests": 21,
+          "note": "IBGE's table gives the whole Senate, three members per unit. Under the 1946 Constitution (art. 60, § 3), each unit renewed one or two of its three seats at every election, so each unit with senators counts as one contest.",
+          "source": "ibge-1959-cn",
+          "quote": "p. 475, VI — Constituição do Congresso Nacional — 1954/58, 1. Senado: 21 units with 3 each, BRASIL 63"
+        },
+        {
+          "date": "1962-10-07",
+          "contests": 22,
+          "note": "IBGE's table gives the whole Senate, three members per unit. Under the 1946 Constitution (art. 60, § 3), each unit renewed one or two of its three seats at every election, so each unit with senators counts as one contest.",
+          "source": "ibge-1963-gov",
+          "quote": "p. 427, Constituição do Congresso Nacional — 1963, 1. Senado: 22 units with 3 each (Acre to Goiás), BRASIL 66"
+        },
+        {
+          "date": "1966-11-15",
+          "contests": 22,
+          "note": "For this election IBGE prints votes by unit, not seats, so seats are left out.",
+          "source": "ibge-1969-sen",
+          "quote": "p. 702, 6.4.1.5 Resultado das eleições para o Congresso Nacional — 1966, a) Senado Federal: 22 rows (Acre to Goiás), votos BRASIL 17 259 598"
+        },
+        {
+          "date": "1970-11-15",
+          "contests": 22,
+          "seats": 46,
+          "source": "ibge-1971-sen",
+          "quote": "p. 818, Número de Senadores eleitos — 15-11-1970: 22 rows (Acre to Goiás), BRASIL 46 (ARENA 41, MDB 5)"
+        },
+        {
+          "date": "1974-11-15",
+          "contests": 22,
+          "seats": 22,
+          "source": "ibge-1975-sen",
+          "quote": "p. 988, Número de Senadores eleitos — 15-11-1974: 22 rows (Acre to Goiás), BRASIL 22 (ARENA 6, MDB 16)"
+        },
+        {
+          "date": "1982-11-15",
+          "contests": 23,
+          "seats": 25,
+          "note": "Rondônia, a new state, elected three senators and every other state elected one. Roraima and Amapá were still territories and had no senators.",
+          "source": "ibge-1983",
+          "quote": "p. 354, Candidatos eleitos em 15-11 — 1982, Senadores: 23 units (Rondônia 3, the other 22 states 1 each; Roraima and Amapá —), BRASIL 25"
+        },
+        {
+          "date": "1994-10-03",
+          "contests": 27,
+          "seats": 54,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_1994: DS_CARGO Senador in 27 SG_UF, QT_VAGA summing to 54"
+        },
+        {
+          "date": "1998-10-04",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_1998: DS_CARGO Senador in 27 SG_UF, QT_VAGA summing to 27"
+        },
+        {
+          "date": "2002-10-06",
+          "contests": 27,
+          "seats": 54,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2002: DS_CARGO Senador in 27 SG_UF, QT_VAGA summing to 54"
+        },
+        {
+          "date": "2006-10-01",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2006: DS_CARGO Senador in 27 SG_UF, QT_VAGA summing to 27"
+        },
+        {
+          "date": "2010-10-03",
+          "contests": 27,
+          "seats": 54,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2010: DS_CARGO Senador in 27 SG_UF, QT_VAGA summing to 54"
+        },
+        {
+          "date": "2014-10-05",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2014: DS_CARGO Senador in 27 SG_UF, QT_VAGA summing to 27"
+        },
+        {
+          "date": "2018-10-07",
+          "contests": 27,
+          "seats": 54,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2018: DS_CARGO Senador in 27 SG_UF, QT_VAGA summing to 54"
+        },
+        {
+          "date": "2022-10-02",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2022: DS_CARGO Senador in 27 SG_UF, QT_VAGA summing to 27"
+        },
+        {
+          "date": "2026-10-04",
+          "contests": 27,
+          "seats": 54,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2026: DS_CARGO Senador in 27 SG_UF, QT_VAGA summing to 54"
+        },
+        {
+          "date": "1978-01-01",
+          "precision": "year",
+          "through": "1978-12-31",
+          "note": "This election isn't counted yet. IBGE's statistical yearbooks don't print seats or results for it."
+        },
+        {
+          "date": "1986-01-01",
+          "precision": "year",
+          "through": "1990-12-31",
+          "note": "These elections aren't counted yet. IBGE's statistical yearbooks don't print seats or results for them. The TSE's 1986 results volume is in the Câmara dos Deputados library, and the TSE's 1990 seat resolution covers 1990."
+        }
+      ],
+      "first_held": "1945-12-02",
+      "note": "Each state and the Federal District elects three senators for eight-year terms, renewed alternately by one third and two thirds every four years, by plurality. The 1978 senators chosen by state electoral colleges are the class senado_indirect.",
+      "cadence": [
+        {
+          "source": "lei-9504",
+          "period_years": 4,
+          "phase": 2,
+          "month": 10,
+          "day_rule": "oct_first_sunday",
+          "term_years": 8,
+          "valid_from": "1998-01-01",
+          "called": false,
+          "administered_by": "Tribunal Superior Eleitoral and the regional electoral courts",
+          "classes": 2
+        }
+      ],
+      "access": [
+        {
+          "url": "https://dadosabertos.tse.jus.br/",
+          "platform": "TSE Portal de Dados Abertos",
+          "format": "csv",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "tse-dados-abertos",
+          "license": "CC BY",
+          "first_date": "1945-12-02",
+          "finest": "br.secao",
+          "evidence": "candidate votes by state from 1945, by municipality and zone from 1994, and by polling section"
+        }
+      ],
+      "finest_note": "polling section (seção eleitoral)"
+    },
+    {
+      "key": "governor",
+      "tier": "state",
+      "name": "Gubernatorial elections",
+      "category": "executive",
+      "goal": "subnational",
+      "measure": {
+        "schemes": [
+          "br.uf"
+        ]
+      },
+      "source": "ibge-1947-gov",
+      "match": [
+        {
+          "election_kinds": [
+            "general",
+            "runoff"
+          ],
+          "office_kinds": [
+            "governor"
+          ],
+          "polity_kinds": [
+            "federal_unit"
+          ],
+          "valid_from": "1945-01-01"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1947-01-19",
+          "contests": 20,
+          "source": "ibge-1947-gov",
+          "quote": "RESULTADO DAS ELEICOES ESTADUAIS — 19-1-1947 ... PODER EXECUTIVO ... Amazonas ... Pará ... Maranhão ... Piaui ... Ceará ... Rio Grande do Norte ... Paraiba ... Pernambuco ... Alagoas ... Sergipe ... Bahia ... Minas Gerais ... Espirito Santo ... Rio de Janeiro ... Sio Paulo ... Parand ... Santa Catar"
+        },
+        {
+          "date": "1950-10-03",
+          "contests": 20,
+          "source": "ibge-1950-gov",
+          "quote": "RESULTADOS DAS ELEICOES PARA GOVERNADORES — 3-X-1950 ... Amazonas ... Pard ... Maranhio ... Piaui ... Ceard ... Rio Grande do Norte ... Paraiba ... Pernamibuco ... Alagoas ... Sergipe ... Bahia ... Minas Gerais ... Espirito Santo ... Rio de Janeiro ... S0 Paulo ... Parani ... Santa Catarina ... Rio "
+        },
+        {
+          "date": "1954-10-03",
+          "contests": 11,
+          "note": "Governors' terms were staggered: eleven states elected governors in 1954 and nine in 1955.",
+          "source": "ibge-1955-gov",
+          "quote": "RESULTADOS DAS ELEICOES PARA GOVERNADORES — 3-X-1954 ... Amazonas ... Piaui ... Ceard ... Pernambuco ... Sergipe ... Bahia ... Espirito Santo ... Rio de Janeiro ... Sio Paulo ... Rio Grande do Sul ... Goids"
+        },
+        {
+          "date": "1955-10-03",
+          "contests": 9,
+          "note": "Governors' terms were staggered: eleven states elected governors in 1954 and nine in 1955.",
+          "source": "ibge-1957-gov",
+          "quote": "2. ELEICOES DE 3-X-1955 ... Pard ... Maranhdo. Rio Grande do Norte ... Paraiba. ... Alagoas. ... Minas Gerais ... Parand.. ... Santa Catarina. ... Mato Grosso."
+        },
+        {
+          "date": "1960-10-03",
+          "contests": 11,
+          "source": "ibge-1963-gov",
+          "quote": "RESULTADOS DAS ELEICOES PARA GOVERNADOR — 1960/62 ... Luiz de Souza Cavalcante ... UDN ... 38 915 ... 1960 ... Carlos Frederico Werncck de Lacerd ... UDN ... 357 153 ... 1960 ... José de Magalhaes Pinto ... UDN ... 760 427 ... 1960 ... Fernando Corréa da Costa ... UDN ... 66 208 ... 1960"
+        },
+        {
+          "date": "1962-10-07",
+          "contests": 11,
+          "note": "Governors' terms were staggered: eleven states elected governors in 1960 and eleven in 1962.",
+          "source": "ibge-1963-gov",
+          "quote": "p. 427, Resultados das eleições para governador — 1960/62: 1962 for Acre, Amazonas, Piauí, Ceará, Pernambuco, Sergipe, Bahia, Rio de Janeiro, Guanabara, São Paulo, and Rio Grande do Sul"
+        },
+        {
+          "date": "1982-11-15",
+          "contests": 22,
+          "note": "Rondônia's first governor was appointed under Lei Complementar 41 of 1981, so 22 states voted.",
+          "source": "ibge-1983",
+          "quote": "p. 354, Candidatos eleitos em 15-11 — 1982, Governadores: 22 states, BRASIL 22; Rondônia — (1) Lei Complementar n.º 41, 22-12-81"
+        },
+        {
+          "date": "1994-10-03",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_1994: DS_CARGO Governador in 27 SG_UF, one seat each"
+        },
+        {
+          "date": "1998-10-04",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_1998: DS_CARGO Governador in 27 SG_UF, one seat each"
+        },
+        {
+          "date": "2002-10-06",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2002: DS_CARGO Governador in 27 SG_UF, one seat each"
+        },
+        {
+          "date": "2006-10-01",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2006: DS_CARGO Governador in 27 SG_UF, one seat each"
+        },
+        {
+          "date": "2010-10-03",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2010: DS_CARGO Governador in 27 SG_UF, one seat each"
+        },
+        {
+          "date": "2014-10-05",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2014: DS_CARGO Governador in 27 SG_UF, one seat each"
+        },
+        {
+          "date": "2018-10-07",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2018: DS_CARGO Governador in 27 SG_UF, one seat each"
+        },
+        {
+          "date": "2022-10-02",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2022: DS_CARGO Governador in 27 SG_UF, one seat each"
+        },
+        {
+          "date": "2026-10-04",
+          "contests": 27,
+          "seats": 27,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2026: DS_CARGO Governador in 27 SG_UF, one seat each"
+        },
+        {
+          "date": "1965-01-01",
+          "precision": "year",
+          "through": "1965-12-31",
+          "note": "Eleven states elected governors directly in October 1965. These elections aren't counted yet, because IBGE's statistical yearbooks don't print them. From 1966 to 1978, governors were chosen indirectly, so there was no popular vote."
+        },
+        {
+          "date": "1986-01-01",
+          "precision": "year",
+          "through": "1990-12-31",
+          "note": "These elections aren't counted yet. IBGE's statistical yearbooks don't print seats or results for them. The TSE's 1986 results volume is in the Câmara dos Deputados library, and the TSE's 1990 seat resolution covers 1990."
+        }
+      ],
+      "first_held": "1947-01-19",
+      "note": "Direct in 1947 to 1965 and since 1982, two rounds since 1990. Guanabara (1960 to 1975) counts with the states. From 1966 to 1978 governors were chosen indirectly (class governor_indirect).",
+      "cadence": [
+        {
+          "source": "cf88",
+          "period_years": 4,
+          "phase": 2,
+          "month": 10,
+          "day_rule": "oct_first_sunday",
+          "term_years": 4,
+          "valid_from": "1998-01-01",
+          "called": false,
+          "administered_by": "Tribunal Superior Eleitoral and the regional electoral courts",
+          "runoff": "majority",
+          "runoff_rule": "oct_last_sunday",
+          "locator": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art28"
+        }
+      ],
+      "access": [
+        {
+          "url": "https://dadosabertos.tse.jus.br/",
+          "platform": "TSE Portal de Dados Abertos",
+          "format": "csv",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "tse-dados-abertos",
+          "license": "CC BY",
+          "first_date": "1947-01-19",
+          "finest": "br.secao",
+          "evidence": "votes by state from 1947, by municipality and zone from 1994, and by polling section"
+        }
+      ],
+      "finest_note": "polling section (seção eleitoral)"
+    },
+    {
+      "key": "assemblies",
+      "tier": "state",
+      "name": "State assembly and Federal District legislative chamber elections",
+      "category": "legislature",
+      "goal": "subnational",
+      "measure": {
+        "schemes": [
+          "br.uf"
+        ]
+      },
+      "source": "ibge-1949-ae",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "body_kinds": [
+            "unicameral"
+          ],
+          "polity_kinds": [
+            "federal_unit"
+          ],
+          "valid_from": "1945-01-01"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1947-01-19",
+          "contests": 20,
+          "seats": 855,
+          "note": "The table's row for the federal district is the Rio de Janeiro city council, not a state assembly, so it is left out of the count and the seats.",
+          "source": "ibge-1949-ae",
+          "quote": "p. 641, Resultado das eleições para as câmaras estaduais — 19-I-1947, 2. Deputados eleitos: 21 rows, BRASIL 905, of which Distrito Federal (5) 50"
+        },
+        {
+          "date": "1950-10-03",
+          "contests": 20,
+          "seats": 880,
+          "note": "The table's row for the federal district is the Rio de Janeiro city council, not a state assembly, so it is left out of the count and the seats.",
+          "source": "ibge-1954-cn",
+          "quote": "p. 542, VIII — Constituição das assembleias legislativas estaduais — 1950: 21 rows, BRASIL 930, of which Distrito Federal (1) 50"
+        },
+        {
+          "date": "1954-10-03",
+          "contests": 20,
+          "seats": 886,
+          "note": "The table's row for the federal district is the Rio de Janeiro city council, not a state assembly, so it is left out of the count and the seats.",
+          "source": "ibge-1955-ae",
+          "quote": "p. 617, VIII — Constituição das assembleias legislativas estaduais — 1954: 21 rows, BRASIL 936, of which Distrito Federal (1) 50"
+        },
+        {
+          "date": "1958-10-03",
+          "contests": 20,
+          "seats": 913,
+          "note": "The table's row for the federal district is the Rio de Janeiro city council, not a state assembly, so it is left out of the count and the seats.",
+          "source": "ibge-1959-ae",
+          "quote": "p. 476, VII — Constituição das assembleias legislativas estaduais — 1958: 21 rows, BRASIL 963, of which Distrito Federal (1) 50"
+        },
+        {
+          "date": "1962-10-07",
+          "contests": 22,
+          "seats": 1073,
+          "source": "ibge-1963-cn",
+          "quote": "p. 428, Constituição das assembleias estaduais — 1963: 22 rows (Acre to Goiás), BRASIL 1 073"
+        },
+        {
+          "date": "1966-11-15",
+          "contests": 22,
+          "note": "For this election IBGE prints votes by unit, not seats, so seats are left out.",
+          "source": "ibge-1969-cn",
+          "quote": "p. 703, 6.4.1.6 Resultado das eleições para a Assembléia Legislativa — 1966: 22 rows (Acre to Goiás), votos BRASIL 17 260 382"
+        },
+        {
+          "date": "1970-11-15",
+          "contests": 22,
+          "seats": 701,
+          "source": "ibge-1970",
+          "quote": "Tablo 6.4.1.6 (15-11-1970): 22 Unidades da Federação rows (Acre to Goiás), TOTAL 701"
+        },
+        {
+          "date": "1974-11-15",
+          "contests": 22,
+          "seats": 787,
+          "source": "ibge-1975",
+          "quote": "Tablo 6.4.1.8 (15-11-1974): 22 Unidades da Federação rows (Acre to Goiás), BRASIL 787"
+        },
+        {
+          "date": "1982-11-15",
+          "contests": 23,
+          "seats": 947,
+          "note": "The 22 states and the new state of Rondônia elected assemblies. Roraima and Amapá were still territories and had none.",
+          "source": "ibge-1983",
+          "quote": "p. 354, Candidatos eleitos em 15-11 — 1982, Deputados estaduais: 23 units (Rondônia and the 22 states; Roraima and Amapá —), BRASIL 947"
+        },
+        {
+          "date": "1994-10-03",
+          "contests": 27,
+          "note": "The 1994 file's seat totals for Deputado Estadual match the Chamber's 513, so seats are left out.",
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_1994: DS_CARGO Deputado Estadual in 27 SG_UF, the Distrito Federal included"
+        },
+        {
+          "date": "1998-10-04",
+          "contests": 27,
+          "seats": 1059,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_1998: DS_CARGO Deputado Estadual in 26 SG_UF (1,035 seats) and Deputado Distrital in DF (24 seats)"
+        },
+        {
+          "date": "2002-10-06",
+          "contests": 27,
+          "seats": 1059,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2002: DS_CARGO Deputado Estadual in 26 SG_UF (1,035 seats) and Deputado Distrital in DF (24 seats)"
+        },
+        {
+          "date": "2006-10-01",
+          "contests": 27,
+          "seats": 1059,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2006: DS_CARGO Deputado Estadual in 26 SG_UF (1,035 seats) and Deputado Distrital in DF (24 seats)"
+        },
+        {
+          "date": "2010-10-03",
+          "contests": 27,
+          "seats": 1059,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2010: DS_CARGO Deputado Estadual in 26 SG_UF (1,035 seats) and Deputado Distrital in DF (24 seats)"
+        },
+        {
+          "date": "2014-10-05",
+          "contests": 27,
+          "seats": 1059,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2014: DS_CARGO Deputado Estadual in 26 SG_UF (1,035 seats) and Deputado Distrital in DF (24 seats)"
+        },
+        {
+          "date": "2018-10-07",
+          "contests": 27,
+          "seats": 1059,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2018: DS_CARGO Deputado Estadual in 26 SG_UF (1,035 seats) and Deputado Distrital in DF (24 seats)"
+        },
+        {
+          "date": "2022-10-02",
+          "contests": 27,
+          "seats": 1059,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2022: DS_CARGO Deputado Estadual in 26 SG_UF (1,035 seats) and Deputado Distrital in DF (24 seats)"
+        },
+        {
+          "date": "2026-10-04",
+          "contests": 27,
+          "seats": 1059,
+          "source": "tse-vagas",
+          "quote": "consulta_vagas_2026: DS_CARGO Deputado Estadual in 26 SG_UF (1,035 seats) and Deputado Distrital in DF (24 seats)"
+        },
+        {
+          "date": "1978-01-01",
+          "precision": "year",
+          "through": "1978-12-31",
+          "note": "This election isn't counted yet. IBGE's statistical yearbooks don't print seats or results for it."
+        },
+        {
+          "date": "1986-01-01",
+          "precision": "year",
+          "through": "1990-12-31",
+          "note": "These elections aren't counted yet. IBGE's statistical yearbooks don't print seats or results for them. The TSE's 1986 results volume is in the Câmara dos Deputados library, and the TSE's 1990 seat resolution covers 1990."
+        }
+      ],
+      "first_held": "1947-01-19",
+      "note": "Legislative assemblies of the states, Guanabara's (1960 to 1975), and since 1990 the Federal District's Câmara Legislativa, by open-list proportional representation.",
+      "cadence": [
+        {
+          "source": "lei-9504",
+          "period_years": 4,
+          "phase": 2,
+          "month": 10,
+          "day_rule": "oct_first_sunday",
+          "term_years": 4,
+          "valid_from": "1998-01-01",
+          "called": false,
+          "administered_by": "Tribunal Superior Eleitoral and the regional electoral courts"
+        }
+      ],
+      "access": [
+        {
+          "url": "https://dadosabertos.tse.jus.br/",
+          "platform": "TSE Portal de Dados Abertos",
+          "format": "csv",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "tse-dados-abertos",
+          "license": "CC BY",
+          "first_date": "1947-01-19",
+          "finest": "br.secao",
+          "evidence": "candidate and party votes by state from 1947, by municipality and zone from 1994, and by polling section"
+        }
+      ],
+      "finest_note": "polling section (seção eleitoral)"
+    },
+    {
+      "key": "municipal",
+      "tier": "municipality",
+      "name": "Municipal elections (mayors and councils), 1996 onward",
+      "category": "council",
+      "goal": "local",
+      "measure": {
+        "unit": "polity"
+      },
+      "note": "Counted per municipality: each municipality that elected its mayor and council counts once, runoff included, from the Superior Electoral Court's counts (2004 from the Federal Senate's news agency, citing the court). Brasília and Fernando de Noronha hold no municipal elections. In 2020 Macapá voted in December, after a blackout postponed its election, and it counts with the rest.",
+      "source": "tse-mun-1996",
+      "match": [
+        {
+          "election_kinds": [
+            "local",
+            "runoff"
+          ],
+          "body_kinds": [
+            "council",
+            "unicameral"
+          ],
+          "polity_kinds": [
+            "municipality"
+          ],
+          "within": null,
+          "valid_from": "1996-01-01"
+        },
+        {
+          "election_kinds": [
+            "local",
+            "runoff"
+          ],
+          "office_kinds": [
+            "mayor"
+          ],
+          "polity_kinds": [
+            "municipality"
+          ],
+          "within": null,
+          "valid_from": "1996-01-01"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1996-10-03",
+          "contests": 5507,
+          "source": "tse-mun-1996",
+          "quote": "Nº de municípios | 5.507 | 5.513 | 5.559"
+        },
+        {
+          "date": "2000-10-01",
+          "contests": 5559,
+          "source": "tse-mun-1996",
+          "quote": "Nº de municípios | 5.507 | 5.513 | 5.559"
+        },
+        {
+          "date": "2004-10-03",
+          "contests": 5563,
+          "source": "senado-2004",
+          "quote": "Municípios: 5.563"
+        },
+        {
+          "date": "2008-10-05",
+          "contests": 5564,
+          "source": "tse-mun-2008",
+          "quote": "5.564 cidades no Brasil"
+        },
+        {
+          "date": "2012-10-07",
+          "contests": 5568,
+          "source": "tse-mun-2008",
+          "quote": "serão 138.544.348 eleitores de 5.568 municípios aptos a digitar seus votos nas 501.923 urnas em outubro"
+        },
+        {
+          "date": "2016-10-02",
+          "contests": 5568,
+          "source": "tse-mun-2016",
+          "quote": "nos 5.568 municípios para escolher seus representantes, entre prefeitos e vereadores"
+        },
+        {
+          "date": "2020-11-15",
+          "contests": 5568,
+          "source": "tse-mun-2020",
+          "quote": "O novo prefeito assumirá o mandato no dia 1º de janeiro de 2021, juntamente com os demais eleitos nos 5.568 municípios que realizaram eleições este ano."
+        },
+        {
+          "date": "2024-10-06",
+          "contests": 5569,
+          "regions": {
+            "RO": 52,
+            "AC": 22,
+            "AM": 62,
+            "RR": 15,
+            "PA": 144,
+            "AP": 16,
+            "TO": 139,
+            "MA": 217,
+            "PI": 224,
+            "CE": 184,
+            "RN": 167,
+            "PB": 223,
+            "PE": 184,
+            "AL": 102,
+            "SE": 75,
+            "BA": 417,
+            "MG": 853,
+            "ES": 78,
+            "RJ": 92,
+            "SP": 645,
+            "PR": 399,
+            "SC": 295,
+            "RS": 497,
+            "MS": 79,
+            "MT": 142,
+            "GO": 246
+          },
+          "note": "Regions from IBGE, Anuário Estatístico do Brasil 2024, table 2.7.1.2, citing the TSE.",
+          "source": "tse-mun-2024",
+          "quote": "Participaram das eleições deste ano 5.569 cidades"
+        }
+      ],
+      "first_held": "1996-10-03",
+      "cadence": [
+        {
+          "source": "lei-9504",
+          "period_years": 4,
+          "phase": 0,
+          "month": 10,
+          "day_rule": "oct_first_sunday",
+          "term_years": 4,
+          "valid_from": "1998-01-01",
+          "called": false,
+          "administered_by": "Tribunal Superior Eleitoral and the regional electoral courts",
+          "government_kind": "municipality",
+          "runoff": "threshold",
+          "runoff_threshold": 200000,
+          "runoff_rule": "oct_last_sunday; mayors only, in municipalities with more than 200,000 voters"
+        }
+      ],
+      "access": [
+        {
+          "url": "https://dadosabertos.tse.jus.br/",
+          "platform": "TSE Portal de Dados Abertos",
+          "format": "csv",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "tse-dados-abertos",
+          "license": "CC BY",
+          "first_date": "1996-10-03",
+          "finest": "br.secao",
+          "evidence": "candidate and party votes by municipality and zone for every cycle from 1996 (votacao_candidato_munzona), by polling section from 2008"
+        }
+      ],
+      "finest_note": "polling section (seção eleitoral)"
+    },
+    {
+      "key": "referendums",
+      "tier": "national",
+      "name": "National referendums and plebiscites",
+      "category": "direct_democracy",
+      "goal": "referendums",
+      "measure": {
+        "unit": "contest",
+        "grain": [
+          "br.uf"
+        ]
+      },
+      "note": "Called by Congress (Constitution art. 14 and Law 9.709 of 1998): the 1963 referendum on the parliamentary system, the 1993 plebiscite on the form (republic or monarchy) and system (presidential or parliamentary) of government, two questions, and the 2005 referendum on banning the sale of firearms. Each question counts once.",
+      "source": "tse-plebiscitos",
+      "valid_from": "1961-09-02",
+      "first_held": "1963-01-06",
+      "match": [
+        {
+          "election_kinds": [
+            "referendum"
+          ],
+          "contest_kinds": [
+            "ballot_question"
+          ],
+          "iso_pattern": "BR"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1963-01-06",
+          "source": "tse-glossario-referendo",
+          "quote": "REFERENDO – SISTEMA DE GOVERNO – 6 de janeiro de 1963 Sim 2.073.582 Não 9.457.448",
+          "contests": 1
+        },
+        {
+          "date": "1993-04-21",
+          "source": "tse-glossario-plebiscito",
+          "quote": "em 21 de abril de 1993, realizou-se plebiscito para definição da forma e sistema de governo da República",
+          "contests": 2
+        },
+        {
+          "date": "2005-10-23",
+          "source": "tse-glossario-referendo",
+          "quote": "no dia 23 de outubro de 2005, houve o referendo sobre a proibição da comercialização de armas de fogo e munições",
+          "contests": 1
+        }
+      ]
+    },
+    {
+      "key": "vice_president",
+      "tier": "national",
+      "name": "Vice-presidential elections (separate ballot, 1950 to 1960)",
+      "category": "executive",
+      "goal": "national",
+      "measure": {
+        "unit": "contest",
+        "grain": [
+          "br.uf"
+        ]
+      },
+      "note": "Under the 1946 Constitution the vice president was elected on a separate ballot on the presidential election day; since 1966 the vice president runs on the president's ticket.",
+      "source": "cf46",
+      "valid_from": "1946-09-18",
+      "valid_to": "1964-04-11",
+      "first_held": "1950-10-03",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "office_kinds": [
+            "other"
+          ],
+          "iso_pattern": "BR",
+          "name_pattern": "vice",
+          "valid_to": "1964-04-11"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1950-10-03",
+          "source": "tse-cronologia",
+          "quote": "1950 [5] | Eleição direta 3 de outubro",
+          "contests": 1
+        },
+        {
+          "date": "1955-10-03",
+          "source": "tse-cronologia",
+          "quote": "1955 [8] | Eleição direta 3 de outubro",
+          "contests": 1
+        },
+        {
+          "date": "1960-10-03",
+          "source": "tse-cronologia",
+          "quote": "1960 [11] | Eleição direta 3 de outubro",
+          "contests": 1
+        }
+      ]
+    },
+    {
+      "key": "vice_governor",
+      "tier": "state",
+      "name": "Vice-gubernatorial elections (separate ballot, 1947 to 1965)",
+      "category": "executive",
+      "goal": "subnational",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "States whose constitutions created a vice governor elected it on its own ballot, on the gubernatorial election day, until the 1966 indirect elections; since 1982 the vice governor runs on the governor's ticket. Not every state had the office, so this class has no enumerated counts. No state-level election dates are published: the TSE chronology lists only the federal calendar and the constitutions of each state set their own, so dates are a gap.",
+      "source": "tse-cronologia",
+      "valid_from": "1947-01-01",
+      "valid_to": "1966-01-01",
+      "first_held": "1947-01-19",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "office_kinds": [
+            "other"
+          ],
+          "polity_kinds": [
+            "federal_unit"
+          ],
+          "name_pattern": "vice",
+          "valid_to": "1966-01-01"
+        }
+      ],
+      "dates": []
+    },
+    {
+      "key": "president_indirect",
+      "tier": "national",
+      "name": "Indirect presidential elections (Congress and the electoral college)",
+      "category": "indirect",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "Presidents chosen by Congress (1964, 1966, and 1969) or by the electoral college of Congress and state delegates (1974, 1978, and 1985), with each member's vote recorded in the congressional journal. Also the presidents chosen by the constituent assemblies of 1891 and 1934, which the court's chronology does not list.",
+      "source": "tse-cronologia",
+      "valid_from": "1891-02-25",
+      "valid_to": "1985-01-16",
+      "first_held": "1891-02-25",
+      "match": [
+        {
+          "election_kinds": [
+            "indirect"
+          ],
+          "office_kinds": [
+            "head_of_state"
+          ],
+          "iso_pattern": "BR"
+        }
+      ],
+      "est_votes": 700,
+      "effort": 2,
+      "dates": [
+        {
+          "date": "1891-02-25",
+          "source": "wp-eleicao-1891",
+          "quote": "Eleição presidencial no Brasil em 1891 25 de fevereiro (eleição indireta)",
+          "contests": 1
+        },
+        {
+          "date": "1934-07-17",
+          "source": "wp-eleicao-1934",
+          "quote": "Eleição presidencial no Brasil em 1934 17 de julho (eleição indireta)",
+          "contests": 1
+        },
+        {
+          "date": "1964-04-11",
+          "source": "tse-cronologia",
+          "quote": "1964 | Eleição indireta [14] 11 de abril",
+          "contests": 1
+        },
+        {
+          "date": "1966-10-03",
+          "source": "tse-cronologia",
+          "quote": "1966 | Eleição indireta [17] 3 de outubro",
+          "contests": 1
+        },
+        {
+          "date": "1969-10-25",
+          "source": "tse-cronologia",
+          "quote": "1969 | Eleição indireta [21] 25 de outubro",
+          "contests": 1
+        },
+        {
+          "date": "1974-01-15",
+          "source": "tse-cronologia",
+          "quote": "1974 | Eleição indireta [26] 15 de janeiro",
+          "contests": 1
+        },
+        {
+          "date": "1978-10-15",
+          "source": "tse-cronologia",
+          "quote": "1978 | Eleição indireta [29] 15 de outubro",
+          "contests": 1
+        },
+        {
+          "date": "1985-01-15",
+          "source": "tse-cronologia",
+          "quote": "1985 | Eleição indireta [33] 15 de janeiro",
+          "contests": 1
+        }
+      ]
+    },
+    {
+      "key": "governor_indirect",
+      "tier": "state",
+      "name": "Indirect gubernatorial elections (state assemblies and electoral colleges)",
+      "category": "indirect",
+      "goal": "subnational",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "Governors chosen by the state assemblies (1966) or by state electoral colleges (1970, 1974, and 1978), and since 1988 by an assembly when both governor and vice governor leave office in the last two years of the term. Each assembly's journal records the vote.",
+      "source": "tse-cronologia",
+      "valid_from": "1966-01-01",
+      "first_held": "1966-09-03",
+      "match": [
+        {
+          "election_kinds": [
+            "indirect"
+          ],
+          "office_kinds": [
+            "governor"
+          ],
+          "polity_kinds": [
+            "federal_unit"
+          ]
+        }
+      ],
+      "est_votes": 3000,
+      "effort": 4,
+      "dates": [
+        {
+          "date": "1966-09-03",
+          "source": "tse-cronologia",
+          "quote": "1966 | Eleição indireta [18] 3 de setembro"
+        },
+        {
+          "date": "1970-10-03",
+          "source": "tse-cronologia",
+          "quote": "1970 | Eleição indireta [23] 3 de outubro"
+        },
+        {
+          "date": "1974-10-03",
+          "source": "tse-cronologia",
+          "quote": "1974 | Eleição indireta [27] 3 de outubro"
+        },
+        {
+          "date": "1978-09-01",
+          "source": "tse-cronologia",
+          "quote": "1978 | Eleição indireta [30] 1º de setembro"
+        }
+      ]
+    },
+    {
+      "key": "senado_indirect",
+      "tier": "state",
+      "name": "Senators chosen by state electoral colleges (1978)",
+      "category": "indirect",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "In 1978 one of each state's two Senate seats was filled by the state electoral college that chose the governor (Decree-Law 1.540 of 1977), alongside the direct vote for the other.",
+      "source": "tse-cronologia",
+      "valid_from": "1977-04-14",
+      "valid_to": "1980-11-19",
+      "first_held": "1978-09-01",
+      "match": [
+        {
+          "election_kinds": [
+            "indirect"
+          ],
+          "body_kinds": [
+            "upper_house"
+          ],
+          "iso_pattern": "BR"
+        }
+      ],
+      "est_votes": 1500,
+      "effort": 4,
+      "dates": [
+        {
+          "date": "1978-09-01",
+          "source": "tse-cronologia",
+          "quote": "1978 | Eleição indireta [30] 1º de setembro ... colégio eleitoral (composto de membros da respectiva Assembleia Legislativa e de delegados das câmaras municipais do respectivo estado)"
+        }
+      ]
+    },
+    {
+      "key": "congress_1933",
+      "tier": "national",
+      "name": "Constituent Assembly (1933) and Chamber of Deputies and state assemblies (1934)",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "The first elections run by the Electoral Justice, under the 1932 Electoral Code (secret ballot, women voting): 214 constituent deputies on 3 May 1933 (plus 40 class representatives chosen by unions and employers), and federal and state deputies on 14 October 1934. The court's Boletim Eleitoral published the results.",
+      "source": "tse-cronologia",
+      "valid_from": "1932-02-24",
+      "valid_to": "1937-11-10",
+      "first_held": "1933-05-03",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "body_kinds": [
+            "constituent_assembly",
+            "lower_house",
+            "unicameral"
+          ],
+          "valid_from": "1932-01-01",
+          "valid_to": "1937-11-10"
+        }
+      ],
+      "est_votes": 1400000,
+      "effort": 4,
+      "dates": [
+        {
+          "date": "1933-05-03",
+          "source": "tse-cronologia",
+          "quote": "1933 [1] | _ | Eleição direta 3 de maio ... Foram postos em disputa 214 vagas para o cargo de Deputado Federal."
+        },
+        {
+          "date": "1934-10-14",
+          "source": "tse-cronologia",
+          "quote": "1934 [2] | _ | Eleição direta 14 de outubro | _ | Eleição direta 14 de outubro"
+        }
+      ]
+    },
+    {
+      "key": "president_1891",
+      "tier": "national",
+      "name": "Direct presidential elections of the First Republic (1894 to 1930)",
+      "category": "executive",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "The 1891 Constitution had the president and vice president elected by direct vote on 1 March of the last year of the four-year term, counted by Congress; the 1919 election followed President-elect Rodrigues Alves's death. Results are in the congressional counting reports.",
+      "source": "cf91",
+      "locator": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm#art47",
+      "valid_from": "1891-02-24",
+      "valid_to": "1930-10-24",
+      "first_held": "1894-03-01",
+      "match": [
+        {
+          "election_kinds": [
+            "general",
+            "special"
+          ],
+          "office_kinds": [
+            "head_of_state"
+          ],
+          "iso_pattern": "BR",
+          "valid_to": "1931-01-01"
+        }
+      ],
+      "est_votes": 1000000,
+      "effort": 4,
+      "cadence": [
+        {
+          "source": "cf91",
+          "period_years": 4,
+          "phase": 2,
+          "month": 3,
+          "term_years": 4,
+          "valid_from": "1891-02-24",
+          "valid_to": "1930-10-24",
+          "called": false,
+          "runoff_rule": "Congress chooses between the top two when no one has an absolute majority",
+          "locator": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm#art47"
+        }
+      ],
+      "dates": []
+    },
+    {
+      "key": "congress_1890",
+      "tier": "national",
+      "name": "Chamber of Deputies and Senate elections of the First Republic (1890 to 1930)",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "Deputies were elected by the states every three years by direct vote, and senators (three per state, nine-year terms) one third at a time; each chamber verified its own members' returns, published in its annals.",
+      "source": "cf91",
+      "valid_from": "1890-09-15",
+      "valid_to": "1930-10-24",
+      "first_held": "1890-09-15",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "body_kinds": [
+            "lower_house",
+            "upper_house",
+            "constituent_assembly"
+          ],
+          "iso_pattern": "BR",
+          "valid_to": "1931-01-01"
+        }
+      ],
+      "est_votes": 800000,
+      "effort": 5,
+      "dates": [
+        {
+          "date": "1890-09-15",
+          "contests": 21,
+          "seats": 205,
+          "note": "Constituent Congress: 205 deputies and 3 senators from each of the 20 states and the Federal District.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 15/9/1890 Congresso Nacional Constituinte \"Eleição de 205 deputados e 3 senadores por estado\""
+        },
+        {
+          "date": "1894-03-01",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day. Held with the presidential election; Paraná voted on 1895-01-06, Santa Catarina on 1894-10-09, and Rio Grande do Sul on 1894-10-10.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 1º/3/1894 Presidente da República / Congresso Nacional \"No Paraná, as eleições se realizaram em 6/1/1895; em Santa Catarina, em 9/10/1894; e, no Rio Grande do Sul, em 10/10/1894\""
+        },
+        {
+          "date": "1896-12-30",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 30/12/1896 Congresso Nacional"
+        },
+        {
+          "date": "1899-12-31",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 31/12/1899 Congresso Nacional"
+        },
+        {
+          "date": "1903-02-18",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 18/2/1903 Congresso Nacional / Vice-presidente da República"
+        },
+        {
+          "date": "1906-01-30",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 30/1/1906 Congresso Nacional"
+        },
+        {
+          "date": "1909-01-30",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 30/1/1909 Congresso Nacional"
+        },
+        {
+          "date": "1912-01-30",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 30/1/1912 Congresso Nacional"
+        },
+        {
+          "date": "1915-01-30",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 30/1/1915 Congresso Nacional"
+        },
+        {
+          "date": "1918-03-01",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 1º/3/1918 Presidente da República / Congresso Nacional"
+        },
+        {
+          "date": "1921-02-20",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 20/2/1921 Congresso Nacional"
+        },
+        {
+          "date": "1924-02-17",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 17/2/1924 Congresso Nacional"
+        },
+        {
+          "date": "1927-02-24",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 24/2/1927 Congresso Nacional"
+        },
+        {
+          "date": "1930-03-01",
+          "contests": 21,
+          "seats": 212,
+          "note": "Counted per state and the Federal District for the Chamber of Deputies; the one-third Senate renewals were held on the same day.",
+          "source": "tse-almanaque-1r",
+          "quote": "Quadro 2.1: 1º/3/1930 Presidente da República / Congresso Nacional"
+        }
+      ]
+    },
+    {
+      "key": "empire_chamber",
+      "tier": "national",
+      "name": "Chamber of Deputies of the Empire (1824 to 1889)",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "Two-stage elections (parish voters chose electors, who chose deputies) until the 1881 Saraiva Law made them direct. Senators were appointed by the emperor from lists of three the same electors drew up, and provincial assemblies (from 1834) were elected the same way; all of them published only in parliamentary annals and provincial reports.",
+      "source": "tse-cronologia",
+      "valid_from": "1824-03-25",
+      "valid_to": "1889-11-15",
+      "match": [],
+      "est_votes": 150000,
+      "effort": 5,
+      "dates": [
+        {
+          "date": "1826-01-01",
+          "precision": "year",
+          "source": "wp-eleicoes-br",
+          "note": "General election year for the Chamber of Deputies; contests and seats not yet counted."
+        },
+        {
+          "date": "1830-01-01",
+          "precision": "year",
+          "source": "wp-eleicoes-br",
+          "note": "General election year for the Chamber of Deputies; contests and seats not yet counted."
+        },
+        {
+          "date": "1833-01-01",
+          "precision": "year",
+          "source": "decreto-1832-06-16",
+          "note": "Election year for the Chamber of Deputies of the 1834 to 1837 legislature. The decree fixes only an interval, 1 January to 30 June 1833, in which every province was to hold its elections, so no single polling day is fixed. Contests and seats not yet counted.",
+          "quote": "As eleições dos Deputados, que hão de servir na Legislatura de 1834 a 1837, serão feitas, em todas as Provincias do Imperio, no intervallo, que decorre do primeiro de Janeiro ao ultimo de Junho de 1833."
+        },
+        {
+          "date": "1838-01-01",
+          "precision": "year",
+          "source": "wp-eleicoes-br",
+          "note": "General election year for the Chamber of Deputies; contests and seats not yet counted."
+        },
+        {
+          "date": "1840-01-01",
+          "precision": "year",
+          "source": "wp-eleicoes-br",
+          "note": "General election year for the Chamber of Deputies; contests and seats not yet counted."
+        },
+        {
+          "date": "1842-01-01",
+          "precision": "year",
+          "source": "decreto-157-1842",
+          "note": "Chamber election year. The decree issued after the dissolution leaves the polling day to orders sent to each province, with first-stage voting no sooner than five weeks after the orders reach the farthest parish, so no single day is fixed.",
+          "quote": "Com as Ordens, que acompanharem este Decreto para as presentes Eleições, irá tambem a que marcar o dia da Eleição em cada Provincia."
+        },
+        {
+          "date": "1844-01-01",
+          "precision": "year",
+          "source": "wp-eleicoes-br",
+          "note": "General election year for the Chamber of Deputies, held after the Decreto of 24 May 1844 dissolved the Chamber and convoked the next for 1 January 1845. No decree fixes one polling day: the Anais do Imperio 1844 and 1845 print none, and a study of the Rio de Janeiro province's fourth district dates the second-stage deputy election in Campos dos Goytacazes to 10 November 1844, so days varied by province as in 1842. Contests and seats not yet counted."
+        },
+        {
+          "date": "1847-11-07",
+          "source": "lei-387-1846",
+          "note": "Polling day of the first stage, the first Sunday of November in the fourth year of the legislature, when parish voters chose the electors who then chose the deputies. A ministerial notice of 12 August 1848 (Collecção das Leis, 1848, part 3, p. 115) confirms the parish boards met on the first Sunday of November 1847.",
+          "quote": "A eleição de Eleitores em todo o Imperio será no 1.º Domingo do mez de Novembro do 4.º anno de cada Legislatura."
+        },
+        {
+          "date": "1849-08-05",
+          "source": "aviso-imperio-1849",
+          "note": "Polling day of the first stage, fixed after the dissolution of the Chamber, when parish voters chose the electors who then chose the deputies. The convoking decree is not in the Collecção; the Empire Ministry's notice names the day.",
+          "quote": "deverá servir para a eleição a que tem de proceder-se no dia 5 de Agosto proximo futuro"
+        },
+        {
+          "date": "1853-01-01",
+          "precision": "year",
+          "source": "wp-eleicoes-br",
+          "note": "General election year for the Chamber of Deputies; contests and seats not yet counted."
+        },
+        {
+          "date": "1856-12-03",
+          "source": "circular-imperio-1856",
+          "note": "Polling day of the second stage, when the electoral colleges chose the deputies of the 1857 to 1860 legislature, the first under the single-member district law (Decreto 842 of 1855); the colleges met on 2 December for the preparatory session. The circular does not print the first-stage day, which parish voters held earlier.",
+          "quote": "devem naquelle dia, 2 de Dezembro, reunir-se os Collegios Eleitoraes para celebrar a Sessão preparatoria [...] e no immediato dia 3 do referido mez de Dezembro, se deve proceder á sobredita eleição"
+        },
+        {
+          "date": "1860-12-30",
+          "source": "decreto-1082-1860",
+          "note": "Polling day of the first stage, the last Sunday of December 1860, when parish voters chose the electors of the next legislature.",
+          "quote": "A eleição de Eleitores da proxima Legislatura terá lugar na ultima dominga do mez de Dezembro deste anno."
+        },
+        {
+          "date": "1863-08-09",
+          "source": "camara-cronologia",
+          "note": "Polling day of the first stage, when parish voters chose the electors who then chose the deputies.",
+          "quote": "Decreto n. 3.093 de 12 de maio de 1863: \"designando, na fórma do art. 4.º da Lei n. 387 de 19 de Agosto de 1846, o dia 9 de Agosto deste anno para se proceder em todo o Imperio á eleição dos Eleitores que teem de eleger os novos Deputados.\""
+        },
+        {
+          "date": "1867-02-03",
+          "source": "lei-1355-1866",
+          "note": "Polling day of the first stage, the first Sunday of February 1867, when parish voters chose the electors who then chose the deputies; postponed by statute from the first Sunday of November 1866.",
+          "quote": "As Assembléas Parochiaes, que, na fórma da Lei nº 387 de 19 de Agosto de 1846, tem de reunir-se na primeira Dominga de Novembro deste anno, a fim de procederem á eleição para Deputados Geraes da proxima futura Legislatura, são adiadas para a primeira Dominga de Fevereiro do anno proximo futuro."
+        },
+        {
+          "date": "1869-01-31",
+          "source": "camara-cronologia",
+          "note": "Polling day of the first stage, the last Sunday of January 1869, when parish voters chose the electors who then chose the deputies.",
+          "quote": "Decreto n. 4.227 de 25 de julho de 1868: \"designando a ultima dominga do mez de Janeiro do mesmo anno para se proceder em todo o Imperio á eleição primaria.\""
+        },
+        {
+          "date": "1872-08-18",
+          "source": "camara-cronologia",
+          "note": "Polling day of the first stage, when parish voters chose the electors who then chose the deputies.",
+          "quote": "Decreto n. 4.966 de 22 de maio de 1872: \"designando o dia 18 de agosto para se proceder em todo o Imperio á eleição primária.\""
+        },
+        {
+          "date": "1876-01-01",
+          "precision": "year",
+          "source": "wp-eleicoes-br",
+          "note": "General election year for the Chamber of Deputies; contests and seats not yet counted."
+        },
+        {
+          "date": "1878-08-05",
+          "source": "camara-cronologia",
+          "note": "Polling day of the first stage, when parish voters chose the electors who then chose the deputies.",
+          "quote": "Decreto n. 6.881 de 13 de abril de 1878: \"designando o dia 05 de agosto para se proceder em todo o Império à eleição primária.\""
+        },
+        {
+          "date": "1881-10-31",
+          "source": "camara-cronologia",
+          "note": "First direct election of deputies, under the Saraiva Law.",
+          "quote": "Decreto n. 8.154 de 30 de junho de 1881: \"designando o dia 31 de outubro para se proceder em todo o Império à eleição geral dos Deputados.\""
+        },
+        {
+          "date": "1884-12-01",
+          "source": "camara-cronologia",
+          "note": "Direct election of deputies.",
+          "quote": "Decreto n. 9.271 de 3 de setembro de 1884: \"designando o dia 01.12.1884 para se proceder, em todo o Império, à eleição de Deputados.\""
+        },
+        {
+          "date": "1886-01-15",
+          "source": "camara-cronologia",
+          "note": "Direct election of deputies.",
+          "quote": "Decreto n. 9.501 de 26 de setembro de 1885: \"designando o dia 15.01.1886 para se proceder, em todo o Império, à eleição de Deputados.\""
+        },
+        {
+          "date": "1889-08-31",
+          "source": "camara-cronologia",
+          "note": "Direct election of deputies, the last of the Empire; the proclamation of the Republic on 15 November 1889 came before the new chamber met.",
+          "quote": "Decreto n. 10.252 de 15 de junho de 1889: \"designando o dia 31 de agosto para se proceder, em todo o Império, à eleição de Deputados.\""
+        }
+      ]
+    },
+    {
+      "key": "state_supplementary",
+      "tier": "state",
+      "name": "Supplementary gubernatorial and Senate elections",
+      "category": "executive",
+      "goal": "subnational",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "When the electoral courts annul an election winning more than half the votes, or remove an elected governor or senator, a new direct election follows (Electoral Code art. 224). The TSE's general-election files carry two: Mato Grosso's Senate seat on 2020-11-15 and Roraima's governorship on 2026-06-21. The gubernatorial elections of Amazonas (2017-08-06 and 2017-08-27) and Tocantins (2018-06-03 and 2018-06-24) are in its calendars but not its files.",
+      "source": "tse-suplementares",
+      "valid_from": "1988-10-05",
+      "first_held": "2017-08-06",
+      "match": [
+        {
+          "election_kinds": [
+            "by_election",
+            "special"
+          ],
+          "office_kinds": [
+            "governor"
+          ],
+          "polity_kinds": [
+            "federal_unit"
+          ]
+        },
+        {
+          "election_kinds": [
+            "by_election",
+            "special"
+          ],
+          "body_kinds": [
+            "upper_house"
+          ],
+          "iso_pattern": "BR",
+          "valid_from": "1988-10-05"
+        }
+      ],
+      "est_votes": 1500000,
+      "effort": 2,
+      "access": [
+        {
+          "url": "https://dadosabertos.tse.jus.br/",
+          "platform": "TSE Portal de Dados Abertos",
+          "format": "csv",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "tse-dados-abertos",
+          "license": "CC BY",
+          "first_date": "2020-11-15",
+          "finest": "br.secao",
+          "evidence": "CD_TIPO_ELEICAO 1 rows of detalhe_votacao_munzona_2018 (MT Senate) and _2022 (RR governor)"
+        }
+      ],
+      "dates": [
+        {
+          "date": "2020-11-15",
+          "source": "tse-munzona-2018",
+          "quote": "1 | Eleição Extraordinária | 15/11/2020 | 1 | MT | Senador | Eleição Suplementar Senador - MT",
+          "contests": 1
+        },
+        {
+          "date": "2026-06-21",
+          "source": "tse-munzona-2022",
+          "quote": "1 | Eleição Extraordinária | 21/06/2026 | 1 | RR | Governador | Eleição Suplementar Governador 2026",
+          "contests": 1
+        }
+      ]
+    },
+    {
+      "key": "municipal_supplementary",
+      "tier": "municipality",
+      "name": "Supplementary municipal elections (mayors and councils)",
+      "category": "executive",
+      "goal": "local",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "New elections the regional electoral courts call when a mayor's election is annulled or the elected ticket is removed (Electoral Code art. 224), and rarely for a council. Counted per first round from the TSE's municipal files, which carry 646 from 2004 to 2026 (635 for mayor and 11 for council; 9 more were runoffs). A council's indirect election of a mayor when both offices fall vacant in the term's last two years is not counted here.",
+      "source": "tse-suplementares",
+      "valid_from": "1988-10-05",
+      "first_held": "2004-01-01",
+      "match": [
+        {
+          "election_kinds": [
+            "by_election",
+            "special"
+          ],
+          "office_kinds": [
+            "mayor"
+          ],
+          "polity_kinds": [
+            "municipality"
+          ],
+          "within": null
+        },
+        {
+          "election_kinds": [
+            "by_election",
+            "special"
+          ],
+          "body_kinds": [
+            "council",
+            "unicameral"
+          ],
+          "polity_kinds": [
+            "municipality"
+          ],
+          "within": null
+        }
+      ],
+      "est_votes": 1000000,
+      "effort": 2,
+      "access": [
+        {
+          "url": "https://dadosabertos.tse.jus.br/",
+          "platform": "TSE Portal de Dados Abertos",
+          "format": "csv",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "tse-dados-abertos",
+          "license": "CC BY",
+          "first_date": "2004-01-01",
+          "finest": "br.secao",
+          "evidence": "CD_TIPO_ELEICAO 1 (Eleição Extraordinária) rows in each municipal cycle's munzona and section files"
+        }
+      ],
+      "finest_note": "polling section (seção eleitoral)",
+      "dates": [
+        {
+          "date": "2004-01-01",
+          "precision": "year",
+          "contests": 8,
+          "source": "tse-munzona-2004",
+          "quote": "8 first rounds with CD_TIPO_ELEICAO 1 dated 2004 in detalhe_votacao_munzona_2004"
+        },
+        {
+          "date": "2005-01-01",
+          "precision": "year",
+          "contests": 18,
+          "source": "tse-munzona-2004",
+          "quote": "18 first rounds with CD_TIPO_ELEICAO 1 dated 2005 in detalhe_votacao_munzona_2004"
+        },
+        {
+          "date": "2006-01-01",
+          "precision": "year",
+          "contests": 24,
+          "source": "tse-munzona-2004",
+          "quote": "24 first rounds with CD_TIPO_ELEICAO 1 dated 2006 in detalhe_votacao_munzona_2004"
+        },
+        {
+          "date": "2007-01-01",
+          "precision": "year",
+          "contests": 9,
+          "source": "tse-munzona-2004",
+          "quote": "9 first rounds with CD_TIPO_ELEICAO 1 dated 2007 in detalhe_votacao_munzona_2004"
+        },
+        {
+          "date": "2008-01-01",
+          "precision": "year",
+          "contests": 6,
+          "source": "tse-munzona-2004",
+          "quote": "4 first rounds with CD_TIPO_ELEICAO 1 dated 2008 in detalhe_votacao_munzona_2004; 2 first rounds with CD_TIPO_ELEICAO 1 dated 2008 in detalhe_votacao_munzona_2008"
+        },
+        {
+          "date": "2009-01-01",
+          "precision": "year",
+          "contests": 64,
+          "source": "tse-munzona-2008",
+          "quote": "64 first rounds with CD_TIPO_ELEICAO 1 dated 2009 in detalhe_votacao_munzona_2008"
+        },
+        {
+          "date": "2010-01-01",
+          "precision": "year",
+          "contests": 44,
+          "source": "tse-munzona-2008",
+          "quote": "44 first rounds with CD_TIPO_ELEICAO 1 dated 2010 in detalhe_votacao_munzona_2008"
+        },
+        {
+          "date": "2011-01-01",
+          "precision": "year",
+          "contests": 35,
+          "source": "tse-munzona-2008",
+          "quote": "35 first rounds with CD_TIPO_ELEICAO 1 dated 2011 in detalhe_votacao_munzona_2008"
+        },
+        {
+          "date": "2012-01-01",
+          "precision": "year",
+          "contests": 4,
+          "source": "tse-munzona-2008",
+          "quote": "4 first rounds with CD_TIPO_ELEICAO 1 dated 2012 in detalhe_votacao_munzona_2008"
+        },
+        {
+          "date": "2013-01-01",
+          "precision": "year",
+          "contests": 75,
+          "source": "tse-munzona-2012",
+          "quote": "75 first rounds with CD_TIPO_ELEICAO 1 dated 2013 in detalhe_votacao_munzona_2012"
+        },
+        {
+          "date": "2014-01-01",
+          "precision": "year",
+          "contests": 19,
+          "source": "tse-munzona-2012",
+          "quote": "19 first rounds with CD_TIPO_ELEICAO 1 dated 2014 in detalhe_votacao_munzona_2012"
+        },
+        {
+          "date": "2015-01-01",
+          "precision": "year",
+          "contests": 19,
+          "source": "tse-munzona-2012",
+          "quote": "19 first rounds with CD_TIPO_ELEICAO 1 dated 2015 in detalhe_votacao_munzona_2012"
+        },
+        {
+          "date": "2017-01-01",
+          "precision": "year",
+          "contests": 56,
+          "source": "tse-munzona-2016",
+          "quote": "56 first rounds with CD_TIPO_ELEICAO 1 dated 2017 in detalhe_votacao_munzona_2016"
+        },
+        {
+          "date": "2018-01-01",
+          "precision": "year",
+          "contests": 60,
+          "source": "tse-munzona-2016",
+          "quote": "60 first rounds with CD_TIPO_ELEICAO 1 dated 2018 in detalhe_votacao_munzona_2016"
+        },
+        {
+          "date": "2019-01-01",
+          "precision": "year",
+          "contests": 46,
+          "source": "tse-munzona-2016",
+          "quote": "46 first rounds with CD_TIPO_ELEICAO 1 dated 2019 in detalhe_votacao_munzona_2016"
+        },
+        {
+          "date": "2020-01-01",
+          "precision": "year",
+          "contests": 7,
+          "source": "tse-munzona-2016",
+          "quote": "7 first rounds with CD_TIPO_ELEICAO 1 dated 2020 in detalhe_votacao_munzona_2016"
+        },
+        {
+          "date": "2021-01-01",
+          "precision": "year",
+          "contests": 55,
+          "source": "tse-munzona-2020",
+          "quote": "55 first rounds with CD_TIPO_ELEICAO 1 dated 2021 in detalhe_votacao_munzona_2020"
+        },
+        {
+          "date": "2022-01-01",
+          "precision": "year",
+          "contests": 20,
+          "source": "tse-munzona-2020",
+          "quote": "20 first rounds with CD_TIPO_ELEICAO 1 dated 2022 in detalhe_votacao_munzona_2020"
+        },
+        {
+          "date": "2023-01-01",
+          "precision": "year",
+          "contests": 22,
+          "source": "tse-munzona-2020",
+          "quote": "22 first rounds with CD_TIPO_ELEICAO 1 dated 2023 in detalhe_votacao_munzona_2020"
+        },
+        {
+          "date": "2024-01-01",
+          "precision": "year",
+          "contests": 12,
+          "source": "tse-munzona-2020",
+          "quote": "12 first rounds with CD_TIPO_ELEICAO 1 dated 2024 in detalhe_votacao_munzona_2020"
+        },
+        {
+          "date": "2025-01-01",
+          "precision": "year",
+          "contests": 21,
+          "source": "tse-munzona-2024",
+          "quote": "21 first rounds with CD_TIPO_ELEICAO 1 dated 2025 in detalhe_votacao_munzona_2024"
+        },
+        {
+          "date": "2026-01-01",
+          "precision": "year",
+          "contests": 22,
+          "source": "tse-munzona-2024",
+          "quote": "22 first rounds with CD_TIPO_ELEICAO 1 dated 2026 in detalhe_votacao_munzona_2024"
+        }
+      ]
+    },
+    {
+      "key": "municipal_1947",
+      "tier": "municipality",
+      "name": "Municipal elections before 1996 (mayors and councils, 1947 to 1992)",
+      "category": "council",
+      "goal": "local",
+      "measure": {
+        "unit": "polity"
+      },
+      "note": "Until 1970 each state set its own municipal calendar, so the TSE's chronology lists the days on which some states voted; from 1972 the elections were nationwide (with capitals, spas, and national-security municipalities appointing mayors until 1985). The TSE's open data starts in 1996; earlier results are in the regional courts' archives and state gazettes.",
+      "source": "tse-cronologia",
+      "valid_from": "1946-09-18",
+      "valid_to": "1996-01-01",
+      "first_held": "1947-01-19",
+      "match": [
+        {
+          "election_kinds": [
+            "local",
+            "runoff",
+            "general"
+          ],
+          "body_kinds": [
+            "council",
+            "unicameral"
+          ],
+          "polity_kinds": [
+            "municipality"
+          ],
+          "within": null,
+          "valid_to": "1996-01-01"
+        },
+        {
+          "election_kinds": [
+            "local",
+            "runoff",
+            "general"
+          ],
+          "office_kinds": [
+            "mayor"
+          ],
+          "polity_kinds": [
+            "municipality"
+          ],
+          "within": null,
+          "valid_to": "1996-01-01"
+        }
+      ],
+      "est_votes": 70000000,
+      "effort": 5,
+      "dates": [
+        {
+          "date": "1947-01-19",
+          "source": "tse-cronologia",
+          "quote": "1947 | ... | Eleição direta [4] 19 de janeiro ... Eleição no Distrito Federal para 50 vereadores"
+        },
+        {
+          "date": "1950-10-03",
+          "source": "tse-cronologia",
+          "quote": "1950 [5] | ... | Eleição direta [6] 3 de outubro"
+        },
+        {
+          "date": "1954-10-03",
+          "source": "tse-cronologia",
+          "quote": "1954 | ... | Eleição direta [7] 3 de outubro"
+        },
+        {
+          "date": "1955-10-03",
+          "source": "tse-cronologia",
+          "quote": "1955 [8] | ... | Eleição direta [9] 3 de outubro"
+        },
+        {
+          "date": "1958-10-03",
+          "source": "tse-cronologia",
+          "quote": "1958 | ... | Eleição direta [10] 3 de outubro"
+        },
+        {
+          "date": "1960-10-03",
+          "source": "tse-cronologia",
+          "quote": "1960 [11] | ... | Eleição direta [12] 3 de outubro"
+        },
+        {
+          "date": "1962-10-07",
+          "source": "tse-cronologia",
+          "quote": "1962 | ... | Eleição direta [13] 7 de outubro"
+        },
+        {
+          "date": "1965-10-03",
+          "source": "tse-cronologia",
+          "quote": "1965 | ... | Eleição direta [16] 3 de outubro"
+        },
+        {
+          "date": "1966-11-15",
+          "source": "tse-cronologia",
+          "quote": "1966 | ... | Eleição direta [19] 15 de novembro"
+        },
+        {
+          "date": "1968-11-15",
+          "source": "tse-cronologia",
+          "quote": "1968 | ... | Eleição direta [20] 15 de novembro"
+        },
+        {
+          "date": "1969-11-30",
+          "source": "tse-cronologia",
+          "quote": "1969 | ... | Eleição direta [22] 30 de novembro"
+        },
+        {
+          "date": "1970-11-15",
+          "source": "tse-cronologia",
+          "quote": "1970 | ... | Eleição direta [24] 15 de novembro"
+        },
+        {
+          "date": "1972-11-15",
+          "source": "tse-cronologia",
+          "quote": "1972 | ... | Eleição direta [25] 15 de novembro"
+        },
+        {
+          "date": "1976-11-15",
+          "source": "tse-cronologia",
+          "quote": "1976 | ... | Eleição direta 15 de novembro e 20 de dezembro [28]"
+        },
+        {
+          "date": "1976-12-20",
+          "source": "tse-cronologia",
+          "quote": "1976 | ... | Eleição direta 15 de novembro e 20 de dezembro [28]"
+        },
+        {
+          "date": "1982-11-15",
+          "source": "tse-cronologia",
+          "quote": "1982 | ... | Eleição direta [32] 15 de novembro"
+        },
+        {
+          "date": "1985-11-15",
+          "source": "tse-cronologia",
+          "quote": "1985 | ... | Eleição direta [34] 15 de novembro"
+        },
+        {
+          "date": "1986-11-15",
+          "source": "tse-cronologia",
+          "quote": "1986 | ... | Eleição direta [35] 15 de novembro"
+        },
+        {
+          "date": "1988-11-15",
+          "source": "tse-cronologia",
+          "quote": "1988 | ... | Eleição direta [37] 15 de novembro"
+        },
+        {
+          "date": "1989-04-16",
+          "source": "tse-cronologia",
+          "quote": "1989 | ... | Eleição direta 16 de abril e 15 de novembro (1º turno) e 17 de dezembro (2º turno) [39]"
+        },
+        {
+          "date": "1989-11-15",
+          "source": "tse-cronologia",
+          "quote": "1989 | ... | Eleição direta 16 de abril e 15 de novembro (1º turno) e 17 de dezembro (2º turno) [39]"
+        },
+        {
+          "date": "1992-10-03",
+          "source": "tse-cronologia",
+          "quote": "1992 | ... | Eleição direta [40] 3 de outubro (1º turno) 15 de novembro (2º turno)"
+        }
+      ]
+    },
+    {
+      "key": "state_plebiscites",
+      "tier": "state",
+      "name": "State plebiscites and referendums",
+      "category": "direct_democracy",
+      "goal": "referendums",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "Plebiscites on dividing a state are called by Congress (Constitution art. 18, § 3, and Law 9.709 of 1998) and run by the Electoral Justice for the state's voters: Pará voted on 11 December 2011 on creating Carajás and Tapajós, two questions. Acre voted on 31 October 2010, with the presidential runoff, on keeping the time zone set by Law 11.662 of 2008; the TSE's list of consultations leaves it out. Other state consultations follow the state constitution.",
+      "source": "tse-plebiscitos",
+      "valid_from": "1988-10-05",
+      "first_held": "2010-10-31",
+      "match": [
+        {
+          "election_kinds": [
+            "referendum"
+          ],
+          "contest_kinds": [
+            "ballot_question"
+          ],
+          "polity_kinds": [
+            "federal_unit"
+          ]
+        }
+      ],
+      "est_votes": 3600000,
+      "effort": 3,
+      "dates": [
+        {
+          "date": "2010-10-31",
+          "source": "tre-ac-referendo-2010",
+          "quote": "Em 31 de outubro de 2010, 470.975 eleitores acreanos foram às urnas escolher o novo Presidente da República e ainda decidir sobre a mudança ou manutenção do fuso horário local.",
+          "contests": 1
+        },
+        {
+          "date": "2011-12-11",
+          "source": "tse-res-23355",
+          "quote": "consultas plebiscitárias sobre a divisão do Estado do Pará para a criação do Estado do Carajás e/ou do Estado do Tapajós, convocadas por meio dos Decretos Legislativos nº 136/2011 e nº 137/2011",
+          "note": "Polling day confirmed by the TRE-PA result reports.",
+          "contests": 2
+        }
+      ]
+    },
+    {
+      "key": "municipal_plebiscites",
+      "tier": "municipality",
+      "name": "Municipal plebiscites and referendums",
+      "category": "direct_democracy",
+      "goal": "referendums",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "Plebiscites on creating, merging, or splitting municipalities (Constitution art. 18, § 4), run by the regional electoral courts, and since Constitutional Amendment 111 of 2021 local questions a council sends to the court at least 90 days before a municipal election, voted with it (art. 14, § 12). The TSE lists municipal plebiscites held with the 2016 and 2018 elections; five municipalities voted on local questions on 6 October 2024 (Belo Horizonte, Dois Lajeados, Governador Edison Lobão, São Luís, and São Luiz).",
+      "source": "tse-plebiscitos",
+      "valid_from": "1988-10-05",
+      "match": [
+        {
+          "election_kinds": [
+            "referendum"
+          ],
+          "contest_kinds": [
+            "ballot_question"
+          ],
+          "polity_kinds": [
+            "municipality"
+          ],
+          "within": null
+        }
+      ],
+      "est_votes": 1500000,
+      "effort": 3,
+      "dates": []
+    },
+    {
+      "key": "noronha_council",
+      "tier": "state_district",
+      "name": "Fernando de Noronha District Council",
+      "category": "council",
+      "goal": "local",
+      "measure": {
+        "unit": "polity"
+      },
+      "note": "Seven district councillors elected by direct vote for four years with the general elections, run by the Pernambuco regional electoral court; the state appoints the district's administrator. 3,701 voters in 2026.",
+      "source": "tse-noronha-2026",
+      "match": [],
+      "est_votes": 3000,
+      "effort": 3,
+      "cadence": [
+        {
+          "source": "tse-noronha-2026",
+          "period_years": 4,
+          "phase": 2,
+          "month": 10,
+          "day_rule": "oct_first_sunday",
+          "term_years": 4,
+          "valid_from": "2026-01-01",
+          "called": false,
+          "administered_by": "Tribunal Regional Eleitoral de Pernambuco",
+          "within": "BR-PE",
+          "government_kind": "state_district"
+        }
+      ],
+      "dates": []
+    },
+    {
+      "key": "conselho_tutelar",
+      "tier": "municipality",
+      "name": "Child protection council elections (conselhos tutelares)",
+      "category": "special_purpose",
+      "goal": "local",
+      "measure": {
+        "unit": "polity"
+      },
+      "note": "Every municipality has at least one five-member conselho tutelar, elected by the municipality's voters on one national day every four years, the first Sunday of October after the presidential election (2015, 2019, and 2023; next 2027). The municipal children's rights council runs it under a municipal law, with voting machines lent by the electoral courts; over 1.5 million people voted in more than 5,000 municipalities in 2023.",
+      "source": "eca",
+      "valid_from": "2012-07-25",
+      "first_held": "2015-10-04",
+      "disposition": "blocked",
+      "disposition_reason": "No central publisher: each municipality's children's rights council declares its own results, and neither the electoral courts nor the human rights ministry publishes candidate votes.",
+      "match": [],
+      "cadence": [
+        {
+          "government_kind": "municipality",
+          "source": "eca",
+          "period_years": 4,
+          "phase": 3,
+          "month": 10,
+          "day_rule": "oct_first_sunday",
+          "term_years": 4,
+          "valid_from": "2015-01-01",
+          "called": false,
+          "administered_by": "Municipal children's rights council (CMDCA)"
+        }
+      ],
+      "dates": []
+    },
+    {
+      "key": "justice_of_peace",
+      "tier": "municipality",
+      "name": "Justices of the peace",
+      "category": "judicial",
+      "goal": "local",
+      "measure": {
+        "unit": "polity"
+      },
+      "note": "The 1988 Constitution (art. 98, II) provides for a paid justice of the peace elected by direct vote for four years; states have not organized the elections, and the courts keep appointing them.",
+      "source": "cf88",
+      "valid_from": "1988-10-05",
+      "disposition": "blocked",
+      "disposition_reason": "No election held: the direct elections art. 98, II, provides for await state laws, and justices of the peace are appointed meanwhile.",
+      "match": [],
+      "dates": []
+    },
+    {
+      "key": "parlasur",
+      "tier": "national",
+      "name": "Mercosur Parliament",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "note": "The 2005 protocol foresaw direct elections; Paraguay and Argentina held them, but Brazil's members are still chosen by Congress from among its own.",
+      "source": "tse-cronologia",
+      "disposition": "out_of_scope",
+      "disposition_reason": "Never held in Brazil: Congress appoints Brazil's members of the Mercosur Parliament.",
+      "match": [],
+      "dates": []
+    },
+    {
+      "key": "nonstate_votes",
+      "tier": "municipality",
+      "name": "Party primaries, professional councils, school principals, and university rectors",
+      "category": "nominating",
+      "goal": "local",
+      "measure": {
+        "unit": "polity"
+      },
+      "note": "Party prévias, elections to the bar association and the professional councils, school-community elections of public school principals, and university rector consultations.",
+      "source": "lei-9504",
+      "disposition": "out_of_scope",
+      "disposition_reason": "Party-internal, professional, or workplace votes that no electoral court runs or certifies.",
+      "match": [],
+      "dates": []
+    }
+  ]
+}

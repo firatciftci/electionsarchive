@@ -1,0 +1,5938 @@
+{
+ "polity": "MX",
+ "name": "Mexico",
+ "create": {
+  "kind": "sovereign_state",
+  "names": [
+   {
+    "text": "Mexico",
+    "lang": "en",
+    "kind": "official"
+   },
+   {
+    "text": "México",
+    "lang": "es",
+    "kind": "native"
+   }
+  ],
+  "slug": "mx",
+  "wikidata": "Q96",
+  "source": "cpeum"
+ },
+ "region_labels": {
+  "AGU": "Aguascalientes",
+  "BCN": "Baja California",
+  "BCS": "Baja California Sur",
+  "CAM": "Campeche",
+  "CHP": "Chiapas",
+  "CHH": "Chihuahua",
+  "CMX": "Ciudad de México",
+  "COA": "Coahuila",
+  "COL": "Colima",
+  "DUR": "Durango",
+  "GUA": "Guanajuato",
+  "GRO": "Guerrero",
+  "HID": "Hidalgo",
+  "JAL": "Jalisco",
+  "MEX": "México",
+  "MIC": "Michoacán",
+  "MOR": "Morelos",
+  "NAY": "Nayarit",
+  "NLE": "Nuevo León",
+  "OAX": "Oaxaca",
+  "PUE": "Puebla",
+  "QUE": "Querétaro",
+  "ROO": "Quintana Roo",
+  "SLP": "San Luis Potosí",
+  "SIN": "Sinaloa",
+  "SON": "Sonora",
+  "TAB": "Tabasco",
+  "TAM": "Tamaulipas",
+  "TLA": "Tlaxcala",
+  "VER": "Veracruz",
+  "YUC": "Yucatán",
+  "ZAC": "Zacatecas"
+ },
+ "sources": {
+  "cpeum": {
+   "title": "Constitución Política de los Estados Unidos Mexicanos (texto vigente, última reforma DOF 07-10-2026)",
+   "publisher": "Cámara de Diputados del H. Congreso de la Unión",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+   "kind": "official_body"
+  },
+  "tepjf_constituyentes_1916": {
+   "title": "La elección de los Diputados Constituyentes, 1916 (Manuel González Oropeza), citing the convocatoria of 19 September 1916 (arts. 1-3) and the Diario de los Debates, vol. I, p. 16",
+   "publisher": "Tribunal Electoral del Poder Judicial de la Federación",
+   "url": "https://revistas-colaboracion.juridicas.unam.mx/index.php/quorum/article/download/38211/35108",
+   "kind": "official_body",
+   "note": "Read 2026-11-14. The convocatoria (Carranza, 19 September 1916) set direct election on Sunday 22 October 1916 on the 1910 census and the 1912 division into electoral districts; the same article puts that division at 244 districts and says the election was held in 216 of them, not in Campeche, Quintana Roo, or the parts of Chihuahua and Morelos held by Villa and Zapata. The INEHRM biographical dictionary of the constituent deputies says 215."
+  },
+  "lgipe": {
+   "title": "Ley General de Instituciones y Procedimientos Electorales (última reforma DOF 02-06-2026)",
+   "publisher": "Cámara de Diputados del H. Congreso de la Unión",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf",
+   "kind": "official_body"
+  },
+  "lfrm": {
+   "title": "Ley Federal de Revocación de Mandato",
+   "publisher": "Cámara de Diputados del H. Congreso de la Unión",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFRM.pdf",
+   "kind": "official_body"
+  },
+  "inegi_cat": {
+   "title": "Catálogo Único de Claves de Áreas Geoestadísticas Estatales, Municipales y Localidades (servicio web wscatgeo v2)",
+   "publisher": "Instituto Nacional de Estadística y Geografía (INEGI)",
+   "url": "https://gaia.inegi.org.mx/wscatgeo/v2/mgem/",
+   "kind": "official_body",
+   "note": "Read 2026-11-13: mgee lists 32 entidades federativas; mgem/01 to mgem/32 list 2,478 municipal units, of which 16 are the demarcaciones territoriales (alcaldías) of Mexico City (mgem/09) and 570 are in Oaxaca (mgem/20)."
+  },
+  "ine_siceef": {
+   "title": "Sistema de Consulta de la Estadística de las Elecciones Federales (SICEEF), Bases de datos",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://web.archive.org/web/20261019164507/http://siceef.ine.mx/downloadDB.html",
+   "kind": "official_body",
+   "note": "Every federal process the IFE and INE ran from 1991, with the extraordinary elections of 1992, 1995, and 2003, as CSV by sección and by casilla. The live site answers 521 from abroad and 403 through a Mexican VPN exit; the Wayback copy loads."
+  },
+  "ine_computos2018": {
+   "title": "Cómputos Distritales 2018, Elecciones Federales",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://computos2018.ine.mx/",
+   "kind": "official_body"
+  },
+  "ine_computos2021": {
+   "title": "Cómputos Distritales 2021",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://computos2021.ine.mx/",
+   "kind": "official_body"
+  },
+  "ine_cdmx_2016": {
+   "title": "Informe del Consejero Presidente al Consejo General sobre la elección de la Asamblea Constituyente de la Ciudad de México (15 de junio de 2016)",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/110788",
+   "kind": "official_body"
+  },
+  "ine_computos2024": {
+   "title": "Cómputos Distritales 2024",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://computos2024.ine.mx/",
+   "kind": "official_body"
+  },
+  "ine_pj2025": {
+   "title": "Cómputos de la Elección del Poder Judicial de la Federación 2025 (Cómputos DJ 2025)",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://computospj2025.ine.mx/",
+   "kind": "official_body"
+  },
+  "ine_rm2022": {
+   "title": "Cómputos de la Revocación de Mandato 2022",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://computosrm2022.ine.mx/",
+   "kind": "official_body"
+  },
+  "ine_rm": {
+   "title": "Revocación de Mandato",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/revocacion-mandato/",
+   "kind": "official_body"
+  },
+  "ine_cp": {
+   "title": "Consulta Popular",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/consulta-popular/",
+   "kind": "official_body"
+  },
+  "ine_2021": {
+   "title": "Elecciones 2021",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/voto-y-elecciones/elecciones-2021/",
+   "kind": "official_body"
+  },
+  "ine_2022": {
+   "title": "Elecciones 2022",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/voto-y-elecciones/elecciones-2022/",
+   "kind": "official_body"
+  },
+  "ine_2023": {
+   "title": "Elecciones 2023",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/voto-y-elecciones/elecciones-2023/",
+   "kind": "official_body"
+  },
+  "ine_2024": {
+   "title": "Elecciones 2024",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/voto-y-elecciones/elecciones-2024/",
+   "kind": "official_body"
+  },
+  "ine_2027": {
+   "title": "Elecciones 2027",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/voto-y-elecciones/elecciones-2027/",
+   "kind": "official_body"
+  },
+  "ine_2025": {
+   "title": "Elecciones locales 2025",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/voto-y-elecciones/elecciones-locales-2025/",
+   "kind": "official_body"
+  },
+  "ine_2026": {
+   "title": "Elecciones locales 2026",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/voto-y-elecciones/elecciones-locales-2026/",
+   "kind": "official_body"
+  },
+  "ieepco_sni": {
+   "title": "Catálogo de municipios sujetos al régimen de sistemas normativos indígenas 2025",
+   "publisher": "Instituto Estatal Electoral y de Participación Ciudadana de Oaxaca (IEEPCO)",
+   "url": "https://www.ieepco.org.mx/archivos/SNI_CATALOGO2025/presenta_catsni25.pdf",
+   "kind": "official_body",
+   "note": "Updated by acuerdo IEEPCO-CG-SNI-17/2025 of 25 June 2025: 418 dictámenes, one per municipality that elects its ayuntamiento by its own normative system; 413 of them renewed authorities in 2025."
+  },
+  "iecm_pp2026": {
+   "title": "Convocatoria Única para la Elección de las Comisiones de Participación Comunitaria y la Consulta de Presupuesto Participativo 2026 (versión ejecutiva)",
+   "publisher": "Instituto Electoral de la Ciudad de México (IECM)",
+   "url": "https://iecm.mx/www/docs/consulta2026/convocatorias/VE_Convocatoria_PP_2026.pdf",
+   "kind": "official_body"
+  },
+  "iecm": {
+   "title": "Participación ciudadana",
+   "publisher": "Instituto Electoral de la Ciudad de México (IECM)",
+   "url": "https://www.iecm.mx/participacion-ciudadana/",
+   "kind": "official_body"
+  },
+  "ite": {
+   "title": "Instituto Tlaxcalteca de Elecciones",
+   "publisher": "Instituto Tlaxcalteca de Elecciones (ITE)",
+   "url": "https://ite.org.mx/",
+   "kind": "official_body"
+  },
+  "ine_rem_2025": {
+   "title": "Régimen Electoral Mexicano 2024-2025: Proceso Electoral Extraordinario del Poder Judicial de la Federación (section 12, Casilla de votación)",
+   "publisher": "Instituto Nacional Electoral",
+   "url": "https://ine.mx/wp-content/uploads/2025/05/Regimen-Electoral-Mexicano-2025_VF.pdf",
+   "kind": "official_body",
+   "note": "Read 2026-11-14. Pages 28-29 list the 19 entities whose local judicial election (PELPJ) was concurrent with the federal one on 1 June 2025 and used the casilla seccional única: Aguascalientes, Baja California, Coahuila, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, and Zacatecas; the other 13 held only the federal election."
+  },
+  "ine_2017": {
+   "title": "Elecciones 2017",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/voto-y-elecciones/elecciones-2017/",
+   "kind": "official_body"
+  },
+  "ine_2018": {
+   "title": "Elecciones 2018 (one page per state, such as /elecciones-2018/aguascalientes/ and /elecciones-2018/nuevoleon/)",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/voto-y-elecciones/elecciones-2018/",
+   "kind": "official_body"
+  },
+  "ine_2019": {
+   "title": "Elecciones 2019",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/voto-y-elecciones/elecciones-2019/",
+   "kind": "official_body"
+  },
+  "ine_2020": {
+   "title": "Elecciones 2020",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://www.ine.mx/voto-y-elecciones/elecciones-2020/",
+   "kind": "official_body"
+  },
+  "ine_calendario": {
+   "title": "Calendario Electoral (Calendarios Electorales 2016 and 2017, and the IFE calendars of 2009 to 2015)",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://sitios.ine.mx/archivos3/portal/historico/contenido/Calendario_Electoral/",
+   "kind": "official_body"
+  },
+  "ife_cal_2015": {
+   "title": "Calendario Electoral 2015 (actualización: 6 de enero de 2015)",
+   "publisher": "Instituto Federal Electoral (IFE)",
+   "url": "https://sitios.ine.mx/archivos3/portal/historico/recursos/IFE-v2/DECEYEC/DECEYEC-ProcesosElectorales/Calendario-Docs/ISU_Cal_Elect-2015.pdf",
+   "kind": "official_body"
+  },
+  "ife_cal_2014": {
+   "title": "Calendario Electoral 2014 (actualización: 16 de abril de 2014)",
+   "publisher": "Instituto Federal Electoral (IFE)",
+   "url": "https://sitios.ine.mx/archivos3/portal/historico/recursos/IFE-v2/DECEYEC/DECEYEC-ProcesosElectorales/Calendario-Docs/CalendarioElectoral-2014.pdf",
+   "kind": "official_body"
+  },
+  "ife_cal_2013": {
+   "title": "Calendario Electoral 2013 (fecha de actualización: 12 de noviembre de 2013)",
+   "publisher": "Instituto Federal Electoral (IFE)",
+   "url": "https://sitios.ine.mx/archivos3/portal/historico/recursos/IFE-v2/DECEYEC/DECEYEC-ProcesosElectorales/Calendario-Docs/ISU_Calendario_Electoral_2013.pdf",
+   "kind": "official_body"
+  },
+  "ife_cal_2012": {
+   "title": "Calendario Electoral 2012 (fecha de actualización: 30 de marzo de 2012)",
+   "publisher": "Instituto Federal Electoral (IFE)",
+   "url": "https://sitios.ine.mx/archivos3/portal/historico/recursos/IFE-v2/DECEYEC/DECEYEC-ProcesosElectorales/Calendario-Docs/CalendarioElectoral-2012.pdf",
+   "kind": "official_body"
+  },
+  "ife_cal_2011": {
+   "title": "Calendario Electoral 2011 (fecha de actualización: 28 de abril de 2011)",
+   "publisher": "Instituto Federal Electoral (IFE)",
+   "url": "https://sitios.ine.mx/archivos3/portal/historico/recursos/IFE-v2/DECEYEC/DECEYEC-ProcesosElectorales/Calendario-Docs/Calendario_2011_final.pdf",
+   "kind": "official_body"
+  },
+  "ife_cal_2010": {
+   "title": "Calendario Electoral 2010",
+   "publisher": "Instituto Federal Electoral (IFE)",
+   "url": "https://sitios.ine.mx/archivos3/portal/historico/recursos/IFE-v2/DECEYEC/DECEYEC-ProcesosElectorales/Calendario-Docs/CalendarioElectoral-2010.pdf",
+   "kind": "official_body"
+  },
+  "ife_cal_2009": {
+   "title": "Calendario Electoral 2009",
+   "publisher": "Instituto Federal Electoral (IFE)",
+   "url": "https://sitios.ine.mx/archivos3/portal/historico/recursos/IFE-v2/DECEYEC/DECEYEC-ProcesosElectorales/ISU_CalendarioElectoral2009.pdf",
+   "kind": "official_body"
+  },
+  "sedia_2007": {
+   "title": "La homologación de los calendarios electorales en las Entidades Federativas de México en los términos de la reforma al artículo 116 constitucional (SE-ISS-28-07, noviembre de 2007), cuadros 2, 3, and 4",
+   "publisher": "Cámara de Diputados, Centro de Documentación, Información y Análisis, Servicios de Investigación y Análisis",
+   "url": "https://www.diputados.gob.mx/sedia/sia/se/SE-ISS-28-07.pdf",
+   "kind": "official_body",
+   "note": "Read 2026-11-14. Cuadros 2 and 3 list the local elections held in 2006 and 2007 by state and day, compiled from the state electoral institutes; cuadro 4 lists those scheduled for 2008. Its 28 September 2008 day for Coahuila is not the day held (19 October 2008)."
+  },
+  "jornada_2008_coa": {
+   "title": "PRI y abstención arrasan en elecciones de Coahuila (La Jornada, 20 de octubre de 2008)",
+   "publisher": "La Jornada",
+   "url": "https://web.jornada.com.mx/2008/10/20/index.php?article=039n1est&section=estados",
+   "kind": "news_agency"
+  },
+  "ine_colima_2016": {
+   "title": "Proceso Electoral Local Elección Extraordinaria para Gobernador del Estado de Colima (Jornada Electoral: 17 de enero de 2016)",
+   "publisher": "Instituto Nacional Electoral (INE)",
+   "url": "https://portalanterior.ine.mx/archivos2/portal/Elecciones/PElocales/Extraordinarias/2015-2016/EleccionGobernador/Colima/",
+   "kind": "official_body"
+  },
+  "voices_2004": {
+   "title": "Mexico's 2004 Local Elections: What to Expect (Voices of Mexico 67), table 1, 2004 Local Electoral Calendar",
+   "publisher": "Universidad Nacional Autónoma de México, CISAN",
+   "url": "http://www.revistascisan.unam.mx/Voices/pdfs/6702.pdf",
+   "kind": "academic",
+   "note": "Read 2026-11-14. Written before the 2004 elections; its dates for Yucatán, Baja California, Veracruz, Chiapas, Tamaulipas, and Oaxaca's ayuntamientos differ from the dates held, which the per-state articles in wiki_es_estatales give."
+  },
+  "wiki_es_estatales": {
+   "title": "Elecciones estatales de <estado> de 2003, 2004, and 2005 (per-state articles) and Anexo:Elecciones locales de México",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Anexo:Elecciones_locales_de_M%C3%A9xico",
+   "kind": "community",
+   "note": "Read 2026-11-14. Each per-state article gives the day held, the offices at stake, and the number of ayuntamientos and deputies."
+  },
+  "cpm_360": {
+   "title": "Elecciones 2005: Gubernaturas en disputa (I), Carta de Política Mexicana 360, 28 January 2005",
+   "publisher": "Grupo Consultor Interdisciplinario",
+   "url": "https://consultoriapolitica.com/paginas/revistaCPM/paginasCPM/muestrasCPM/CPM360do.pdf",
+   "kind": "news_agency",
+   "note": "Read 2026-11-14. Gives the 2005 calendar by office and the 231 municipal presidencies at stake (Baja California Sur 5, Quintana Roo 8, Guerrero 76, Hidalgo 84, Nayarit 20, Coahuila 38)."
+  },
+  "pdba_2005": {
+   "title": "Electoral Calendar 2005",
+   "publisher": "Georgetown University, Political Database of the Americas",
+   "url": "https://pdba.georgetown.edu/Elecdata/calen05.html",
+   "kind": "academic",
+   "note": "Read 2026-11-14."
+  },
+  "ieem_2003": {
+   "title": "Sistema de Consulta de la Memoria Electoral 1993-2024: 2003 Elección de Diputados y Ayuntamientos, 124 Ayuntamientos",
+   "publisher": "Instituto Electoral del Estado de México",
+   "url": "https://www.ieem.org.mx/organizacion/sicome/2003.html",
+   "kind": "official_body",
+   "note": "Read 2026-11-14."
+  },
+  "iecm_2003": {
+   "title": "Comparativo de las elecciones locales de 2000 y 2003 en el Distrito Federal",
+   "publisher": "Instituto Electoral de la Ciudad de México (formerly IEDF)",
+   "url": "https://www.iecm.mx/www/sites/biblioteca_electronica/estadisticas_y_estudios_electorales/estudios_electorales/comparativo_de_las_elecciones_locales_de_2000_y_2003_en_el_df.pdf",
+   "kind": "official_body",
+   "note": "Read 2026-11-14. States that the 2000 and 2003 processes each elected the 16 jefaturas delegacionales and the 66 deputies, and that the jornada of 2003 was 6 July."
+  },
+  "wiki_es_2000_2002": {
+   "title": "Elecciones estatales de <estado> de 2000, 2001, and 2002 (per-state articles) and Anexo:Elecciones locales de México",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Anexo:Elecciones_locales_de_M%C3%A9xico",
+   "kind": "community",
+   "note": "Read 2026-11-14. Each per-state article gives the day held and the offices at stake. The Anexo lists San Luis Potosí on 13 August 2000, Baja California on 24 June 2001, Veracruz's extraordinary election on 5 August 2001, Guerrero's 6 October 2002 election with an article dated 3 February, and an Estado de México election on 7 July 2002 that has no article; the per-state articles, the institute pages, and La Jornada reports used here contradict those entries."
+  },
+  "ieeh_2002": {
+   "title": "Procesos Electorales Locales Ordinarios 2002",
+   "publisher": "Instituto Estatal Electoral de Hidalgo",
+   "url": "https://www.ieehidalgo.org.mx/procesos-electorales/resultados-historicos/pel-2002/",
+   "kind": "official_body",
+   "note": "Read 2026-11-14. Ayuntamientos celebrated 10 November 2002; diputaciones celebrated 17 February 2002."
+  },
+  "ite_2001": {
+   "title": "Memoria del proceso electoral ordinario 2001",
+   "publisher": "Instituto Tlaxcalteca de Elecciones",
+   "url": "https://itetlax.org.mx/assets/pdf/memElect/3.pdf",
+   "kind": "official_body",
+   "note": "Read 2026-11-14. The proceso electoral ordinario of 11 November 2001 renewed the Congreso, 60 ayuntamientos, and 300 presidencias de comunidad."
+  },
+  "ieepuebla_2001": {
+   "title": "Memoria del Proceso Electoral Ordinario del Estado de Puebla 2001 y del Proceso Electoral Extraordinario en el Municipio de Molcaxac 2002",
+   "publisher": "Instituto Electoral del Estado de Puebla",
+   "url": "https://www.ieepuebla.org.mx/prevfiles/arc_Memoria%20Definitiva.pdf",
+   "kind": "official_body",
+   "note": "Read 2026-11-14 (table of contents and chapter titles). Chapter 7 reports the results of the election of 11 November 2001 for diputados and ayuntamientos."
+  },
+  "jornada_oax_2001": {
+   "title": "Oaxaca: comicios de 5 de agosto y 7 de octubre de 2001, La Jornada 2001-08-06, 2001-09-06, and 2001-10-07",
+   "publisher": "La Jornada",
+   "url": "https://edit00.jornada.com.mx/2001/10/07/035n1est.html",
+   "kind": "news_agency",
+   "note": "Read 2026-11-14. 25 majority and 17 proportional diputados on 5 August 2001; 152 ayuntamientos elected by party system on 7 October 2001, the other 418 by usos y costumbres on various dates."
+  },
+  "tepjf_oax_2001": {
+   "title": "Sentencia SUP-JRC-205-2001, Tribunal Electoral del Poder Judicial de la Federación, 31 October 2001",
+   "publisher": "Tribunal Electoral del Poder Judicial de la Federación",
+   "url": "https://vlex.com.mx/vid/43534646",
+   "kind": "official_body",
+   "note": "Read 2026-11-14. Records that the diputados election in Oaxaca was held on 5 August 2001."
+  },
+  "jornada_gro_2002": {
+   "title": "Guerrero: comicios del 6 de octubre de 2002, La Jornada 2002-11-12 and 2002-11-29",
+   "publisher": "La Jornada",
+   "url": "https://www.jornada.com.mx/2002/11/12/033n2est.php?origen=estados.html",
+   "kind": "news_agency",
+   "note": "Read 2026-11-14. The 6 October 2002 elections renewed 76 ayuntamientos and the Congress (46 diputaciones); the Boletín Mexicano de Derecho Comparado 109 gives the same day."
+  },
+  "jornada_roo_2002": {
+   "title": "Quintana Roo: comicios del 17 de febrero de 2002, La Jornada 2002-02-18",
+   "publisher": "La Jornada",
+   "url": "https://www.jornada.com.mx/2002/02/18/029n2est.php?printver=1",
+   "kind": "news_agency",
+   "note": "Read 2026-11-14. Comicios of 17 February renewed the eight presidencias municipales and the state Congress."
+  },
+  "wiki_es_1990s": {
+   "title": "Elecciones estatales de <estado> de 1990 to 1999 (per-state articles) and Anexo:Elecciones locales de México, Década de 1990",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Anexo:Elecciones_locales_de_M%C3%A9xico",
+   "kind": "community",
+   "note": "Read 2026-11-14. A day is taken only where the Anexo and the state article give the same one; each article names the offices at stake and the number of ayuntamientos. Where they disagree (Baja California 1992 and 1998, Baja California Sur 1996, Campeche 1994, Chiapas 1991, Coahuila 1990 and 1996, Guerrero 1993 and 1999 first rounds, Quintana Roo 1990, Querétaro 1994) the state-year is left to the placeholder."
+  }
+ },
+ "tiers": [
+  {
+   "key": "national",
+   "name": "Estados Unidos Mexicanos",
+   "name_en": "United Mexican States",
+   "parent": null,
+   "polity_kind": "sovereign_state",
+   "scheme": "mx.nation",
+   "source": "cpeum"
+  },
+  {
+   "key": "entidad",
+   "name": "Entidades federativas",
+   "name_en": "Federal entities: 31 states and Mexico City",
+   "parent": "national",
+   "polity_kind": "federal_unit",
+   "scheme": "mx.entidad",
+   "source": "inegi_cat",
+   "counts": [
+    {
+     "date": "2026-11-13",
+     "value": 32,
+     "source": "inegi_cat",
+     "locator": "https://gaia.inegi.org.mx/wscatgeo/v2/mgee/ (numReg 32)"
+    }
+   ]
+  },
+  {
+   "key": "municipio",
+   "name": "Municipios",
+   "name_en": "Municipalities",
+   "parent": "entidad",
+   "polity_kind": "municipality",
+   "scheme": "mx.municipio",
+   "source": "inegi_cat",
+   "counts": [
+    {
+     "date": "2026-11-13",
+     "value": 2462,
+     "source": "inegi_cat",
+     "locator": "https://gaia.inegi.org.mx/wscatgeo/v2/mgem/01 to /32: 2,478 records less the 16 of mgem/09 (Mexico City)"
+    }
+   ]
+  },
+  {
+   "key": "alcaldia",
+   "name": "Demarcaciones territoriales de la Ciudad de México (alcaldías)",
+   "name_en": "Mexico City boroughs (alcaldías; delegaciones until 2018)",
+   "parent": "entidad",
+   "polity_kind": "municipality",
+   "scheme": "mx.municipio",
+   "source": "inegi_cat",
+   "counts": [
+    {
+     "date": "2026-11-13",
+     "value": 16,
+     "source": "inegi_cat",
+     "locator": "https://gaia.inegi.org.mx/wscatgeo/v2/mgem/09 (numReg 16)"
+    }
+   ]
+  },
+  {
+   "key": "auxiliar",
+   "name": "Autoridades auxiliares municipales (cuarto orden de gobierno)",
+   "name_en": "Sub-municipal authorities: Tlaxcala's presidencias de comunidad, Campeche's juntas, comisarías, and agencias, Puebla's juntas auxiliares, and agencies, comisarías, and delegations elsewhere",
+   "parent": "municipio",
+   "polity_kind": "submunicipal",
+   "source": "ine_2024",
+   "counts": [
+    {
+     "date": "2024-06-02",
+     "value": 431,
+     "source": "ine_2024",
+     "locator": "INE, Elecciones 2024: Campeche \"132 Cuarto Orden de Gobierno\" and Tlaxcala \"299 Cuarto Orden de Gobierno\", the posts elected through the state electoral institutes; units elected by usos y costumbres or by municipal call are not counted"
+    }
+   ]
+  },
+  {
+   "key": "unidad_territorial",
+   "name": "Unidades territoriales de la Ciudad de México",
+   "name_en": "Mexico City participation units (colonias, pueblos, and barrios originarios)",
+   "parent": "alcaldia",
+   "polity_kind": "submunicipal",
+   "source": "iecm_pp2026",
+   "counts": [
+    {
+     "date": "2026-01-15",
+     "precision": "month",
+     "value": 1764,
+     "source": "iecm_pp2026",
+     "locator": "\"La presente convocatoria está dirigida a las 1,764 Unidades Territoriales, conforme al Marco Geográfico de Participación\""
+    }
+   ]
+  },
+  {
+   "key": "functional",
+   "name": "Ámbitos funcionales y no territoriales",
+   "name_en": "Functional and non-territorial electorates",
+   "parent": "national",
+   "elects": false,
+   "source": "cpeum"
+  }
+ ],
+ "classes": [
+  {
+   "key": "presidente",
+   "tier": "national",
+   "name": "Elección de la Presidencia de la República",
+   "name_en": "President of the Republic",
+   "category": "executive",
+   "goal": "national",
+   "first_held": "1917-03-11",
+   "measure": {
+    "unit": "contest",
+    "grain": [
+     "mx.entidad",
+     "mx.distrito_federal"
+    ],
+    "fine": [
+     "mx.municipio",
+     "mx.seccion",
+     "mx.casilla"
+    ]
+   },
+   "note": "Direct election by plurality, one round, for a six-year term with no re-election (CPEUM arts. 81 and 83; four-year terms 1917-1928). Mexicans abroad vote since 2006. Interim and substitute presidents named by Congress are the class presidente_congreso.",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (arts. 81 and 83)",
+   "est_votes": 60000000,
+   "effort": 2,
+   "finest_note": "casilla (polling station) inside the sección electoral; SICEEF CSVs by casilla from 1994",
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "special"
+     ],
+     "office_kinds": [
+      "head_of_state"
+     ],
+     "iso_pattern": "MX",
+     "valid_from": "1917-02-05"
+    }
+   ],
+   "cadence": [
+    {
+     "period_years": 6,
+     "phase": 2,
+     "term_years": 6,
+     "called": false,
+     "runoff": "none",
+     "administered_by": "Instituto Nacional Electoral (Instituto Federal Electoral until 2014)",
+     "source": "lgipe",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf (art. 22: \"Las elecciones ordinarias deberán celebrarse el primer domingo de junio del año que corresponda\")",
+     "month": 6,
+     "day_rule": "jun_first_sunday",
+     "valid_from": "2014-05-24"
+    },
+    {
+     "period_years": 6,
+     "phase": 2,
+     "term_years": 6,
+     "called": false,
+     "runoff": "none",
+     "administered_by": "Instituto Nacional Electoral (Instituto Federal Electoral until 2014)",
+     "source": "lgipe",
+     "locator": "COFIPE as reformed in 1996 (first Sunday of July); recorded from the 1997 to 2012 election days and the LGIPE transitory article that kept 1 July 2018",
+     "month": 7,
+     "day_rule": "jul_first_sunday",
+     "valid_from": "1996-11-23",
+     "valid_to": "2014-05-23"
+    },
+    {
+     "period_years": 6,
+     "phase": 2,
+     "term_years": 6,
+     "called": false,
+     "runoff": "none",
+     "administered_by": "Instituto Nacional Electoral (Instituto Federal Electoral until 2014)",
+     "source": "lgipe",
+     "locator": "COFIPE of 15 August 1990 (third Sunday of August), recorded from the 1991 and 1994 election days",
+     "month": 8,
+     "day_rule": "aug_third_sunday",
+     "valid_from": "1990-08-15",
+     "valid_to": "1996-11-22"
+    }
+   ],
+   "access": [
+    {
+     "platform": "INE SICEEF, Atlas de Resultados de las Elecciones Federales",
+     "url": "https://siceef.ine.mx/downloadDB.html",
+     "format": "csv",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "1991-08-18",
+     "finest": "mx.casilla",
+     "source": "ine_siceef",
+     "evidence": "Bases de datos page (Wayback 2026-10-19): CSV by sección and casilla for every federal process from 1991, with the 1992, 1995, and 2003 extraordinary elections; the live site is unreachable from abroad"
+    },
+    {
+     "platform": "INE Cómputos Distritales 2018",
+     "url": "https://computos2018.ine.mx/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2018-07-01",
+     "last_date": "2018-07-01",
+     "finest": "mx.casilla",
+     "source": "ine_computos2018",
+     "evidence": "District count results by casilla with a downloadable database"
+    },
+    {
+     "platform": "INE Cómputos Distritales 2021",
+     "url": "https://computos2021.ine.mx/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2021-06-06",
+     "last_date": "2021-06-06",
+     "finest": "mx.casilla",
+     "source": "ine_computos2021",
+     "evidence": "District count results by casilla with a downloadable database"
+    },
+    {
+     "platform": "INE Cómputos Distritales 2024",
+     "url": "https://computos2024.ine.mx/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2024-06-02",
+     "last_date": "2024-06-02",
+     "finest": "mx.casilla",
+     "source": "ine_computos2024",
+     "evidence": "District count results by casilla with a downloadable database"
+    }
+   ],
+   "dates": [
+    {
+     "date": "1917-03-11",
+     "through": "1988-07-06",
+     "note": "Presidential elections from 1917 (and the extraordinary one of 1929) to 1988 predate the IFE's databases; the Colegio Electoral's declarations in the Diario de los Debates are the record."
+    },
+    {
+     "date": "1994-08-21",
+     "contests": 1,
+     "source": "ine_siceef"
+    },
+    {
+     "date": "2000-07-02",
+     "contests": 1,
+     "source": "ine_siceef"
+    },
+    {
+     "date": "2006-07-02",
+     "contests": 1,
+     "source": "ine_siceef"
+    },
+    {
+     "date": "2012-07-01",
+     "contests": 1,
+     "source": "ine_siceef"
+    },
+    {
+     "date": "2018-07-01",
+     "contests": 1,
+     "source": "ine_computos2018"
+    },
+    {
+     "date": "2024-06-02",
+     "contests": 1,
+     "source": "ine_computos2024"
+    }
+   ]
+  },
+  {
+   "key": "diputados",
+   "tier": "national",
+   "name": "Elección de la Cámara de Diputados",
+   "name_en": "Chamber of Deputies",
+   "category": "legislature",
+   "goal": "national",
+   "first_held": "1917-03-11",
+   "measure": {
+    "schemes": [
+     "mx.distrito_federal",
+     "mx.circunscripcion"
+    ],
+    "fine": [
+     "mx.municipio",
+     "mx.seccion",
+     "mx.casilla"
+    ]
+   },
+   "note": "500 deputies for three years: 300 by plurality in single-member districts and 200 from closed lists in five circunscripciones by proportional representation, a parallel system with an 8-point overrepresentation cap (CPEUM arts. 52-54). Before 1979 single-member districts only, with party deputies from 1964; 400 seats 1979-1985. Extraordinary district elections (special) belong here. Contests are counted as 300 districts plus 5 circunscripciones.",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (arts. 51-54)",
+   "est_votes": 59000000,
+   "effort": 2,
+   "finest_note": "casilla inside the sección electoral; 300 federal districts redrawn by INE (2017, 2023)",
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "special",
+      "by_election"
+     ],
+     "body_kinds": [
+      "lower_house"
+     ],
+     "iso_pattern": "MX",
+     "valid_from": "1917-02-05"
+    }
+   ],
+   "cadence": [
+    {
+     "period_years": 3,
+     "phase": 0,
+     "term_years": 3,
+     "called": false,
+     "runoff": "none",
+     "administered_by": "Instituto Nacional Electoral (Instituto Federal Electoral until 2014)",
+     "source": "lgipe",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf (art. 22: \"Las elecciones ordinarias deberán celebrarse el primer domingo de junio del año que corresponda\")",
+     "month": 6,
+     "day_rule": "jun_first_sunday",
+     "valid_from": "2014-05-24"
+    },
+    {
+     "period_years": 3,
+     "phase": 0,
+     "term_years": 3,
+     "called": false,
+     "runoff": "none",
+     "administered_by": "Instituto Nacional Electoral (Instituto Federal Electoral until 2014)",
+     "source": "lgipe",
+     "locator": "COFIPE as reformed in 1996 (first Sunday of July); recorded from the 1997 to 2012 election days and the LGIPE transitory article that kept 1 July 2018",
+     "month": 7,
+     "day_rule": "jul_first_sunday",
+     "valid_from": "1996-11-23",
+     "valid_to": "2014-05-23"
+    },
+    {
+     "period_years": 3,
+     "phase": 0,
+     "term_years": 3,
+     "called": false,
+     "runoff": "none",
+     "administered_by": "Instituto Nacional Electoral (Instituto Federal Electoral until 2014)",
+     "source": "lgipe",
+     "locator": "COFIPE of 15 August 1990 (third Sunday of August), recorded from the 1991 and 1994 election days",
+     "month": 8,
+     "day_rule": "aug_third_sunday",
+     "valid_from": "1990-08-15",
+     "valid_to": "1996-11-22"
+    }
+   ],
+   "access": [
+    {
+     "platform": "INE SICEEF, Atlas de Resultados de las Elecciones Federales",
+     "url": "https://siceef.ine.mx/downloadDB.html",
+     "format": "csv",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "1991-08-18",
+     "finest": "mx.casilla",
+     "source": "ine_siceef",
+     "evidence": "Bases de datos page (Wayback 2026-10-19): CSV by sección and casilla for every federal process from 1991, with the 1992, 1995, and 2003 extraordinary elections; the live site is unreachable from abroad"
+    },
+    {
+     "platform": "INE Cómputos Distritales 2018",
+     "url": "https://computos2018.ine.mx/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2018-07-01",
+     "last_date": "2018-07-01",
+     "finest": "mx.casilla",
+     "source": "ine_computos2018",
+     "evidence": "District count results by casilla with a downloadable database"
+    },
+    {
+     "platform": "INE Cómputos Distritales 2021",
+     "url": "https://computos2021.ine.mx/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2021-06-06",
+     "last_date": "2021-06-06",
+     "finest": "mx.casilla",
+     "source": "ine_computos2021",
+     "evidence": "District count results by casilla with a downloadable database"
+    },
+    {
+     "platform": "INE Cómputos Distritales 2024",
+     "url": "https://computos2024.ine.mx/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2024-06-02",
+     "last_date": "2024-06-02",
+     "finest": "mx.casilla",
+     "source": "ine_computos2024",
+     "evidence": "District count results by casilla with a downloadable database"
+    }
+   ],
+   "dates": [
+    {
+     "date": "1917-03-11",
+     "through": "1988-07-06",
+     "note": "Chamber elections from 1917 (every two years to 1932, every three since 1934) to 1988 predate the IFE's databases."
+    },
+    {
+     "date": "1991-08-18",
+     "contests": 305,
+     "source": "ine_siceef",
+     "seats": 500
+    },
+    {
+     "date": "1994-08-21",
+     "contests": 305,
+     "source": "ine_siceef",
+     "seats": 500
+    },
+    {
+     "date": "1997-07-06",
+     "contests": 305,
+     "source": "ine_siceef",
+     "seats": 500
+    },
+    {
+     "date": "2000-07-02",
+     "contests": 305,
+     "source": "ine_siceef",
+     "seats": 500
+    },
+    {
+     "date": "2003-07-06",
+     "contests": 305,
+     "source": "ine_siceef",
+     "seats": 500
+    },
+    {
+     "date": "2006-07-02",
+     "contests": 305,
+     "source": "ine_siceef",
+     "seats": 500
+    },
+    {
+     "date": "2009-07-05",
+     "contests": 305,
+     "source": "ine_siceef",
+     "seats": 500
+    },
+    {
+     "date": "2012-07-01",
+     "contests": 305,
+     "source": "ine_siceef",
+     "seats": 500
+    },
+    {
+     "date": "2015-06-07",
+     "contests": 305,
+     "source": "ine_siceef",
+     "seats": 500
+    },
+    {
+     "date": "2018-07-01",
+     "contests": 305,
+     "source": "ine_computos2018",
+     "seats": 500
+    },
+    {
+     "date": "2021-06-06",
+     "contests": 305,
+     "source": "ine_computos2021",
+     "seats": 500
+    },
+    {
+     "date": "2024-06-02",
+     "contests": 305,
+     "source": "ine_computos2024",
+     "seats": 500
+    }
+   ]
+  },
+  {
+   "key": "senado",
+   "tier": "national",
+   "name": "Elección de la Cámara de Senadores",
+   "name_en": "Senate",
+   "category": "legislature",
+   "goal": "national",
+   "first_held": "1917-03-11",
+   "measure": {
+    "schemes": [
+     "mx.entidad"
+    ],
+    "fine": [
+     "mx.municipio",
+     "mx.seccion",
+     "mx.casilla"
+    ]
+   },
+   "note": "128 senators for six years since 2000: in each state and Mexico City two by plurality (a list of two formulas) and one to the runner-up party's first formula (first minority), plus 32 from a national list by proportional representation (CPEUM art. 56). Two per state from 1917, renewed by halves until 1988-1991; 96 elected in 1994 and 32 by national list in 1997 for three years. Contests are counted as 32 entities plus the national list.",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (art. 56)",
+   "est_votes": 59000000,
+   "effort": 2,
+   "finest_note": "casilla inside the sección electoral",
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "special",
+      "by_election"
+     ],
+     "body_kinds": [
+      "upper_house"
+     ],
+     "iso_pattern": "MX",
+     "valid_from": "1917-02-05"
+    }
+   ],
+   "cadence": [
+    {
+     "period_years": 6,
+     "phase": 2,
+     "term_years": 6,
+     "called": false,
+     "runoff": "none",
+     "administered_by": "Instituto Nacional Electoral (Instituto Federal Electoral until 2014)",
+     "source": "lgipe",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf (art. 22: \"Las elecciones ordinarias deberán celebrarse el primer domingo de junio del año que corresponda\")",
+     "month": 6,
+     "day_rule": "jun_first_sunday",
+     "valid_from": "2014-05-24"
+    },
+    {
+     "period_years": 6,
+     "phase": 2,
+     "term_years": 6,
+     "called": false,
+     "runoff": "none",
+     "administered_by": "Instituto Nacional Electoral (Instituto Federal Electoral until 2014)",
+     "source": "lgipe",
+     "locator": "COFIPE as reformed in 1996 (first Sunday of July); recorded from the 1997 to 2012 election days and the LGIPE transitory article that kept 1 July 2018",
+     "month": 7,
+     "day_rule": "jul_first_sunday",
+     "valid_from": "1996-11-23",
+     "valid_to": "2014-05-23"
+    }
+   ],
+   "access": [
+    {
+     "platform": "INE SICEEF, Atlas de Resultados de las Elecciones Federales",
+     "url": "https://siceef.ine.mx/downloadDB.html",
+     "format": "csv",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "1991-08-18",
+     "finest": "mx.casilla",
+     "source": "ine_siceef",
+     "evidence": "Bases de datos page (Wayback 2026-10-19): CSV by sección and casilla for every federal process from 1991, with the 1992, 1995, and 2003 extraordinary elections; the live site is unreachable from abroad"
+    },
+    {
+     "platform": "INE Cómputos Distritales 2018",
+     "url": "https://computos2018.ine.mx/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2018-07-01",
+     "last_date": "2018-07-01",
+     "finest": "mx.casilla",
+     "source": "ine_computos2018",
+     "evidence": "District count results by casilla with a downloadable database"
+    },
+    {
+     "platform": "INE Cómputos Distritales 2021",
+     "url": "https://computos2021.ine.mx/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2021-06-06",
+     "last_date": "2021-06-06",
+     "finest": "mx.casilla",
+     "source": "ine_computos2021",
+     "evidence": "District count results by casilla with a downloadable database"
+    },
+    {
+     "platform": "INE Cómputos Distritales 2024",
+     "url": "https://computos2024.ine.mx/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2024-06-02",
+     "last_date": "2024-06-02",
+     "finest": "mx.casilla",
+     "source": "ine_computos2024",
+     "evidence": "District count results by casilla with a downloadable database"
+    }
+   ],
+   "dates": [
+    {
+     "date": "1917-03-11",
+     "through": "1988-07-06",
+     "note": "Senate elections from 1917 to 1988 predate the IFE's databases."
+    },
+    {
+     "date": "1991-08-18",
+     "contests": 32,
+     "source": "ine_siceef",
+     "seats": 32,
+     "note": "One senator per entity, half renewal."
+    },
+    {
+     "date": "1994-08-21",
+     "contests": 32,
+     "source": "ine_siceef",
+     "seats": 96,
+     "note": "Three senators per entity: two by plurality and one first minority."
+    },
+    {
+     "date": "1997-07-06",
+     "contests": 1,
+     "source": "ine_siceef",
+     "seats": 32,
+     "note": "32 senators by national list for a three-year term."
+    },
+    {
+     "date": "2000-07-02",
+     "contests": 33,
+     "source": "ine_siceef",
+     "seats": 128
+    },
+    {
+     "date": "2006-07-02",
+     "contests": 33,
+     "source": "ine_siceef",
+     "seats": 128
+    },
+    {
+     "date": "2012-07-01",
+     "contests": 33,
+     "source": "ine_siceef",
+     "seats": 128
+    },
+    {
+     "date": "2018-07-01",
+     "contests": 33,
+     "source": "ine_computos2018",
+     "seats": 128
+    },
+    {
+     "date": "2024-06-02",
+     "contests": 33,
+     "source": "ine_computos2024",
+     "seats": 128
+    }
+   ]
+  },
+  {
+   "key": "consulta_popular",
+   "tier": "national",
+   "name": "Consulta popular federal",
+   "name_en": "Federal popular consultation",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "valid_from": "2012-08-10",
+   "first_held": "2021-08-01",
+   "measure": {
+    "unit": "question",
+    "grain": [
+     "mx.entidad"
+    ],
+    "fine": [
+     "mx.distrito_federal",
+     "mx.seccion"
+    ]
+   },
+   "note": "Called by the President, a third of either chamber, or 2% of registered voters, with the Supreme Court ruling on the question; binding with 40% turnout (CPEUM art. 35 VIII). Held on the first Sunday of August since the 2019 reform. One so far: 1 August 2021, on investigating past political actors, 7.1% turnout.",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (art. 35 VIII, numeral 5o: \"se realizarán el primer domingo de agosto\", DOF 20-12-2019)",
+   "est_votes": 6700000,
+   "effort": 2,
+   "match": [
+    {
+     "election_kinds": [
+      "referendum"
+     ],
+     "contest_kinds": [
+      "ballot_question"
+     ],
+     "iso_pattern": "MX"
+    }
+   ],
+   "cadence": [
+    {
+     "source": "cpeum",
+     "month": 8,
+     "day_rule": "aug_first_sunday",
+     "called": true,
+     "administered_by": "Instituto Nacional Electoral",
+     "valid_from": "2019-12-21",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (art. 35 VIII 5o)"
+    }
+   ],
+   "access": [
+    {
+     "platform": "INE Consulta Popular 2021 cómputos",
+     "url": "https://www.ine.mx/consulta-popular/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2021-08-01",
+     "last_date": "2021-08-01",
+     "source": "ine_cp",
+     "evidence": "INE's page for the consultation of 1 August 2021"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2021-08-01",
+     "contests": 1,
+     "source": "ine_cp",
+     "quote": "la Consulta Popular que tendrá lugar el 1 de agosto de 2021"
+    }
+   ]
+  },
+  {
+   "key": "revocacion_mandato",
+   "tier": "national",
+   "name": "Revocación de mandato de la Presidencia de la República",
+   "name_en": "Presidential recall vote",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "valid_from": "2019-12-21",
+   "first_held": "2022-04-10",
+   "measure": {
+    "unit": "question",
+    "grain": [
+     "mx.entidad"
+    ],
+    "fine": [
+     "mx.distrito_federal",
+     "mx.seccion"
+    ]
+   },
+   "note": "Requested by 3% of registered voters in 17 states; valid with 40% turnout and decided by absolute majority (CPEUM art. 35 IX). Since the reform of 2 June 2026 held on the first Sunday of June of the fourth year of the term, with a federal or local election day; the first was held alone on 10 April 2022 (17.8% turnout).",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (art. 35 IX, numeral 3o reformed DOF 02-06-2026)",
+   "est_votes": 16500000,
+   "effort": 2,
+   "match": [
+    {
+     "election_kinds": [
+      "recall"
+     ],
+     "iso_pattern": "MX"
+    }
+   ],
+   "cadence": [
+    {
+     "source": "cpeum",
+     "month": 6,
+     "day_rule": "jun_first_sunday",
+     "called": true,
+     "term_years": 6,
+     "administered_by": "Instituto Nacional Electoral",
+     "valid_from": "2026-06-03",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (art. 35 IX 3o: \"el primer domingo de junio del cuarto año del periodo constitucional\")"
+    },
+    {
+     "source": "lfrm",
+     "called": true,
+     "administered_by": "Instituto Nacional Electoral",
+     "valid_from": "2019-12-21",
+     "valid_to": "2026-06-02"
+    }
+   ],
+   "access": [
+    {
+     "platform": "INE Cómputos de la Revocación de Mandato 2022",
+     "url": "https://computosrm2022.ine.mx/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2022-04-10",
+     "last_date": "2022-04-10",
+     "finest": "mx.casilla",
+     "source": "ine_rm2022",
+     "evidence": "District counts site for the 2022 recall vote"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2022-04-10",
+     "contests": 1,
+     "source": "ine_rm",
+     "quote": "El 10 de abril"
+    }
+   ]
+  },
+  {
+   "key": "judicial_federal",
+   "tier": "national",
+   "name": "Elección de personas juzgadoras del Poder Judicial de la Federación",
+   "name_en": "Federal judicial elections",
+   "category": "judicial",
+   "goal": "national",
+   "valid_from": "2024-09-16",
+   "first_held": "2025-06-01",
+   "measure": {
+    "unit": "office",
+    "grain": [
+     "mx.entidad"
+    ],
+    "fine": [
+     "mx.distrito_federal",
+     "mx.seccion"
+    ]
+   },
+   "note": "Since the judicial reform of 15 September 2024, Supreme Court justices, Judicial Discipline Tribunal and Electoral Tribunal magistrates, circuit magistrates, and district judges are elected by popular vote from lists nominated by the three branches, nationally, by circuit, or by judicial electoral district (CPEUM arts. 94-97). First held 1 June 2025 for 881 posts with about 13% turnout; the decree of 2 June 2026 moved the next election, for every post not renewed in 2025, to the first Sunday of June 2028, coinciding with the state judicial elections.",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (art. 96; transitorio tercero of DOF 02-06-2026: \"el primer domingo de junio del año 2028\")",
+   "est_votes": 13000000,
+   "effort": 3,
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "special"
+     ],
+     "name_pattern": "(Suprema Corte|Magistrad|Juez|Jueza|Tribunal|judicial)",
+     "valid_from": "2024-09-16"
+    }
+   ],
+   "cadence": [
+    {
+     "source": "cpeum",
+     "month": 6,
+     "day_rule": "jun_first_sunday",
+     "called": false,
+     "administered_by": "Instituto Nacional Electoral",
+     "valid_from": "2024-09-16",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (art. 96: with the federal ordinary elections; 2025 and 2028 set by transitory articles)"
+    }
+   ],
+   "access": [
+    {
+     "platform": "INE Cómputos DJ 2025",
+     "url": "https://computospj2025.ine.mx/",
+     "format": "csv, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "first_date": "2025-06-01",
+     "last_date": "2025-06-01",
+     "source": "ine_pj2025",
+     "evidence": "District count site for the 2025 judicial election"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2025-06-01",
+     "contests": null,
+     "source": "ine_pj2025",
+     "note": "Proceso Electoral Extraordinario del Poder Judicial de la Federación 2024-2025.",
+     "election_kind": "special"
+    },
+    {
+     "date": "2028-06-04",
+     "contests": null,
+     "source": "cpeum",
+     "note": "Set by the decree of 2 June 2026 for every federal judicial post not renewed in 2025."
+    }
+   ]
+  },
+  {
+   "key": "presidente_congreso",
+   "tier": "national",
+   "name": "Designación de Presidente interino o sustituto por el Congreso",
+   "name_en": "Interim and substitute presidents chosen by Congress",
+   "category": "indirect",
+   "goal": "national",
+   "first_held": "1920-05-24",
+   "measure": {
+    "unit": "ballot"
+   },
+   "note": "When the presidency falls vacant, Congress (or its Permanent Commission) names an interim or substitute president by secret ballot of an absolute majority (CPEUM arts. 84-85): Adolfo de la Huerta 1920, Emilio Portes Gil 1928, and Abelardo L. Rodríguez 1932. The record is the Diario de los Debates.",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (arts. 84-85)",
+   "est_votes": 500,
+   "effort": 3,
+   "match": [
+    {
+     "election_kinds": [
+      "indirect"
+     ],
+     "office_kinds": [
+      "head_of_state"
+     ],
+     "iso_pattern": "MX"
+    }
+   ]
+  },
+  {
+   "key": "constituyente_1916",
+   "tier": "national",
+   "name": "Congreso Constituyente de 1916-1917",
+   "name_en": "Constituent Congress of Querétaro (1916)",
+   "category": "legislature",
+   "goal": "national",
+   "valid_from": "1916-09-19",
+   "valid_to": "1917-01-31",
+   "first_held": "1916-10-22",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Elected by direct vote in single-member districts on 22 October 1916, on the 1912 division of 244 districts (the election was held in 216 of them); it wrote the Constitution of 1917. The record is the Diario de los Debates del Congreso Constituyente.",
+   "source": "tepjf_constituyentes_1916",
+   "est_votes": 300000,
+   "effort": 4,
+   "match": [
+    {
+     "election_kinds": [
+      "general"
+     ],
+     "body_kinds": [
+      "constituent_assembly"
+     ],
+     "iso_pattern": "MX",
+     "valid_to": "1917-01-31"
+    }
+   ]
+  },
+  {
+   "key": "presidente_1824",
+   "tier": "national",
+   "name": "Elecciones presidenciales indirectas (1824-1911)",
+   "name_en": "Indirect presidential elections, 1824-1911",
+   "category": "indirect",
+   "goal": "national",
+   "valid_from": "1824-10-04",
+   "valid_to": "1917-02-05",
+   "first_held": "1824-10-01",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Under the constitutions of 1824 and 1857 the president was chosen indirectly: by the state legislatures (1824-1853) and then by electoral colleges of electors chosen in primary elections (1857-1911, Madero's election of 1911 the last). Votes are electors' and legislatures' votes from the Diario de los Debates and Congress's declarations; no popular counts survive for most years.",
+   "source": "cpeum",
+   "est_votes": 20000,
+   "effort": 5,
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "indirect"
+     ],
+     "office_kinds": [
+      "head_of_state"
+     ],
+     "iso_pattern": "MX",
+     "valid_to": "1917-02-05",
+     "precedence": 1
+    }
+   ]
+  },
+  {
+   "key": "congreso_1824",
+   "tier": "national",
+   "name": "Elecciones al Congreso de la Unión (1822-1916)",
+   "name_en": "Congress elections, 1822-1916",
+   "category": "legislature",
+   "goal": "national",
+   "valid_from": "1822-01-01",
+   "valid_to": "1917-02-05",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Congresses of the Empire, the First Federal Republic, the centralist republics, and the Restored Republic and Porfiriato, elected indirectly through electors until the Ley Electoral of 1911 made deputy elections direct (first held 30 June 1912). Senate restored in 1874.",
+   "source": "cpeum",
+   "est_votes": 50000,
+   "effort": 5,
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "indirect"
+     ],
+     "body_kinds": [
+      "lower_house",
+      "upper_house"
+     ],
+     "iso_pattern": "MX",
+     "valid_to": "1917-02-05",
+     "precedence": 1
+    }
+   ]
+  },
+  {
+   "key": "gubernatura",
+   "tier": "entidad",
+   "name": "Elección de Gubernaturas y de la Jefatura de Gobierno",
+   "name_en": "State governors and the Head of Government of Mexico City",
+   "category": "executive",
+   "goal": "subnational",
+   "first_held": "1917-01-01",
+   "measure": {
+    "unit": "polity",
+    "schemes": [
+     "mx.entidad"
+    ],
+    "fine": [
+     "mx.municipio",
+     "mx.seccion",
+     "mx.casilla"
+    ]
+   },
+   "note": "Each state elects its governor by plurality for six years with no re-election (CPEUM art. 116 I); Mexico City elects its Head of Government since 1997 (art. 122). Each state's constitution sets the year; terms were shortened or lengthened between 2015 and 2022 so that every state votes with a federal election (Aguascalientes and Quintana Roo, elected in 2022, vote again in 2027). Extraordinary elections (Colima 2016, Puebla 2019) belong here. The Chamber of Deputies' 2007 study lists Durango's 2007-07-01 election as including a governor, which the IFE's 2010 and INE's 2016 calendars contradict (Durango elected its governor on 2010-07-04 and 2016-06-05); it is not counted. The same study's Estado de México 2006-03-12 governor line is likewise left out because its table lists deputies and ayuntamientos only.",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (arts. 116 I and 122)",
+   "est_votes": 18000000,
+   "effort": 3,
+   "finest_note": "casilla, in each OPLE's cómputos",
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "local",
+      "special"
+     ],
+     "office_kinds": [
+      "governor",
+      "head_of_government"
+     ],
+     "iso_pattern": "MX-*"
+    }
+   ],
+   "cadence": [
+    {
+     "source": "lgipe",
+     "period_years": 6,
+     "month": 6,
+     "day_rule": "jun_first_sunday",
+     "term_years": 6,
+     "called": false,
+     "runoff": "none",
+     "administered_by": "The state electoral institute (OPLE) under INE's coordination",
+     "valid_from": "2014-05-24",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf (art. 25.1: local elections on the first Sunday of June; the year is each state's)"
+    }
+   ],
+   "access": [
+    {
+     "platform": "The state electoral institute (OPLE) of each entity: cómputos and PREP sites",
+     "url": "https://www.ine.mx/voto-y-elecciones/opl/",
+     "format": "csv, xlsx, pdf, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "evidence": "Each of the 32 OPLEs publishes its own cómputos; formats and depth differ by state and are not yet surveyed",
+     "role": "publishes"
+    }
+   ],
+   "dates": [
+    {
+     "date": "1917-01-01",
+     "through": "1989-12-31",
+     "note": "Per-state elections before 1990 are not yet enumerated; no source has been found that reaches them."
+    },
+    {
+     "date": "1990-01-01",
+     "through": "1999-12-31",
+     "note": "Not enumerated for 1990-1999: Estado de México 1991, 1994, and 1996; Tabasco, Tlaxcala, and Veracruz 1991; Sonora, Tlaxcala, and Distrito Federal 1994; Durango, Zacatecas, Puebla, Tlaxcala, and Oaxaca 1995 (state articles missing); Guerrero 1996 and 1999 and Jalisco 1998 extraordinary; and the state-years where the Anexo and the state article give different days (Baja California 1992 and 1998, Baja California Sur 1996, Campeche 1994, Chiapas 1991, Coahuila 1990 and 1996, Guerrero 1993 and 1999 first rounds, Quintana Roo 1990, Querétaro 1994). Before 1990 no source has been found."
+    },
+    {
+     "date": "1991-07-07",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CAM": 1,
+      "COL": 1,
+      "NLE": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1991-07-07, Gobernador: Campeche, Colima, Nuevo León."
+    },
+    {
+     "date": "1991-08-18",
+     "contests": 4,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "GUA": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1991-08-18, Gobernador: Guanajuato, Querétaro, San Luis Potosí, Sonora."
+    },
+    {
+     "date": "1992-07-05",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MIC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-07-05, Gobernador: Michoacán."
+    },
+    {
+     "date": "1992-07-12",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHH": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-07-12, Gobernador: Chihuahua."
+    },
+    {
+     "date": "1992-08-02",
+     "contests": 5,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "AGU": 1,
+      "DUR": 1,
+      "OAX": 1,
+      "VER": 1,
+      "ZAC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-08-02, Gobernador: Aguascalientes, Durango, Oaxaca, Veracruz, Zacatecas."
+    },
+    {
+     "date": "1992-11-08",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "PUE": 1,
+      "SIN": 1,
+      "TAM": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-11-08, Gobernador: Puebla, Sinaloa, Tamaulipas."
+    },
+    {
+     "date": "1992-11-15",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "TLA": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-11-15, Gobernador: Tlaxcala."
+    },
+    {
+     "date": "1993-02-07",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "BCS": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-02-07, Gobernador: Baja California Sur."
+    },
+    {
+     "date": "1993-02-21",
+     "contests": 2,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "HID": 1,
+      "ROO": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-02-21, Gobernador: Hidalgo, Quintana Roo."
+    },
+    {
+     "date": "1993-04-18",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "SLP": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-04-18, Gobernador: San Luis Potosí."
+    },
+    {
+     "date": "1993-07-04",
+     "contests": 2,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MEX": 1,
+      "NAY": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-07-04, Gobernador: Estado de México, Nayarit."
+    },
+    {
+     "date": "1993-09-26",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "COA": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-09-26, Gobernador: Coahuila."
+    },
+    {
+     "date": "1993-11-28",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "YUC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-11-28, Gobernador: Yucatán."
+    },
+    {
+     "date": "1994-03-20",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MOR": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1994-03-20, Gobernador: Morelos."
+    },
+    {
+     "date": "1994-08-21",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHP": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1994-08-21, Gobernador: Chiapas."
+    },
+    {
+     "date": "1994-11-20",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "TAB": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1994-11-20, Gobernador: Tabasco."
+    },
+    {
+     "date": "1995-02-12",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "JAL": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-02-12, Gobernador: Jalisco."
+    },
+    {
+     "date": "1995-05-28",
+     "contests": 2,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "GUA": 1,
+      "YUC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-05-28, Gobernador: Guanajuato, Yucatán."
+    },
+    {
+     "date": "1995-08-06",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "BCN": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-08-06, Gobernador: Baja California."
+    },
+    {
+     "date": "1995-11-12",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MIC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-11-12, Gobernador: Michoacán."
+    },
+    {
+     "date": "1997-07-06",
+     "contests": 7,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CAM": 1,
+      "CMX": 1,
+      "COL": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1997-07-06, Gobernador: Campeche, Distrito Federal, Colima, Nuevo León, Querétaro, San Luis Potosí, Sonora."
+    },
+    {
+     "date": "1998-07-05",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHH": 1,
+      "DUR": 1,
+      "ZAC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-07-05, Gobernador: Chihuahua, Durango, Zacatecas."
+    },
+    {
+     "date": "1998-08-02",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "AGU": 1,
+      "OAX": 1,
+      "VER": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-08-02, Gobernador: Aguascalientes, Oaxaca, Veracruz."
+    },
+    {
+     "date": "1998-10-25",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "TAM": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-10-25, Gobernador: Tamaulipas."
+    },
+    {
+     "date": "1998-11-08",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "PUE": 1,
+      "SIN": 1,
+      "TLA": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-11-08, Gobernador: Puebla, Sinaloa, Tlaxcala."
+    },
+    {
+     "date": "1999-02-07",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "BCS": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-02-07, Gobernador: Baja California Sur."
+    },
+    {
+     "date": "1999-02-21",
+     "contests": 2,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "HID": 1,
+      "ROO": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-02-21, Gobernador: Hidalgo, Quintana Roo."
+    },
+    {
+     "date": "1999-07-04",
+     "contests": 2,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MEX": 1,
+      "NAY": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-07-04, Gobernador: Estado de México, Nayarit."
+    },
+    {
+     "date": "1999-09-26",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "COA": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-09-26, Gobernador: Coahuila."
+    },
+    {
+     "date": "2000-07-02",
+     "contests": 2,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "GUA": 1,
+      "MOR": 1
+     },
+     "quote": "Elecciones estatales de Guanajuato de 2000 and Morelos de 2000, 2 de julio de 2000, Gobernador."
+    },
+    {
+     "date": "2000-08-20",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "CHP": 1
+     },
+     "quote": "Elecciones estatales de Chiapas de 2000, domingo 20 de agosto de 2000, Gobernador (Pablo Salazar Mendiguchía)."
+    },
+    {
+     "date": "2000-10-15",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "TAB": 1
+     },
+     "quote": "Elecciones estatales de Tabasco de 2000, 15 de octubre de 2000, Gobernador; annulled."
+    },
+    {
+     "date": "2000-11-12",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "JAL": 1
+     },
+     "quote": "Elecciones estatales de Jalisco de 2000, 12 de noviembre de 2000, Gobernador."
+    },
+    {
+     "date": "2001-05-27",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "YUC": 1
+     },
+     "quote": "Elecciones estatales de Yucatán de 2001, 27 de mayo de 2001, Gobernador."
+    },
+    {
+     "date": "2001-08-05",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "TAB": 1
+     },
+     "quote": "Elecciones estatales extraordinarias de Tabasco de 2001, domingo 5 de agosto de 2001, rerun of the annulled governor election of 15 October 2000."
+    },
+    {
+     "date": "2001-11-11",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "MIC": 1
+     },
+     "quote": "Elecciones estatales de Michoacán de 2001, domingo 11 de noviembre de 2001, Gobernador."
+    },
+    {
+     "date": "2003-07-06",
+     "contests": 6,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "CAM": 1,
+      "COL": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1
+     },
+     "quote": "Per-state articles: Campeche, Colima, Nuevo León, Querétaro, San Luis Potosí, and Sonora, 6 de julio de 2003, Gobernador. Colima's was annulled."
+    },
+    {
+     "date": "2003-12-07",
+     "contests": 1,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "COL": 1
+     },
+     "quote": "Elecciones estatales extraordinarias de Colima de 2003, 7 de diciembre (rerun of the annulled governor election)."
+    },
+    {
+     "date": "2004-07-04",
+     "contests": 3,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "CHH": 1,
+      "DUR": 1,
+      "ZAC": 1
+     },
+     "quote": "Per-state articles: Chihuahua, Durango, and Zacatecas, 4 de julio de 2004, Gobernador; Voices of Mexico table 1 agrees."
+    },
+    {
+     "date": "2004-08-01",
+     "contests": 2,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "AGU": 1,
+      "OAX": 1
+     },
+     "quote": "Per-state articles: Aguascalientes and Oaxaca, 1 de agosto de 2004, Gobernador; Voices of Mexico table 1 agrees."
+    },
+    {
+     "date": "2004-09-05",
+     "contests": 1,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "VER": 1
+     },
+     "quote": "Elecciones estatales de Veracruz de 2004, 5 de septiembre de 2004, Gobernador (Voices of Mexico table 1 projected 15 September)."
+    },
+    {
+     "date": "2004-11-14",
+     "contests": 4,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "PUE": 1,
+      "SIN": 1,
+      "TAM": 1,
+      "TLA": 1
+     },
+     "quote": "Per-state articles: Puebla, Sinaloa, Tamaulipas, and Tlaxcala, 14 de noviembre de 2004, Gobernador (Voices of Mexico table 1 projected 3 October for Tamaulipas)."
+    },
+    {
+     "date": "2005-02-06",
+     "contests": 3,
+     "source": "cpm_360",
+     "regions": {
+      "BCS": 1,
+      "ROO": 1,
+      "GRO": 1
+     },
+     "quote": "El 6 de febrero: gubernatura, congreso y ayuntamientos en Baja California Sur y Quintana Roo; en Guerrero, en la misma fecha, solamente la gubernatura."
+    },
+    {
+     "date": "2005-02-20",
+     "contests": 1,
+     "source": "cpm_360",
+     "regions": {
+      "HID": 1
+     },
+     "quote": "El 20 de febrero se realizarán los comicios para la gubernatura y el congreso (Hidalgo)."
+    },
+    {
+     "date": "2005-04-10",
+     "contests": 1,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "COL": 1
+     },
+     "quote": "Elecciones estatales extraordinarias de Colima de 2005, 10 de abril (Anexo:Elecciones locales de México)."
+    },
+    {
+     "date": "2005-07-03",
+     "contests": 2,
+     "source": "cpm_360",
+     "regions": {
+      "MEX": 1,
+      "NAY": 1
+     },
+     "quote": "El 3 de julio: Nayarit renueva gubernatura, congreso y municipios; el Estado de México solamente el Ejecutivo. PDBA: July 3 State of Mexico and State of Nayarit, Governor."
+    },
+    {
+     "date": "2005-09-25",
+     "contests": 1,
+     "source": "cpm_360",
+     "regions": {
+      "COA": 1
+     },
+     "quote": "El 25 de septiembre en Coahuila todos los puestos de elección popular. PDBA: September 25 Estado de Coahuila: Governor, Congress and Municipal."
+    },
+    {
+     "date": "2006-07-02",
+     "contests": 4,
+     "source": "sedia_2007",
+     "regions": {
+      "CMX": 1,
+      "GUA": 1,
+      "JAL": 1,
+      "MOR": 1
+     },
+     "quote": "Cuadro No. 2: Distrito Federal (Jefe de Gobierno), Guanajuato, Jalisco, and Morelos | Gobernador, Diputados Locales y Ayuntamientos | 2 de julio"
+    },
+    {
+     "date": "2006-08-20",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "CHP": 1
+     },
+     "quote": "Cuadro No. 2: Chiapas | Gobernador | 20 de agosto"
+    },
+    {
+     "date": "2006-10-15",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "TAB": 1
+     },
+     "quote": "Cuadro No. 2: Tabasco | Gobernador, Diputados Locales y Ayuntamientos | 15 de octubre"
+    },
+    {
+     "date": "2007-05-20",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "YUC": 1
+     },
+     "quote": "Cuadro No. 3: Yucatán | Gobernador, Diputados Locales y Ayuntamientos | 20 de mayo"
+    },
+    {
+     "date": "2007-08-05",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "BCN": 1
+     },
+     "quote": "Cuadro No. 3: Baja California | Gobernador, Diputados Locales y Ayuntamientos | 5 de agosto"
+    },
+    {
+     "date": "2007-11-11",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "MIC": 1
+     },
+     "quote": "Cuadro No. 3: Michoacán | Gobernador, Diputados Locales y Ayuntamientos | 11 de noviembre"
+    },
+    {
+     "date": "2009-07-05",
+     "contests": 6,
+     "source": "ife_cal_2009",
+     "regions": {
+      "CAM": 1,
+      "COL": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1
+     },
+     "quote": "Elecciones coincidentes, domingo 5 de julio, Gobernador (G): Campeche, Colima, Nuevo León, Querétaro, San Luis Potosí, Sonora."
+    },
+    {
+     "date": "2010-07-04",
+     "contests": 12,
+     "source": "ife_cal_2010",
+     "regions": {
+      "AGU": 1,
+      "CHH": 1,
+      "DUR": 1,
+      "HID": 1,
+      "OAX": 1,
+      "PUE": 1,
+      "ROO": 1,
+      "SIN": 1,
+      "TAM": 1,
+      "TLA": 1,
+      "VER": 1,
+      "ZAC": 1
+     },
+     "quote": "Local, 4 de julio, Gobernador (G): Aguascalientes, Chihuahua, Durango, Hidalgo, Oaxaca, Puebla, Quintana Roo, Sinaloa, Tamaulipas, Tlaxcala, Veracruz, Zacatecas."
+    },
+    {
+     "date": "2011-01-30",
+     "contests": 1,
+     "source": "ife_cal_2011",
+     "regions": {
+      "GRO": 1
+     },
+     "quote": "Guerrero | 30 de enero | G; por única ocasión, la Jornada Electoral para elegir al Gobernador del Estado tendrá verificativo el día treinta de enero de dos mil once"
+    },
+    {
+     "date": "2011-02-06",
+     "contests": 1,
+     "source": "ife_cal_2011",
+     "regions": {
+      "BCS": 1
+     },
+     "quote": "Baja California Sur | 6 de febrero | G | 16 | 5 | 5"
+    },
+    {
+     "date": "2011-07-03",
+     "contests": 3,
+     "source": "ife_cal_2011",
+     "regions": {
+      "COA": 1,
+      "MEX": 1,
+      "NAY": 1
+     },
+     "quote": "Coahuila G; México G; Nayarit G (3 de julio)"
+    },
+    {
+     "date": "2011-11-13",
+     "contests": 1,
+     "source": "ife_cal_2011",
+     "regions": {
+      "MIC": 1
+     },
+     "quote": "Michoacán | 13 de noviembre | G | 24 | 16 | 113"
+    },
+    {
+     "date": "2012-07-01",
+     "contests": 7,
+     "source": "ife_cal_2012",
+     "regions": {
+      "CHP": 1,
+      "CMX": 1,
+      "GUA": 1,
+      "JAL": 1,
+      "MOR": 1,
+      "YUC": 1,
+      "TAB": 1
+     },
+     "quote": "Cargo: GOBERNADOR in Chiapas, Guanajuato, Jalisco, Morelos, Yucatán, and Tabasco; JEFE DE GOBIERNO in Distrito Federal."
+    },
+    {
+     "date": "2013-07-07",
+     "contests": 1,
+     "source": "ife_cal_2013",
+     "regions": {
+      "BCN": 1
+     },
+     "quote": "Baja California | G | 17 DMR | Hasta 8 DRP | 5 Ay."
+    },
+    {
+     "date": "2015-06-07",
+     "contests": 9,
+     "source": "ife_cal_2015",
+     "regions": {
+      "BCS": 1,
+      "CAM": 1,
+      "COL": 1,
+      "GRO": 1,
+      "MIC": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1
+     },
+     "quote": "Ordinaria 7 de junio, Gobernador Si: Baja California Sur, Campeche, Colima, Guerrero, Michoacán, Nuevo León, Querétaro, San Luis Potosí, Sonora."
+    },
+    {
+     "date": "2016-01-17",
+     "contests": 1,
+     "source": "ine_colima_2016",
+     "regions": {
+      "COL": 1
+     },
+     "quote": "Elección Extraordinaria para Gobernador del Estado de Colima. Jornada Electoral: 17 de enero de 2016"
+    },
+    {
+     "date": "2016-06-05",
+     "contests": 12,
+     "source": "ine_calendario",
+     "regions": {
+      "AGU": 1,
+      "CHH": 1,
+      "DUR": 1,
+      "HID": 1,
+      "OAX": 1,
+      "PUE": 1,
+      "ROO": 1,
+      "SIN": 1,
+      "TAM": 1,
+      "TLA": 1,
+      "VER": 1,
+      "ZAC": 1
+     },
+     "quote": "Calendario Electoral 2016, Jornada 5 de junio, Elección Gobernador 1: Aguascalientes, Chihuahua, Durango, Hidalgo, Oaxaca, Puebla, Quintana Roo, Sinaloa, Tamaulipas, Tlaxcala, Veracruz, Zacatecas (the table also lists Colima, whose governor was elected in the extraordinary election of 17 January 2016)."
+    },
+    {
+     "date": "2017-06-04",
+     "contests": 3,
+     "source": "ine_2017",
+     "regions": {
+      "COA": 1,
+      "MEX": 1,
+      "NAY": 1
+     },
+     "quote": "Coahuila elige: 1 GOBERNADOR ...; Estado de México elige: 1 GOBERNADOR; Nayarit elige: 1 GOBERNADOR ... DÍA DE LA ELECCIÓN: 4 de junio de 2017"
+    },
+    {
+     "date": "2018-07-01",
+     "contests": 9,
+     "source": "ine_2018",
+     "regions": {
+      "CHP": 1,
+      "CMX": 1,
+      "GUA": 1,
+      "JAL": 1,
+      "MOR": 1,
+      "PUE": 1,
+      "TAB": 1,
+      "VER": 1,
+      "YUC": 1
+     },
+     "quote": "Per-state pages list '1 GUBERNATURA' (Chiapas, Guanajuato, Jalisco, Morelos, Puebla, Tabasco, Veracruz, Yucatán) or '1 JEFATURA DE GOBIERNO' (Ciudad de México) and 'DÍA DE LA ELECCIÓN: 1 de julio de 2018'."
+    },
+    {
+     "date": "2019-06-02",
+     "contests": 2,
+     "source": "ine_2019",
+     "regions": {
+      "BCN": 1,
+      "PUE": 1
+     },
+     "quote": "Baja California elige: 1 GUBERNATURA ... DÍA DE LA ELECCIÓN: 2 de junio; Elecciones extraordinarias Puebla elige: 1 GUBERNATURA 5 AYUNTAMIENTOS DÍA DE LA ELECCIÓN: 2 de junio"
+    },
+    {
+     "date": "2021-06-06",
+     "contests": 15,
+     "source": "ine_2027",
+     "regions": {
+      "BCN": 1,
+      "BCS": 1,
+      "CAM": 1,
+      "CHH": 1,
+      "COL": 1,
+      "GRO": 1,
+      "MIC": 1,
+      "NAY": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SIN": 1,
+      "SLP": 1,
+      "SON": 1,
+      "TLA": 1,
+      "ZAC": 1
+     },
+     "note": "The 15 states that elect again in 2027 other than Aguascalientes and Quintana Roo, whose 2022 governors serve shortened terms."
+    },
+    {
+     "date": "2022-06-05",
+     "contests": 6,
+     "source": "ine_2022",
+     "regions": {
+      "AGU": 1,
+      "DUR": 1,
+      "HID": 1,
+      "OAX": 1,
+      "ROO": 1,
+      "TAM": 1
+     }
+    },
+    {
+     "date": "2023-06-04",
+     "contests": 2,
+     "source": "ine_2023",
+     "regions": {
+      "COA": 1,
+      "MEX": 1
+     }
+    },
+    {
+     "date": "2024-06-02",
+     "contests": 9,
+     "source": "ine_2024",
+     "regions": {
+      "CHP": 1,
+      "CMX": 1,
+      "GUA": 1,
+      "JAL": 1,
+      "MOR": 1,
+      "PUE": 1,
+      "TAB": 1,
+      "VER": 1,
+      "YUC": 1
+     }
+    },
+    {
+     "date": "2027-06-06",
+     "contests": 17,
+     "source": "ine_2027",
+     "regions": {
+      "AGU": 1,
+      "BCN": 1,
+      "BCS": 1,
+      "CAM": 1,
+      "CHH": 1,
+      "COL": 1,
+      "GRO": 1,
+      "MIC": 1,
+      "NAY": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "ROO": 1,
+      "SIN": 1,
+      "SLP": 1,
+      "SON": 1,
+      "TLA": 1,
+      "ZAC": 1
+     }
+    }
+   ]
+  },
+  {
+   "key": "congreso_local",
+   "tier": "entidad",
+   "name": "Elección de los Congresos de los Estados y de la Ciudad de México",
+   "name_en": "State legislatures and the Congress of Mexico City",
+   "category": "legislature",
+   "goal": "subnational",
+   "first_held": "1917-01-01",
+   "measure": {
+    "unit": "polity",
+    "schemes": [
+     "mx.distrito_local"
+    ],
+    "fine": [
+     "mx.municipio",
+     "mx.seccion",
+     "mx.casilla"
+    ]
+   },
+   "note": "Unicameral, elected for three years by plurality in local districts and by proportional representation (CPEUM art. 116 II); consecutive re-election up to four terms since 2018. Mexico City's Asamblea de Representantes (1988-1994), Asamblea Legislativa (1997-2015), and Congress (since 2018) belong here; the 2016 constituent assembly is its own class. Some states add a migrant deputy.",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (arts. 116 II and 122 A II)",
+   "est_votes": 55000000,
+   "effort": 4,
+   "finest_note": "casilla, in each OPLE's cómputos",
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "local",
+      "special"
+     ],
+     "body_kinds": [
+      "unicameral",
+      "lower_house"
+     ],
+     "iso_pattern": "MX-*"
+    }
+   ],
+   "cadence": [
+    {
+     "source": "lgipe",
+     "period_years": 3,
+     "month": 6,
+     "day_rule": "jun_first_sunday",
+     "term_years": 3,
+     "called": false,
+     "administered_by": "The state electoral institute (OPLE) under INE's coordination",
+     "valid_from": "2014-05-24",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf (art. 25.1)"
+    }
+   ],
+   "access": [
+    {
+     "platform": "The state electoral institute (OPLE) of each entity: cómputos and PREP sites",
+     "url": "https://www.ine.mx/voto-y-elecciones/opl/",
+     "format": "csv, xlsx, pdf, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "evidence": "Each of the 32 OPLEs publishes its own cómputos; formats and depth differ by state and are not yet surveyed",
+     "role": "publishes"
+    }
+   ],
+   "dates": [
+    {
+     "date": "1917-01-01",
+     "through": "1989-12-31",
+     "note": "Per-state elections before 1990 are not yet enumerated; no source has been found that reaches them."
+    },
+    {
+     "date": "1990-01-01",
+     "through": "1999-12-31",
+     "note": "Not enumerated for 1990-1999: Estado de México 1991, 1994, and 1996; Tabasco, Tlaxcala, and Veracruz 1991; Sonora, Tlaxcala, and Distrito Federal 1994; Durango, Zacatecas, Puebla, Tlaxcala, and Oaxaca 1995 (state articles missing); Guerrero 1996 and 1999 and Jalisco 1998 extraordinary; and the state-years where the Anexo and the state article give different days (Baja California 1992 and 1998, Baja California Sur 1996, Campeche 1994, Chiapas 1991, Coahuila 1990 and 1996, Guerrero 1993 and 1999 first rounds, Quintana Roo 1990, Querétaro 1994). Before 1990 no source has been found."
+    },
+    {
+     "date": "1990-01-21",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "HID": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1990-01-21, Diputados al Congreso del Estado: Hidalgo."
+    },
+    {
+     "date": "1990-02-04",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "BCS": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1990-02-04, Diputados al Congreso del Estado: Baja California Sur."
+    },
+    {
+     "date": "1990-06-10",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "NAY": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1990-06-10, Diputados al Congreso del Estado: Nayarit."
+    },
+    {
+     "date": "1990-08-05",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "SLP": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1990-08-05, Diputados al Congreso del Estado: San Luis Potosí."
+    },
+    {
+     "date": "1990-11-11",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MEX": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1990-11-11, Diputados al Congreso del Estado: Estado de México."
+    },
+    {
+     "date": "1990-11-25",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "YUC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1990-11-25, Diputados al Congreso del Estado: Yucatán."
+    },
+    {
+     "date": "1991-03-17",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MOR": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1991-03-17, Diputados al Congreso del Estado: Morelos."
+    },
+    {
+     "date": "1991-07-07",
+     "contests": 2,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "COL": 1,
+      "NLE": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1991-07-07, Diputados al Congreso del Estado: Colima, Nuevo León."
+    },
+    {
+     "date": "1991-08-18",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "GUA": 1,
+      "QUE": 1,
+      "SON": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1991-08-18, Diputados al Congreso del Estado: Guanajuato, Querétaro, Sonora."
+    },
+    {
+     "date": "1992-02-09",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "JAL": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-02-09, Diputados al Congreso del Estado: Jalisco."
+    },
+    {
+     "date": "1992-07-05",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MIC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-07-05, Diputados al Congreso del Estado: Michoacán."
+    },
+    {
+     "date": "1992-07-12",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHH": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-07-12, Diputados al Congreso del Estado: Chihuahua."
+    },
+    {
+     "date": "1992-08-02",
+     "contests": 4,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "AGU": 1,
+      "DUR": 1,
+      "OAX": 1,
+      "ZAC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-08-02, Diputados al Congreso del Estado: Aguascalientes, Durango, Oaxaca, Zacatecas."
+    },
+    {
+     "date": "1992-11-08",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "PUE": 1,
+      "SIN": 1,
+      "TAM": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-11-08, Diputados al Congreso del Estado: Puebla, Sinaloa, Tamaulipas."
+    },
+    {
+     "date": "1992-11-15",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "TLA": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-11-15, Diputados al Congreso del Estado: Tlaxcala."
+    },
+    {
+     "date": "1993-02-07",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "BCS": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-02-07, Diputados al Congreso del Estado: Baja California Sur."
+    },
+    {
+     "date": "1993-02-21",
+     "contests": 2,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "HID": 1,
+      "ROO": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-02-21, Diputados al Congreso del Estado: Hidalgo, Quintana Roo."
+    },
+    {
+     "date": "1993-04-18",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "SLP": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-04-18, Diputados al Congreso del Estado: San Luis Potosí."
+    },
+    {
+     "date": "1993-07-04",
+     "contests": 2,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MEX": 1,
+      "NAY": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-07-04, Diputados al Congreso del Estado: Estado de México, Nayarit."
+    },
+    {
+     "date": "1993-10-24",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "YUC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-10-24, Diputados al Congreso del Estado: Yucatán."
+    },
+    {
+     "date": "1994-03-20",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MOR": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1994-03-20, Diputados al Congreso del Estado: Morelos."
+    },
+    {
+     "date": "1994-08-21",
+     "contests": 5,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "COL": 1,
+      "GUA": 1,
+      "NLE": 1,
+      "SLP": 1,
+      "VER": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1994-08-21, Diputados al Congreso del Estado: Colima, Guanajuato, Nuevo León, San Luis Potosí, Veracruz."
+    },
+    {
+     "date": "1994-11-20",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "TAB": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1994-11-20, Diputados al Congreso del Estado: Tabasco."
+    },
+    {
+     "date": "1995-02-12",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "JAL": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-02-12, Diputados al Congreso del Estado: Jalisco."
+    },
+    {
+     "date": "1995-05-28",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "YUC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-05-28, Diputados al Congreso del Estado: Yucatán."
+    },
+    {
+     "date": "1995-07-02",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHH": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-07-02, Diputados al Congreso del Estado: Chihuahua."
+    },
+    {
+     "date": "1995-08-06",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "AGU": 1,
+      "BCN": 1,
+      "OAX": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-08-06, Diputados al Congreso del Estado: Aguascalientes, Baja California, Oaxaca."
+    },
+    {
+     "date": "1995-10-15",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHP": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-10-15, Diputados al Congreso del Estado: Chiapas."
+    },
+    {
+     "date": "1995-11-12",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MIC": 1,
+      "SIN": 1,
+      "TAM": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-11-12, Diputados al Congreso del Estado: Michoacán, Sinaloa, Tamaulipas."
+    },
+    {
+     "date": "1996-02-18",
+     "contests": 2,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "HID": 1,
+      "ROO": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1996-02-18, Diputados al Congreso del Estado: Hidalgo, Quintana Roo."
+    },
+    {
+     "date": "1996-07-07",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "NAY": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1996-07-07, Diputados al Congreso del Estado: Nayarit."
+    },
+    {
+     "date": "1997-03-16",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MOR": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1997-03-16, Diputados al Congreso del Estado: Morelos."
+    },
+    {
+     "date": "1997-07-06",
+     "contests": 8,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CAM": 1,
+      "CMX": 1,
+      "COL": 1,
+      "GUA": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1997-07-06, Diputados al Congreso del Estado: Campeche, Distrito Federal, Colima, Guanajuato, Nuevo León, Querétaro, San Luis Potosí, Sonora."
+    },
+    {
+     "date": "1997-11-09",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "JAL": 1,
+      "TAB": 1,
+      "VER": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1997-11-09, Diputados al Congreso del Estado: Jalisco, Tabasco, Veracruz."
+    },
+    {
+     "date": "1998-05-24",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "YUC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-05-24, Diputados al Congreso del Estado: Yucatán."
+    },
+    {
+     "date": "1998-07-05",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHH": 1,
+      "DUR": 1,
+      "ZAC": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-07-05, Diputados al Congreso del Estado: Chihuahua, Durango, Zacatecas."
+    },
+    {
+     "date": "1998-08-02",
+     "contests": 3,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "AGU": 1,
+      "OAX": 1,
+      "VER": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-08-02, Diputados al Congreso del Estado: Aguascalientes, Oaxaca, Veracruz."
+    },
+    {
+     "date": "1998-10-25",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "TAM": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-10-25, Diputados al Congreso del Estado: Tamaulipas."
+    },
+    {
+     "date": "1998-11-08",
+     "contests": 4,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MIC": 1,
+      "PUE": 1,
+      "SIN": 1,
+      "TLA": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-11-08, Diputados al Congreso del Estado: Michoacán, Puebla, Sinaloa, Tlaxcala."
+    },
+    {
+     "date": "1998-12-06",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHP": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-12-06, Diputados al Congreso del Estado: Chiapas."
+    },
+    {
+     "date": "1999-02-07",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "BCS": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-02-07, Diputados al Congreso del Estado: Baja California Sur."
+    },
+    {
+     "date": "1999-02-21",
+     "contests": 2,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "HID": 1,
+      "ROO": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-02-21, Diputados al Congreso del Estado: Hidalgo, Quintana Roo."
+    },
+    {
+     "date": "1999-07-04",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "NAY": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-07-04, Diputados al Congreso del Estado: Nayarit."
+    },
+    {
+     "date": "1999-09-26",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "COA": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-09-26, Diputados al Congreso del Estado: Coahuila."
+    },
+    {
+     "date": "2000-03-05",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "MEX": 1
+     },
+     "quote": "Elecciones estatales del Estado de México de 2000, domingo 5 de marzo de 2000, diputados."
+    },
+    {
+     "date": "2000-07-02",
+     "contests": 9,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "CAM": 1,
+      "COL": 1,
+      "CMX": 1,
+      "GUA": 1,
+      "MOR": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1
+     },
+     "quote": "Per-state articles, 2 de julio de 2000: Campeche (35 diputados), Colima (25), Distrito Federal (66), Guanajuato (36), Morelos (30), Nuevo León (42), Querétaro, San Luis Potosí, and Sonora (33). The Anexo lists San Luis Potosí on 13 August; its article says 2 July."
+    },
+    {
+     "date": "2000-09-03",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "VER": 1
+     },
+     "quote": "Elecciones estatales de Veracruz de 2000, domingo 3 de septiembre de 2000."
+    },
+    {
+     "date": "2000-10-15",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "TAB": 1
+     },
+     "quote": "Elecciones estatales de Tabasco de 2000, 15 de octubre de 2000, 31 diputados."
+    },
+    {
+     "date": "2000-11-12",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "JAL": 1
+     },
+     "quote": "Elecciones estatales de Jalisco de 2000, 12 de noviembre de 2000, 40 diputados."
+    },
+    {
+     "date": "2001-05-27",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "YUC": 1
+     },
+     "quote": "Elecciones estatales de Yucatán de 2001, 27 de mayo de 2001, 25 diputados."
+    },
+    {
+     "date": "2001-07-01",
+     "contests": 3,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "CHH": 1,
+      "DUR": 1,
+      "ZAC": 1
+     },
+     "quote": "Per-state articles, domingo 1 de julio de 2001: Chihuahua (33 diputados), Durango, and Zacatecas."
+    },
+    {
+     "date": "2001-07-08",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "BCN": 1
+     },
+     "quote": "Elecciones estatales de Baja California de 2001, domingo 8 de julio de 2001, 25 diputados (the Anexo lists 24 June)."
+    },
+    {
+     "date": "2001-08-05",
+     "contests": 2,
+     "source": "tepjf_oax_2001",
+     "regions": {
+      "AGU": 1,
+      "OAX": 1
+     },
+     "quote": "Oaxaca: SUP-JRC-205-2001, 'El cinco de agosto del año en curso, en el Estado de Oaxaca, se celebraron los comicios para elegir ... Diputados'; Aguascalientes: Elecciones estatales de Aguascalientes de 2001, 5 de agosto de 2001, 25 diputados."
+    },
+    {
+     "date": "2001-10-07",
+     "contests": 2,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "CHP": 1,
+      "TAM": 1
+     },
+     "quote": "Elecciones estatales de Chiapas de 2001 (40 diputados) and Tamaulipas de 2001 (32 diputados), domingo 7 de octubre de 2001."
+    },
+    {
+     "date": "2001-11-11",
+     "contests": 4,
+     "source": "ite_2001",
+     "regions": {
+      "MIC": 1,
+      "PUE": 1,
+      "SIN": 1,
+      "TLA": 1
+     },
+     "quote": "Tlaxcala: 'proceso electoral ordinario del 11 de noviembre del 2001 en el que se renovó el Congreso del Estado'. Puebla: Memoria 2001, 'los resultados de la elección del 11 de noviembre de 2001'. Michoacán and Sinaloa: per-state articles, 11 de noviembre de 2001."
+    },
+    {
+     "date": "2002-02-03",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "BCS": 1
+     },
+     "quote": "Elecciones estatales de Baja California Sur de 2002, 3 de febrero de 2002, 21 diputados."
+    },
+    {
+     "date": "2002-02-17",
+     "contests": 2,
+     "source": "ieeh_2002",
+     "regions": {
+      "HID": 1,
+      "ROO": 1
+     },
+     "quote": "Hidalgo: 'Diputaciones Celebrada el día 17 de Febrero de 2002'. Quintana Roo: La Jornada 2002-02-18, comicios of 17 February for the state Congress."
+    },
+    {
+     "date": "2002-07-07",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "NAY": 1
+     },
+     "quote": "Elecciones estatales de Nayarit de 2002, domingo 7 de julio de 2002, 30 diputados."
+    },
+    {
+     "date": "2002-09-22",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "COA": 1
+     },
+     "quote": "Elecciones estatales de Coahuila de 2002, domingo 22 de septiembre de 2002."
+    },
+    {
+     "date": "2002-10-06",
+     "contests": 1,
+     "source": "jornada_gro_2002",
+     "regions": {
+      "GRO": 1
+     },
+     "quote": "Las elecciones en Guerrero se realizaron el pasado 6 de octubre para renovar 76 ayuntamientos y las 46 diputaciones que integran el Congreso local."
+    },
+    {
+     "date": "2003-03-09",
+     "contests": 1,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "MEX": 1
+     },
+     "quote": "Elecciones estatales del Estado de México de 2003, 9 de marzo, 75 diputados."
+    },
+    {
+     "date": "2003-07-06",
+     "contests": 10,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "CAM": 1,
+      "COL": 1,
+      "CMX": 1,
+      "GUA": 1,
+      "JAL": 1,
+      "MOR": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1
+     },
+     "quote": "Per-state articles, 6 de julio de 2003: Campeche, Colima, Distrito Federal (66 diputados), Guanajuato, Jalisco, Morelos, Nuevo León, Querétaro, San Luis Potosí, and Sonora; IECM confirms the Distrito Federal's 6 July 2003 jornada."
+    },
+    {
+     "date": "2003-10-19",
+     "contests": 1,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "TAB": 1
+     },
+     "quote": "Elecciones estatales de Tabasco de 2003, 19 de octubre."
+    },
+    {
+     "date": "2004-05-16",
+     "contests": 1,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "YUC": 1
+     },
+     "quote": "Elecciones estatales de Yucatán de 2004, 16 de mayo, 25 diputados."
+    },
+    {
+     "date": "2004-07-04",
+     "contests": 3,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "CHH": 1,
+      "DUR": 1,
+      "ZAC": 1
+     },
+     "quote": "Per-state articles, 4 de julio de 2004; Voices of Mexico table 1 agrees."
+    },
+    {
+     "date": "2004-08-01",
+     "contests": 3,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "AGU": 1,
+      "BCN": 1,
+      "OAX": 1
+     },
+     "quote": "Per-state articles, 1 de agosto de 2004; Voices of Mexico table 1 lists Baja California on 4 July."
+    },
+    {
+     "date": "2004-09-05",
+     "contests": 1,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "VER": 1
+     },
+     "quote": "Elecciones estatales de Veracruz de 2004, 5 de septiembre."
+    },
+    {
+     "date": "2004-10-03",
+     "contests": 1,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "CHP": 1
+     },
+     "quote": "Elecciones estatales de Chiapas de 2004, 3 de octubre, 40 diputados."
+    },
+    {
+     "date": "2004-11-14",
+     "contests": 5,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "MIC": 1,
+      "PUE": 1,
+      "SIN": 1,
+      "TAM": 1,
+      "TLA": 1
+     },
+     "quote": "Per-state articles, 14 de noviembre de 2004."
+    },
+    {
+     "date": "2005-02-06",
+     "contests": 2,
+     "source": "cpm_360",
+     "regions": {
+      "BCS": 1,
+      "ROO": 1
+     },
+     "quote": "Gubernatura, congreso y ayuntamientos en Baja California Sur y Quintana Roo, 6 de febrero."
+    },
+    {
+     "date": "2005-02-20",
+     "contests": 1,
+     "source": "cpm_360",
+     "regions": {
+      "HID": 1
+     },
+     "quote": "El 20 de febrero se realizarán los comicios para la gubernatura y el congreso (Hidalgo)."
+    },
+    {
+     "date": "2005-07-03",
+     "contests": 1,
+     "source": "cpm_360",
+     "regions": {
+      "NAY": 1
+     },
+     "quote": "Nayarit renueva gubernatura, congreso y municipios el 3 de julio."
+    },
+    {
+     "date": "2005-09-25",
+     "contests": 1,
+     "source": "cpm_360",
+     "regions": {
+      "COA": 1
+     },
+     "quote": "El 25 de septiembre en Coahuila todos los puestos de elección popular."
+    },
+    {
+     "date": "2005-10-02",
+     "contests": 1,
+     "source": "cpm_360",
+     "regions": {
+      "GRO": 1
+     },
+     "quote": "Guerrero vota por municipios y congreso hasta el 2 de octubre."
+    },
+    {
+     "date": "2006-03-12",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "MEX": 1
+     },
+     "quote": "Cuadro No. 2: Estado de México | Diputados Locales y Ayuntamientos. | 12 de marzo"
+    },
+    {
+     "date": "2006-07-02",
+     "contests": 10,
+     "source": "sedia_2007",
+     "regions": {
+      "CMX": 1,
+      "GUA": 1,
+      "JAL": 1,
+      "MOR": 1,
+      "CAM": 1,
+      "COL": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1
+     },
+     "quote": "Cuadro No. 2, elecciones concurrentes, 2 de julio: Distrito Federal, Guanajuato, Jalisco, Morelos, Campeche, Colima, Nuevo León, Querétaro, San Luis Potosí, and Sonora elect Diputados Locales."
+    },
+    {
+     "date": "2006-10-15",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "TAB": 1
+     },
+     "quote": "Cuadro No. 2: Tabasco | Gobernador, Diputados Locales y Ayuntamientos. | 15 de octubre"
+    },
+    {
+     "date": "2007-05-20",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "YUC": 1
+     },
+     "quote": "Cuadro No. 3: Yucatán | Gobernador, Diputados Locales y Ayuntamientos. | 20 de mayo"
+    },
+    {
+     "date": "2007-07-01",
+     "contests": 3,
+     "source": "sedia_2007",
+     "regions": {
+      "CHH": 1,
+      "DUR": 1,
+      "ZAC": 1
+     },
+     "quote": "Cuadro No. 3: Chihuahua, Durango, and Zacatecas | Diputados Locales | 1 de julio"
+    },
+    {
+     "date": "2007-08-05",
+     "contests": 3,
+     "source": "sedia_2007",
+     "regions": {
+      "AGU": 1,
+      "BCN": 1,
+      "OAX": 1
+     },
+     "quote": "Cuadro No. 3: Baja California, Aguascalientes, and Oaxaca | Diputados Locales | 5 de agosto"
+    },
+    {
+     "date": "2007-09-02",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "VER": 1
+     },
+     "quote": "Cuadro No. 3: Veracruz | Diputados Locales y Ayuntamientos | 2 de septiembre"
+    },
+    {
+     "date": "2007-10-07",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "CHP": 1
+     },
+     "quote": "Cuadro No. 3: Chiapas | Diputados Locales y Ayuntamientos | 7 de octubre"
+    },
+    {
+     "date": "2007-10-14",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "SIN": 1
+     },
+     "quote": "Cuadro No. 3: Sinaloa | Diputados Locales y Ayuntamientos | 14 de octubre"
+    },
+    {
+     "date": "2007-11-11",
+     "contests": 4,
+     "source": "sedia_2007",
+     "regions": {
+      "MIC": 1,
+      "PUE": 1,
+      "TAM": 1,
+      "TLA": 1
+     },
+     "quote": "Cuadro No. 3: Michoacán, Puebla, Tamaulipas, and Tlaxcala | Diputados Locales | 11 de noviembre"
+    },
+    {
+     "date": "2008-02-03",
+     "contests": 2,
+     "source": "sedia_2007",
+     "regions": {
+      "BCS": 1,
+      "ROO": 1
+     },
+     "quote": "Cuadro No. 4: Baja California Sur | Diputados Locales y Ayuntamientos. | 3 de febrero; Quintana Roo | Diputados Locales y Ayuntamientos. | 3 de febrero"
+    },
+    {
+     "date": "2008-02-17",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "HID": 1
+     },
+     "quote": "Cuadro No. 4: Hidalgo | Diputados Locales | 17 de febrero"
+    },
+    {
+     "date": "2008-07-06",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "NAY": 1
+     },
+     "quote": "Cuadro No. 4: Nayarit | Diputados Locales y Ayuntamientos. | 6 de julio"
+    },
+    {
+     "date": "2008-10-05",
+     "contests": 1,
+     "source": "sedia_2007",
+     "regions": {
+      "GRO": 1
+     },
+     "quote": "Cuadro No. 4: Guerrero | Diputados Locales y Ayuntamientos. | 5 de octubre"
+    },
+    {
+     "date": "2008-10-19",
+     "contests": 1,
+     "source": "jornada_2008_coa",
+     "regions": {
+      "COA": 1
+     },
+     "quote": "La escasa afluencia de votantes fue la constante en las más de 3 mil urnas que se instalaron ayer para la elección de diputados."
+    },
+    {
+     "date": "2009-07-05",
+     "contests": 11,
+     "source": "ife_cal_2009",
+     "regions": {
+      "CAM": 1,
+      "COL": 1,
+      "CMX": 1,
+      "MEX": 1,
+      "GUA": 1,
+      "JAL": 1,
+      "MOR": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1
+     },
+     "quote": "Elecciones coincidentes, domingo 5 de julio: Campeche 21 DMR, Colima 16, Distrito Federal 40, Estado de México 45, Guanajuato 22, Jalisco 20, Morelos 18, Nuevo León 26, Querétaro 15, San Luis Potosí 15, Sonora 21."
+    },
+    {
+     "date": "2009-10-18",
+     "contests": 1,
+     "source": "ife_cal_2009",
+     "regions": {
+      "TAB": 1
+     },
+     "quote": "Tabasco | Local (extraord.) | 18 de octubre | 21 DMR | 14 DRP | 17 Ay."
+    },
+    {
+     "date": "2010-05-16",
+     "contests": 1,
+     "source": "ife_cal_2010",
+     "regions": {
+      "YUC": 1
+     },
+     "quote": "Yucatán | 16 de mayo | 15 | 10 | 106"
+    },
+    {
+     "date": "2010-07-04",
+     "contests": 14,
+     "source": "ife_cal_2010",
+     "regions": {
+      "AGU": 1,
+      "BCN": 1,
+      "CHH": 1,
+      "DUR": 1,
+      "HID": 1,
+      "OAX": 1,
+      "PUE": 1,
+      "ROO": 1,
+      "SIN": 1,
+      "TAM": 1,
+      "TLA": 1,
+      "VER": 1,
+      "ZAC": 1,
+      "CHP": 1
+     },
+     "quote": "Local, 4 de julio: DMR Aguascalientes 18, Baja California 16, Chihuahua 22, Durango 17, Hidalgo 18, Oaxaca 25, Puebla 26, Quintana Roo 15, Sinaloa 24, Tamaulipas 22, Tlaxcala 19, Veracruz 30, Zacatecas 18, Chiapas 24."
+    },
+    {
+     "date": "2011-02-06",
+     "contests": 1,
+     "source": "ife_cal_2011",
+     "regions": {
+      "BCS": 1
+     },
+     "quote": "Baja California Sur | 6 de febrero | G | 16 | 5 | 5"
+    },
+    {
+     "date": "2011-07-03",
+     "contests": 2,
+     "source": "ife_cal_2011",
+     "regions": {
+      "COA": 1,
+      "NAY": 1
+     },
+     "quote": "Coahuila | 3 de julio | G | 16 | 9; Nayarit | G | 18 | 12 | 20"
+    },
+    {
+     "date": "2011-11-13",
+     "contests": 1,
+     "source": "ife_cal_2011",
+     "regions": {
+      "MIC": 1
+     },
+     "quote": "Michoacán | 13 de noviembre | G | 24 | 16 | 113"
+    },
+    {
+     "date": "2012-07-01",
+     "contests": 15,
+     "source": "ife_cal_2012",
+     "regions": {
+      "CAM": 1,
+      "COL": 1,
+      "CHP": 1,
+      "CMX": 1,
+      "GUA": 1,
+      "GRO": 1,
+      "JAL": 1,
+      "MEX": 1,
+      "MOR": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1,
+      "YUC": 1,
+      "TAB": 1
+     },
+     "quote": "Elecciones coincidentes con la federal, LOCAL, 1 DE JULIO: DMR Campeche 21, Colima 16, Chiapas 24, Distrito Federal 40, Guanajuato 22, Guerrero 28, Jalisco 20, Estado de México 45, Morelos 18, Nuevo León 26, Querétaro 15, San Luis Potosí 15, Sonora 21, Yucatán 15, Tabasco 21."
+    },
+    {
+     "date": "2013-07-07",
+     "contests": 13,
+     "source": "ife_cal_2013",
+     "regions": {
+      "AGU": 1,
+      "BCN": 1,
+      "CHH": 1,
+      "DUR": 1,
+      "HID": 1,
+      "OAX": 1,
+      "PUE": 1,
+      "ROO": 1,
+      "SIN": 1,
+      "TAM": 1,
+      "TLA": 1,
+      "VER": 1,
+      "ZAC": 1
+     },
+     "quote": "LOCAL, 7 de Julio: DMR Aguascalientes 18, Baja California 17, Chihuahua 22, Durango 17, Hidalgo 18, Oaxaca 25, Puebla 26, Quintana Roo 15, Sinaloa 24, Tamaulipas 22, Tlaxcala 19, Veracruz 30, Zacatecas 18 (Coahuila elects only ayuntamientos)."
+    },
+    {
+     "date": "2014-07-06",
+     "contests": 2,
+     "source": "ife_cal_2014",
+     "regions": {
+      "COA": 1,
+      "NAY": 1
+     },
+     "quote": "Coahuila 16 DMR 9 DRP; Nayarit 18 DMR 12 DRP; Local Ordinaria 6 de julio"
+    },
+    {
+     "date": "2015-06-07",
+     "contests": 16,
+     "source": "ife_cal_2015",
+     "regions": {
+      "BCS": 1,
+      "CAM": 1,
+      "COL": 1,
+      "CMX": 1,
+      "GUA": 1,
+      "GRO": 1,
+      "JAL": 1,
+      "MEX": 1,
+      "MIC": 1,
+      "MOR": 1,
+      "NLE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SON": 1,
+      "TAB": 1,
+      "YUC": 1
+     },
+     "quote": "Ordinaria, 7 de junio: Baja California Sur 16 DMR, Campeche 21, Colima 16, Distrito Federal 40, Guanajuato 22, Guerrero 28, Jalisco 20, México 45, Michoacán 24, Morelos 18, Nuevo León 26, Querétaro 15, San Luis Potosí 15, Sonora 21, Tabasco 21, Yucatán 15."
+    },
+    {
+     "date": "2015-07-19",
+     "contests": 1,
+     "source": "ife_cal_2015",
+     "regions": {
+      "CHP": 1
+     },
+     "quote": "Chiapas | 19 de julio | 24 DMR | 17 DRP"
+    },
+    {
+     "date": "2016-06-05",
+     "contests": 12,
+     "source": "ine_calendario",
+     "regions": {
+      "AGU": 1,
+      "BCN": 1,
+      "CHH": 1,
+      "DUR": 1,
+      "HID": 1,
+      "OAX": 1,
+      "ROO": 1,
+      "SIN": 1,
+      "TAM": 1,
+      "TLA": 1,
+      "VER": 1,
+      "ZAC": 1
+     },
+     "quote": "Calendario Electoral 2016, Jornada 5 de junio: Diputaciones MR in Aguascalientes 18, Baja California 17, Chihuahua 22, Durango 15, Hidalgo 18, Oaxaca 25, Quintana Roo 15, Sinaloa 24, Tamaulipas 22, Tlaxcala 15, Veracruz 30, Zacatecas 18 (Ciudad de México's 60 RP seats are the constituent assembly)."
+    },
+    {
+     "date": "2017-06-04",
+     "contests": 2,
+     "source": "ine_2017",
+     "regions": {
+      "COA": 1,
+      "NAY": 1
+     },
+     "quote": "Coahuila elige: 1 GOBERNADOR 16 DIPUTACIONES DE MAYORÍA RELATIVA ...; Nayarit elige: 1 GOBERNADOR 18 DIPUTACIONES DE MAYORÍA RELATIVA ... DÍA DE LA ELECCIÓN: 4 de junio de 2017"
+    },
+    {
+     "date": "2018-07-01",
+     "contests": 27,
+     "source": "ine_2018",
+     "regions": {
+      "AGU": 1,
+      "BCS": 1,
+      "CAM": 1,
+      "CHP": 1,
+      "CHH": 1,
+      "CMX": 1,
+      "COL": 1,
+      "DUR": 1,
+      "MEX": 1,
+      "GUA": 1,
+      "GRO": 1,
+      "HID": 1,
+      "JAL": 1,
+      "MIC": 1,
+      "MOR": 1,
+      "NLE": 1,
+      "OAX": 1,
+      "PUE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SIN": 1,
+      "SON": 1,
+      "TAB": 1,
+      "TLA": 1,
+      "VER": 1,
+      "YUC": 1,
+      "ZAC": 1
+     },
+     "quote": "Per-state pages: each of the 27 lists 'DIPUTACIONES LOCALES DE MAYORÍA RELATIVA' and 'DÍA DE LA ELECCIÓN: 1 de julio de 2018'; Coahuila, Quintana Roo, and Tamaulipas elect only ayuntamientos, and Baja California and Nayarit have no 2018 page."
+    },
+    {
+     "date": "2019-06-02",
+     "contests": 3,
+     "source": "ine_2019",
+     "regions": {
+      "BCN": 1,
+      "ROO": 1,
+      "TAM": 1
+     },
+     "quote": "Baja California elige: 1 GUBERNATURA 17 DIPUTACIONES ...; Quintana Roo elige: 15 DIPUTACIONES DE MAYORÍA RELATIVA ...; Tamaulipas elige: 22 DIPUTACIONES DE MAYORÍA RELATIVA ... DÍA DE LA ELECCIÓN: 2 de junio"
+    },
+    {
+     "date": "2020-10-18",
+     "contests": 1,
+     "source": "ine_2020",
+     "regions": {
+      "COA": 1
+     },
+     "quote": "Coahuila elige: 16 9 DIPUTACIONES REPRESENTACIÓN PROPORCIONAL DIPUTACIONES MAYORIA RELATIVA DÍA DE LA ELECCIÓN: 18 de octubre"
+    },
+    {
+     "date": "2021-06-06",
+     "contests": 30,
+     "source": "ine_2021",
+     "regions": {
+      "AGU": 1,
+      "BCN": 1,
+      "BCS": 1,
+      "CAM": 1,
+      "CHP": 1,
+      "CHH": 1,
+      "CMX": 1,
+      "COL": 1,
+      "DUR": 1,
+      "GUA": 1,
+      "GRO": 1,
+      "HID": 1,
+      "JAL": 1,
+      "MEX": 1,
+      "MIC": 1,
+      "MOR": 1,
+      "NAY": 1,
+      "NLE": 1,
+      "OAX": 1,
+      "PUE": 1,
+      "QUE": 1,
+      "SLP": 1,
+      "SIN": 1,
+      "SON": 1,
+      "TAB": 1,
+      "TAM": 1,
+      "TLA": 1,
+      "VER": 1,
+      "YUC": 1,
+      "ZAC": 1
+     },
+     "quote": "Per-state pages /elecciones-2021/<estado>/: each of the 30 lists 'Diputaciones de Mayoría Relativa' and 'Jornada Electoral 6 de junio de 2021'; Coahuila and Quintana Roo elect only ayuntamientos."
+    },
+    {
+     "date": "2022-06-05",
+     "contests": 1,
+     "source": "ine_2022",
+     "regions": {
+      "ROO": 1
+     }
+    },
+    {
+     "date": "2023-06-04",
+     "contests": 1,
+     "source": "ine_2023",
+     "regions": {
+      "COA": 1
+     }
+    },
+    {
+     "date": "2024-06-02",
+     "contests": 31,
+     "source": "ine_2024",
+     "regions": {
+      "AGU": 1,
+      "BCN": 1,
+      "BCS": 1,
+      "CAM": 1,
+      "CHH": 1,
+      "CHP": 1,
+      "CMX": 1,
+      "COL": 1,
+      "DUR": 1,
+      "GRO": 1,
+      "GUA": 1,
+      "HID": 1,
+      "JAL": 1,
+      "MEX": 1,
+      "MIC": 1,
+      "MOR": 1,
+      "NAY": 1,
+      "NLE": 1,
+      "OAX": 1,
+      "PUE": 1,
+      "QUE": 1,
+      "ROO": 1,
+      "SIN": 1,
+      "SLP": 1,
+      "SON": 1,
+      "TAB": 1,
+      "TAM": 1,
+      "TLA": 1,
+      "VER": 1,
+      "YUC": 1,
+      "ZAC": 1
+     }
+    },
+    {
+     "date": "2027-06-06",
+     "contests": 31,
+     "source": "ine_2027",
+     "regions": {
+      "AGU": 1,
+      "BCN": 1,
+      "BCS": 1,
+      "CAM": 1,
+      "CHH": 1,
+      "CHP": 1,
+      "CMX": 1,
+      "COL": 1,
+      "DUR": 1,
+      "GRO": 1,
+      "GUA": 1,
+      "HID": 1,
+      "JAL": 1,
+      "MEX": 1,
+      "MIC": 1,
+      "MOR": 1,
+      "NAY": 1,
+      "NLE": 1,
+      "OAX": 1,
+      "PUE": 1,
+      "QUE": 1,
+      "ROO": 1,
+      "SIN": 1,
+      "SLP": 1,
+      "SON": 1,
+      "TAB": 1,
+      "TAM": 1,
+      "TLA": 1,
+      "VER": 1,
+      "YUC": 1,
+      "ZAC": 1
+     }
+    },
+    {
+     "date": "2026-06-07",
+     "contests": 1,
+     "source": "ine_2026",
+     "regions": {
+      "COA": 1
+     },
+     "quote": "El 7 de junio de 2026 , el estado de Coahuila llevará a cabo su Jornada Electoral para elegir 25 cargos."
+    }
+   ]
+  },
+  {
+   "key": "constituyente_cdmx",
+   "tier": "entidad",
+   "name": "Asamblea Constituyente de la Ciudad de México",
+   "name_en": "Constituent Assembly of Mexico City (2016)",
+   "category": "legislature",
+   "goal": "subnational",
+   "valid_from": "2016-01-29",
+   "valid_to": "2017-01-31",
+   "first_held": "2016-06-05",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "60 of its 100 members elected on 5 June 2016 from lists in a single Mexico City constituency by proportional representation; the other 40 were appointed. It wrote the Constitution of Mexico City.",
+   "source": "cpeum",
+   "dates": [
+    {
+     "date": "2016-06-05",
+     "contests": 1,
+     "seats": 60,
+     "note": "One Mexico City constituency, 60 seats by proportional representation.",
+     "source": "ine_cdmx_2016"
+    }
+   ],
+   "est_votes": 2000000,
+   "effort": 2,
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "local"
+     ],
+     "body_kinds": [
+      "constituent_assembly"
+     ],
+     "iso_pattern": "MX-CMX"
+    }
+   ]
+  },
+  {
+   "key": "ayuntamiento",
+   "tier": "municipio",
+   "name": "Elección de Ayuntamientos",
+   "name_en": "Municipal councils (ayuntamientos)",
+   "category": "council",
+   "goal": "local",
+   "first_held": "1917-01-01",
+   "measure": {
+    "unit": "polity",
+    "schemes": [
+     "mx.municipio"
+    ],
+    "fine": [
+     "mx.seccion",
+     "mx.casilla"
+    ]
+   },
+   "note": "Each municipality elects its ayuntamiento, a municipal president, one or more síndicos, and regidores, as a closed slate (planilla) by plurality, with proportional regidores, for three years; consecutive re-election once since 2018 (CPEUM art. 115 I). Contests count municipal presidencies. Municipalities that elect by indigenous normative systems are the class ayuntamiento_sni.",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (art. 115 I)",
+   "est_votes": 55000000,
+   "effort": 5,
+   "finest_note": "casilla, in each OPLE's cómputos",
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "local",
+      "special"
+     ],
+     "body_kinds": [
+      "council"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ]
+    },
+    {
+     "election_kinds": [
+      "general",
+      "local",
+      "special"
+     ],
+     "office_kinds": [
+      "mayor"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ]
+    }
+   ],
+   "cadence": [
+    {
+     "source": "lgipe",
+     "period_years": 3,
+     "month": 6,
+     "day_rule": "jun_first_sunday",
+     "term_years": 3,
+     "called": false,
+     "administered_by": "The state electoral institute (OPLE) under INE's coordination",
+     "valid_from": "2014-05-24",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf (art. 25.1)"
+    }
+   ],
+   "access": [
+    {
+     "platform": "The state electoral institute (OPLE) of each entity: cómputos and PREP sites",
+     "url": "https://www.ine.mx/voto-y-elecciones/opl/",
+     "format": "csv, xlsx, pdf, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "evidence": "Each of the 32 OPLEs publishes its own cómputos; formats and depth differ by state and are not yet surveyed",
+     "role": "publishes"
+    }
+   ],
+   "dates": [
+    {
+     "date": "1917-01-01",
+     "through": "1989-12-31",
+     "note": "Per-state elections before 1990 are not yet enumerated; no source has been found that reaches them."
+    },
+    {
+     "date": "1990-01-01",
+     "through": "1999-12-31",
+     "note": "Not enumerated for 1990-1999: Estado de México 1991, 1994, and 1996; Tabasco, Tlaxcala, and Veracruz 1991; Sonora, Tlaxcala, and Distrito Federal 1994; Durango, Zacatecas, Puebla, Tlaxcala, and Oaxaca 1995 (state articles missing); Guerrero 1996 and 1999 and Jalisco 1998 extraordinary; and the state-years where the Anexo and the state article give different days (Baja California 1992 and 1998, Baja California Sur 1996, Campeche 1994, Chiapas 1991, Coahuila 1990 and 1996, Guerrero 1993 and 1999 first rounds, Quintana Roo 1990, Querétaro 1994). Before 1990 no source has been found."
+    },
+    {
+     "date": "1990-02-04",
+     "contests": 4,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "BCS": 4
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1990-02-04, Ayuntamientos: Baja California Sur 4."
+    },
+    {
+     "date": "1990-06-10",
+     "contests": 19,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "NAY": 19
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1990-06-10, Ayuntamientos: Nayarit 19."
+    },
+    {
+     "date": "1990-11-11",
+     "contests": 203,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "HID": 82,
+      "MEX": 121
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1990-11-11, Ayuntamientos: Hidalgo 82, Estado de México 121."
+    },
+    {
+     "date": "1990-11-25",
+     "contests": 105,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "YUC": 105
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1990-11-25, Ayuntamientos: Yucatán 105."
+    },
+    {
+     "date": "1991-03-17",
+     "contests": 33,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MOR": 33
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1991-03-17, Ayuntamientos: Morelos 33."
+    },
+    {
+     "date": "1991-07-07",
+     "contests": 19,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CAM": 9,
+      "COL": 10
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1991-07-07, Ayuntamientos: Campeche 9, Colima 10."
+    },
+    {
+     "date": "1991-08-18",
+     "contests": 133,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "GUA": 46,
+      "QUE": 18,
+      "SON": 69
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1991-08-18, Ayuntamientos: Guanajuato 46, Querétaro 18, Sonora 69."
+    },
+    {
+     "date": "1991-11-10",
+     "contests": 51,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "NLE": 51
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1991-11-10, Ayuntamientos: Nuevo León 51."
+    },
+    {
+     "date": "1991-12-01",
+     "contests": 56,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "SLP": 56
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1991-12-01, Ayuntamientos: San Luis Potosí 56."
+    },
+    {
+     "date": "1992-02-09",
+     "contests": 124,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "JAL": 124
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-02-09, Ayuntamientos: Jalisco 124."
+    },
+    {
+     "date": "1992-07-05",
+     "contests": 113,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MIC": 113
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-07-05, Ayuntamientos: Michoacán 113."
+    },
+    {
+     "date": "1992-07-12",
+     "contests": 67,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHH": 67
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-07-12, Ayuntamientos: Chihuahua 67."
+    },
+    {
+     "date": "1992-08-02",
+     "contests": 676,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "AGU": 11,
+      "DUR": 39,
+      "OAX": 570,
+      "ZAC": 56
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-08-02, Ayuntamientos: Aguascalientes 11, Durango 39, Oaxaca 570, Zacatecas 56."
+    },
+    {
+     "date": "1992-11-08",
+     "contests": 278,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "PUE": 217,
+      "SIN": 18,
+      "TAM": 43
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-11-08, Ayuntamientos: Puebla 217, Sinaloa 18, Tamaulipas 43."
+    },
+    {
+     "date": "1992-11-15",
+     "contests": 44,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "TLA": 44
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1992-11-15, Ayuntamientos: Tlaxcala 44."
+    },
+    {
+     "date": "1993-02-07",
+     "contests": 5,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "BCS": 5
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-02-07, Ayuntamientos: Baja California Sur 5."
+    },
+    {
+     "date": "1993-02-21",
+     "contests": 7,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "ROO": 7
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-02-21, Ayuntamientos: Quintana Roo 7."
+    },
+    {
+     "date": "1993-07-04",
+     "contests": 20,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "NAY": 20
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-07-04, Ayuntamientos: Nayarit 20."
+    },
+    {
+     "date": "1993-09-26",
+     "contests": 38,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "COA": 38
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-09-26, Ayuntamientos: Coahuila 38."
+    },
+    {
+     "date": "1993-10-03",
+     "contests": 76,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "GRO": 76
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-10-03, Ayuntamientos: Guerrero 76."
+    },
+    {
+     "date": "1993-10-24",
+     "contests": 106,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "YUC": 106
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-10-24, Ayuntamientos: Yucatán 106."
+    },
+    {
+     "date": "1993-11-14",
+     "contests": 121,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MEX": 121
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1993-11-14, Ayuntamientos: Estado de México 121."
+    },
+    {
+     "date": "1994-03-20",
+     "contests": 33,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MOR": 33
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1994-03-20, Ayuntamientos: Morelos 33."
+    },
+    {
+     "date": "1994-08-21",
+     "contests": 317,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "COL": 10,
+      "GUA": 46,
+      "NLE": 51,
+      "VER": 210
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1994-08-21, Ayuntamientos: Colima 10, Guanajuato 46, Nuevo León 51, Veracruz 210."
+    },
+    {
+     "date": "1994-11-20",
+     "contests": 17,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "TAB": 17
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1994-11-20, Ayuntamientos: Tabasco 17."
+    },
+    {
+     "date": "1994-12-04",
+     "contests": 55,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "SLP": 55
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1994-12-04, Ayuntamientos: San Luis Potosí 55."
+    },
+    {
+     "date": "1995-02-12",
+     "contests": 124,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "JAL": 124
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-02-12, Ayuntamientos: Jalisco 124."
+    },
+    {
+     "date": "1995-03-05",
+     "contests": 1,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "SLP": 1
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-03-05, Ayuntamientos: San Luis Potosí 1."
+    },
+    {
+     "date": "1995-05-28",
+     "contests": 106,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "YUC": 106
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-05-28, Ayuntamientos: Yucatán 106."
+    },
+    {
+     "date": "1995-07-02",
+     "contests": 67,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHH": 67
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-07-02, Ayuntamientos: Chihuahua 67."
+    },
+    {
+     "date": "1995-08-06",
+     "contests": 16,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "AGU": 11,
+      "BCN": 5
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-08-06, Ayuntamientos: Aguascalientes 11, Baja California 5."
+    },
+    {
+     "date": "1995-10-15",
+     "contests": 111,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHP": 111
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-10-15, Ayuntamientos: Chiapas 111."
+    },
+    {
+     "date": "1995-11-12",
+     "contests": 174,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MIC": 113,
+      "SIN": 18,
+      "TAM": 43
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1995-11-12, Ayuntamientos: Michoacán 113, Sinaloa 18, Tamaulipas 43."
+    },
+    {
+     "date": "1996-02-18",
+     "contests": 8,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "ROO": 8
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1996-02-18, Ayuntamientos: Quintana Roo 8."
+    },
+    {
+     "date": "1996-07-07",
+     "contests": 20,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "NAY": 20
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1996-07-07, Ayuntamientos: Nayarit 20."
+    },
+    {
+     "date": "1996-11-10",
+     "contests": 84,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "HID": 84
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1996-11-10, Ayuntamientos: Hidalgo 84."
+    },
+    {
+     "date": "1997-03-16",
+     "contests": 33,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MOR": 33
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1997-03-16, Ayuntamientos: Morelos 33."
+    },
+    {
+     "date": "1997-07-06",
+     "contests": 203,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CAM": 10,
+      "COL": 10,
+      "GUA": 46,
+      "NLE": 51,
+      "QUE": 18,
+      "SON": 68
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1997-07-06, Ayuntamientos: Campeche 10, Colima 10, Guanajuato 46, Nuevo León 51, Querétaro 18, Sonora 68."
+    },
+    {
+     "date": "1997-08-17",
+     "contests": 58,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "SLP": 58
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1997-08-17, Ayuntamientos: San Luis Potosí 58."
+    },
+    {
+     "date": "1997-11-09",
+     "contests": 353,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "JAL": 124,
+      "TAB": 17,
+      "VER": 212
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1997-11-09, Ayuntamientos: Jalisco 124, Tabasco 17, Veracruz 212."
+    },
+    {
+     "date": "1998-05-24",
+     "contests": 106,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "YUC": 106
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-05-24, Ayuntamientos: Yucatán 106."
+    },
+    {
+     "date": "1998-07-05",
+     "contests": 162,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHH": 67,
+      "DUR": 39,
+      "ZAC": 56
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-07-05, Ayuntamientos: Chihuahua 67, Durango 39, Zacatecas 56."
+    },
+    {
+     "date": "1998-08-02",
+     "contests": 162,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "AGU": 11,
+      "OAX": 151
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-08-02, Ayuntamientos: Aguascalientes 11, Oaxaca 151."
+    },
+    {
+     "date": "1998-10-25",
+     "contests": 43,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "TAM": 43
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-10-25, Ayuntamientos: Tamaulipas 43."
+    },
+    {
+     "date": "1998-11-08",
+     "contests": 408,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "MIC": 113,
+      "PUE": 217,
+      "SIN": 18,
+      "TLA": 60
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-11-08, Ayuntamientos: Michoacán 113, Puebla 217, Sinaloa 18, Tlaxcala 60."
+    },
+    {
+     "date": "1998-12-06",
+     "contests": 111,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "CHP": 111
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1998-12-06, Ayuntamientos: Chiapas 111."
+    },
+    {
+     "date": "1999-02-07",
+     "contests": 5,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "BCS": 5
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-02-07, Ayuntamientos: Baja California Sur 5."
+    },
+    {
+     "date": "1999-02-21",
+     "contests": 8,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "ROO": 8
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-02-21, Ayuntamientos: Quintana Roo 8."
+    },
+    {
+     "date": "1999-07-04",
+     "contests": 20,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "NAY": 20
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-07-04, Ayuntamientos: Nayarit 20."
+    },
+    {
+     "date": "1999-09-26",
+     "contests": 38,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "COA": 38
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-09-26, Ayuntamientos: Coahuila 38."
+    },
+    {
+     "date": "1999-11-14",
+     "contests": 84,
+     "source": "wiki_es_1990s",
+     "regions": {
+      "HID": 84
+     },
+     "quote": "Anexo:Elecciones locales de México and the per-state articles, 1999-11-14, Ayuntamientos: Hidalgo 84."
+    },
+    {
+     "date": "2000-03-05",
+     "contests": 122,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "MEX": 122
+     },
+     "quote": "Elecciones estatales del Estado de México de 2000, domingo 5 de marzo de 2000, 122 ayuntamientos."
+    },
+    {
+     "date": "2000-07-02",
+     "contests": 299,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "CAM": 11,
+      "COL": 10,
+      "GUA": 46,
+      "MOR": 33,
+      "NLE": 51,
+      "QUE": 18,
+      "SLP": 58,
+      "SON": 72
+     },
+     "quote": "Per-state articles, 2 de julio de 2000: Campeche 11, Colima 10, Guanajuato 46, Morelos 33, Nuevo León 51, Querétaro 18, San Luis Potosí 58, Sonora 72."
+    },
+    {
+     "date": "2000-09-03",
+     "contests": 212,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "VER": 212
+     },
+     "quote": "Elecciones estatales de Veracruz de 2000, 3 de septiembre de 2000, 212 ayuntamientos (its infobox says 217)."
+    },
+    {
+     "date": "2000-10-15",
+     "contests": 17,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "TAB": 17
+     },
+     "quote": "Elecciones estatales de Tabasco de 2000, 15 de octubre de 2000, 17 ayuntamientos."
+    },
+    {
+     "date": "2000-11-12",
+     "contests": 124,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "JAL": 124
+     },
+     "quote": "Elecciones estatales de Jalisco de 2000, 12 de noviembre de 2000, 124 ayuntamientos."
+    },
+    {
+     "date": "2001-01-28",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "MOR": 1
+     },
+     "quote": "Elecciones estatales extraordinarias de Morelos de 2001, 28 de enero de 2001, ayuntamiento of Ocuituco after the annulment of the July 2000 election."
+    },
+    {
+     "date": "2001-05-27",
+     "contests": 106,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "YUC": 106
+     },
+     "quote": "Elecciones estatales de Yucatán de 2001, 27 de mayo de 2001, 106 ayuntamientos."
+    },
+    {
+     "date": "2001-07-01",
+     "contests": 163,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "CHH": 67,
+      "DUR": 39,
+      "ZAC": 57
+     },
+     "quote": "Per-state articles, domingo 1 de julio de 2001: Chihuahua 67, Durango 39, Zacatecas 57."
+    },
+    {
+     "date": "2001-07-08",
+     "contests": 5,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "BCN": 5
+     },
+     "quote": "Elecciones estatales de Baja California de 2001, domingo 8 de julio de 2001, 5 ayuntamientos."
+    },
+    {
+     "date": "2001-07-15",
+     "contests": 3,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "VER": 3
+     },
+     "quote": "Elecciones estatales extraordinarias de Veracruz de 2001, domingo 15 de julio de 2001, 3 ayuntamientos (the Anexo lists 5 August; the article's 33 diputados is not carried here)."
+    },
+    {
+     "date": "2001-08-05",
+     "contests": 11,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "AGU": 11
+     },
+     "quote": "Elecciones estatales de Aguascalientes de 2001, domingo 5 de agosto de 2001, 11 ayuntamientos."
+    },
+    {
+     "date": "2001-10-07",
+     "contests": 313,
+     "source": "jornada_oax_2001",
+     "regions": {
+      "CHP": 118,
+      "OAX": 152,
+      "TAM": 43
+     },
+     "quote": "Oaxaca: 'el próximo 7 de octubre contenderán en comicios municipales' 152 municipios by the party system (418 others by usos y costumbres on varied dates). Chiapas 118 and Tamaulipas 43: per-state articles, 7 de octubre de 2001."
+    },
+    {
+     "date": "2001-11-11",
+     "contests": 408,
+     "source": "ite_2001",
+     "regions": {
+      "MIC": 113,
+      "PUE": 217,
+      "SIN": 18,
+      "TLA": 60
+     },
+     "quote": "Tlaxcala: 'sesenta ayuntamientos y trescientas presidencias de comunidad', 11 November 2001. Michoacán 113, Puebla 217, and Sinaloa 18: per-state articles and the Puebla memoria, 11 de noviembre de 2001."
+    },
+    {
+     "date": "2002-02-03",
+     "contests": 5,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "BCS": 5
+     },
+     "quote": "Elecciones estatales de Baja California Sur de 2002, 3 de febrero de 2002, 5 ayuntamientos."
+    },
+    {
+     "date": "2002-02-17",
+     "contests": 8,
+     "source": "jornada_roo_2002",
+     "regions": {
+      "ROO": 8
+     },
+     "quote": "Comicios para renovar las ocho presidencias municipales y el Congreso del estado, 17 de febrero."
+    },
+    {
+     "date": "2002-05-12",
+     "contests": 1,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "CHH": 1
+     },
+     "quote": "Elecciones estatales extraordinarias de Chihuahua de 2002, domingo 12 de mayo de 2002, ayuntamiento of Juárez."
+    },
+    {
+     "date": "2002-07-07",
+     "contests": 20,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "NAY": 20
+     },
+     "quote": "Elecciones estatales de Nayarit de 2002, domingo 7 de julio de 2002, 20 ayuntamientos."
+    },
+    {
+     "date": "2002-09-22",
+     "contests": 38,
+     "source": "wiki_es_2000_2002",
+     "regions": {
+      "COA": 38
+     },
+     "quote": "Elecciones estatales de Coahuila de 2002, domingo 22 de septiembre de 2002, 38 ayuntamientos."
+    },
+    {
+     "date": "2002-10-06",
+     "contests": 76,
+     "source": "jornada_gro_2002",
+     "regions": {
+      "GRO": 76
+     },
+     "quote": "Las elecciones en Guerrero se realizaron el pasado 6 de octubre para renovar 76 ayuntamientos."
+    },
+    {
+     "date": "2002-11-10",
+     "contests": 84,
+     "source": "ieeh_2002",
+     "regions": {
+      "HID": 84
+     },
+     "quote": "Ayuntamientos celebrada el día 10 de Noviembre de 2002 (84 municipios)."
+    },
+    {
+     "date": "2003-03-09",
+     "contests": 124,
+     "source": "ieem_2003",
+     "regions": {
+      "MEX": 124
+     },
+     "quote": "2003 Elección de Diputados y Ayuntamientos, 124 Ayuntamientos (9 de marzo per the Estado de México article, which counts 123)."
+    },
+    {
+     "date": "2003-07-06",
+     "contests": 423,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "CAM": 11,
+      "COL": 10,
+      "GUA": 46,
+      "JAL": 124,
+      "MOR": 33,
+      "NLE": 51,
+      "QUE": 18,
+      "SLP": 58,
+      "SON": 72
+     },
+     "quote": "Per-state articles, 6 de julio de 2003: Campeche 11, Colima 10, Guanajuato 46, Jalisco 124, Morelos 33, Nuevo León 51, Querétaro 18, San Luis Potosí 58, Sonora 72."
+    },
+    {
+     "date": "2003-10-19",
+     "contests": 17,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "TAB": 17
+     },
+     "quote": "Elecciones estatales de Tabasco de 2003, 19 de octubre, 17 ayuntamientos."
+    },
+    {
+     "date": "2004-05-16",
+     "contests": 106,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "YUC": 106
+     },
+     "quote": "Elecciones estatales de Yucatán de 2004, 16 de mayo, 106 ayuntamientos."
+    },
+    {
+     "date": "2004-07-04",
+     "contests": 163,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "CHH": 67,
+      "DUR": 39,
+      "ZAC": 57
+     },
+     "quote": "Per-state articles, 4 de julio de 2004: Chihuahua 67, Durango 39, Zacatecas 57; Voices of Mexico table 1 agrees."
+    },
+    {
+     "date": "2004-08-01",
+     "contests": 16,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "AGU": 11,
+      "BCN": 5
+     },
+     "quote": "Per-state articles, 1 de agosto de 2004: Aguascalientes 11, Baja California 5; Voices of Mexico table 1 agrees on the counts."
+    },
+    {
+     "date": "2004-09-05",
+     "contests": 211,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "VER": 211
+     },
+     "quote": "Elecciones estatales de Veracruz de 2004, 5 de septiembre, 211 ayuntamientos (Voices of Mexico table 1 lists 210)."
+    },
+    {
+     "date": "2004-10-03",
+     "contests": 270,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "CHP": 118,
+      "OAX": 152
+     },
+     "quote": "Chiapas 118 ayuntamientos (3 de octubre de 2004); Oaxaca 152 by parties of 570 (Anexo:Elecciones locales de México lists Oaxaca on 3 October; Voices of Mexico table 1 says 17 October)."
+    },
+    {
+     "date": "2004-11-14",
+     "contests": 451,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "MIC": 113,
+      "PUE": 217,
+      "SIN": 18,
+      "TAM": 43,
+      "TLA": 60
+     },
+     "quote": "Per-state articles, 14 de noviembre de 2004: Michoacán 113, Puebla 217, Sinaloa 18, Tamaulipas 43, Tlaxcala 60."
+    },
+    {
+     "date": "2005-02-06",
+     "contests": 13,
+     "source": "cpm_360",
+     "regions": {
+      "BCS": 5,
+      "ROO": 8
+     },
+     "quote": "Baja California Sur y Quintana Roo renuevan los ayuntamientos el 6 de febrero (5 and 8 municipios)."
+    },
+    {
+     "date": "2005-07-03",
+     "contests": 20,
+     "source": "cpm_360",
+     "regions": {
+      "NAY": 20
+     },
+     "quote": "Nayarit renueva municipios el 3 de julio (20 municipios; 231 presidencias in all in 2005)."
+    },
+    {
+     "date": "2005-09-25",
+     "contests": 38,
+     "source": "cpm_360",
+     "regions": {
+      "COA": 38
+     },
+     "quote": "Coahuila 25 de septiembre, todos los puestos (38 municipios)."
+    },
+    {
+     "date": "2005-10-02",
+     "contests": 76,
+     "source": "cpm_360",
+     "regions": {
+      "GRO": 76
+     },
+     "quote": "Guerrero tiene 76 municipios, votados el 2 de octubre."
+    },
+    {
+     "date": "2005-11-13",
+     "contests": 84,
+     "source": "cpm_360",
+     "regions": {
+      "HID": 84
+     },
+     "quote": "Hidalgo, 84 municipios, presidencias municipales el 13 de noviembre."
+    },
+    {
+     "date": "2006-03-12",
+     "contests": 125,
+     "source": "sedia_2007",
+     "regions": {
+      "MEX": 125
+     },
+     "quote": "Cuadro No. 2: Estado de México | Diputados Locales y Ayuntamientos | 12 de marzo"
+    },
+    {
+     "date": "2006-07-02",
+     "contests": 425,
+     "source": "sedia_2007",
+     "regions": {
+      "CAM": 11,
+      "COL": 10,
+      "GUA": 46,
+      "JAL": 126,
+      "MOR": 33,
+      "NLE": 51,
+      "QUE": 18,
+      "SLP": 58,
+      "SON": 72
+     },
+     "quote": "Cuadro No. 2, 2 de julio: Guanajuato, Jalisco, Morelos, Campeche, Colima, Nuevo León, Querétaro, San Luis Potosí, and Sonora | Ayuntamientos (Distrito Federal's delegaciones are jefaturas delegacionales)"
+    },
+    {
+     "date": "2006-10-15",
+     "contests": 17,
+     "source": "sedia_2007",
+     "regions": {
+      "TAB": 17
+     },
+     "quote": "Cuadro No. 2: Tabasco | Gobernador, Diputados Locales y Ayuntamientos | 15 de octubre"
+    },
+    {
+     "date": "2007-05-20",
+     "contests": 106,
+     "source": "sedia_2007",
+     "regions": {
+      "YUC": 106
+     },
+     "quote": "Cuadro No. 3: Yucatán | Gobernador, Diputados Locales y Ayuntamientos | 20 de mayo"
+    },
+    {
+     "date": "2007-07-01",
+     "contests": 164,
+     "source": "sedia_2007",
+     "regions": {
+      "CHH": 67,
+      "DUR": 39,
+      "ZAC": 58
+     },
+     "quote": "Cuadro No. 3: Chihuahua, Durango, and Zacatecas | Ayuntamientos | 1 de julio"
+    },
+    {
+     "date": "2007-08-05",
+     "contests": 16,
+     "source": "sedia_2007",
+     "regions": {
+      "AGU": 11,
+      "BCN": 5
+     },
+     "quote": "Cuadro No. 3: Baja California and Aguascalientes | Ayuntamientos | 5 de agosto"
+    },
+    {
+     "date": "2007-09-02",
+     "contests": 212,
+     "source": "sedia_2007",
+     "regions": {
+      "VER": 212
+     },
+     "quote": "Cuadro No. 3: Veracruz | Diputados Locales y Ayuntamientos | 2 de septiembre"
+    },
+    {
+     "date": "2007-10-07",
+     "contests": 118,
+     "source": "sedia_2007",
+     "regions": {
+      "CHP": 118
+     },
+     "quote": "Cuadro No. 3: Chiapas | Diputados Locales y Ayuntamientos | 7 de octubre (Oaxaca's ayuntamientos, 570 municipios mostly by normative systems, are not counted)"
+    },
+    {
+     "date": "2007-10-14",
+     "contests": 18,
+     "source": "sedia_2007",
+     "regions": {
+      "SIN": 18
+     },
+     "quote": "Cuadro No. 3: Sinaloa | Diputados Locales y Ayuntamientos | 14 de octubre"
+    },
+    {
+     "date": "2007-11-11",
+     "contests": 435,
+     "source": "sedia_2007",
+     "regions": {
+      "MIC": 115,
+      "PUE": 217,
+      "TAM": 43,
+      "TLA": 60
+     },
+     "quote": "Cuadro No. 3: Michoacán, Puebla, Tamaulipas, and Tlaxcala | Ayuntamientos | 11 de noviembre; cuadro 1 municipios"
+    },
+    {
+     "date": "2008-02-03",
+     "contests": 13,
+     "source": "sedia_2007",
+     "regions": {
+      "BCS": 5,
+      "ROO": 8
+     },
+     "quote": "Cuadro No. 4: Baja California Sur and Quintana Roo | Diputados Locales y Ayuntamientos | 3 de febrero; cuadro 1: 5 and 8 municipios"
+    },
+    {
+     "date": "2008-07-06",
+     "contests": 20,
+     "source": "sedia_2007",
+     "regions": {
+      "NAY": 20
+     },
+     "quote": "Cuadro No. 4: Nayarit | Diputados Locales y Ayuntamientos | 6 de julio; cuadro 1: 20 municipios"
+    },
+    {
+     "date": "2008-10-05",
+     "contests": 81,
+     "source": "sedia_2007",
+     "regions": {
+      "GRO": 81
+     },
+     "quote": "Cuadro No. 4: Guerrero | Diputados Locales y Ayuntamientos | 5 de octubre; cuadro 1: 81 municipios"
+    },
+    {
+     "date": "2008-11-09",
+     "contests": 84,
+     "source": "sedia_2007",
+     "regions": {
+      "HID": 84
+     },
+     "quote": "Cuadro No. 4: Hidalgo | Ayuntamientos | 9 de noviembre; cuadro 1: 84 municipios"
+    },
+    {
+     "date": "2009-02-01",
+     "contests": 1,
+     "source": "ife_cal_2009",
+     "regions": {
+      "ROO": 1
+     },
+     "quote": "Quintana Roo | Local (extraord.) | 1° de febrero | 1 Ay."
+    },
+    {
+     "date": "2009-04-19",
+     "contests": 1,
+     "source": "ife_cal_2009",
+     "regions": {
+      "GRO": 1
+     },
+     "quote": "Guerrero | Local (extraord.) | 19 de abril | 1 Ay."
+    },
+    {
+     "date": "2009-07-05",
+     "contests": 552,
+     "source": "ife_cal_2009",
+     "regions": {
+      "CAM": 11,
+      "COL": 10,
+      "MEX": 125,
+      "GUA": 46,
+      "JAL": 125,
+      "MOR": 33,
+      "NLE": 51,
+      "QUE": 18,
+      "SLP": 58,
+      "SON": 72,
+      "HID": 3
+     },
+     "quote": "Elecciones coincidentes, domingo 5 de julio: Campeche 11 Ay., Colima 10, Estado de México 125, Guanajuato 46, Jalisco 125, Morelos 33, Nuevo León 51, Querétaro 18, San Luis Potosí 58, Sonora 72; Hidalgo (extraordinaria) 3 Ay. (Distrito Federal's 16 are delegaciones)."
+    },
+    {
+     "date": "2009-10-18",
+     "contests": 55,
+     "source": "ife_cal_2009",
+     "regions": {
+      "COA": 38,
+      "TAB": 17
+     },
+     "quote": "Coahuila | Local | 18 de octubre | 38 Ay.; Tabasco | Local (extraord.) | 18 de octubre | 21 DMR | 14 DRP | 17 Ay."
+    },
+    {
+     "date": "2010-05-16",
+     "contests": 106,
+     "source": "ife_cal_2010",
+     "regions": {
+      "YUC": 106
+     },
+     "quote": "Yucatán | 16 de mayo | 15 | 10 | 106"
+    },
+    {
+     "date": "2010-07-04",
+     "contests": 1011,
+     "source": "ife_cal_2010",
+     "regions": {
+      "AGU": 11,
+      "BCN": 5,
+      "CHH": 67,
+      "DUR": 39,
+      "OAX": 152,
+      "PUE": 217,
+      "ROO": 9,
+      "SIN": 18,
+      "TAM": 43,
+      "TLA": 60,
+      "VER": 212,
+      "ZAC": 58,
+      "CHP": 118,
+      "COA": 2
+     },
+     "quote": "Local, 4 de julio, Número de Ayuntamientos: Aguascalientes 11, Baja California 5, Chihuahua 67, Durango 39, Oaxaca 570 (152 Sistema de Partidos), Puebla 217, Quintana Roo 9, Sinaloa 18, Tamaulipas 43, Tlaxcala 60, Veracruz 212, Zacatecas 58, Chiapas 118; Coahuila (extraordinaria) Juárez and Lamadrid 2."
+    },
+    {
+     "date": "2011-01-30",
+     "contests": 2,
+     "source": "ife_cal_2011",
+     "regions": {
+      "VER": 2
+     },
+     "quote": "Veracruz 30 de enero: Ayuntamientos de los Municipios de Coxquihui y José Azueta"
+    },
+    {
+     "date": "2011-02-06",
+     "contests": 5,
+     "source": "ife_cal_2011",
+     "regions": {
+      "BCS": 5
+     },
+     "quote": "Baja California Sur | 6 de febrero | G | 16 | 5 | 5"
+    },
+    {
+     "date": "2011-03-27",
+     "contests": 1,
+     "source": "ife_cal_2011",
+     "regions": {
+      "OAX": 1
+     },
+     "quote": "Oaxaca 27 de marzo: Ayuntamiento del Municipio Pinotepa de Don Luis"
+    },
+    {
+     "date": "2011-07-03",
+     "contests": 107,
+     "source": "ife_cal_2011",
+     "regions": {
+      "HID": 84,
+      "NAY": 20,
+      "PUE": 3
+     },
+     "quote": "Hidalgo | 3 de julio | 84; Nayarit | G | 18 | 12 | 20; Puebla (extraordinaria) San Jerónimo Tecuanipan, Ixcamilpa de Guerrero y Tlaola 3"
+    },
+    {
+     "date": "2011-11-13",
+     "contests": 113,
+     "source": "ife_cal_2011",
+     "regions": {
+      "MIC": 113
+     },
+     "quote": "Michoacán | 13 de noviembre | G | 24 | 16 | 113"
+    },
+    {
+     "date": "2012-03-18",
+     "contests": 2,
+     "source": "ife_cal_2012",
+     "regions": {
+      "HID": 2
+     },
+     "quote": "Hidalgo 18 DE MARZO: Elección de Ayuntamiento en Santiago Tulantepec and Xochicoatlán"
+    },
+    {
+     "date": "2012-07-01",
+     "contests": 876,
+     "source": "ife_cal_2012",
+     "regions": {
+      "CAM": 11,
+      "COL": 10,
+      "CHP": 122,
+      "GUA": 46,
+      "GRO": 81,
+      "JAL": 125,
+      "MEX": 125,
+      "MOR": 33,
+      "NLE": 51,
+      "QUE": 18,
+      "SLP": 58,
+      "SON": 72,
+      "YUC": 106,
+      "TAB": 17,
+      "MIC": 1
+     },
+     "quote": "LOCAL, 1 DE JULIO, Número de Ayuntamientos: Campeche 11, Colima 10, Chiapas 122, Guanajuato 46, Guerrero 81, Jalisco 125, México 125, Morelos 33, Nuevo León 51, Querétaro 18, San Luis Potosí 58, Sonora 72, Yucatán 106, Tabasco 17 (Distrito Federal's 16 are jefes delegacionales); Michoacán (extraordinaria) Morelia 1."
+    },
+    {
+     "date": "2013-07-07",
+     "contests": 931,
+     "source": "ife_cal_2013",
+     "regions": {
+      "AGU": 11,
+      "BCN": 5,
+      "COA": 38,
+      "CHH": 67,
+      "DUR": 39,
+      "OAX": 153,
+      "PUE": 217,
+      "ROO": 10,
+      "SIN": 18,
+      "TAM": 43,
+      "TLA": 60,
+      "VER": 212,
+      "ZAC": 58
+     },
+     "quote": "LOCAL, 7 de Julio, Número de Ayuntamientos: Aguascalientes 11, Baja California 5, Coahuila 38, Chihuahua 67, Durango 39, Oaxaca 570 (153 Sistema de Partidos), Puebla 217, Quintana Roo 10, Sinaloa 18, Tamaulipas 43, Tlaxcala 60, Veracruz 212, Zacatecas 58."
+    },
+    {
+     "date": "2013-11-24",
+     "contests": 1,
+     "source": "ife_cal_2013",
+     "regions": {
+      "CHH": 1
+     },
+     "quote": "Chihuahua | 24 de noviembre | 1 Coyame del Sotol"
+    },
+    {
+     "date": "2013-12-08",
+     "contests": 1,
+     "source": "ife_cal_2013",
+     "regions": {
+      "TLA": 1
+     },
+     "quote": "Tlaxcala | 8 de diciembre | 1 Apetatitlán de Antonio Carvajal"
+    },
+    {
+     "date": "2014-02-23",
+     "contests": 1,
+     "source": "ife_cal_2014",
+     "regions": {
+      "TLA": 1
+     },
+     "quote": "Tlaxcala 23 de febrero 1"
+    },
+    {
+     "date": "2014-05-04",
+     "contests": 1,
+     "source": "ife_cal_2014",
+     "regions": {
+      "OAX": 1
+     },
+     "quote": "Oaxaca Local Extraordinaria 4 de mayo 1"
+    },
+    {
+     "date": "2014-06-01",
+     "contests": 3,
+     "source": "ife_cal_2014",
+     "regions": {
+      "VER": 3
+     },
+     "quote": "Veracruz 1 de junio 3"
+    },
+    {
+     "date": "2014-07-06",
+     "contests": 22,
+     "source": "ife_cal_2014",
+     "regions": {
+      "NAY": 20,
+      "PUE": 2
+     },
+     "quote": "Nayarit 18 12 20; Puebla Local Extraordinaria 6 de julio 2"
+    },
+    {
+     "date": "2015-06-07",
+     "contests": 871,
+     "source": "ife_cal_2015",
+     "regions": {
+      "BCS": 5,
+      "CAM": 11,
+      "COL": 10,
+      "GUA": 46,
+      "GRO": 81,
+      "JAL": 125,
+      "MEX": 125,
+      "MIC": 113,
+      "MOR": 33,
+      "NLE": 51,
+      "QUE": 18,
+      "SLP": 58,
+      "SON": 72,
+      "TAB": 17,
+      "YUC": 106
+     },
+     "quote": "Ordinaria 7 de junio, Ayuntamiento(s): Baja California Sur 5, Campeche 11, Colima 10, Guanajuato 46, Guerrero 81, Jalisco 125, México 125, Michoacán 113, Morelos 33, Nuevo León 51, Querétaro 18, San Luis Potosí 58, Sonora 72, Tabasco 17, Yucatán 106 (Distrito Federal's 16 are jefes delegacionales)."
+    },
+    {
+     "date": "2015-07-19",
+     "contests": 122,
+     "source": "ife_cal_2015",
+     "regions": {
+      "CHP": 122
+     },
+     "quote": "Chiapas | 19 de julio | - | 24 | 17 | 122"
+    },
+    {
+     "date": "2016-03-13",
+     "contests": 1,
+     "source": "ine_calendario",
+     "regions": {
+      "TAB": 1
+     },
+     "quote": "Elecciones Extraordinarias: Tabasco 1 Ayuntamiento 13 marzo 2016"
+    },
+    {
+     "date": "2016-06-05",
+     "contests": 549,
+     "source": "ine_calendario",
+     "regions": {
+      "AGU": 11,
+      "BCN": 5,
+      "CHH": 67,
+      "DUR": 39,
+      "HID": 84,
+      "OAX": 153,
+      "ROO": 11,
+      "SIN": 18,
+      "TAM": 43,
+      "TLA": 60,
+      "ZAC": 58
+     },
+     "quote": "Calendario Electoral 2016, Jornada 5 de junio: Aguascalientes 11, Baja California 5, Chihuahua 67, Durango 39, Hidalgo 84, Oaxaca 570 (153 by parties, 417 by sistemas normativos internos), Quintana Roo 11, Sinaloa 18, Tamaulipas 43, Tlaxcala 60, Zacatecas 58."
+    },
+    {
+     "date": "2016-12-04",
+     "contests": 3,
+     "source": "ine_calendario",
+     "regions": {
+      "MEX": 1,
+      "HID": 1,
+      "ZAC": 1
+     },
+     "quote": "Elecciones Extraordinarias: Edo. México 1 Ayuntamiento, Hidalgo 1 Presidente Mpal., Zacatecas 1 Ayuntamiento, 4 diciembre 2016"
+    },
+    {
+     "date": "2017-06-04",
+     "contests": 271,
+     "source": "ine_2017",
+     "regions": {
+      "COA": 38,
+      "NAY": 20,
+      "VER": 212,
+      "OAX": 1
+     },
+     "quote": "Coahuila 38 ELECCIONES EN AYUNTAMIENTOS; Nayarit 20; Veracruz 212; Santa María Xadani, Oaxaca (extraordinaria) 1 CONCEJALES AL AYUNTAMIENTO; DÍA DE LA ELECCIÓN: 4 de junio de 2017"
+    },
+    {
+     "date": "2018-07-01",
+     "contests": 1597,
+     "source": "ine_2018",
+     "regions": {
+      "BCS": 5,
+      "CAM": 11,
+      "CHP": 123,
+      "CHH": 67,
+      "COA": 38,
+      "COL": 10,
+      "MEX": 125,
+      "GUA": 46,
+      "GRO": 80,
+      "JAL": 125,
+      "MIC": 112,
+      "MOR": 33,
+      "NLE": 51,
+      "OAX": 153,
+      "PUE": 217,
+      "QUE": 18,
+      "ROO": 11,
+      "SLP": 58,
+      "SIN": 18,
+      "SON": 72,
+      "TAB": 17,
+      "TAM": 43,
+      "YUC": 106,
+      "ZAC": 58
+     },
+     "quote": "Per-state pages list the AYUNTAMIENTOS and 'DÍA DE LA ELECCIÓN: 1 de julio de 2018'; Oaxaca's 153 are those elected by parties; Ciudad de México's 16 alcaldías are the class alcaldia."
+    },
+    {
+     "date": "2019-06-02",
+     "contests": 60,
+     "source": "ine_2019",
+     "regions": {
+      "AGU": 11,
+      "BCN": 5,
+      "DUR": 39,
+      "PUE": 5
+     },
+     "quote": "Aguascalientes elige: 11 AYUNTAMIENTOS; Baja California 5; Durango 39; Puebla (extraordinaria) 5; DÍA DE LA ELECCIÓN: 2 de junio"
+    },
+    {
+     "date": "2020-10-18",
+     "contests": 84,
+     "source": "ine_2020",
+     "regions": {
+      "HID": 84
+     },
+     "quote": "Hidalgo elige: 84 AYUNTAMIENTOS DÍA DE LA ELECCIÓN: 18 de octubre"
+    },
+    {
+     "date": "2021-06-06",
+     "contests": 1907,
+     "source": "ine_2021",
+     "regions": {
+      "AGU": 11,
+      "BCN": 5,
+      "BCS": 5,
+      "CAM": 13,
+      "CHP": 123,
+      "CHH": 67,
+      "COA": 38,
+      "COL": 10,
+      "MEX": 125,
+      "GUA": 46,
+      "GRO": 80,
+      "JAL": 125,
+      "MIC": 112,
+      "MOR": 33,
+      "NAY": 20,
+      "NLE": 51,
+      "OAX": 153,
+      "PUE": 217,
+      "QUE": 18,
+      "ROO": 11,
+      "SLP": 58,
+      "SIN": 18,
+      "SON": 72,
+      "TAB": 17,
+      "TAM": 43,
+      "TLA": 60,
+      "VER": 212,
+      "YUC": 106,
+      "ZAC": 58
+     },
+     "quote": "Per-state pages 'Presidencias Municipales' (Oaxaca's 153 are those elected by parties); Durango and Hidalgo elect none; Ciudad de México's 16 alcaldías are the class alcaldia."
+    },
+    {
+     "date": "2022-06-05",
+     "contests": 39,
+     "source": "ine_2022",
+     "regions": {
+      "DUR": 39
+     }
+    },
+    {
+     "date": "2024-06-02",
+     "contests": 1786,
+     "source": "ine_2024",
+     "regions": {
+      "AGU": 11,
+      "BCN": 7,
+      "BCS": 5,
+      "CAM": 13,
+      "CHH": 67,
+      "CHP": 123,
+      "COA": 38,
+      "COL": 10,
+      "GRO": 83,
+      "GUA": 46,
+      "HID": 84,
+      "JAL": 125,
+      "MEX": 125,
+      "MIC": 112,
+      "MOR": 33,
+      "NAY": 20,
+      "NLE": 51,
+      "OAX": 153,
+      "PUE": 217,
+      "QUE": 18,
+      "ROO": 11,
+      "SIN": 20,
+      "SLP": 58,
+      "SON": 72,
+      "TAB": 17,
+      "TAM": 43,
+      "TLA": 60,
+      "YUC": 106,
+      "ZAC": 58
+     },
+     "note": "Municipal presidencies elected through the OPLEs; Oaxaca's 153 are those elected by parties."
+    },
+    {
+     "date": "2025-06-01",
+     "contests": 251,
+     "regions": {
+      "DUR": 39,
+      "VER": 212
+     },
+     "source": "ine_2025",
+     "quote": "Durango 39 Presidencias; Veracruz 212 Presidencias"
+    },
+    {
+     "date": "2027-06-06",
+     "contests": 1786,
+     "source": "ine_2027",
+     "regions": {
+      "AGU": 11,
+      "BCN": 7,
+      "BCS": 5,
+      "CAM": 13,
+      "CHH": 67,
+      "CHP": 123,
+      "COA": 38,
+      "COL": 10,
+      "GRO": 83,
+      "GUA": 46,
+      "HID": 84,
+      "JAL": 125,
+      "MEX": 125,
+      "MIC": 112,
+      "MOR": 33,
+      "NAY": 20,
+      "NLE": 51,
+      "OAX": 152,
+      "PUE": 217,
+      "QUE": 18,
+      "ROO": 11,
+      "SIN": 20,
+      "SLP": 59,
+      "SON": 72,
+      "TAB": 17,
+      "TAM": 43,
+      "TLA": 60,
+      "YUC": 106,
+      "ZAC": 58
+     }
+    }
+   ]
+  },
+  {
+   "key": "ayuntamiento_sni",
+   "tier": "municipio",
+   "name": "Elección de Ayuntamientos por sistemas normativos indígenas",
+   "name_en": "Municipal authorities elected by indigenous normative systems (usos y costumbres)",
+   "category": "council",
+   "goal": "local",
+   "first_held": "1995-11-12",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "418 Oaxaca municipalities (IEEPCO catalog 2025) elect their authorities in community assemblies by show of hands, ballots, or other customary methods, on dates and terms (one to three years) each community sets; IEEPCO validates each election. Elsewhere Cherán (Michoacán, since 2011), Ayutla de los Libres (Guerrero, since 2018), and Oxchuc (Chiapas, since 2019) elect the same way. Results are rulings naming those elected, rarely vote counts.",
+   "source": "ieepco_sni",
+   "est_votes": 400000,
+   "effort": 4,
+   "finest_note": "municipality; winners and assembly minutes, rarely tallies",
+   "match": [
+    {
+     "election_kinds": [
+      "local",
+      "special"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ],
+     "name_pattern": "(sistemas normativos|usos y costumbres)",
+     "precedence": 1
+    }
+   ],
+   "cadence": [
+    {
+     "source": "ieepco_sni",
+     "called": false,
+     "administered_by": "Each community's assembly, validated by IEEPCO",
+     "valid_from": "1995-08-30",
+     "locator": "https://www.ieepco.org.mx/archivos/SNI_CATALOGO2025/presenta_catsni25.pdf"
+    }
+   ],
+   "access": [
+    {
+     "platform": "IEEPCO, Dirección Ejecutiva de Sistemas Normativos Indígenas: dictámenes and acuerdos",
+     "url": "https://www.ieepco.org.mx/",
+     "format": "pdf",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "source": "ieepco_sni",
+     "evidence": "Catalog of 418 dictámenes and the CG-SNI acuerdos validating each municipality's election"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2025-01-01",
+     "precision": "year",
+     "contests": 413,
+     "source": "ieepco_sni",
+     "note": "413 of the 418 municipalities renewed their authorities in 2025."
+    }
+   ]
+  },
+  {
+   "key": "alcaldia",
+   "tier": "alcaldia",
+   "name": "Elección de Alcaldías de la Ciudad de México",
+   "name_en": "Mexico City borough mayors and councils (alcaldías)",
+   "category": "executive",
+   "goal": "local",
+   "valid_from": "2017-02-05",
+   "first_held": "2018-07-01",
+   "measure": {
+    "unit": "polity",
+    "schemes": [
+     "mx.municipio"
+    ],
+    "fine": [
+     "mx.seccion",
+     "mx.casilla"
+    ]
+   },
+   "note": "Each of the 16 alcaldías elects an alcalde and concejales on one slate for three years (CPEUM art. 122 A VI; Constitution of Mexico City art. 53).",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (art. 122 A VI)",
+   "est_votes": 5000000,
+   "effort": 2,
+   "finest_note": "casilla, in IECM's cómputos",
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "local",
+      "special"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ],
+     "name_pattern": "Alcald",
+     "valid_from": "2017-02-05"
+    }
+   ],
+   "cadence": [
+    {
+     "source": "lgipe",
+     "period_years": 3,
+     "phase": 0,
+     "month": 6,
+     "day_rule": "jun_first_sunday",
+     "term_years": 3,
+     "called": false,
+     "administered_by": "Instituto Electoral de la Ciudad de México",
+     "valid_from": "2017-02-05",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf (art. 25.1)"
+    }
+   ],
+   "access": [
+    {
+     "platform": "IECM cómputos",
+     "url": "https://www.iecm.mx/",
+     "format": "csv, xlsx, pdf, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "evidence": "IECM publishes its own cómputos by casilla",
+     "role": "publishes"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2018-07-01",
+     "contests": 16,
+     "source": "ine_2018",
+     "regions": {
+      "CMX": 16
+     },
+     "quote": "Ciudad de México elige: ... 160 CONCEJALES 16 ALCALDÍAS DÍA DE LA ELECCIÓN: 1 de julio de 2018"
+    },
+    {
+     "date": "2021-06-06",
+     "contests": 16,
+     "source": "ine_2021",
+     "regions": {
+      "CMX": 16
+     },
+     "quote": "Ciudad de México: Presidencias Municipales 16, Juntas Municipales 204"
+    },
+    {
+     "date": "2024-06-02",
+     "contests": 16,
+     "source": "ine_2024",
+     "regions": {
+      "CMX": 16
+     }
+    },
+    {
+     "date": "2027-06-06",
+     "contests": 16,
+     "source": "ine_2027",
+     "regions": {
+      "CMX": 16
+     }
+    }
+   ]
+  },
+  {
+   "key": "jefatura_delegacional",
+   "tier": "alcaldia",
+   "name": "Elección de Jefaturas Delegacionales del Distrito Federal",
+   "name_en": "Federal District borough chiefs (jefes delegacionales)",
+   "category": "executive",
+   "goal": "local",
+   "valid_from": "1999-12-01",
+   "valid_to": "2018-09-30",
+   "first_held": "2000-07-02",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "The 16 delegaciones elected a jefe delegacional by plurality for three years from 2000 to 2015, until the alcaldías replaced them.",
+   "source": "cpeum",
+   "est_votes": 4000000,
+   "effort": 2,
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "local"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ],
+     "name_pattern": "(Delegaci|Jefatura Delegacional)",
+     "valid_to": "2018-09-30"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2000-07-02",
+     "contests": 16,
+     "source": "wiki_es_estatales",
+     "regions": {
+      "CMX": 16
+     },
+     "quote": "Elecciones locales del Distrito Federal de México de 2000, 2 de julio de 2000; IECM: the 2000 process renewed the 16 jefaturas delegacionales."
+    },
+    {
+     "date": "2003-07-06",
+     "contests": 16,
+     "source": "iecm_2003",
+     "regions": {
+      "CMX": 16
+     },
+     "quote": "Posterior a la jornada electoral del 6 de julio de 2003; both processes renewed the 16 jefaturas delegacionales."
+    },
+    {
+     "date": "2006-07-02",
+     "contests": 16,
+     "source": "sedia_2007",
+     "regions": {
+      "CMX": 16
+     },
+     "quote": "Cuadro No. 2: Distrito Federal | Jefe de Gobierno, Diputados Locales Delegaciones | 2 de julio; cuadro 1: 16"
+    },
+    {
+     "date": "2009-07-05",
+     "contests": 16,
+     "source": "ife_cal_2009",
+     "regions": {
+      "CMX": 16
+     },
+     "quote": "Distrito Federal | Local | 40 DMR | 26 DRP | 16 Del."
+    },
+    {
+     "date": "2012-07-01",
+     "contests": 16,
+     "source": "ife_cal_2012",
+     "regions": {
+      "CMX": 16
+     },
+     "quote": "Distrito Federal | JEFE DE GOBIERNO | 40 | 26 | 16"
+    },
+    {
+     "date": "2015-06-07",
+     "contests": 16,
+     "source": "ife_cal_2015",
+     "regions": {
+      "CMX": 16
+     },
+     "quote": "Distrito Federal | Ordinaria 7 de junio | 40 | 26 | 16 (Jefes Delegacionales)"
+    }
+   ]
+  },
+  {
+   "key": "auxiliar",
+   "tier": "auxiliar",
+   "name": "Elección de autoridades auxiliares por los organismos electorales locales",
+   "name_en": "Sub-municipal authorities elected with the local elections (Tlaxcala's presidencias de comunidad, Campeche's juntas, comisarías, and agencias)",
+   "category": "executive",
+   "goal": "local",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "Tlaxcala's presidencias de comunidad elected by parties (the others by usos y costumbres) and Campeche's juntas municipales, comisarías, and agencias are elected by the state electoral institute on the local election day, which INE counts as the fourth order of government.",
+   "source": "ine_2024",
+   "est_votes": 700000,
+   "effort": 3,
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "local",
+      "special"
+     ],
+     "polity_kinds": [
+      "submunicipal"
+     ]
+    }
+   ],
+   "cadence": [
+    {
+     "source": "lgipe",
+     "period_years": 3,
+     "phase": 0,
+     "month": 6,
+     "day_rule": "jun_first_sunday",
+     "term_years": 3,
+     "called": false,
+     "administered_by": "Instituto Tlaxcalteca de Elecciones and Instituto Electoral del Estado de Campeche",
+     "valid_from": "2014-05-24",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf (art. 25.1)"
+    }
+   ],
+   "access": [
+    {
+     "platform": "ITE and IEEC cómputos",
+     "url": "https://ite.org.mx/",
+     "format": "csv, xlsx, pdf, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "evidence": "ITE publishes the presidencias de comunidad cómputos with its local results",
+     "role": "publishes",
+     "source": "ite"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2024-06-02",
+     "contests": 431,
+     "source": "ine_2024",
+     "regions": {
+      "CAM": 132,
+      "TLA": 299
+     }
+    },
+    {
+     "date": "2027-06-06",
+     "contests": 437,
+     "source": "ine_2027",
+     "regions": {
+      "CAM": 138,
+      "TLA": 299
+     }
+    }
+   ]
+  },
+  {
+   "key": "auxiliar_municipal",
+   "tier": "auxiliar",
+   "name": "Elección de autoridades auxiliares convocada por los ayuntamientos",
+   "name_en": "Sub-municipal authorities elected by municipal call (Puebla's juntas auxiliares, agentes and subagentes in Veracruz and Oaxaca, comisarios, and delegados)",
+   "category": "executive",
+   "goal": "local",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "Elected by plebiscite, ballot, or assembly under each state's municipal law, on dates the ayuntamiento sets.",
+   "source": "ine_2024",
+   "disposition": "blocked",
+   "disposition_reason": "Run by each ayuntamiento under the state's municipal law; no electoral authority compiles or publishes the results.",
+   "match": [
+    {
+     "election_kinds": [
+      "local"
+     ],
+     "polity_kinds": [
+      "submunicipal"
+     ],
+     "name_pattern": "(Junta Auxiliar|Agente|Subagente|Comisari|Delegad)"
+    }
+   ]
+  },
+  {
+   "key": "copaco",
+   "tier": "unidad_territorial",
+   "name": "Elección de las Comisiones de Participación Comunitaria (COPACO)",
+   "name_en": "Mexico City community participation commissions (comités ciudadanos until 2019)",
+   "category": "council",
+   "goal": "local",
+   "first_held": "1999-07-04",
+   "measure": {
+    "unit": "polity"
+   },
+   "note": "Each unidad territorial elects a nine-member commission for three years, organized by IECM (Ley de Participación Ciudadana de la Ciudad de México, 2019); comités ciudadanos and consejos de los pueblos from 2010 to 2016, comités vecinales in 1999. Elected in 2020, 2023, and 2026 (online 20-30 April, in person 3 May 2026).",
+   "source": "iecm_pp2026",
+   "est_votes": 900000,
+   "effort": 3,
+   "match": [
+    {
+     "election_kinds": [
+      "local"
+     ],
+     "polity_kinds": [
+      "submunicipal"
+     ],
+     "name_pattern": "(Participación Comunitaria|COPACO|Comit. Ciudadano|Comit. Vecinal|Consejo del Pueblo)"
+    }
+   ],
+   "cadence": [
+    {
+     "source": "iecm_pp2026",
+     "period_years": 3,
+     "phase": 2,
+     "term_years": 3,
+     "called": false,
+     "administered_by": "Instituto Electoral de la Ciudad de México",
+     "valid_from": "2019-08-12"
+    }
+   ],
+   "access": [
+    {
+     "platform": "IECM, resultados de participación ciudadana",
+     "url": "https://www.iecm.mx/participacion-ciudadana/",
+     "format": "pdf, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "source": "iecm",
+     "evidence": "IECM publishes the integration of each commission and the count by unidad territorial"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2026-05-03",
+     "contests": 1764,
+     "source": "iecm_pp2026",
+     "note": "One commission per unidad territorial; online voting 20-30 April."
+    }
+   ]
+  },
+  {
+   "key": "presupuesto_participativo",
+   "tier": "unidad_territorial",
+   "name": "Consulta de Presupuesto Participativo de la Ciudad de México",
+   "name_en": "Mexico City participatory budget consultation",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "first_held": "2011-03-27",
+   "measure": {
+    "unit": "question"
+   },
+   "note": "Each year (two budget years in one vote in 2020 and 2026) residents of each unidad territorial choose among projects for its share of the borough budget, organized by IECM.",
+   "source": "iecm_pp2026",
+   "est_votes": 900000,
+   "effort": 3,
+   "match": [
+    {
+     "election_kinds": [
+      "referendum"
+     ],
+     "polity_kinds": [
+      "submunicipal"
+     ]
+    }
+   ],
+   "cadence": [
+    {
+     "source": "iecm_pp2026",
+     "period_years": 1,
+     "phase": 0,
+     "called": false,
+     "administered_by": "Instituto Electoral de la Ciudad de México",
+     "valid_from": "2010-05-27"
+    }
+   ],
+   "access": [
+    {
+     "platform": "IECM, resultados de participación ciudadana",
+     "url": "https://www.iecm.mx/participacion-ciudadana/",
+     "format": "pdf, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "source": "iecm",
+     "evidence": "Results by unidad territorial"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2026-05-03",
+     "contests": 1764,
+     "source": "iecm_pp2026",
+     "note": "Presupuesto Participativo 2026 and 2027, with the COPACO election."
+    }
+   ]
+  },
+  {
+   "key": "consulta_local",
+   "tier": "entidad",
+   "name": "Plebiscitos, referendos, consultas y revocaciones locales",
+   "name_en": "State and municipal referendums, plebiscites, consultations, and recalls",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "question"
+   },
+   "note": "Every state's participation law provides plebiscites, referendums, popular consultations, and in some states recall, organized by the OPLE on request; few have been held (Mexico City's consultas, Jalisco's and Nuevo León's municipal consultations).",
+   "source": "cpeum",
+   "est_votes": 1000000,
+   "effort": 4,
+   "match": [
+    {
+     "election_kinds": [
+      "referendum",
+      "recall"
+     ],
+     "iso_pattern": "MX-*"
+    },
+    {
+     "election_kinds": [
+      "referendum",
+      "recall"
+     ],
+     "polity_kinds": [
+      "municipality"
+     ]
+    }
+   ],
+   "access": [
+    {
+     "platform": "The state electoral institute (OPLE) of each entity: cómputos and PREP sites",
+     "url": "https://www.ine.mx/voto-y-elecciones/opl/",
+     "format": "csv, xlsx, pdf, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "evidence": "Each of the 32 OPLEs publishes its own cómputos; formats and depth differ by state and are not yet surveyed",
+     "role": "publishes"
+    }
+   ]
+  },
+  {
+   "key": "judicial_local",
+   "tier": "entidad",
+   "name": "Elección de personas juzgadoras de los Poderes Judiciales locales",
+   "name_en": "State judicial elections",
+   "category": "judicial",
+   "goal": "subnational",
+   "valid_from": "2024-09-16",
+   "first_held": "2025-06-01",
+   "measure": {
+    "unit": "office"
+   },
+   "note": "The 2024 reform requires each state to elect its high court magistrates, judicial discipline tribunal, and judges (CPEUM art. 116 III). Nineteen states voted on 1 June 2025 with the federal judicial election; the rest, and the posts not renewed in 2025, vote on the first Sunday of June 2028 under the decree of 2 June 2026.",
+   "source": "cpeum",
+   "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (art. 116 III; transitorio tercero of DOF 02-06-2026)",
+   "est_votes": 10000000,
+   "effort": 4,
+   "match": [
+    {
+     "election_kinds": [
+      "general",
+      "local",
+      "special"
+     ],
+     "name_pattern": "(Magistrad|Juez|Jueza|Tribunal|judicial)",
+     "iso_pattern": "MX-*",
+     "precedence": 1
+    }
+   ],
+   "cadence": [
+    {
+     "source": "cpeum",
+     "month": 6,
+     "day_rule": "jun_first_sunday",
+     "called": false,
+     "administered_by": "The state electoral institute (OPLE)",
+     "valid_from": "2024-09-16",
+     "locator": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf (art. 116 III)"
+    }
+   ],
+   "access": [
+    {
+     "platform": "The state electoral institute (OPLE) of each entity: cómputos and PREP sites",
+     "url": "https://www.ine.mx/voto-y-elecciones/opl/",
+     "format": "csv, xlsx, pdf, html",
+     "access": "open",
+     "checked_at": "2026-11-13",
+     "evidence": "Each of the 32 OPLEs publishes its own cómputos; formats and depth differ by state and are not yet surveyed",
+     "role": "publishes"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2025-06-01",
+     "contests": null,
+     "source": "ine_rem_2025",
+     "note": "19 states held their first judicial election with the federal one (INE, Régimen Electoral Mexicano 2024-2025, p. 29); the other 13 hold theirs later.",
+     "states": {
+      "MX-AGU": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-BCN": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-COA": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-COL": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-CHH": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-CMX": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-DUR": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-MEX": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-MIC": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-NAY": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-ROO": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-SLP": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-SON": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-TAB": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-TAM": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-TLA": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-VER": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-YUC": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      },
+      "MX-ZAC": {
+       "constituencies": null,
+       "source": "ine_rem_2025",
+       "quote": "Aguascalientes, Baja California, Coahuila de Zaragoza, Colima, Chihuahua, Ciudad de México, Durango, Estado de México, Michoacán de Ocampo, Nayarit, Quintana Roo, San Luis Potosí, Sonora, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán, Zacatecas"
+      }
+     }
+    },
+    {
+     "date": "2028-06-04",
+     "contests": null,
+     "source": "cpeum",
+     "note": "Concurrent with the federal judicial election under the decree of 2 June 2026."
+    }
+   ]
+  },
+  {
+   "key": "internas_partidos",
+   "tier": "functional",
+   "name": "Procesos internos de los partidos",
+   "name_en": "Party primaries, conventions, and leadership votes",
+   "category": "nominating",
+   "goal": "national",
+   "measure": {
+    "unit": "contest"
+   },
+   "note": "Parties choose candidates by conventions, polls, or member votes under their statutes; INE organizes a party's leadership vote only at its request (LGIPE art. 32.2 b).",
+   "source": "lgipe",
+   "disposition": "out_of_scope",
+   "disposition_reason": "Party-internal processes the state does not run or certify as elections; INE's occasional organization of a leadership vote at a party's request (PRD 2014) publishes no comparable results."
+  },
+  {
+   "key": "sindicales",
+   "tier": "functional",
+   "name": "Votaciones sindicales y gremiales",
+   "name_en": "Union, professional, and university votes",
+   "category": "non_territorial",
+   "goal": "national",
+   "measure": {
+    "unit": "contest"
+   },
+   "source": "cpeum",
+   "disposition": "out_of_scope",
+   "disposition_reason": "Workplace and professional votes (union leadership and collective contract votes verified by the Centro Federal de Conciliación y Registro Laboral since 2019); not public elections."
+  },
+  {
+   "key": "consultas_gobierno",
+   "tier": "functional",
+   "name": "Consultas organizadas por gobiernos sin autoridad electoral",
+   "name_en": "Government consultations run without an electoral authority",
+   "category": "direct_democracy",
+   "goal": "referendums",
+   "measure": {
+    "unit": "question"
+   },
+   "source": "cpeum",
+   "disposition": "out_of_scope",
+   "disposition_reason": "Polls run by a government or its transition team rather than INE or an OPLE (the 2018 airport and 2018-2019 infrastructure consultations), and indigenous consultations under ILO Convention 169 held by assemblies; no electoral authority counted the votes."
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+{
+  "polity": "US-MD",
+  "publisher": "Maryland Secretary of State",
+  "title": "Maryland Manual 1950, general election returns (general election 1948-11-02)",
+  "license": "Public record",
+  "file": {
+    "url": "https://msa.maryland.gov/megafile/msa/speccol/sc2900/sc2908/000001/000163/pdf/am163--{page}.pdf",
+    "item": "https://msa.maryland.gov/megafile/msa/speccol/sc2900/sc2908/000001/000163/html/index.html"
+  },
+  "raw_source": "us.scans",
+  "contests": {
+    "president": {
+      "year": 1948,
+      "chamber": "president",
+      "day": "1948-11-02",
+      "special": false,
+      "state": "MD",
+      "district": null
+    },
+    "house1": {
+      "year": 1948,
+      "chamber": "house",
+      "day": "1948-11-02",
+      "special": false,
+      "state": "MD",
+      "district": 1
+    },
+    "house4": {
+      "year": 1948,
+      "chamber": "house",
+      "day": "1948-11-02",
+      "special": false,
+      "state": "MD",
+      "district": 4
+    },
+    "house2": {
+      "year": 1948,
+      "chamber": "house",
+      "day": "1948-11-02",
+      "special": false,
+      "state": "MD",
+      "district": 2
+    },
+    "house5": {
+      "year": 1948,
+      "chamber": "house",
+      "day": "1948-11-02",
+      "special": false,
+      "state": "MD",
+      "district": 5
+    },
+    "house3": {
+      "year": 1948,
+      "chamber": "house",
+      "day": "1948-11-02",
+      "special": false,
+      "state": "MD",
+      "district": 3
+    },
+    "house6": {
+      "year": 1948,
+      "chamber": "house",
+      "day": "1948-11-02",
+      "special": false,
+      "state": "MD",
+      "district": 6
+    }
+  },
+  "pages": [
+    {
+      "page": 262,
+      "id": "262-0",
+      "columns": [
+        {
+          "label": "Truman Barkley",
+          "contest": "president",
+          "candidate": "Harry S. Truman (Democratic)"
+        },
+        {
+          "label": "Dewey Warren",
+          "contest": "president",
+          "candidate": "Thomas E. Dewey (Republican)"
+        },
+        {
+          "label": "Wallace Taylor",
+          "contest": "president",
+          "candidate": "Henry Wallace (Progressive)"
+        },
+        {
+          "label": "Thomas Smith",
+          "contest": "president",
+          "candidate": "Norman Thomas (Socialist)"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.141714,
+        0.191756,
+        0.909143,
+        0.662495
+      ],
+      "hint": "Read only the table headed 'President and Vice President of the United States, November 2, 1948'; ignore any other table visible in the image."
+    },
+    {
+      "page": 263,
+      "id": "263-0",
+      "columns": [
+        {
+          "label": "Beck",
+          "contest": "house1",
+          "candidate": "S. Scott Beck, Jr."
+        },
+        {
+          "label": "Miller",
+          "contest": "house1",
+          "candidate": "Edward T. Miller"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.074644,
+        0.142329,
+        0.45812,
+        0.408872
+      ],
+      "hint": "Read only the table headed 'FIRST CONGRESSIONAL DISTRICT'; ignore any other table visible in the image.",
+      "wards": "24510"
+    },
+    {
+      "page": 263,
+      "id": "263-1",
+      "columns": [
+        {
+          "label": "Fallon",
+          "contest": "house4",
+          "candidate": "George H. Fallon"
+        },
+        {
+          "label": "Miller",
+          "contest": "house4",
+          "candidate": "James W. Miller"
+        },
+        {
+          "label": "Camper",
+          "contest": "house4",
+          "candidate": "John E. T. Camper"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.466097,
+        0.142329,
+        0.85755,
+        0.40037
+      ],
+      "hint": "Read only the table headed 'FOURTH CONGRESSIONAL DISTRICT'; ignore any other table visible in the image.",
+      "wards": "24510"
+    },
+    {
+      "page": 263,
+      "id": "263-2",
+      "columns": [
+        {
+          "label": "Bolton",
+          "contest": "house2",
+          "candidate": "William P. Bolton"
+        },
+        {
+          "label": "Shipley",
+          "contest": "house2",
+          "candidate": "A. Earl Shipley"
+        },
+        {
+          "label": "Clifford",
+          "contest": "house2",
+          "candidate": "Michael J. Clifford"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.074644,
+        0.375601,
+        0.45812,
+        0.662847
+      ],
+      "hint": "Read only the table headed 'SECOND CONGRESSIONAL DISTRICT'; ignore any other table visible in the image.",
+      "wards": "24510"
+    },
+    {
+      "page": 263,
+      "id": "263-3",
+      "columns": [
+        {
+          "label": "Sasscer",
+          "contest": "house5",
+          "candidate": "Lansdale G. Sasscer"
+        },
+        {
+          "label": "Weidemeyer",
+          "contest": "house5",
+          "candidate": "C. Maurice Weidemeyer"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.466097,
+        0.367098,
+        0.85755,
+        0.679482
+      ],
+      "hint": "Read only the table headed 'FIFTH CONGRESSIONAL DISTRICT'; ignore any other table visible in the image.",
+      "wards": "24510"
+    },
+    {
+      "page": 263,
+      "id": "263-4",
+      "columns": [
+        {
+          "label": "Garmatz",
+          "contest": "house3",
+          "candidate": "Edward A. Garmatz"
+        },
+        {
+          "label": "Janetzke",
+          "contest": "house3",
+          "candidate": "John A. Janetzke, Jr."
+        },
+        {
+          "label": "Kulinski",
+          "contest": "house3",
+          "candidate": "Philip C. Kulinski"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.074644,
+        0.629575,
+        0.45812,
+        0.879113
+      ],
+      "hint": "Read only the table headed 'THIRD CONGRESSIONAL DISTRICT'; ignore any other table visible in the image.",
+      "wards": "24510"
+    },
+    {
+      "page": 263,
+      "id": "263-5",
+      "columns": [
+        {
+          "label": "Austin",
+          "contest": "house6",
+          "candidate": "F. Byrne Austin"
+        },
+        {
+          "label": "Beall",
+          "contest": "house6",
+          "candidate": "J. Glenn Beall"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.466097,
+        0.646211,
+        0.85755,
+        0.879113
+      ],
+      "hint": "Read only the table headed 'SIXTH CONGRESSIONAL DISTRICT'; ignore any other table visible in the image.",
+      "wards": "24510"
+    }
+  ],
+  "unit_codes": {
+    "Pr. George's": "24033",
+    "Balto. City": "24510",
+    "Balto. Co.": "24005",
+    "Bal. C.": "24510",
+    "Ba. C'y": "24510"
+  },
+  "unit_labels": {
+    "Subtotal counties": "Subtotal",
+    "": "Subtotal",
+    "Tot's": "Totals",
+    "First District": "Baltimore City wards, First District",
+    "Second District": "Baltimore City wards, Second District",
+    "Third District": "Baltimore City wards, Third District",
+    "Fourth District": "Baltimore City wards, Fourth District",
+    "Fifth District": "Baltimore City wards, Fifth District",
+    "Sixth District": "Baltimore City wards, Sixth District",
+    "1st District": "Baltimore City wards, 1st District",
+    "2nd District": "Baltimore City wards, 2nd District",
+    "3rd District": "Baltimore City wards, 3rd District",
+    "4th District": "Baltimore City wards, 4th District",
+    "5th District": "Baltimore City wards, 5th District",
+    "6th District": "Baltimore City wards, 6th District"
+  }
+}

@@ -1,0 +1,61 @@
+{
+ "polity": "US-NE",
+ "publisher": "Nebraska Secretary of State",
+ "title": "2002 General Election Canvass",
+ "authoritative": "Source: the Secretary of State's general election canvass, whose county rows add up to each candidate's printed state total; Algara and Amlani pool the minor candidates into one line.",
+ "extend": true,
+ "restage": true,
+ "license": "Public record",
+ "file": {
+  "url": "https://sos.nebraska.gov/sites/default/files/doc/2002%20General.pdf"
+ },
+ "raw_source": "us.ne_house_generals",
+ "contests": {
+  "sen": {
+   "year": 2002,
+   "chamber": "senate",
+   "day": "2002-11-05",
+   "special": false,
+   "state": "NE",
+   "district": null
+  },
+  "gov": {
+   "year": 2002,
+   "chamber": "governor",
+   "day": "2002-11-05",
+   "special": false,
+   "state": "NE",
+   "district": null
+  }
+ },
+ "pages": [
+  {
+   "page": 20,
+   "id": "sena",
+   "orientation": "counties_down",
+   "hint": "Read the United States Senator table.",
+   "discover": "sen"
+  },
+  {
+   "page": 21,
+   "id": "senb",
+   "orientation": "counties_down",
+   "hint": "Read the United States Senator table.",
+   "discover": "sen"
+  },
+  {
+   "page": 4,
+   "id": "gova",
+   "orientation": "counties_down",
+   "hint": "Read only the Governor table, every ticket column (Johanns, Dean, and Rosberg); use the Governor's name for each column.",
+   "discover": "gov"
+  },
+  {
+   "page": 5,
+   "id": "govb",
+   "orientation": "counties_down",
+   "hint": "Read only the Governor table, every ticket column (Johanns, Dean, and Rosberg); use the Governor's name for each column.",
+   "discover": "gov"
+  }
+ ]
+}

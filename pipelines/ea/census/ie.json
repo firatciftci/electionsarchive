@@ -1,0 +1,2019 @@
+{
+  "polity": "IE",
+  "name": "Ireland",
+  "sources": {
+    "oir-34dail": {
+      "title": "Dáil and Seanad election results (34th Dáil general election, 29 November 2024)",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/elections/",
+      "kind": "official_body"
+    },
+    "lrs-ge2020": {
+      "title": "General Election 2020: A Statistical Profile",
+      "publisher": "Houses of the Oireachtas Library & Research Service",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/libraryResearch/2020/2020-02-20_l-rs-infographic-general-election-2020-a-statistical-profile_en.pdf",
+      "kind": "official_body"
+    },
+    "referendums-1937-2024": {
+      "title": "Referendum Results 1937 - 2024",
+      "publisher": "Department of Housing, Local Government and Heritage",
+      "url": "https://assets.gov.ie/static/documents/referendum-results-1937-2024.pdf",
+      "note": "Contents items 8 to 51 are the referendums (44 entries in total). Each entry is one question put to the national vote.",
+      "kind": "official_body"
+    },
+    "ec-president": {
+      "title": "Presidential election",
+      "publisher": "Electoral Commission (An Coimisiún Toghcháin)",
+      "url": "https://www.electoralcommission.ie/presidential-elections/",
+      "kind": "official_body"
+    },
+    "ec-local": {
+      "title": "Local council elections",
+      "publisher": "Electoral Commission (An Coimisiún Toghcháin)",
+      "url": "https://www.electoralcommission.ie/local-council-elections/",
+      "kind": "official_body"
+    },
+    "dhlgh-local-guide": {
+      "title": "How members of Local Authorities are elected",
+      "publisher": "Department of Housing, Local Government and Heritage",
+      "url": "https://assets.gov.ie/133249/2b2122d7-0ea0-4654-88c1-fe6e73bc0fd7.pdf",
+      "kind": "official_body"
+    },
+    "ep-results-2024": {
+      "title": "European Parliament Election Results 2024",
+      "publisher": "Department of Housing, Local Government and Heritage",
+      "url": "https://assets.gov.ie/301939/b7262287-3894-44e6-a0b3-f46ac83bc5e2.pdf",
+      "kind": "official_body"
+    },
+    "constituency-commission-2003": {
+      "title": "Constituency Commission Report on European Parliament Constituencies, 2003",
+      "publisher": "Constituency Commission (Ireland)",
+      "url": "https://www.electoralcommission.ie/app/uploads/2025/04/euro.pdf",
+      "kind": "official_body"
+    },
+    "ie-ea-1923": {
+      "title": "Electoral Act, 1923, Eighth Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1923/act/12/schedule/8/enacted/en/html",
+      "kind": "official_body"
+    },
+    "ie-ea-1935": {
+      "title": "Electoral (Revision of Constituencies) Act, 1935, First Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1935/act/5/schedule/1/enacted/en/html",
+      "note": "The universities' seats were abolished in 1936, so the 1937 to 1944 elections used only the 34 constituencies in this schedule.",
+      "kind": "official_body"
+    },
+    "ie-ea-1947": {
+      "title": "Electoral (Amendment) Act, 1947, First Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1947/act/31/schedule/1/enacted/en/html",
+      "kind": "official_body"
+    },
+    "ie-ea-1961": {
+      "title": "Electoral (Amendment) Act, 1961, Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1961/act/19/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "ie-ea-1969": {
+      "title": "Electoral (Amendment) Act, 1969, Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1969/act/3/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "ie-ea-1974": {
+      "title": "Electoral (Amendment) Act, 1974, Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1974/act/7/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "ie-ea-1980": {
+      "title": "Electoral (Amendment) Act, 1980, Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1980/act/17/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "ie-ea-1983": {
+      "title": "Electoral (Amendment) Act, 1983, Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1983/act/36/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "ie-ea-1990": {
+      "title": "Electoral (Amendment) Act, 1990, Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1990/act/36/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "ie-ea-1995": {
+      "title": "Electoral (Amendment) Act, 1995, Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1995/act/21/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "ie-ea-1998": {
+      "title": "Electoral (Amendment) (No. 2) Act, 1998, Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1998/act/19/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "ie-ea-2005": {
+      "title": "Electoral (Amendment) Act 2005, Schedule",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/2005/act/16/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "dhlgh-president": {
+      "title": "Toghcháin Uachtaráin 1938 – 2025 Presidential Elections",
+      "publisher": "Department of Housing, Local Government and Heritage",
+      "url": "https://www.presidentialelection.ie/wp-content/uploads/2026/01/Presidential-Elections-1938-2025.pdf",
+      "note": "November 2025. The Holders of the Office of President table marks each of the 15 elections since 1938 as contested or uncontested.",
+      "kind": "official_body"
+    },
+    "cib-relate-2014": {
+      "title": "Relate, May 2014: Local and European elections 2014",
+      "publisher": "Citizens Information Board",
+      "url": "https://www.citizensinformationboard.ie/downloads/relate/relate_2014_05.pdf",
+      "kind": "official_body"
+    },
+    "ie_2009": {
+      "title": "Electoral (Amendment) Act 2009, section 8",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/2009/act/4/section/8/enacted/en/html",
+      "kind": "official_body"
+    },
+    "ie_2014": {
+      "title": "European Parliament Elections (Amendment) Act 2014, section 3",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/2014/act/2/section/3/enacted/en/html",
+      "kind": "official_body"
+    },
+    "ep_ee19_ie": {
+      "title": "European elections, 23-26 May 2019, country sheet: Ireland",
+      "publisher": "European Parliament",
+      "url": "https://www.europarl.europa.eu/news/en/press-room/20190516BKG51011/european-elections-2019-country-sheets/13/ireland",
+      "kind": "official_body"
+    },
+    "goi-1920": {
+      "title": "Government of Ireland Act 1920, Fifth Schedule (constituencies in Southern Ireland and Northern Ireland)",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/Geo5/10-11/67/enacted",
+      "kind": "official_body"
+    },
+    "const-1937": {
+      "title": "Constitution of Ireland (Bunreacht na hÉireann)",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/cons/en/html",
+      "kind": "official_body"
+    },
+    "const-1922": {
+      "title": "Constitution of the Irish Free State (Saorstát Eireann) Act, 1922",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1922/act/1/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "seanad-debates-fs": {
+      "title": "Seanad Éireann debates: Senators Elected at Triennial Election (12 Dec 1928, 9 Dec 1931, 12 Dec 1934)",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1934-12-12/2/",
+      "kind": "official_body"
+    },
+    "seanad-1936": {
+      "title": "Seanad Eireann (Consequential Provisions) Act, 1936",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1936/act/26/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "ea-1992": {
+      "title": "Electoral Act 1992, section 33",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1992/act/23/section/33/enacted/en/html",
+      "kind": "official_body"
+    },
+    "eaa-2011": {
+      "title": "Electoral (Amendment) Act 2011",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/2011/act/14/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "seanad-panel-1947": {
+      "title": "Seanad Electoral (Panel Members) Act, 1947",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1947/act/42/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "seanad-univ-1937": {
+      "title": "Seanad Electoral (University Members) Act, 1937",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1937/act/30/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "lga-2001": {
+      "title": "Local Government Act 2001",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/2001/act/37/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "epea-1997": {
+      "title": "European Parliament Elections Act 1997",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1997/act/2/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "lgra-2014": {
+      "title": "Local Government Reform Act 2014",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/2014/act/1/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "limerick-2024": {
+      "title": "Local Government (Mayor of Limerick) and Miscellaneous Provisions Act 2024",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/2024/act/7/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "lga-2019": {
+      "title": "Local Government Act 2019",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/2019/act/1/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "udaras-1979": {
+      "title": "Údarás na Gaeltachta Act, 1979",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1979/act/5/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "udaras-si-2005": {
+      "title": "Údarás na Gaeltachta (Polling Day) Order 2005 (S.I. No. 126 of 2005)",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/2005/si/126/made/en/print",
+      "kind": "official_body"
+    },
+    "gaeltacht-2012": {
+      "title": "Gaeltacht Act 2012",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/2012/act/34/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "udaras-2026": {
+      "title": "Údarás na Gaeltachta (Amendment) Act 2026",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/2026/act/18/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "referendum-1994": {
+      "title": "Referendum Act 1994",
+      "publisher": "Irish Statute Book (eISB)",
+      "url": "https://www.irishstatutebook.ie/eli/1994/act/12/enacted/en/print.html",
+      "kind": "official_body"
+    },
+    "govie-local": {
+      "title": "Local government structure and functions",
+      "publisher": "Government of Ireland (gov.ie)",
+      "url": "https://www.gov.ie/en/organisation-information/26251-local-government-structure-and-functions",
+      "kind": "official_body",
+      "note": "Page updated 28 October 2021."
+    },
+    "dhlgh-local-2024": {
+      "title": "Local Elections 2024: Results, Transfer of Votes and Statistics",
+      "publisher": "Department of Housing, Local Government and Heritage",
+      "url": "https://opendata.housing.gov.ie/dataset/70055dc1-1f18-43ac-8501-f9e8ceb1eabf/resource/2100b4ff-b957-4b3b-9ff8-58cbf9c6e7a3/download/2024-local-election-results.pdf",
+      "kind": "official_body"
+    },
+    "dhlgh-opendata": {
+      "title": "Local election results volumes, 1934 to 2024 (open data portal)",
+      "publisher": "Department of Housing, Local Government and Heritage",
+      "url": "https://opendata.housing.gov.ie/dataset?q=local+elections",
+      "kind": "official_body"
+    },
+    "dhlgh-limerick-2024": {
+      "title": "Limerick Mayoral Election 2024: Results, Transfers of Votes and Statistics",
+      "publisher": "Department of Housing, Local Government and Heritage",
+      "url": "https://opendata.housing.gov.ie/en_GB/dataset/e5b89905-f062-4f9e-9b4e-c7b7deb4310c/resource/22f45780-4b50-4c8c-955d-beac19d740c1/download/limerick-mayoral-election-2024-results-transfers-of-votes-and-statistics.pdf",
+      "kind": "official_body"
+    },
+    "dhlgh-plebiscite-2019": {
+      "title": "2019 Plebiscite Results",
+      "publisher": "Department of Housing, Local Government and Heritage",
+      "url": "https://opendata.housing.gov.ie/en_GB/dataset/69c6b3c7-842c-498b-969e-bdb2b0f38e61/resource/c95dad5b-7b1c-4d0e-977a-1dc7aef05a76/download/2019-plebiscite-results.csv",
+      "kind": "official_body"
+    },
+    "oir-seanad-2025": {
+      "title": "Seanad General Election 2025: Results Handbook",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2026/2026-05-20_seanad-general-election-2025-results-handbook_en.pdf",
+      "kind": "official_body",
+      "note": "Panel results, the National University (p. 37) and Dublin University (p. 41) counts, and the 2020 to 2025 by-elections."
+    },
+    "oir-seanad-ro": {
+      "title": "Seanad general election",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/elections/seanad-general-election",
+      "kind": "official_body"
+    },
+    "oir-dail-2002": {
+      "title": "Dáil General Election May 2002: Results and Transfer of Votes",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2002/2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+      "kind": "official_body"
+    }
+  },
+  "tiers": [
+    {
+      "key": "national",
+      "name": "Éire",
+      "name_en": "Ireland",
+      "parent": null,
+      "polity_kind": "sovereign_state",
+      "scheme": "ie.nation",
+      "source": "const-1937"
+    },
+    {
+      "key": "region",
+      "name": "Tionóil Réigiúnacha",
+      "name_en": "Regional assemblies",
+      "parent": "national",
+      "elects": false,
+      "source": "govie-local",
+      "counts": [
+        {
+          "date": "2021-10-28",
+          "value": 3,
+          "source": "govie-local",
+          "locator": "\"streamlined into three Regional Assemblies in 2015\""
+        }
+      ]
+    },
+    {
+      "key": "local",
+      "name": "Údaráis áitiúla",
+      "name_en": "Local authorities: 26 county, 3 city, and 2 city and county councils",
+      "parent": "national",
+      "polity_kind": "county",
+      "scheme": "ie.local_authority",
+      "source": "govie-local",
+      "counts": [
+        {
+          "date": "2021-10-28",
+          "value": 31,
+          "source": "govie-local",
+          "locator": "\"There are 31 local authorities\""
+        }
+      ]
+    },
+    {
+      "key": "lea",
+      "name": "Toghcheantair áitiúla",
+      "name_en": "Local electoral areas",
+      "parent": "local",
+      "scheme": "ie.lea",
+      "source": "dhlgh-local-guide",
+      "counts": [
+        {
+          "date": "2014-05-23",
+          "value": 137,
+          "source": "cib-relate-2014",
+          "locator": "\"There are 137 local electoral areas for the 31 local authorities.\""
+        },
+        {
+          "date": "2019-05-24",
+          "value": 166,
+          "source": "dhlgh-local-guide",
+          "locator": "\"Elections were held in respect of 166 local electoral areas in 2019.\""
+        },
+        {
+          "date": "2024-06-07",
+          "value": 166,
+          "source": "dhlgh-local-2024",
+          "locator": "\"949 councillors elected to represent 166 local electoral areas\""
+        }
+      ]
+    },
+    {
+      "key": "municipal_district",
+      "name": "Ceantair bhardasacha",
+      "name_en": "Municipal districts (members are the councillors for their local electoral areas)",
+      "parent": "local",
+      "elects": false,
+      "valid_from": "2014-06-01",
+      "source": "lgra-2014"
+    },
+    {
+      "key": "town",
+      "name": "Comhairlí baile agus buirge",
+      "name_en": "Town and borough councils",
+      "parent": "local",
+      "polity_kind": "municipality",
+      "valid_to": "2014-06-01",
+      "source": "lgra-2014"
+    }
+  ],
+  "classes": [
+    {
+      "key": "dail",
+      "tier": "national",
+      "name": "Dáil general elections",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "schemes": [
+          "ie.dail"
+        ]
+      },
+      "finest_note": "Dáil votes are counted and declared by constituency; the tallies by ballot box are kept by parties, not published by returning officers.",
+      "source": "goi-1920",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "body_kinds": [
+            "lower_house"
+          ],
+          "iso_pattern": "IE"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1922-06-16",
+          "contests": 28,
+          "seats": 128,
+          "note": "Counted as 28 constituencies, from the seats the Government of Ireland Act 1920 gave Southern Ireland: 4 borough, 22 county, and 2 university constituencies, electing 128 members.",
+          "source": "goi-1920",
+          "quote": "Fifth Schedule, Part I: 4 borough constituencies (Mid Dublin, North West Dublin, South City, Cork), 22 county constituencies, and 2 universities (Dublin University, National University); \"Total Members 128\""
+        },
+        {
+          "date": "1923-08-27",
+          "contests": 30,
+          "seats": 153,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1923",
+          "quote": "Eighth Schedule: 3 borough constituencies (Part I), 25 county constituencies (Part II), and 2 university constituencies (Part III); section 50(1): The Dáil shall consist of 153 members"
+        },
+        {
+          "date": "1927-06-09",
+          "contests": 30,
+          "seats": 153,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1923",
+          "quote": "Eighth Schedule: 3 borough constituencies (Part I), 25 county constituencies (Part II), and 2 university constituencies (Part III); section 50(1): The Dáil shall consist of 153 members"
+        },
+        {
+          "date": "1927-09-15",
+          "contests": 30,
+          "seats": 153,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1923",
+          "quote": "Eighth Schedule: 3 borough constituencies (Part I), 25 county constituencies (Part II), and 2 university constituencies (Part III); section 50(1): The Dáil shall consist of 153 members"
+        },
+        {
+          "date": "1932-02-16",
+          "contests": 30,
+          "seats": 153,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1923",
+          "quote": "Eighth Schedule: 3 borough constituencies (Part I), 25 county constituencies (Part II), and 2 university constituencies (Part III); section 50(1): The Dáil shall consist of 153 members"
+        },
+        {
+          "date": "1933-01-24",
+          "contests": 30,
+          "seats": 153,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1923",
+          "quote": "Eighth Schedule: 3 borough constituencies (Part I), 25 county constituencies (Part II), and 2 university constituencies (Part III); section 50(1): The Dáil shall consist of 153 members"
+        },
+        {
+          "date": "1937-07-01",
+          "contests": 34,
+          "seats": 138,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1935",
+          "quote": "First Schedule: 34 borough and county constituencies; section 3: Dáil Eireann shall consist of one hundred and thirty-eight members returned by borough constituencies and county constituencies"
+        },
+        {
+          "date": "1938-06-17",
+          "contests": 34,
+          "seats": 138,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1935",
+          "quote": "First Schedule: 34 borough and county constituencies; section 3: Dáil Eireann shall consist of one hundred and thirty-eight members returned by borough constituencies and county constituencies"
+        },
+        {
+          "date": "1943-06-23",
+          "contests": 34,
+          "seats": 138,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1935",
+          "quote": "First Schedule: 34 borough and county constituencies; section 3: Dáil Eireann shall consist of one hundred and thirty-eight members returned by borough constituencies and county constituencies"
+        },
+        {
+          "date": "1944-05-30",
+          "contests": 34,
+          "seats": 138,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1935",
+          "quote": "First Schedule: 34 borough and county constituencies; section 3: Dáil Eireann shall consist of one hundred and thirty-eight members returned by borough constituencies and county constituencies"
+        },
+        {
+          "date": "1948-02-04",
+          "contests": 40,
+          "seats": 147,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1947",
+          "quote": "First Schedule: 40 constituencies, members totaling 147"
+        },
+        {
+          "date": "1951-05-30",
+          "contests": 40,
+          "seats": 147,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1947",
+          "quote": "First Schedule: 40 constituencies, members totaling 147"
+        },
+        {
+          "date": "1954-05-18",
+          "contests": 40,
+          "seats": 147,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1947",
+          "quote": "First Schedule: 40 constituencies, members totaling 147"
+        },
+        {
+          "date": "1957-03-05",
+          "contests": 40,
+          "seats": 147,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1947",
+          "quote": "First Schedule: 40 constituencies, members totaling 147"
+        },
+        {
+          "date": "1961-10-04",
+          "contests": 38,
+          "seats": 144,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1961",
+          "quote": "Schedule: 38 constituencies, members totaling 144"
+        },
+        {
+          "date": "1965-04-07",
+          "contests": 38,
+          "seats": 144,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1961",
+          "quote": "Schedule: 38 constituencies, members totaling 144"
+        },
+        {
+          "date": "1969-06-18",
+          "contests": 42,
+          "seats": 144,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1969",
+          "quote": "Schedule: 42 constituencies, members totaling 144"
+        },
+        {
+          "date": "1973-02-28",
+          "contests": 42,
+          "seats": 144,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1969",
+          "quote": "Schedule: 42 constituencies, members totaling 144"
+        },
+        {
+          "date": "1977-06-16",
+          "contests": 42,
+          "seats": 148,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1974",
+          "quote": "Schedule: 42 constituencies, members totaling 148"
+        },
+        {
+          "date": "1981-06-11",
+          "contests": 41,
+          "seats": 166,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1980",
+          "quote": "Schedule: 41 constituencies, members totaling 166"
+        },
+        {
+          "date": "1982-02-18",
+          "contests": 41,
+          "seats": 166,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1980",
+          "quote": "Schedule: 41 constituencies, members totaling 166"
+        },
+        {
+          "date": "1982-11-24",
+          "contests": 41,
+          "seats": 166,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1980",
+          "quote": "Schedule: 41 constituencies, members totaling 166"
+        },
+        {
+          "date": "1987-02-17",
+          "contests": 41,
+          "seats": 166,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1983",
+          "quote": "Schedule: 41 constituencies, members totaling 166"
+        },
+        {
+          "date": "1989-06-15",
+          "contests": 41,
+          "seats": 166,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1983",
+          "quote": "Schedule: 41 constituencies, members totaling 166"
+        },
+        {
+          "date": "1992-11-25",
+          "contests": 41,
+          "seats": 166,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1990",
+          "quote": "Schedule: 41 constituencies, members totaling 166"
+        },
+        {
+          "date": "1997-06-06",
+          "contests": 41,
+          "seats": 166,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1995",
+          "quote": "Schedule: 41 constituencies, members totaling 166"
+        },
+        {
+          "date": "2002-05-17",
+          "contests": 42,
+          "seats": 166,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-1998",
+          "quote": "Schedule: 42 constituencies, members totaling 166"
+        },
+        {
+          "date": "2007-05-24",
+          "contests": 43,
+          "seats": 166,
+          "note": "Constituencies counted from the schedule's rows; the polling date is not quoted from a fetched source.",
+          "source": "ie-ea-2005",
+          "quote": "Schedule: 43 constituencies, members totaling 166"
+        },
+        {
+          "date": "2011-02-25",
+          "contests": 43,
+          "note": "Constituency count from the L&RS profile's constituency row (GE2020, GE2016, GE2011 columns). Seats not stated in this source (166 is not in the document). The date is not quoted from a fetched source.",
+          "source": "lrs-ge2020",
+          "quote": "39          40         43"
+        },
+        {
+          "date": "2016-02-26",
+          "contests": 40,
+          "seats": 158,
+          "note": "Seats 158 from the TDs row total (GE2016). Constituency count 40 from the same profile's constituency row. The date is not quoted from a fetched source.",
+          "source": "lrs-ge2020",
+          "quote": "TDs 44 23 50 2 7 3 6 4 - 19 158"
+        },
+        {
+          "date": "2020-02-08",
+          "contests": 39,
+          "seats": 160,
+          "note": "Seats 160 from the TDs row total (GE2020). Constituency count 39 from the profile's turnout table heading '(of 39)'. The date is not quoted from a fetched source.",
+          "source": "lrs-ge2020",
+          "quote": "Female TDs elected (of 160)"
+        },
+        {
+          "date": "2024-11-29",
+          "contests": 43,
+          "seats": 174,
+          "note": "Official statement. The search excerpt's count of 39 for 2024 is the 2020 count and is not used.",
+          "source": "oir-34dail",
+          "quote": "The general election of Members forming the Thirty-fourth Dáil took place on Friday, 29 November 2024. The election returned 174 TDs to Dáil Éireann from 43 constituencies"
+        }
+      ],
+      "name_en": "Dáil Éireann general elections",
+      "first_held": "1922-06-16",
+      "earliest_record": "1922-06-16",
+      "note": "Proportional representation by single transferable vote in multi-member constituencies. A Dáil lasts at most five years from its first meeting (Electoral Act 1992 s.33; seven under Constitution Art. 16.5), and is dissolved earlier on the Taoiseach's advice.",
+      "cadence": [
+        {
+          "source": "ea-1992",
+          "locator": "https://www.irishstatutebook.ie/eli/1992/act/23/section/33/enacted/en/html (\"The same Dáil shall not continue for a longer period than five years from the date of its first meeting.\")",
+          "term_years": 5,
+          "called": true,
+          "administered_by": "Constituency returning officers"
+        }
+      ],
+      "access": [
+        {
+          "platform": "Houses of the Oireachtas election results volumes (data.oireachtas.ie)",
+          "url": "https://www.oireachtas.ie/en/elections/",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "finest": "ie.dail",
+          "source": "oir-dail-2002",
+          "first_date": "2002-05-17",
+          "last_date": "2024-11-29",
+          "evidence": "Results and transfer of votes by constituency, count by count; 2007 has only a Library summary"
+        }
+      ],
+      "est_votes": 2000000,
+      "effort": 3
+    },
+    {
+      "key": "dail_by",
+      "tier": "national",
+      "name": "Dáil by-elections",
+      "category": "legislature",
+      "goal": "national",
+      "first_held": "1923-10-25",
+      "note": "The first was in Dublin South on 25 October 1923, the first under the Electoral Act 1923 (Michael Gallagher, Trinity College Dublin, https://www.tcd.ie/Political_Science/about/people/michael-gallagher/IPSByElections1996.pdf).",
+      "measure": {
+        "unit": "contest"
+      },
+      "source": "oir-34dail",
+      "match": [
+        {
+          "election_kinds": [
+            "by_election"
+          ],
+          "body_kinds": [
+            "lower_house"
+          ],
+          "iso_pattern": "IE"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1923-01-01",
+          "precision": "year",
+          "through": "2026-12-31",
+          "note": "No official count of by-elections each year has been compiled yet."
+        }
+      ],
+      "name_en": "Dáil Éireann by-elections",
+      "cadence": [
+        {
+          "source": "eaa-2011",
+          "locator": "https://www.irishstatutebook.ie/eli/2011/act/14/enacted/en/print.html (s.2, inserting s.39(2A) into the Electoral Act 1992)",
+          "called": true,
+          "administered_by": "Constituency returning officers",
+          "vacancy_rule": "The Dáil directs the Ceann Comhairle to issue the writ; if it has not done so within six months of the vacancy, the Ceann Comhairle directs it as soon as practicable (Electoral Act 1992 s.39(2) and (2A))."
+        }
+      ],
+      "access": [
+        {
+          "platform": "Houses of the Oireachtas election results volumes (data.oireachtas.ie)",
+          "url": "https://www.oireachtas.ie/en/elections/",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "finest": "ie.dail",
+          "source": "oir-dail-2002",
+          "first_date": "2002-05-17",
+          "last_date": "2024-11-29",
+          "evidence": "Results and transfer of votes by constituency, count by count; 2007 has only a Library summary"
+        }
+      ],
+      "est_votes": 1500000,
+      "effort": 3
+    },
+    {
+      "key": "president",
+      "tier": "national",
+      "name": "Presidential elections",
+      "category": "executive",
+      "goal": "national",
+      "measure": {
+        "unit": "contest",
+        "grain": [
+          "ie.dail"
+        ]
+      },
+      "note": "Elections with only one nominee count as races too, when that candidate is declared elected without a poll (1938, 1952, 1974, 1976, 1983, and 2004).",
+      "source": "dhlgh-president",
+      "match": [
+        {
+          "election_kinds": [
+            "general",
+            "special"
+          ],
+          "office_kinds": [
+            "head_of_state"
+          ],
+          "iso_pattern": "IE"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1938-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Uncontested: the only nominee was declared elected without a poll.",
+          "source": "dhlgh-president",
+          "quote": "| 1938 | Uncontested | Only one person nominated | 1 |"
+        },
+        {
+          "date": "1945-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "dhlgh-president",
+          "quote": "| 1945 | Contested | | 3 |"
+        },
+        {
+          "date": "1952-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Uncontested: the only nominee was declared elected without a poll.",
+          "source": "dhlgh-president",
+          "quote": "| 1952 | Uncontested | Incumbent only nominee | 1 |"
+        },
+        {
+          "date": "1959-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "dhlgh-president",
+          "quote": "| 1959 | Contested | | 2 |"
+        },
+        {
+          "date": "1966-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "dhlgh-president",
+          "quote": "| 1966 | Contested | | 2 |"
+        },
+        {
+          "date": "1973-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "dhlgh-president",
+          "quote": "| 1973 | Contested | | 2 |"
+        },
+        {
+          "date": "1974-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Uncontested: the only nominee was declared elected without a poll.",
+          "source": "dhlgh-president",
+          "quote": "| 1974 | Uncontested | Death of incumbent; only one person nominated | 1 |"
+        },
+        {
+          "date": "1976-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Uncontested: the only nominee was declared elected without a poll.",
+          "source": "dhlgh-president",
+          "quote": "| 1976 | Uncontested | Resignation of incumbent; only one person nominated | 1 |"
+        },
+        {
+          "date": "1983-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Uncontested: the only nominee was declared elected without a poll.",
+          "source": "dhlgh-president",
+          "quote": "| 1983 | Uncontested | Only one nominated | 1 |"
+        },
+        {
+          "date": "1990-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "dhlgh-president",
+          "quote": "| 1990 | Contested | | 3 |"
+        },
+        {
+          "date": "1997-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "dhlgh-president",
+          "quote": "| 1997 | Contested | | 5 |"
+        },
+        {
+          "date": "2004-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Uncontested: the only nominee was declared elected without a poll.",
+          "source": "dhlgh-president",
+          "quote": "| 2004 | Uncontested | Incumbent only person nominated | 1 |"
+        },
+        {
+          "date": "2011-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "dhlgh-president",
+          "quote": "| 2011 | Contested | | 7 |"
+        },
+        {
+          "date": "2018-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "dhlgh-president",
+          "quote": "| 2018 | Contested | | 6 |"
+        },
+        {
+          "date": "2025-01-01",
+          "precision": "year",
+          "contests": 1,
+          "source": "dhlgh-president",
+          "quote": "| 2025 | Contested | | 3 |"
+        }
+      ],
+      "name_en": "President of Ireland",
+      "first_held": "1938-05-04",
+      "earliest_record": "1938-05-04",
+      "cadence": [
+        {
+          "source": "const-1937",
+          "locator": "https://www.irishstatutebook.ie/eli/cons/en/html (Art. 12.3.1: seven years; Art. 12.3.3: polling not later than, and not earlier than the sixtieth day before, the expiry of the term)",
+          "period_years": 7,
+          "phase": 2,
+          "term_years": 7,
+          "called": false,
+          "administered_by": "Presidential returning officer"
+        }
+      ],
+      "access": [
+        {
+          "platform": "Toghcháin Uachtaráin 1938 – 2025 Presidential Elections (Department of Housing)",
+          "url": "https://www.presidentialelection.ie/wp-content/uploads/2026/01/Presidential-Elections-1938-2025.pdf",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "finest": "ie.dail",
+          "source": "dhlgh-president",
+          "first_date": "1938-05-04",
+          "last_date": "2025-10-24",
+          "evidence": "Results by Dáil constituency"
+        }
+      ]
+    },
+    {
+      "key": "referendums",
+      "tier": "national",
+      "name": "Referendums",
+      "category": "direct_democracy",
+      "goal": "referendums",
+      "measure": {
+        "unit": "contest",
+        "grain": [
+          "ie.dail"
+        ]
+      },
+      "source": "referendums-1937-2024",
+      "match": [
+        {
+          "election_kinds": [
+            "referendum"
+          ],
+          "contest_kinds": [
+            "ballot_question"
+          ],
+          "iso_pattern": "IE"
+        }
+      ],
+      "dates": [
+        {
+          "date": "1937-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 8, plebiscite on the draft Constitution.",
+          "source": "referendums-1937-2024",
+          "quote": "The draft Constitution was approved by the people at a plebiscite held on 1 July 1937."
+        },
+        {
+          "date": "1959-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 9. Polling 17 June 1959.",
+          "source": "referendums-1937-2024",
+          "quote": "9. Referendum on the voting system (1959)"
+        },
+        {
+          "date": "1968-01-01",
+          "precision": "year",
+          "contests": 2,
+          "note": "Items 10 and 11 (voting system, 1968), both polled 16 October 1968.",
+          "source": "referendums-1937-2024",
+          "quote": "10. Referendum on the formation of Dáil constituencies (1968)"
+        },
+        {
+          "date": "1972-01-01",
+          "precision": "year",
+          "contests": 3,
+          "note": "Items 12 to 14: item 12 polled 10 May 1972; items 13 and 14 polled 7 December 1972.",
+          "source": "referendums-1937-2024",
+          "quote": "12. Referendum on accession to the European Communities (1972)"
+        },
+        {
+          "date": "1979-01-01",
+          "precision": "year",
+          "contests": 2,
+          "note": "Items 15 and 16, both polled 5 July 1979.",
+          "source": "referendums-1937-2024",
+          "quote": "15. Referendum on adoption (1979)"
+        },
+        {
+          "date": "1983-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 17. Polling 7 September 1983.",
+          "source": "referendums-1937-2024",
+          "quote": "17. Referendum on the right to life of the unborn (1983)"
+        },
+        {
+          "date": "1984-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 18.",
+          "source": "referendums-1937-2024",
+          "quote": "18. Referendum on extension of voting rights at Dáil elections (1984)"
+        },
+        {
+          "date": "1986-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 19. Polling 26 June 1986.",
+          "source": "referendums-1937-2024",
+          "quote": "19. Referendum on dissolution of marriage (1986)"
+        },
+        {
+          "date": "1987-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 20. Polling 26 May 1987.",
+          "source": "referendums-1937-2024",
+          "quote": "20. Referendum on ratification of the Single European Act (1987)"
+        },
+        {
+          "date": "1992-01-01",
+          "precision": "year",
+          "contests": 4,
+          "note": "Items 21 to 24: item 21 polled 18 June 1992; items 22 to 24 polled 25 November 1992.",
+          "source": "referendums-1937-2024",
+          "quote": "21. Referendum on European Union (1992)"
+        },
+        {
+          "date": "1995-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 25. Polling 24 November 1995.",
+          "source": "referendums-1937-2024",
+          "quote": "25. Referendum on dissolution of marriage (1995)"
+        },
+        {
+          "date": "1996-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 26. Polling 28 November 1996.",
+          "source": "referendums-1937-2024",
+          "quote": "26. Referendum on bail (1996)"
+        },
+        {
+          "date": "1997-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 27.",
+          "source": "referendums-1937-2024",
+          "quote": "27. Referendum on cabinet confidentiality (1997)"
+        },
+        {
+          "date": "1998-01-01",
+          "precision": "year",
+          "contests": 2,
+          "note": "Items 28 and 29, both polled 22 May 1998.",
+          "source": "referendums-1937-2024",
+          "quote": "28. Referendum on the Treaty of Amsterdam (1998)"
+        },
+        {
+          "date": "1999-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 30. Polling 11 June 1999.",
+          "source": "referendums-1937-2024",
+          "quote": "30. Referendum on local government (1999)"
+        },
+        {
+          "date": "2001-01-01",
+          "precision": "year",
+          "contests": 3,
+          "note": "Items 31 to 33, all polled 7 June 2001.",
+          "source": "referendums-1937-2024",
+          "quote": "31. Referendum on prohibition of death penalty (2001)"
+        },
+        {
+          "date": "2002-01-01",
+          "precision": "year",
+          "contests": 2,
+          "note": "Item 34 polled 6 March 2002; item 35 (Treaty of Nice) polled 19 October 2002.",
+          "source": "referendums-1937-2024",
+          "quote": "34. Referendum on Human Life in Pregnancy (2002)"
+        },
+        {
+          "date": "2004-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 36. Polling 11 June 2004.",
+          "source": "referendums-1937-2024",
+          "quote": "36. Referendum on citizenship (2004)"
+        },
+        {
+          "date": "2008-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 37. Polling 12 June 2008.",
+          "source": "referendums-1937-2024",
+          "quote": "37. Referendum on the Lisbon Treaty (2008)"
+        },
+        {
+          "date": "2009-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 38. Polling 2 October 2009.",
+          "source": "referendums-1937-2024",
+          "quote": "38. Referendum on the Treaty of Lisbon (2009)"
+        },
+        {
+          "date": "2011-01-01",
+          "precision": "year",
+          "contests": 2,
+          "note": "Items 39 and 40, both polled 27 October 2011.",
+          "source": "referendums-1937-2024",
+          "quote": "39. Referendum on Judges' Remuneration (2011)"
+        },
+        {
+          "date": "2012-01-01",
+          "precision": "year",
+          "contests": 2,
+          "note": "Items 41 and 42: item 41 polled 31 May 2012; item 42 polled 10 November 2012.",
+          "source": "referendums-1937-2024",
+          "quote": "41. Referendum on the Treaty on Stability, Coordination and Governance in the Economic and Monetary Union (2012)"
+        },
+        {
+          "date": "2013-01-01",
+          "precision": "year",
+          "contests": 2,
+          "note": "Items 43 and 44, both polled 4 October 2013.",
+          "source": "referendums-1937-2024",
+          "quote": "43. Referendum on Abolition of Seanad Éireann (2013)"
+        },
+        {
+          "date": "2015-01-01",
+          "precision": "year",
+          "contests": 2,
+          "note": "Items 45 and 46, both polled 22 May 2015.",
+          "source": "referendums-1937-2024",
+          "quote": "45. Referendum on Marriage Equality (2015)"
+        },
+        {
+          "date": "2018-01-01",
+          "precision": "year",
+          "contests": 2,
+          "note": "Items 47 and 48: item 47 polled 25 May 2018; item 48 polled 26 October 2018.",
+          "source": "referendums-1937-2024",
+          "quote": "47. Referendum on the Thirty-sixth Amendment of the Constitution Bill (2018)"
+        },
+        {
+          "date": "2019-01-01",
+          "precision": "year",
+          "contests": 1,
+          "note": "Item 49. Polling 24 May 2019.",
+          "source": "referendums-1937-2024",
+          "quote": "49. Referendum on the Thirty-eighth Amendment of the Constitution (Dissolution of Marriage) Bill 2016 (2019)"
+        },
+        {
+          "date": "2024-01-01",
+          "precision": "year",
+          "contests": 2,
+          "note": "Items 50 and 51 (Family and Care amendments). The polling line is quoted for item 50; item 51's own polling line was not separately matched.",
+          "source": "referendums-1937-2024",
+          "quote": "Polling at the referendum took place on Friday, 08 March 2024"
+        }
+      ],
+      "name_en": "Constitutional referendums",
+      "first_held": "1937-07-01",
+      "earliest_record": "1937-07-01",
+      "note": "A constitutional amendment passes by a majority of votes cast (Art. 47.1). The ordinary referendum on a bill by petition (Art. 27) has never been used.",
+      "cadence": [
+        {
+          "source": "referendum-1994",
+          "locator": "https://www.irishstatutebook.ie/eli/1994/act/12/enacted/en/print.html",
+          "called": true,
+          "administered_by": "Referendum returning officer"
+        }
+      ],
+      "access": [
+        {
+          "platform": "Referendum Results 1937 - 2024",
+          "url": "https://assets.gov.ie/static/documents/referendum-results-1937-2024.pdf",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "finest": "ie.dail",
+          "source": "referendums-1937-2024",
+          "first_date": "1937-07-01",
+          "last_date": "2024-03-08",
+          "evidence": "Every referendum by Dáil constituency"
+        }
+      ]
+    },
+    {
+      "key": "ep",
+      "tier": "national",
+      "name": "European Parliament elections in Ireland",
+      "category": "legislature",
+      "goal": "ep",
+      "measure": {
+        "schemes": [
+          "ie.ep_constituency"
+        ]
+      },
+      "source": "constituency-commission-2003",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "body_kinds": [
+            "unicameral"
+          ],
+          "iso_pattern": "EU",
+          "within": null,
+          "precedence": 5
+        }
+      ],
+      "dates": [
+        {
+          "date": "1979-06-07",
+          "contests": 4,
+          "seats": 15,
+          "note": "Four constituencies (Connacht-Ulster, Dublin, Leinster, Munster) as listed in the 1977 Commission distribution. The report does not confirm that structure for 1979 specifically. The date is not quoted from a fetched source.",
+          "source": "constituency-commission-2003",
+          "quote": "The 1977 Commission recommended that Ireland's representation of 15 MEP's be distributed as follows:"
+        },
+        {
+          "date": "1984-06-14",
+          "contests": 4,
+          "seats": 15,
+          "note": "Same four-constituency structure as 1979. Not confirmed specifically for 1984. The date is not quoted from a fetched source.",
+          "source": "constituency-commission-2003",
+          "quote": "The 1977 Commission recommended that Ireland's representation of 15 MEP's be distributed as follows:"
+        },
+        {
+          "date": "1989-06-15",
+          "contests": 4,
+          "seats": 15,
+          "note": "Same four-constituency structure as 1979. Not confirmed specifically for 1989. The date is not quoted from a fetched source.",
+          "source": "constituency-commission-2003",
+          "quote": "The 1977 Commission recommended that Ireland's representation of 15 MEP's be distributed as follows:"
+        },
+        {
+          "date": "1994-06-09",
+          "contests": 4,
+          "seats": 15,
+          "note": "Constituency structure unchanged from 1994 onward per the 2003 report. The 15-seat total is from the 1977 distribution plus the 1993 transfer described in the report. The date is not quoted from a fetched source.",
+          "source": "constituency-commission-2003",
+          "quote": "There has, therefore, been no change in the constituencies or the number of members elected from them since the European Parliament elections in 1994."
+        },
+        {
+          "date": "1999-06-10",
+          "contests": 4,
+          "seats": 15,
+          "note": "Same structure as 1994. The date is not quoted from a fetched source.",
+          "source": "constituency-commission-2003",
+          "quote": "There has, therefore, been no change in the constituencies or the number of members elected from them since the European Parliament elections in 1994."
+        },
+        {
+          "date": "2004-06-11",
+          "contests": 4,
+          "seats": 13,
+          "note": "Four constituencies (Dublin, East, North-West, South) as recommended by the 2003 Constituency Commission. The recommendation was not checked against the enacting order. The date is not quoted from a fetched source.",
+          "source": "constituency-commission-2003",
+          "quote": "The recommended constituencies for the election of thirteen members of the European Parliament are:"
+        },
+        {
+          "date": "2009-06-05",
+          "contests": 4,
+          "note": "Constituencies as set by the Act in force at this election.",
+          "source": "ie_2009",
+          "quote": "Dublin | The counties of: Dún Laoghaire-Rathdown, Fingal and South Dublin; and the city of Dublin. | 3 | East | The counties of: Carlow, Kildare, Kilkenny, Laois, Louth, Meath, Offaly, Wexford and Wicklow. | 3 | North-West | The counties of: Cavan, Clare, Donegal, Galway, Leitrim, Longford, Mayo, Monaghan, Roscommon, Sligo and Westmeath; and the city of Galway. | 3 | South | The counties of: Cork, Kerry, Limerick, North Tipperary, South Tipperary and Waterford; and the cities of Cork, Limerick and Waterford. | 3"
+        },
+        {
+          "date": "2014-05-23",
+          "contests": 3,
+          "seats": 11,
+          "note": "Constituencies as set by the Act in force at this election.",
+          "source": "ie_2014",
+          "quote": "Dublin | The counties of: Dun Laoghaire-Rathdown, Fingal and South Dublin; and the city of Dublin. | 3 | Midlands-North-West | The counties of: Cavan, Donegal, Galway, Kildare, Laois, Leitrim, Longford, Louth, Mayo, Meath, Monaghan, Offaly, Roscommon, Sligo and Westmeath; and the city of Galway. | 4 | South | The counties of: Carlow, Clare, Cork, Kerry, Kilkenny, Limerick, North Tipperary, South Tipperary, Waterford, Wexford and Wicklow; and the cities of Cork, Limerick and Waterford. | 4"
+        },
+        {
+          "date": "2019-05-24",
+          "contests": 3,
+          "seats": 13,
+          "note": "Constituencies as set by the Act in force at this election.",
+          "source": "ep_ee19_ie",
+          "quote": "Number of constituencies 3"
+        },
+        {
+          "date": "2024-06-07",
+          "contests": 3,
+          "seats": 14,
+          "note": "Three constituencies: Dublin (4 seats), Midlands-North-West (5), and South (5), per the same report's constituency sections. The date is not quoted from a fetched source.",
+          "source": "ep-results-2024",
+          "quote": "No. of Seats                4                       5                              5                         14"
+        }
+      ],
+      "name_en": "European Parliament elections in Ireland",
+      "first_held": "1979-06-07",
+      "earliest_record": "1979-06-07",
+      "cadence": [
+        {
+          "source": "epea-1997",
+          "locator": "https://www.irishstatutebook.ie/eli/1997/act/2/enacted/en/print.html (s.10(1)(a): poll \"on such day as shall be appointed by the Minister by order\")",
+          "period_years": 5,
+          "phase": 4,
+          "term_years": 5,
+          "called": false,
+          "administered_by": "European returning officers"
+        }
+      ],
+      "access": [
+        {
+          "platform": "Department of Housing European election results",
+          "url": "https://assets.gov.ie/301939/b7262287-3894-44e6-a0b3-f46ac83bc5e2.pdf",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "finest": "ie.ep_constituency",
+          "source": "ep-results-2024",
+          "first_date": "2024-06-07",
+          "last_date": "2024-06-07",
+          "evidence": "Count by count for each constituency"
+        }
+      ]
+    },
+    {
+      "key": "seanad_panels",
+      "tier": "national",
+      "name": "Seanad general elections: vocational panels",
+      "name_en": "Seanad Éireann, the five vocational panels",
+      "category": "indirect",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "valid_from": "1937-12-29",
+      "source": "const-1937",
+      "note": "43 of the 60 senators are elected from five vocational panels (Art. 18.4.1) by the new Dáil, the outgoing Seanad, and every city and county councillor (Seanad Electoral (Panel Members) Act 1947 s.44(1)), by postal STV, within 90 days of a Dáil dissolution (Art. 18.8). Eleven more are nominated by the Taoiseach and are not elected.",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "body_kinds": [
+            "upper_house"
+          ],
+          "iso_pattern": "IE",
+          "valid_from": "1937-12-29"
+        }
+      ],
+      "cadence": [
+        {
+          "source": "const-1937",
+          "locator": "https://www.irishstatutebook.ie/eli/cons/en/html (Art. 18.8: a general election for Seanad Éireann not later than 90 days after a dissolution of Dáil Éireann)",
+          "called": false,
+          "administered_by": "Seanad Returning Officer (Clerk of the Seanad)"
+        }
+      ],
+      "access": [
+        {
+          "platform": "Oireachtas Seanad election results handbooks",
+          "url": "https://www.oireachtas.ie/en/elections/seanad-general-election",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "oir-seanad-2025",
+          "evidence": "Count by count for each of the five panels in the 2025 handbook; earlier handbooks not yet located"
+        }
+      ],
+      "est_votes": 30000,
+      "effort": 3,
+      "dates": []
+    },
+    {
+      "key": "seanad_university",
+      "tier": "national",
+      "name": "Seanad general elections: university constituencies",
+      "name_en": "Seanad Éireann, National University of Ireland and Dublin University",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "valid_from": "1937-12-29",
+      "source": "seanad-univ-1937",
+      "note": "Three senators each from the National University of Ireland and Dublin University (Art. 18.4.1), elected by graduates (and Dublin University scholars) by postal STV (Seanad Electoral (University Members) Act 1937 ss.7 and 22).",
+      "match": [
+        {
+          "election_kinds": [
+            "general"
+          ],
+          "body_kinds": [
+            "upper_house"
+          ],
+          "iso_pattern": "IE",
+          "schemes": [
+            "ie.seanad_university"
+          ]
+        }
+      ],
+      "cadence": [
+        {
+          "source": "const-1937",
+          "locator": "https://www.irishstatutebook.ie/eli/cons/en/html (Art. 18.8)",
+          "called": false,
+          "administered_by": "University returning officers"
+        }
+      ],
+      "access": [
+        {
+          "platform": "Oireachtas Seanad election results handbooks",
+          "url": "https://www.oireachtas.ie/en/elections/seanad-general-election",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "oir-seanad-ro",
+          "evidence": "\"has no remit in the NUI Seanad elections, but we endeavour to publish the count results\"; NUI on p. 37 and Dublin University on p. 41 of the 2025 handbook"
+        }
+      ],
+      "est_votes": 1000000,
+      "effort": 3,
+      "dates": []
+    },
+    {
+      "key": "seanad_by",
+      "tier": "national",
+      "name": "Seanad by-elections",
+      "name_en": "Seanad Éireann by-elections",
+      "category": "indirect",
+      "goal": "national",
+      "first_held": "1941-01-22",
+      "measure": {
+        "unit": "contest"
+      },
+      "valid_from": "1937-12-29",
+      "source": "const-1937",
+      "note": "Casual vacancies among elected senators are filled by election as the law provides (Art. 18.10.3): panel vacancies by the members of the Oireachtas, university vacancies by the graduates. The first filled a Cultural and Educational Panel vacancy on 22 January 1941, under the Seanad Electoral (Panel Members) (Bye-Elections) Act 1940 (Seanad Éireann debate, 22 January 1941, https://www.oireachtas.ie/en/debates/debate/seanad/1941-01-22/2/).",
+      "match": [
+        {
+          "election_kinds": [
+            "by_election"
+          ],
+          "body_kinds": [
+            "upper_house"
+          ],
+          "iso_pattern": "IE"
+        }
+      ],
+      "cadence": [
+        {
+          "source": "const-1937",
+          "locator": "https://www.irishstatutebook.ie/eli/cons/en/html (Art. 18.10.3)",
+          "called": true,
+          "administered_by": "Seanad Returning Officer",
+          "vacancy_rule": "Elected senators' casual vacancies are filled by by-election under the Seanad electoral Acts (Art. 18.10.3)."
+        }
+      ],
+      "access": [
+        {
+          "platform": "Oireachtas Seanad election results handbooks",
+          "url": "https://www.oireachtas.ie/en/elections/seanad-general-election",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "oir-seanad-2025",
+          "evidence": "The 2020 to 2025 by-elections in the 2025 handbook"
+        }
+      ],
+      "est_votes": 10000,
+      "effort": 2,
+      "dates": []
+    },
+    {
+      "key": "seanad_free_state",
+      "tier": "national",
+      "name": "Seanad Éireann of the Irish Free State",
+      "name_en": "Free State Seanad (1922-1936)",
+      "category": "legislature",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "valid_from": "1922-12-06",
+      "valid_to": "1936-07-03",
+      "source": "const-1922",
+      "note": "Under the 1922 Constitution one fourth of the senators were to be elected every three years by the whole Free State as one electoral area (Art. 32); the only such popular vote was in 1925. The 1928, 1931, and 1934 renewals were votes of Oireachtas members only (Constitution (Amendment No. 6) Act 1928). The Seanad was abolished in 1936 (Seanad Eireann (Consequential Provisions) Act 1936).",
+      "match": [
+        {
+          "election_kinds": [
+            "general",
+            "indirect"
+          ],
+          "body_kinds": [
+            "upper_house"
+          ],
+          "iso_pattern": "IE",
+          "valid_to": "1937-12-29"
+        }
+      ],
+      "cadence": [
+        {
+          "source": "const-1922",
+          "locator": "https://www.irishstatutebook.ie/eli/1922/act/1/enacted/en/print.html (Art. 32: \"One-fourth of the members of Seanad Eireann shall be elected every three years\")",
+          "period_years": 3,
+          "term_years": 12,
+          "classes": 4,
+          "called": false,
+          "valid_from": "1922-12-06",
+          "valid_to": "1936-07-03"
+        }
+      ],
+      "est_votes": 300000,
+      "effort": 4,
+      "dates": [
+        {
+          "date": "1925-09-17",
+          "contests": 1,
+          "seats": 19,
+          "note": "Nineteen seats by STV in one national constituency.",
+          "source": "const-1922"
+        },
+        {
+          "date": "1928-12-12",
+          "contests": 1,
+          "seats": 19,
+          "note": "Triennial renewal by members of the Oireachtas. The date is the first sitting, when the Clerk read the names of the 19 senators returned; the count itself was held shortly before.",
+          "source": "seanad-debates-fs",
+          "quote": "The Clerk read the names of the nineteen Senators duly elected at the Seanad Triennial Election, 1928"
+        },
+        {
+          "date": "1931-12-09",
+          "contests": 1,
+          "seats": 23,
+          "note": "Triennial renewal by members of the Oireachtas. The date is the first sitting, when the Clerk read the 23 names returned; the count itself was held shortly before.",
+          "source": "seanad-debates-fs",
+          "quote": "The following are the names of the Senators duly returned at the Triennial Election, 1931"
+        },
+        {
+          "date": "1934-12-12",
+          "contests": 1,
+          "seats": 23,
+          "note": "Triennial renewal by members of the Oireachtas. The date is the first sitting, when the Clerk read the 23 names returned (22 in some secondary sources, but the Clerk's list runs from 1st to 23rd); the count itself was held shortly before.",
+          "source": "seanad-debates-fs",
+          "quote": "The following are the names of the Senators duly returned at the Triennial Election, 1934"
+        }
+      ]
+    },
+    {
+      "key": "local",
+      "tier": "local",
+      "name": "Local elections",
+      "category": "council",
+      "goal": "local",
+      "measure": {
+        "schemes": [
+          "ie.lea"
+        ]
+      },
+      "source": "cib-relate-2014",
+      "match": [
+        {
+          "election_kinds": [
+            "local"
+          ],
+          "body_kinds": [
+            "council"
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "date": "1934-01-01",
+          "precision": "year",
+          "note": "Results volume on the Department of Housing open data portal; areas not yet counted.",
+          "source": "dhlgh-opendata",
+          "quote": "1934 local election results"
+        },
+        {
+          "date": "1942-01-01",
+          "precision": "year",
+          "note": "Results volume on the Department of Housing open data portal; areas not yet counted.",
+          "source": "dhlgh-opendata",
+          "quote": "1942 local election results"
+        },
+        {
+          "date": "1945-01-01",
+          "precision": "year",
+          "note": "Results volume on the Department of Housing open data portal; areas not yet counted.",
+          "source": "dhlgh-opendata",
+          "quote": "1945 local election results"
+        },
+        {
+          "date": "1950-01-01",
+          "precision": "year",
+          "note": "Results volume on the Department of Housing open data portal; areas not yet counted.",
+          "source": "dhlgh-opendata",
+          "quote": "1950 local election results"
+        },
+        {
+          "date": "1955-01-01",
+          "precision": "year",
+          "note": "Results volume on the Department of Housing open data portal; areas not yet counted.",
+          "source": "dhlgh-opendata",
+          "quote": "1955 local election results"
+        },
+        {
+          "date": "1960-01-01",
+          "precision": "year",
+          "note": "Results volume on the Department of Housing open data portal; areas not yet counted.",
+          "source": "dhlgh-opendata",
+          "quote": "1960 local election results"
+        },
+        {
+          "date": "1967-01-01",
+          "precision": "year",
+          "note": "Results volume on the Department of Housing open data portal; areas not yet counted.",
+          "source": "dhlgh-opendata",
+          "quote": "1967 local election results"
+        },
+        {
+          "date": "1974-01-01",
+          "precision": "year",
+          "note": "Results volume on the Department of Housing open data portal; areas not yet counted.",
+          "source": "dhlgh-opendata",
+          "quote": "1974 local election results"
+        },
+        {
+          "date": "1979-01-01",
+          "precision": "year",
+          "note": "Results volume on the Department of Housing open data portal; areas not yet counted.",
+          "source": "dhlgh-opendata",
+          "quote": "1979 local election results"
+        },
+        {
+          "date": "1985-01-01",
+          "precision": "year",
+          "note": "Results volume on the Department of Housing open data portal; areas not yet counted.",
+          "source": "dhlgh-opendata",
+          "quote": "1985 local election results"
+        },
+        {
+          "date": "1991-01-01",
+          "precision": "year",
+          "note": "Results volume on the Department of Housing open data portal; areas not yet counted.",
+          "source": "dhlgh-opendata",
+          "quote": "1991 local election results"
+        },
+        {
+          "date": "1999-01-01",
+          "precision": "year",
+          "through": "2009-12-31",
+          "note": "No official count of local electoral areas at these elections has been compiled yet."
+        },
+        {
+          "date": "2014-01-01",
+          "precision": "year",
+          "contests": 137,
+          "note": "The Local Electoral Area Boundary Committee's 2013 report set these areas; the Minister also gave 137 in a Dáil reply on 12 June 2013.",
+          "source": "cib-relate-2014",
+          "quote": "There are 137 local electoral areas for the 31 local authorities."
+        },
+        {
+          "date": "2019-01-01",
+          "precision": "year",
+          "contests": 166,
+          "source": "dhlgh-local-guide",
+          "quote": "Elections were held in respect of 166 local electoral areas in 2019."
+        },
+        {
+          "date": "2024-01-01",
+          "precision": "year",
+          "contests": 166,
+          "note": "The Electoral Commission page also gives 949 councillors nationally (quoted as 'The number of councillors to be elected nationally is 949.').",
+          "source": "ec-local",
+          "quote": "In total, there are 166 electoral areas in Ireland and each of them elects a number of councillors."
+        }
+      ],
+      "name_en": "City and county council elections",
+      "earliest_record": "1934-01-01",
+      "note": "Every city, county, and city and county council is elected by STV in local electoral areas, in 2004 and every fifth year after (Local Government Act 2001 s.26(1)(a)); Art. 28A.3 requires them by the end of the fifth year after the last. The Department's results volumes go back to 1934 (ticket #213).",
+      "cadence": [
+        {
+          "source": "lga-2001",
+          "locator": "https://www.irishstatutebook.ie/eli/2001/act/37/enacted/en/print.html (s.26(1)(a): \"An election of members of every local authority shall be held in the year 2004 and in every fifth year thereafter.\")",
+          "period_years": 5,
+          "phase": 4,
+          "term_years": 5,
+          "called": false,
+          "administered_by": "Local returning officers (one for each city and county)",
+          "vacancy_rule": "A casual vacancy is filled by co-option by the council, of a person nominated by the outgoing member's party (Local Government Act 2001 s.19(3))."
+        }
+      ],
+      "access": [
+        {
+          "platform": "Department of Housing open data portal (local election results volumes)",
+          "url": "https://opendata.housing.gov.ie/dataset?q=local+elections",
+          "format": "pdf, xlsx",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "finest": "ie.lea",
+          "source": "dhlgh-opendata",
+          "first_date": "1934-01-01",
+          "last_date": "2024-06-07",
+          "evidence": "Results volumes for 1934, 1942, 1945, 1950, 1955, 1960, 1967, 1974, 1979, 1985, 1991, 1999, 2004, 2009, 2014, 2019, and 2024 (2024 also as xlsx), count by count for each local electoral area"
+        }
+      ],
+      "est_votes": 25000000,
+      "effort": 3
+    },
+    {
+      "key": "limerick_mayor",
+      "tier": "local",
+      "name": "Mayor of Limerick",
+      "name_en": "Directly elected Mayor of Limerick",
+      "category": "executive",
+      "goal": "local",
+      "measure": {
+        "unit": "contest"
+      },
+      "first_held": "2024-06-07",
+      "source": "limerick-2024",
+      "note": "Elected by STV across Limerick City and County, on local election day, for a term from the ordinary day of retirement in the year of election to the next (Act of 2024 s.9(5)).",
+      "match": [
+        {
+          "election_kinds": [
+            "local",
+            "by_election"
+          ],
+          "office_kinds": [
+            "mayor"
+          ]
+        }
+      ],
+      "cadence": [
+        {
+          "source": "limerick-2024",
+          "locator": "https://www.irishstatutebook.ie/eli/2024/act/7/enacted/en/print.html (s.9(5): \"for a term commencing on the ordinary day of retirement falling in the year in which he or she is so elected and ending on the next ordinary day of retirement\")",
+          "period_years": 5,
+          "phase": 4,
+          "term_years": 5,
+          "called": false,
+          "administered_by": "Limerick returning officer"
+        }
+      ],
+      "access": [
+        {
+          "platform": "Department of Housing open data portal",
+          "url": "https://opendata.housing.gov.ie/en_GB/dataset/e5b89905-f062-4f9e-9b4e-c7b7deb4310c",
+          "format": "pdf, xlsx",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "dhlgh-limerick-2024",
+          "first_date": "2024-06-07",
+          "last_date": "2024-06-07",
+          "evidence": "Results, transfers of votes, and statistics, count by count"
+        }
+      ],
+      "dates": [
+        {
+          "date": "2024-06-07",
+          "contests": 1,
+          "source": "dhlgh-limerick-2024",
+          "quote": "Limerick Mayoral Election 2024: Results, Transfers of Votes and Statistics"
+        }
+      ],
+      "est_votes": 110000,
+      "effort": 1
+    },
+    {
+      "key": "mayor_plebiscites",
+      "tier": "local",
+      "name": "Plebiscites on directly elected mayors",
+      "name_en": "Plebiscites on directly elected mayors",
+      "category": "direct_democracy",
+      "goal": "local",
+      "measure": {
+        "unit": "contest"
+      },
+      "source": "lga-2019",
+      "note": "Part 6 of the Local Government Act 2019 put the question of a directly elected mayor to Cork City, Limerick City and County, and Waterford City and County on 24 May 2019; only Limerick voted yes.",
+      "match": [
+        {
+          "election_kinds": [
+            "referendum"
+          ],
+          "contest_kinds": [
+            "ballot_question"
+          ],
+          "polity_kinds": [
+            "county",
+            "municipality"
+          ]
+        }
+      ],
+      "cadence": [
+        {
+          "source": "lga-2019",
+          "locator": "https://www.irishstatutebook.ie/eli/2019/act/1/enacted/en/print.html (Part 6, ss.39-46; s.40(2): polling day by ministerial order)",
+          "called": true,
+          "administered_by": "Local returning officers"
+        }
+      ],
+      "access": [
+        {
+          "platform": "Department of Housing open data portal",
+          "url": "https://opendata.housing.gov.ie/en_GB/dataset/69c6b3c7-842c-498b-969e-bdb2b0f38e61",
+          "format": "csv",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "dhlgh-plebiscite-2019",
+          "first_date": "2019-05-24",
+          "last_date": "2019-05-24",
+          "evidence": "Electorate, poll, valid and invalid votes, and votes for and against in each of the three areas"
+        }
+      ],
+      "dates": [
+        {
+          "date": "2019-05-24",
+          "contests": 3,
+          "source": "dhlgh-plebiscite-2019",
+          "quote": "Plebiscite on Directly Elected Mayor,24/05/2019: Cork City Council; Limerick City and County Council; Waterford City and County Council"
+        }
+      ],
+      "est_votes": 185000,
+      "effort": 1
+    },
+    {
+      "key": "town_councils",
+      "tier": "town",
+      "name": "Town and borough council elections",
+      "name_en": "Town councils, borough councils, and town commissioners",
+      "category": "council",
+      "goal": "local",
+      "measure": {
+        "unit": "polity"
+      },
+      "valid_to": "2014-06-01",
+      "source": "lgra-2014",
+      "note": "Elected with the city and county councils; every town council was dissolved on the transfer date, 1 June 2014 (Local Government Reform Act 2014 s.24(2); S.I. 216 of 2014). About 80 were elected in 2009 (75 town and 5 borough councils, not yet confirmed from an official list).",
+      "match": [
+        {
+          "election_kinds": [
+            "local",
+            "by_election"
+          ],
+          "body_kinds": [
+            "council"
+          ],
+          "name_pattern": "(Town Council|Borough Council|Town Commissioners|Comhairle Baile)",
+          "valid_to": "2014-06-01"
+        }
+      ],
+      "cadence": [
+        {
+          "source": "lga-2001",
+          "locator": "https://www.irishstatutebook.ie/eli/2001/act/37/enacted/en/print.html (s.26(1)(a))",
+          "period_years": 5,
+          "phase": 4,
+          "term_years": 5,
+          "called": false,
+          "administered_by": "Local returning officers",
+          "valid_to": "2014-06-01"
+        }
+      ],
+      "access": [
+        {
+          "platform": "Department of Housing open data portal (local election results volumes)",
+          "url": "https://opendata.housing.gov.ie/dataset?q=local+elections",
+          "format": "pdf",
+          "access": "open",
+          "checked_at": "2026-11-13",
+          "source": "dhlgh-opendata",
+          "evidence": "Town council results are expected in the 1999 to 2009 volumes; not yet checked volume by volume"
+        }
+      ],
+      "est_votes": 3000000,
+      "effort": 4,
+      "dates": []
+    },
+    {
+      "key": "udaras",
+      "tier": "national",
+      "name": "Toghchán Údarás na Gaeltachta",
+      "name_en": "Údarás na Gaeltachta elections",
+      "category": "special_purpose",
+      "goal": "local",
+      "measure": {
+        "unit": "contest"
+      },
+      "source": "udaras-1979",
+      "note": "Seven members of the Gaeltacht development authority were elected by Gaeltacht local government electors from 1979 (Act of 1979 ss.6(2) and 31(1)), last in 2005; elected members held office until 30 September 2012, when the Gaeltacht Act 2012 made the board appointed. The Údarás na Gaeltachta (Amendment) Act 2026 restores 10 elected members under a new Part IVA; its commencement order has not been found.",
+      "match": [
+        {
+          "election_kinds": [
+            "general",
+            "special",
+            "local"
+          ],
+          "name_pattern": "Údarás|Udaras"
+        }
+      ],
+      "cadence": [
+        {
+          "source": "udaras-1979",
+          "locator": "https://www.irishstatutebook.ie/eli/1979/act/5/enacted/en/print.html (s.28(1): \"held at intervals which are neither less than four years nor more than five years\")",
+          "term_years": 5,
+          "called": true,
+          "administered_by": "Returning officers appointed by the Minister",
+          "valid_to": "2012-09-30"
+        },
+        {
+          "source": "udaras-2026",
+          "locator": "https://www.irishstatutebook.ie/eli/2026/act/18/enacted/en/print.html (s.5: \"10 members who shall be elected in accordance with Part IVA\")",
+          "called": true,
+          "administered_by": "Returning officers appointed by the Minister",
+          "valid_from": "2026-07-01"
+        }
+      ],
+      "access": [],
+      "dates": [
+        {
+          "date": "1979-01-01",
+          "precision": "year",
+          "note": "Polling-day order on the Irish Statute Book; not yet quoted."
+        },
+        {
+          "date": "1989-01-01",
+          "precision": "year",
+          "note": "Polling-day order on the Irish Statute Book; not yet quoted."
+        },
+        {
+          "date": "1994-01-01",
+          "precision": "year",
+          "note": "Polling-day order on the Irish Statute Book; not yet quoted."
+        },
+        {
+          "date": "1999-01-01",
+          "precision": "year",
+          "note": "Polling-day order on the Irish Statute Book; not yet quoted."
+        },
+        {
+          "date": "2005-04-02",
+          "source": "udaras-si-2005",
+          "quote": "The poll at an election under Part IV of the Údarás na Gaeltachta Act 1979 (No. 5 of 1979) shall be held on 2 April 2005"
+        }
+      ],
+      "est_votes": 300000,
+      "effort": 5
+    },
+    {
+      "key": "party_selections",
+      "tier": "national",
+      "name": "Party selection conventions",
+      "name_en": "Party selection conventions",
+      "category": "nominating",
+      "goal": "national",
+      "measure": {
+        "unit": "contest"
+      },
+      "source": "ea-1992",
+      "disposition": "out_of_scope",
+      "disposition_reason": "Parties choose their candidates at conventions run under their own rules; the state neither runs nor publishes them.",
+      "match": [
+        {
+          "election_kinds": [
+            "primary"
+          ],
+          "iso_pattern": "IE*"
+        }
+      ],
+      "dates": []
+    },
+    {
+      "key": "council_chairs",
+      "tier": "local",
+      "name": "Election of cathaoirligh and lord mayors by councils",
+      "name_en": "Council chairs and lord mayors chosen by councillors",
+      "category": "indirect",
+      "goal": "local",
+      "measure": {
+        "unit": "contest"
+      },
+      "source": "lga-2001",
+      "disposition": "out_of_scope",
+      "disposition_reason": "Each council elects its cathaoirleach (or lord mayor or mayor) at its annual meeting (Local Government Act 2001 s.31); these are votes of councillors recorded in council minutes, not public elections.",
+      "match": [],
+      "dates": []
+    }
+  ]
+}

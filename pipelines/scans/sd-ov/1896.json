@@ -1,0 +1,271 @@
+{
+  "polity": "US-SD",
+  "publisher": "South Dakota Secretary of State",
+  "title": "Official vote of South Dakota, by counties, from October, 1889, to November, 1914",
+  "license": "Public record",
+  "file": {
+    "url": "https://archive.org/download/officialvoteofso00sout/officialvoteofso00sout.pdf"
+  },
+  "raw_source": "us.scans",
+  "extend": true,
+  "contests": {
+    "governor": {
+      "year": 1896,
+      "chamber": "governor",
+      "day": "1896-11-03",
+      "special": false,
+      "state": "SD",
+      "district": null,
+      "create": true
+    },
+    "president": {
+      "year": 1896,
+      "chamber": "president",
+      "day": "1896-11-03",
+      "special": false,
+      "state": "SD",
+      "district": null
+    },
+    "house": {
+      "year": 1896,
+      "chamber": "house",
+      "day": "1896-11-03",
+      "special": false,
+      "state": "SD",
+      "district": 0
+    }
+  },
+  "pages": [
+    {
+      "page": 36,
+      "id": "36-0",
+      "columns": [
+        {
+          "label": "A. O. Ringsrud Republican",
+          "contest": "governor",
+          "candidate": "A. O. Ringsrud",
+          "party": "Republican"
+        },
+        {
+          "label": "Andrew E. Lee Peoples",
+          "contest": "governor",
+          "candidate": "Andrew E. Lee",
+          "party": "Peoples"
+        },
+        {
+          "label": "J. F. Hanson Prohibition",
+          "contest": "governor",
+          "candidate": "J. F. Hanson",
+          "party": "Prohibition"
+        },
+        {
+          "label": "D. T. Hindman Republican",
+          "contest": null,
+          "candidate": ""
+        },
+        {
+          "label": "P. R. Crothers Peoples",
+          "contest": null,
+          "candidate": ""
+        },
+        {
+          "label": "F. J. Carlisle Prohibition",
+          "contest": null,
+          "candidate": ""
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.114,
+        0.157,
+        0.906,
+        0.919
+      ],
+      "hint": "Read only the table headed 'OFFICIAL VOTE—Continued November Election, 1896'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.168
+      ]
+    },
+    {
+      "page": 43,
+      "id": "43-0",
+      "columns": [
+        {
+          "label": "Richard J. Woods Republican",
+          "contest": "president",
+          "candidate": "William McKinley (Republican)"
+        },
+        {
+          "label": "Richard M. Slocum Republican",
+          "contest": null,
+          "candidate": ""
+        },
+        {
+          "label": "John L. Turner Republican",
+          "contest": null,
+          "candidate": ""
+        },
+        {
+          "label": "Thomas D. Edwards Republican",
+          "contest": null,
+          "candidate": ""
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.07,
+        0.15,
+        0.855,
+        0.912
+      ],
+      "hint": "Read only the table headed 'Presidential Electors, November Election, 1896'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.1798
+      ]
+    },
+    {
+      "page": 44,
+      "id": "44-0",
+      "columns": [
+        {
+          "label": "Henry P. Lason Populist",
+          "contest": "president",
+          "candidate": "William Jennings Bryan (Democratic / Populist)"
+        },
+        {
+          "label": "F. M. Goodykoontz Populist",
+          "contest": null,
+          "candidate": ""
+        },
+        {
+          "label": "F. M. McLaFresh Populist",
+          "contest": null,
+          "candidate": ""
+        },
+        {
+          "label": "P. M. Ringrose Populist",
+          "contest": null,
+          "candidate": ""
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.119,
+        0.125,
+        0.898,
+        0.922
+      ],
+      "hint": "Read only the table headed 'OFFICIAL VOTE—Continued November Election, 1896'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.2095
+      ]
+    },
+    {
+      "page": 45,
+      "id": "45-0",
+      "columns": [
+        {
+          "label": "G. O. Goddard Prohibition",
+          "contest": "president",
+          "candidate": "Joshua Levering (Prohibition)"
+        },
+        {
+          "label": "A. H. Reed Prohibition",
+          "contest": null,
+          "candidate": ""
+        },
+        {
+          "label": "A. G. Hunt Prohibition",
+          "contest": null,
+          "candidate": ""
+        },
+        {
+          "label": "C. A. Kelly Prohibition",
+          "contest": null,
+          "candidate": ""
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.074,
+        0.187,
+        0.855,
+        0.882
+      ],
+      "hint": "Read only the table headed 'Presidential Electors'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.2086
+      ]
+    },
+    {
+      "page": 46,
+      "id": "46-0",
+      "columns": [
+        {
+          "label": "Robert J. Gamble Republican",
+          "contest": "house",
+          "candidate": "Robert Jackson Gamble"
+        },
+        {
+          "label": "Coe I. Crawford Republican",
+          "contest": "house",
+          "candidate": "Coe I. Crawford"
+        },
+        {
+          "label": "John E. Kelley Peoples",
+          "contest": "house",
+          "candidate": "John F. Kelley"
+        },
+        {
+          "label": "Freeman Knowles Peoples",
+          "contest": "house",
+          "candidate": "Freeman Knowles"
+        },
+        {
+          "label": "M. H. Alexander Prohibition",
+          "contest": "house",
+          "candidate": "M. H. Alexander"
+        },
+        {
+          "label": "K. Lewis Prohibition",
+          "contest": "house",
+          "candidate": "K. Lewis"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.119,
+        0.163,
+        0.901,
+        0.94
+      ],
+      "hint": "Read only the table headed 'Representatives in Congress'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.1828
+      ]
+    }
+  ],
+  "empty": true,
+  "unit_standalone": true,
+  "unit_codes": {
+    "Unorganized counties to Butte": "SD:unorganized-butte",
+    "Unorganized to Butte": "SD:unorganized-butte",
+    "Delano": "SD:delano",
+    "Presho": "SD:presho",
+    "Nowlin": "SD:nowlin",
+    "Nowliin": "SD:nowlin",
+    "Pratt": "SD:pratt",
+    "Scobey": "SD:scobey",
+    "Sterling": "SD:sterling"
+  }
+}

@@ -1,0 +1,28 @@
+<script lang="ts">
+  import type { HTMLAttributes } from "svelte/elements";
+  import type { WithElementRef } from "#lib/utils.js";
+  import { cn } from "#lib/utils.js";
+
+  let {
+    ref = $bindable(null),
+    class: className,
+    inset,
+    children,
+    ...restProps
+  }: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
+    inset?: boolean;
+  } = $props();
+</script>
+
+<div
+  bind:this={ref}
+  data-slot="dropdown-menu-label"
+  data-inset={inset}
+  class={cn(
+    "px-2 pt-1.5 pb-1 text-xs font-semibold text-muted-foreground data-inset:ps-8",
+    className,
+  )}
+  {...restProps}
+>
+  {@render children?.()}
+</div>

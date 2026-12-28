@@ -1,0 +1,417 @@
+{
+  "polity": "US-KS",
+  "publisher": "Kansas Secretary of State",
+  "license": "Public record",
+  "raw_source": "us.ks_es",
+  "title": "Kansas election statistics 1968, general election",
+  "file": {
+    "url": "https://kgi.contentdm.oclc.org/digital/api/collection/p16884coll129/id/61/download"
+  },
+  "contests": {
+    "senate": {
+      "year": 1968,
+      "chamber": "senate",
+      "day": "1968-11-05",
+      "special": false,
+      "state": "KS",
+      "district": null
+    },
+    "house1": {
+      "year": 1968,
+      "chamber": "house",
+      "day": "1968-11-05",
+      "special": false,
+      "state": "KS",
+      "district": 1
+    },
+    "house2": {
+      "year": 1968,
+      "chamber": "house",
+      "day": "1968-11-05",
+      "special": false,
+      "state": "KS",
+      "district": 2
+    },
+    "house3": {
+      "year": 1968,
+      "chamber": "house",
+      "day": "1968-11-05",
+      "special": false,
+      "state": "KS",
+      "district": 3
+    },
+    "house4": {
+      "year": 1968,
+      "chamber": "house",
+      "day": "1968-11-05",
+      "special": false,
+      "state": "KS",
+      "district": 4
+    },
+    "house5": {
+      "year": 1968,
+      "chamber": "house",
+      "day": "1968-11-05",
+      "special": false,
+      "state": "KS",
+      "district": 5
+    },
+    "governor": {
+      "year": 1968,
+      "chamber": "governor",
+      "day": "1968-11-05",
+      "special": false,
+      "state": "KS",
+      "district": null
+    },
+    "president": {
+      "year": 1968,
+      "chamber": "president",
+      "day": "1968-11-05",
+      "special": false,
+      "state": "KS",
+      "district": null
+    }
+  },
+  "pages": [
+    {
+      "page": 75,
+      "id": "75-0",
+      "columns": [
+        {
+          "label": "Nixon and Agnew, Rep.",
+          "contest": "president",
+          "candidate": "Richard Nixon (Republican)"
+        },
+        {
+          "label": "Humphrey and Muskie, Dem.",
+          "contest": "president",
+          "candidate": "Hubert H. Humphrey (Democratic)"
+        },
+        {
+          "label": "Wallace and Griffin, Conserv.",
+          "contest": "president",
+          "candidate": "George Wallace (American Independent)"
+        },
+        {
+          "label": "Munn and Fisher, Prohib.",
+          "contest": null,
+          "candidate": ""
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.047,
+        0.089,
+        0.943,
+        1.0
+      ],
+      "hint": "Read only the table headed 'FOR ELECTORS OF PRESIDENT AND VICE-PRESIDENT'; ignore any other table visible in the image.",
+      "bands": 3,
+      "header": [
+        0.0,
+        0.303
+      ]
+    },
+    {
+      "page": 76,
+      "id": "76-0",
+      "columns": [
+        {
+          "label": "Nixon and Agnew, Rep.",
+          "contest": "president",
+          "candidate": "Richard Nixon (Republican)"
+        },
+        {
+          "label": "Humphrey and Muskie, Dem.",
+          "contest": "president",
+          "candidate": "Hubert H. Humphrey (Democratic)"
+        },
+        {
+          "label": "Wallace and Griffin, Conserv.",
+          "contest": "president",
+          "candidate": "George Wallace (American Independent)"
+        },
+        {
+          "label": "Munn and Fisher, Prohib.",
+          "contest": null,
+          "candidate": ""
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.032,
+        0.112,
+        0.933,
+        0.959
+      ],
+      "hint": "Read only the table headed 'FOR ELECTORS OF PRESIDENT AND VICE-PRESIDENT—Concluded'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.0779
+      ]
+    },
+    {
+      "page": 77,
+      "id": "77-0",
+      "columns": [
+        {
+          "label": "Bob Dole, Rep.",
+          "contest": "senate",
+          "candidate": "Bob Dole"
+        },
+        {
+          "label": "William I. Robinson, Dem.",
+          "contest": "senate",
+          "candidate": "William I. Robinson"
+        },
+        {
+          "label": "Joseph Fred Hyskell, Prohib.",
+          "contest": "senate",
+          "candidate": "Joseph Fred Hyskell"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.042,
+        0.075,
+        0.93,
+        1.0
+      ],
+      "hint": "Read only the table headed 'FOR UNITED STATES SENATOR'; ignore any other table visible in the image.",
+      "bands": 3,
+      "header": [
+        0.0,
+        0.0876
+      ]
+    },
+    {
+      "page": 78,
+      "id": "78-0",
+      "columns": [
+        {
+          "label": "Bob Dole, Rep.",
+          "contest": "senate",
+          "candidate": "Bob Dole"
+        },
+        {
+          "label": "William I. Robinson, Dem.",
+          "contest": "senate",
+          "candidate": "William I. Robinson"
+        },
+        {
+          "label": "Joseph Fred Hyskell, Prohib.",
+          "contest": "senate",
+          "candidate": "Joseph Fred Hyskell"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.02,
+        0.105,
+        0.92,
+        0.777
+      ],
+      "hint": "Read only the table headed 'FOR UNITED STATES SENATOR—Concluded'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.1116
+      ]
+    },
+    {
+      "page": 79,
+      "id": "79-0",
+      "columns": [
+        {
+          "label": "Keith G. Sebelius, Rep.",
+          "contest": "house1",
+          "candidate": "Keith G. Sebelius"
+        },
+        {
+          "label": "George W. Meeker, Dem.",
+          "contest": "house1",
+          "candidate": "George W. Meeker"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.036,
+        0.077,
+        0.94,
+        0.852
+      ],
+      "hint": "Read only the table headed 'FOR CONGRESSMAN, FIRST DISTRICT'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.1071
+      ]
+    },
+    {
+      "page": 80,
+      "id": "80-0",
+      "columns": [
+        {
+          "label": "Chester L. Mize, Rep.",
+          "contest": "house2",
+          "candidate": "Chester L. Mize"
+        },
+        {
+          "label": "Robert Austin Swan, Jr., Dem.",
+          "contest": "house2",
+          "candidate": "Robert Austin Swan, Jr."
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.007,
+        0.103,
+        0.908,
+        0.511
+      ],
+      "hint": "Read only the table headed 'FOR CONGRESSMAN, SECOND DISTRICT—Continued'; ignore any other table visible in the image."
+    },
+    {
+      "page": 80,
+      "id": "80-1",
+      "columns": [
+        {
+          "label": "Larry Winn, Jr., Rep.",
+          "contest": "house3",
+          "candidate": "Larry Winn, Jr."
+        },
+        {
+          "label": "Newell A. George, Dem.",
+          "contest": "house3",
+          "candidate": "Newell A. George"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.007,
+        0.503,
+        0.906,
+        0.74
+      ],
+      "hint": "Read only the table headed 'FOR CONGRESSMAN, THIRD DISTRICT'; ignore any other table visible in the image."
+    },
+    {
+      "page": 80,
+      "id": "80-2",
+      "columns": [
+        {
+          "label": "Garner E. Shriver, Rep.",
+          "contest": "house4",
+          "candidate": "Garner E. Shriver"
+        },
+        {
+          "label": "Patrick F. Kelly, Dem.",
+          "contest": "house4",
+          "candidate": "Patrick F. Kelly"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.007,
+        0.732,
+        0.906,
+        0.986
+      ],
+      "hint": "Read only the table headed 'FOR CONGRESSMAN, FOURTH DISTRICT'; ignore any other table visible in the image."
+    },
+    {
+      "page": 81,
+      "id": "81-0",
+      "columns": [
+        {
+          "label": "Joe Skubitz, Rep.",
+          "contest": "house5",
+          "candidate": "Joe Skubitz"
+        },
+        {
+          "label": "A. F. (Al) Bramble, Dem.",
+          "contest": "house5",
+          "candidate": "A. F. Bramble"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.07,
+        0.086,
+        0.97,
+        0.499
+      ],
+      "hint": "Read only the table headed 'FOR CONGRESSMAN, FIFTH DISTRICT—Concluded'; ignore any other table visible in the image."
+    },
+    {
+      "page": 82,
+      "id": "82-0",
+      "columns": [
+        {
+          "label": "Rick Harman, Rep.",
+          "contest": "governor",
+          "candidate": "Rick Harman"
+        },
+        {
+          "label": "Robert Docking, Dem.",
+          "contest": "governor",
+          "candidate": "Robert Docking"
+        },
+        {
+          "label": "Marshall Uncapher, Prohib.",
+          "contest": "governor",
+          "candidate": "Marshall Uncapher"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.021,
+        0.081,
+        0.93,
+        1.0
+      ],
+      "hint": "Read only the table headed 'FOR GOVERNOR'; ignore any other table visible in the image.",
+      "bands": 3,
+      "header": [
+        0.0,
+        0.0881
+      ]
+    },
+    {
+      "page": 83,
+      "id": "83-0",
+      "columns": [
+        {
+          "label": "Rick Harman, Rep.",
+          "contest": "governor",
+          "candidate": "Rick Harman"
+        },
+        {
+          "label": "Robert Docking, Dem.",
+          "contest": "governor",
+          "candidate": "Robert Docking"
+        },
+        {
+          "label": "Marshall Uncapher, Prohib.",
+          "contest": "governor",
+          "candidate": "Marshall Uncapher"
+        }
+      ],
+      "orientation": "counties_down",
+      "crop": [
+        0.072,
+        0.097,
+        0.968,
+        0.747
+      ],
+      "hint": "Read only the table headed 'FOR GOVERNOR—Concluded'; ignore any other table visible in the image.",
+      "bands": 2,
+      "header": [
+        0.0,
+        0.0892
+      ]
+    }
+  ]
+}

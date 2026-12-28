@@ -1,0 +1,603 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn-svelte/tailwind.css";
+@import "@fontsource-variable/noto-naskh-arabic";
+@import "@fontsource-variable/piazzolla/opsz.css";
+@import "@fontsource-variable/sofia-sans-semi-condensed";
+@import "svelte-islands/styles.css";
+
+:root {
+  --island-bone: var(--muted);
+  --island-radius: 0.125rem;
+  --island-surface: var(--card);
+  --island-inset: 0.875rem;
+}
+
+@font-face {
+  font-family: "Sofia Sans Semi Condensed Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 100 599;
+  size-adjust: 92.2%;
+  ascent-override: 97.62%;
+  descent-override: 32.54%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F,
+    U+20A0-20C0, U+2113, U+2122, U+2191, U+2193, U+2212, U+2215, U+2C60-2C7F,
+    U+A720-A7FF, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Sofia Sans Semi Condensed Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600 1000;
+  size-adjust: 86.65%;
+  ascent-override: 103.86%;
+  descent-override: 34.62%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F,
+    U+20A0-20C0, U+2113, U+2122, U+2191, U+2193, U+2212, U+2215, U+2C60-2C7F,
+    U+A720-A7FF, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Piazzolla Fallback";
+  src:
+    local("Times New Roman"), local("TimesNewRomanPSMT"),
+    local("Liberation Serif");
+  font-weight: 100 599;
+  size-adjust: 102.21%;
+  ascent-override: 108.6%;
+  descent-override: 30.33%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F,
+    U+20A0-20C0, U+2113, U+2122, U+2191, U+2193, U+2212, U+2215, U+2C60-2C7F,
+    U+A720-A7FF, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Piazzolla Fallback";
+  src:
+    local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"),
+    local("Liberation Serif Bold");
+  font-weight: 600 1000;
+  size-adjust: 98.82%;
+  ascent-override: 112.32%;
+  descent-override: 31.37%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F,
+    U+20A0-20C0, U+2113, U+2122, U+2191, U+2193, U+2212, U+2215, U+2C60-2C7F,
+    U+A720-A7FF, U+FEFF, U+FFFD;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+/* Tailwind gates hover: behind (hover: hover), which iPadOS always reports as none. The data-pointer attribute is set from live pointerType in app.html. */
+@custom-variant hover (&:not(:where(html[data-pointer="coarse"] *)):hover);
+
+/* Breakpoints query the body in rem, so the layout follows the reader's text size, including the iOS scale set in app.html. */
+@custom-variant sm (@container (width >= 40rem));
+@custom-variant md (@container (width >= 48rem));
+@custom-variant lg (@container (width >= 64rem));
+@custom-variant xl (@container (width >= 80rem));
+@custom-variant 2xl (@container (width >= 96rem));
+@custom-variant max-sm (@container (width < 40rem));
+@custom-variant max-md (@container (width < 48rem));
+@custom-variant max-lg (@container (width < 64rem));
+
+:root {
+  --background: #ffffff;
+  --foreground: #15171a;
+  --card: #ffffff;
+  --card-foreground: #15171a;
+  --map-low: #ffffff;
+  --map-ink: #15171a;
+  --map-seam: #c3c8cf;
+  --map-rise: #4a2a87;
+  --map-fall: #b35806;
+  --map-road: #15171a;
+  --turnout-low: #d5ece8;
+  --turnout-high: #0b4f5c;
+  --popover: #ffffff;
+  --popover-foreground: #15171a;
+  --primary: #15171a;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f3f5;
+  --secondary-foreground: #15171a;
+  --muted: #f2f3f5;
+  --muted-foreground: #5b616a;
+  --accent: #e8eaee;
+  --accent-foreground: #15171a;
+  --destructive: #b3261e;
+  --yes: #2e7d4f;
+  --no: #c2410c;
+  --done-low: #b3261e;
+  --done-some: #c2410c;
+  --done-half: #a16207;
+  --done-most: #4d7c0f;
+  --border: #dadde2;
+  --input: #b9bec6;
+  --ring: #15171a;
+  --marker: #ffe03a;
+  --radius: 3px;
+  --menu-shadow:
+    0 1px 2px rgb(21 23 26 / 0.08), 0 12px 28px -12px rgb(21 23 26 / 0.3);
+}
+
+.dark {
+  --background: #111315;
+  --foreground: #e8eaed;
+  --card: #111315;
+  --card-foreground: #e8eaed;
+  --map-low: #c4c8ce;
+  --map-ink: #24282e;
+  --map-seam: #111315;
+  --map-rise: #3d1f78;
+  --map-fall: #9c4a04;
+  --map-road: #000000;
+  --turnout-low: #cfe6e2;
+  --turnout-high: #13707c;
+  --popover: #1a1d20;
+  --popover-foreground: #e8eaed;
+  --primary: #e8eaed;
+  --primary-foreground: #111315;
+  --secondary: #1b1e21;
+  --secondary-foreground: #e8eaed;
+  --muted: #1b1e21;
+  --muted-foreground: #9aa0a9;
+  --accent: #262a2f;
+  --accent-foreground: #e8eaed;
+  --destructive: #f2675e;
+  --yes: #5bb57e;
+  --no: #f07a45;
+  --done-low: #f2675e;
+  --done-some: #f07a45;
+  --done-half: #e0b23a;
+  --done-most: #9ccc65;
+  --border: #2b2f34;
+  --input: #474d55;
+  --ring: #e8eaed;
+  --marker: #e8c547;
+  --menu-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 28px -10px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans:
+    "Sofia Sans Semi Condensed Variable", "Sofia Sans Semi Condensed Fallback",
+    "Noto Naskh Arabic Variable", "Noto Sans", system-ui, sans-serif;
+  --font-serif:
+    "Piazzolla Variable", "Piazzolla Fallback", "Noto Naskh Arabic Variable",
+    "Noto Serif", serif;
+  --font-figures:
+    "Sofia Sans Semi Condensed Variable", "Sofia Sans Semi Condensed Fallback",
+    "Noto Sans", system-ui, sans-serif;
+  --font-figures--font-feature-settings: "tnum" 1, "lnum" 1;
+  --color-ring: var(--ring);
+  --color-marker: var(--marker);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-done-low: var(--done-low);
+  --color-done-some: var(--done-some);
+  --color-done-half: var(--done-half);
+  --color-done-most: var(--done-most);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --shadow-menu: var(--menu-shadow);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: var(--menu-from-x, 0) var(--menu-from-y, -4px);
+  }
+}
+
+@keyframes menu-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 0.5rem;
+  }
+}
+
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@utility title {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  line-height: 0.98;
+  font-weight: 780;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+@utility heading {
+  font-size: 1.375rem;
+  line-height: 1.15;
+  font-weight: 740;
+  letter-spacing: -0.012em;
+}
+
+@utility highlighter {
+  background-color: var(--accent);
+}
+
+@utility marked {
+  border-color: var(--foreground);
+  box-shadow: inset 0 -2px 0 var(--foreground);
+  outline: none;
+}
+
+@utility chip {
+  box-shadow: inset 0 0 0 1px
+    light-dark(
+      color-mix(in oklab, var(--foreground) 16%, transparent),
+      transparent
+    );
+}
+
+@utility knockout {
+  color: oklch(from var(--party) clamp(0, (0.7 - l) * 1000, 1) 0 0);
+}
+
+@utility ink-on-fill {
+  color: color(
+    from var(--fill) xyz-d65 calc(0.9505 * clamp(0, (0.179 - y) * 1e6, 1))
+      clamp(0, (0.179 - y) * 1e6, 1)
+      calc(1.089 * clamp(0, (0.179 - y) * 1e6, 1))
+  );
+}
+
+@utility band {
+  --background: var(--party);
+  --card: var(--party);
+  --foreground: oklch(from var(--party) clamp(0, (0.7 - l) * 1000, 1) 0 0);
+  --muted-foreground: color-mix(in oklab, var(--foreground) 76%, var(--party));
+  --muted: color-mix(in oklab, var(--foreground) 16%, var(--party));
+  --secondary: var(--muted);
+  --accent: color-mix(in oklab, var(--foreground) 14%, var(--party));
+  --border: color-mix(in oklab, var(--foreground) 28%, var(--party));
+  --ring: var(--foreground);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@utility keycap {
+  transition-property: background-color, color, border-color;
+  transition-duration: 80ms;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes fade-edges {
+  0% {
+    --fade-start: 0px;
+  }
+  8%,
+  100% {
+    --fade-start: 1.75rem;
+  }
+  0%,
+  92% {
+    --fade-end: 1.75rem;
+  }
+  100% {
+    --fade-end: 0px;
+  }
+}
+
+@utility scroll-fade-x {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  --fade-direction: to right;
+  mask-image: linear-gradient(
+    var(--fade-direction),
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+  animation: fade-edges linear both;
+  animation-timeline: scroll(self inline);
+
+  &:dir(rtl) {
+    --fade-direction: to left;
+  }
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility menu {
+  z-index: 50;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: var(--menu-shadow);
+  outline: none;
+
+  &[data-side="top"] {
+    --menu-from-y: 4px;
+  }
+
+  &[data-side="left"] {
+    --menu-from-x: 4px;
+    --menu-from-y: 0;
+  }
+
+  &[data-side="right"] {
+    --menu-from-x: -4px;
+    --menu-from-y: 0;
+  }
+
+  &:where([data-state="open"], [data-open]:not([data-open="false"])) {
+    animation: menu-in 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &:where([data-state="closed"], [data-closed]:not([data-closed="false"])) {
+    animation: menu-out 90ms ease-in forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  margin: auto;
+  block-size: fit-content;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: var(--menu-shadow);
+  outline: none;
+
+  &:where([data-state="open"]) {
+    animation: modal-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:where([data-state="closed"]) {
+    animation: modal-out 140ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:where([data-state="open"]) {
+      animation: modal-fade 160ms ease-out;
+    }
+
+    &:where([data-state="closed"]) {
+      animation: menu-out 120ms ease-in forwards;
+    }
+  }
+}
+
+@utility menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: calc(var(--radius) * 0.4);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  cursor: default;
+  user-select: none;
+  outline: none;
+
+  &:where([data-highlighted]) {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  &:where([data-variant="destructive"]) {
+    color: var(--destructive);
+  }
+
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+
+  & svg:not([class*="size-"]) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  @media (pointer: coarse) {
+    padding-block: 0.5rem;
+  }
+}
+
+@utility field {
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) * 0.6);
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  transition-property: border-color, box-shadow;
+  transition-duration: 120ms;
+  outline: none;
+
+  &::placeholder,
+  &[data-placeholder] {
+    color: var(--muted-foreground);
+  }
+
+  @variant hover {
+    border-color: color-mix(in oklab, var(--foreground) 60%, transparent);
+  }
+
+  &:focus-visible,
+  &:where([data-state="open"], [aria-expanded="true"]) {
+    border-color: var(--foreground);
+    box-shadow: inset 0 -3px 0 var(--primary);
+    outline: none;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+
+  &:disabled,
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+@keyframes sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes seat {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@utility animate-sweep {
+  animation: sweep 720ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@utility animate-seat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seat 420ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms) both;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+
+::view-transition-group(scope-title) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    container-type: inline-size;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[data-locked] {
+    overflow: hidden;
+  }
+  html[data-locked] body {
+    overflow: visible !important;
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--marker) 70%, transparent);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-block-end-width: 2px;
+    border-radius: calc(var(--radius) * 0.4);
+    padding-inline: 0.25rem;
+    color: var(--muted-foreground);
+    font-family: var(--font-figures);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+  }
+  [data-slot="button"] kbd {
+    justify-content: center;
+    min-inline-size: 1.5em;
+    border-color: color-mix(in oklab, currentColor 35%, transparent);
+    border-block-end-width: 1px;
+    padding-block: 0.125em;
+    padding-inline: 0.3em;
+    background: none;
+    color: inherit;
+    font-size: 0.8em;
+    font-weight: 600;
+    line-height: 1;
+  }
+}
