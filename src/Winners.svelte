@@ -7,8 +7,20 @@
     shapes,
     type Contest as Single,
     type Election,
+    type Home,
     type Layer,
   } from "./data";
+
+  async function draw(
+    site: Home,
+    date: string,
+    layer: { s: string; by: Map<number, unknown> },
+  ) {
+    const map = await shapes(site.maps, layer.s, date);
+    return map == null || !map.k.some((key) => layer.by.has(key))
+      ? null
+      : crop(map, (key) => layer.by.has(key));
+  }
 
   export async function gather(path: string, given?: Election) {
     const election = given ?? (await page(path));
@@ -27,11 +39,23 @@
       election.m == null ? null : find<Array<Layer>>("pages", `${path}\u0002m`),
       only == null ? null : page(only),
     ]);
-    const layers = (found ?? []).map((layer) => ({
+    const known = (found ?? []).map((layer) => ({
       ...layer,
       noun: site.schemes[layer.s] ?? "place",
       by: new Map(layer.r.map((row) => [Number(row[0]), row])),
     }));
+    let first = 0;
+    while (first < known.length) {
+      const layer = known[first];
+      if (
+        layer != null &&
+        (await draw(site, election.d, layer).catch(() => null)) != null
+      ) {
+        break;
+      }
+      first += 1;
+    }
+    const layers = known.slice(first);
     const seated =
       single?.t === "c"
         ? { path: only ?? "", contest: single satisfies Single }
@@ -53,13 +77,6 @@
 
   let chosen = $state(0);
   const layer = $derived(held.layers[chosen] ?? held.layers[0]);
-
-  async function draw(at: Gathered["layers"][number]) {
-    const map = await shapes(held.site.maps, at.s, held.election.d);
-    return map == null || !map.k.some((key) => at.by.has(key))
-      ? null
-      : crop(map, (key) => at.by.has(key));
-  }
 </script>
 
 {#if held.single != null}
@@ -93,7 +110,7 @@
             {/each}
           </div>
         {/if}
-        {#await draw(layer)}
+        {#await draw(held.site, held.election.d, layer)}
           <p class="quiet frame">Loading the map…</p>
         {:then map}
           {#if map != null}

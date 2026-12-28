@@ -12,7 +12,7 @@
       note: "Decided by Florida",
     },
     {
-      to: "/gb/1832-12-10-general",
+      to: "/gb/1832-12-08-general",
       name: "Britain, 1832",
       note: "After the Great Reform Act",
     },
@@ -27,9 +27,9 @@
       note: "The first Bundestag",
     },
     {
-      to: "/in/2024-general",
-      name: "India, 2024",
-      note: "543 seats in seven phases",
+      to: "/ca/2021-09-20-general",
+      name: "Canada, 2021",
+      note: "338 ridings on one map",
     },
     { to: "/ch", name: "Switzerland", note: "Four voting days a year" },
   ];
