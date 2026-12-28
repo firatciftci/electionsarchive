@@ -11,33 +11,44 @@
     held,
   }: { path: string; election: Election; held: Gathered | null } = $props();
 
+  const isBeside = $derived(
+    held != null &&
+      held.single == null &&
+      held.races.length === 0 &&
+      held.layers.length > 0,
+  );
+
   $effect(() => {
     document.title = `${election.n}, Elections Archive`;
   });
 </script>
 
 <Trail up={election.up} />
-<h1>{election.n}</h1>
-<p class="quiet">
-  {date(election.d, election.q)}{#if
-    election.d2 != null && election.d2 !== election.d
-  }
-    &nbsp;to {date(election.d2)}
-  {/if}{#if election.v?.voters != null && election.v.registered}
-    . Turnout {percent(election.v.voters / election.v.registered)}:
-    {number(election.v.voters)} of {number(election.v.registered)} registered
-    voters.
-  {/if}
-</p>
+{#snippet intro()}
+  <h1>{election.n}</h1>
+  <p class="quiet">
+    {date(election.d, election.q)}{#if
+      election.d2 != null && election.d2 !== election.d
+    }
+      &nbsp;to {date(election.d2)}
+    {/if}{#if election.v?.voters != null && election.v.registered}
+      . Turnout {percent(election.v.voters / election.v.registered)}:
+      {number(election.v.voters)} of {number(election.v.registered)} registered
+      voters.
+    {/if}
+  </p>
+{/snippet}
+
+{#if !isBeside}{@render intro()}{/if}
 
 {#if held != null}
-  {#key path}<Winners {held} />{/key}
+  {#key path}<Winners {held} intro={isBeside ? intro : undefined} />{/key}
 {/if}
 
 {#if election.c != null && held?.single == null}
-  <h2>Contests</h2>
   {#key path}
     <Pager
+      name="Contests"
       {path}
       tag="c"
       first={election.c}
@@ -84,9 +95,9 @@
 {/if}
 
 {#if election.s != null}
-  <h2>Held as part of this election</h2>
   {#key path}
     <Pager
+      name="Held as part of this election"
       {path}
       tag="s"
       first={election.s}

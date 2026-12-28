@@ -401,7 +401,13 @@ export function frame(map: Shapes): { near: View; full: View; far: number } {
         Math.max(bottom, Math.min(map.h, box[3])),
       ];
     }
-    return [left, top, right - left, bottom - top];
+    const pad = Math.max(right - left, bottom - top) * 0.025;
+    return [
+      left - pad,
+      top - pad,
+      right - left + pad * 2,
+      bottom - top + pad * 2,
+    ];
   };
   const full = around(all);
   let kept = all;

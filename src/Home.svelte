@@ -41,9 +41,19 @@
 
   async function open() {
     const data = await home();
+    const map = await shapes(data.maps, "world.country", "2026-10-26");
+    const isNorth = (path: string) =>
+      Number(path.slice(1).split(/[ l]/u)[1]) < (map?.h ?? 0) * 0.85;
     return {
       data,
-      map: await shapes(data.maps, "world.country", "2026-10-26"),
+      map:
+        map == null
+          ? null
+          : {
+              ...map,
+              k: map.k.filter((_, i) => isNorth(map.p[i] ?? "")),
+              p: map.p.filter(isNorth),
+            },
       by: new Map(
         data.countries.flatMap((country) =>
           country.k == null ? [] : [[country.k, country] as const],
@@ -51,10 +61,11 @@
       ),
     };
   }
+  const opened = open();
   const sort = (text: string) => text.replace(/^The /u, "");
 </script>
 
-<div class="hero">
+<div class="split lead">
   <section>
     <h1>Every election in the world, down to the ballot box.</h1>
     <p class="lede">
@@ -73,12 +84,49 @@
       {/each}
     </ul>
   </section>
-  <section class="side">
+  <section>
+    <h2>Countries in the archive</h2>
+    {#await opened}
+      <p class="quiet frame">Loading the map…</p>
+    {:then { data, map, by }}
+      {#if map != null}
+        <Shape
+          shapes={map}
+          credits={data.credits?.["world.country"]}
+          label="Countries in the archive"
+          name={(area) => {
+            const country = by.get(area);
+            return country == null
+              ? null
+              : `${country.name}, ${country.from} to ${country.to}, ${number(country.elections)} elections`;
+          }}
+          fill={(area) =>
+            by.has(area) ? { color: "var(--ink)", opacity: 0.8 } : null
+          }
+          pick={(area) => {
+            const country = by.get(area);
+            if (country != null) router.go(`/${country.path}`);
+          }}
+        />
+      {/if}
+    {:catch}
+      <p class="quiet frame">
+        The map didn’t load. Check your connection, then reload the page.
+      </p>
+    {/await}
+  </section>
+</div>
+
+<section class="split">
+  <div class="rail">
     <p class="kind">Preview</p>
     <h2><a href="/midterms">2026 U.S. midterms</a></h2>
     <p class="quiet">
       Every Senate, House, and governor’s race on one page, state by state.
     </p>
+    <p><a href="/midterms">Open the preview</a></p>
+  </div>
+  <div class="rows">
     {#each MIDTERMS as row (row.name)}
       <div class="row">
         <span>{row.name}</span>
@@ -93,82 +141,44 @@
         </div>
       </div>
     {/each}
-    <p><a href="/midterms">Open the preview</a></p>
-  </section>
-</div>
+  </div>
+</section>
 
-<h2>Countries in the archive</h2>
-{#await open()}
-  <p class="quiet frame">Loading the map…</p>
-{:then { data, map, by }}
-  <p class="quiet">
-    Published results are available for each shaded country. Point to one to see
-    its name, or select it to view its elections.
-  </p>
-  {#if map != null}
-    <Shape
-      shapes={{ ...map, h: map.h * 0.9 }}
-      credits={data.credits?.["world.country"]}
-      label="Countries in the archive"
-      name={(area) => {
-        const country = by.get(area);
-        return country == null
-          ? null
-          : `${country.name}, ${country.from} to ${country.to}, ${number(country.elections)} elections`;
-      }}
-      fill={(area) =>
-        by.has(area) ? { color: "var(--ink)", opacity: 0.8 } : null
-      }
-      pick={(area) => {
-        const country = by.get(area);
-        if (country != null) router.go(`/${country.path}`);
-      }}
-    />
-  {/if}
-  <h2>Browse by place</h2>
-  <ul class="places">
-    {#each
-      data.countries.toSorted((a, b) =>
-        sort(a.name).localeCompare(sort(b.name)),
-      ) as country (country.path)
-    }
-      <li>
-        <a href="/{country.path}">{country.name}</a>
-        <span class="quiet">since {country.from}</span>
-      </li>
-    {/each}
-  </ul>
-{:catch}
-  <p>The map didn’t load. Check your connection, then reload the page.</p>
+{#await opened then { data }}
+  <section class="split">
+    <div class="rail">
+      <h2>Browse by place</h2>
+      <p class="quiet">Each place is listed with the year its results begin.</p>
+    </div>
+    <div>
+      <ul class="places">
+        {#each
+          data.countries.toSorted((a, b) =>
+            sort(a.name).localeCompare(sort(b.name)),
+          ) as country (country.path)
+        }
+          <li>
+            <a href="/{country.path}">{country.name}</a>
+            <span class="quiet">{country.from}</span>
+          </li>
+        {/each}
+      </ul>
+    </div>
+  </section>
 {/await}
 
 <style>
-  .hero {
-    display: grid;
-    margin: 0 calc(-1 * var(--pad));
-    border-bottom: 1px solid var(--line);
-  }
-  .hero > section {
-    padding: 2rem var(--pad);
-    min-width: 0;
-  }
-  .side {
-    border-top: 1px solid var(--line);
-  }
-  @media (min-width: 60rem) {
-    .hero {
-      grid-template-columns: 3fr 2fr;
-    }
-    .side {
-      border-top: 0;
-      border-left: 1px solid var(--line);
-    }
-  }
   h1 {
-    font-size: clamp(2.4rem, 5.2vw, 4rem);
+    font-size: clamp(2.4rem, 3.9vw, 4.25rem);
     max-width: 14ch;
     margin: 0;
     line-height: 1;
+  }
+  .lead h2 {
+    margin: 0 0 0.75rem;
+  }
+  .lead > section + section {
+    margin-top: 2rem;
   }
   .lede {
     max-width: 48ch;
@@ -180,9 +190,12 @@
     margin: 0;
   }
   .starts {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
     gap: 0.4rem;
+  }
+  .starts li {
+    display: grid;
   }
   .starts a {
     display: grid;
@@ -209,20 +222,19 @@
     margin: 0 0 0.5rem;
     font-weight: 600;
   }
-  .side h2 {
-    font-size: 2rem;
+  .rail h2 {
     margin: 0 0 0.4rem;
   }
-  .side h2 a {
+  .rail h2 a {
     text-decoration: none;
   }
-  .side h2 a:hover {
+  .rail h2 a:hover {
     text-decoration: underline;
     text-decoration-thickness: 2px;
   }
-  .row {
-    border-top: 1px solid var(--line);
-    padding: 0.75rem 0;
+  .rows {
+    display: grid;
+    gap: 1.25rem;
   }
   .stack {
     display: flex;
@@ -242,11 +254,15 @@
     background: var(--quiet);
   }
   .places {
-    columns: 14rem;
-    column-gap: 2rem;
+    columns: 12rem;
+    column-gap: calc(2 * var(--pad));
   }
   .places li {
-    padding: 0.2rem 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--line);
     break-inside: avoid;
   }
   .places a {
@@ -254,5 +270,20 @@
   }
   .places a:hover {
     text-decoration: underline;
+  }
+  @media (min-width: 64rem) {
+    .lead > section + section {
+      margin-top: 0;
+      border-left: 1px solid var(--line);
+    }
+    .rows {
+      grid-template-columns: repeat(3, 1fr);
+      gap: calc(2 * var(--pad));
+      align-items: center;
+    }
+    .stack b {
+      padding-block: 0.6rem;
+      font-size: 1.25rem;
+    }
   }
 </style>

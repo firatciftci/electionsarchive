@@ -158,7 +158,9 @@
       />
     {/if}
   {/if}
+{/snippet}
 
+{#snippet facts()}
   {#if contest.a != null && !isShare}
     <dl>
       {#each Object.entries(contest.a) as [fact, value] (fact)}
@@ -192,18 +194,27 @@
 
 {#if contest.l != null && contest.l.length > 0}
   {#await home() then site}
-    {#key path}<Places {path} {contest} {site} {slate} {isCompact} />{/key}
+    {#key path}
+      <Places {path} {contest} {site} {slate} {facts} {isCompact} />
+    {/key}
   {/await}
 {:else}
-  <div class="sheet">{@render slate()}</div>
+  <div class="split sheet">
+    <div class="rail">{@render facts()}</div>
+    <div>{@render slate()}</div>
+  </div>
 {/if}
 
 <style>
   .sheet {
-    max-width: 44rem;
-    border-top: 1px solid var(--line);
-    margin: 1rem calc(-1 * var(--pad)) 0;
-    padding: 0.75rem var(--pad);
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  @media (min-width: 64rem) {
+    .sheet {
+      display: grid;
+      margin-top: 1rem;
+    }
   }
   ul {
     list-style: none;

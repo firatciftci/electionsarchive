@@ -6,6 +6,7 @@
   let {
     path,
     tag,
+    name,
     first,
     total,
     noun,
@@ -14,6 +15,7 @@
   }: {
     path: string;
     tag: "s" | "e" | "c";
+    name: string;
     first: Array<T>;
     total: number;
     noun: string;
@@ -49,42 +51,49 @@
   }
 </script>
 
-{#if total > 20}
-  <input
-    type="search"
-    placeholder="Filter {number(total)} {noun}"
-    aria-label="Filter {noun}"
-    bind:value={query}
-    onfocus={fill}
-  />
-{/if}
-<div class="scroll">
-  <table>
-    <thead>
-      {@render head()}
-    </thead>
-    <tbody>
-      {#each found.slice(0, shown) as cells (cells[0])}
-        {@render row(cells)}
-      {/each}
-    </tbody>
-  </table>
-</div>
-{#if isLoading}<p class="quiet">Loading…</p>{/if}
-{#if found.length === 0}<p class="quiet">No {noun} match “{query}”.</p>{/if}
-{#if found.length > shown || (query === "" && total > all.length)}
-  <p>
-    <button
-      onclick={async () => {
-        await fill();
-        shown += 200;
-      }}
-    >
-      Show more
-    </button>
-    <span class="quiet">
-      {number(Math.min(shown, found.length))} of
-      {number(query === "" ? total : found.length)}
-    </span>
-  </p>
-{/if}
+<section class="split">
+  <div class="rail">
+    <h2>{name}</h2>
+    {#if total > 20}
+      <input
+        type="search"
+        placeholder="Filter {number(total)} {noun}"
+        aria-label="Filter {noun}"
+        bind:value={query}
+        onfocus={fill}
+      />
+    {/if}
+  </div>
+  <div>
+    <div class="scroll">
+      <table>
+        <thead>
+          {@render head()}
+        </thead>
+        <tbody>
+          {#each found.slice(0, shown) as cells (cells[0])}
+            {@render row(cells)}
+          {/each}
+        </tbody>
+      </table>
+    </div>
+    {#if isLoading}<p class="quiet">Loading…</p>{/if}
+    {#if found.length === 0}<p class="quiet">No {noun} match “{query}”.</p>{/if}
+    {#if found.length > shown || (query === "" && total > all.length)}
+      <p>
+        <button
+          onclick={async () => {
+            await fill();
+            shown += 200;
+          }}
+        >
+          Show more
+        </button>
+        <span class="quiet">
+          {number(Math.min(shown, found.length))} of
+          {number(query === "" ? total : found.length)}
+        </span>
+      </p>
+    {/if}
+  </div>
+</section>

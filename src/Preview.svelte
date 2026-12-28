@@ -169,89 +169,94 @@
   </div>
 </div>
 
-{#if region == null}
-  <div class="tabs">
-    {#each Object.entries(KINDS) as [key, name] (key)}
-      <button
-        aria-pressed={kind === key}
-        onclick={() => {
-          kind = key as Kind;
-          open = null;
-        }}
-      >
-        {name}
-      </button>
-    {/each}
+<section class="split">
+  <div class="rail">
+    {#if region == null}
+      <h2>Every race</h2>
+      <div class="tabs">
+        {#each Object.entries(KINDS) as [key, name] (key)}
+          <button
+            aria-pressed={kind === key}
+            onclick={() => {
+              kind = key as Kind;
+              open = null;
+            }}
+          >
+            {name}
+          </button>
+        {/each}
+      </div>
+    {:else}
+      <h2>{list[0]?.j ?? region}</h2>
+      <p><button onclick={() => (region = null)}>Show every state</button></p>
+    {/if}
   </div>
-{:else}
-  <h2>{list[0]?.j ?? region}</h2>
-  <p><button onclick={() => (region = null)}>Show every state</button></p>
-{/if}
 
-<div class="scroll">
-  <table>
-    <thead>
-      <tr>
-        <th>Race</th>
-        <th>Winner or leader</th>
-        <th class="n">Votes</th>
-        <th class="n">Share</th>
-        <th class="n">Lead</th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each list as race (race.p)}
-        {const share = $derived((race.lead?.[2] ?? 0) / (race.total || 1))}
+  <div class="scroll">
+    <table>
+      <thead>
         <tr>
-          <td>
-            <button
-              class="race"
-              aria-expanded={open === race.p}
-              onclick={() => (open = open === race.p ? null : race.p)}
-            >
-              {race.n}
-            </button>
-          </td>
-          <td>
-            <span class="chip" style:background={color(race.lead?.[1])}></span
-            ><span class={{ won: race.won != null }}>
-              {race.lead?.[0]}
-            </span>&ensp;<span class="quiet">{race.lead?.[1] ?? ""}</span>
-          </td>
-          <td class="n">{race.total === 0 ? "" : number(race.lead?.[2])}</td>
-          <td class="n">{race.total === 0 ? "" : percent(share)}</td>
-          <td class="n">
-            {race.total === 0
-              ? ""
-              : percent(
-                  ((race.top[0]?.[2] ?? 0) - (race.top[1]?.[2] ?? 0)) /
-                    race.total,
-                )}
-          </td>
+          <th>Race</th>
+          <th>Winner or leader</th>
+          <th class="n">Votes</th>
+          <th class="n">Share</th>
+          <th class="n">Lead</th>
         </tr>
-        {#if open === race.p}
+      </thead>
+      <tbody>
+        {#each list as race (race.p)}
+          {const share = $derived((race.lead?.[2] ?? 0) / (race.total || 1))}
           <tr>
-            <td colspan="5">
-              <Bars
-                rows={race.top.map((option, i) => ({
-                  name: option[0],
-                  party: option[1],
-                  color:
-                    option[1] == null ? tint(null, i + 5) : color(option[1]),
-                  votes: option[2],
-                  share: race.total === 0 ? null : option[2] / race.total,
-                  seats: null,
-                  isWinner: option[3] === 1,
-                }))}
-              />
-              <p class="quiet">Source: {race.b}</p>
+            <td>
+              <button
+                class="race"
+                aria-expanded={open === race.p}
+                onclick={() => (open = open === race.p ? null : race.p)}
+              >
+                {race.n}
+              </button>
+            </td>
+            <td>
+              <span class="chip" style:background={color(race.lead?.[1])}></span
+              ><span class={{ won: race.won != null }}>
+                {race.lead?.[0]}
+              </span>&ensp;<span class="quiet">{race.lead?.[1] ?? ""}</span>
+            </td>
+            <td class="n">{race.total === 0 ? "" : number(race.lead?.[2])}</td>
+            <td class="n">{race.total === 0 ? "" : percent(share)}</td>
+            <td class="n">
+              {race.total === 0
+                ? ""
+                : percent(
+                    ((race.top[0]?.[2] ?? 0) - (race.top[1]?.[2] ?? 0)) /
+                      race.total,
+                  )}
             </td>
           </tr>
-        {/if}
-      {/each}
-    </tbody>
-  </table>
-</div>
+          {#if open === race.p}
+            <tr>
+              <td colspan="5">
+                <Bars
+                  rows={race.top.map((option, i) => ({
+                    name: option[0],
+                    party: option[1],
+                    color:
+                      option[1] == null ? tint(null, i + 5) : color(option[1]),
+                    votes: option[2],
+                    share: race.total === 0 ? null : option[2] / race.total,
+                    seats: null,
+                    isWinner: option[3] === 1,
+                  }))}
+                />
+                <p class="quiet">Source: {race.b}</p>
+              </td>
+            </tr>
+          {/if}
+        {/each}
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <style>
   aside h2 {

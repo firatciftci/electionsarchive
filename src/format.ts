@@ -47,8 +47,10 @@ const FALLBACK = [
   "#a34d73",
   "#6b7280",
 ];
-export const tint = (color: string | null | undefined, index: number) =>
-  color ?? FALLBACK[index % FALLBACK.length] ?? "#6b7280";
+export function tint(color: string | null | undefined, index: number) {
+  const base = color ?? FALLBACK[index % FALLBACK.length] ?? "#6b7280";
+  return `light-dark(${base}, oklch(from ${base} max(l, 0.58) c h))`;
+}
 
 export function cn(...parts: Array<string | Record<string, boolean>>) {
   return parts

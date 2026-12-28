@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { untrack } from "svelte";
+  import { untrack, type Snippet } from "svelte";
   import type { Past } from "./data";
   import { date, tint } from "./format";
   import Winners, { gather, type Gathered } from "./Winners.svelte";
 
-  let { past }: { past: Array<Past> } = $props();
+  let { past, intro }: { past: Array<Past>; intro: Snippet } = $props();
 
   const when = (day: string) => Date.parse(day);
   let at = $state(untrack(() => past.length - 1));
@@ -52,49 +52,54 @@
   });
 </script>
 
-<h2>Election by election</h2>
-<div
-  class="track"
-  role="presentation"
-  bind:this={track}
-  onpointerdown={(event) => {
-    track.setPointerCapture(event.pointerId);
-    seek(event);
-  }}
-  onpointermove={(event) => {
-    if (event.buttons === 1) seek(event);
-  }}
->
-  {#each past as [path, , day, color], i (path)}
-    <i
-      class={{ on: i === at }}
-      style:left="{left(day)}%"
-      style:background={tint(color, 7)}
-    ></i>
-  {/each}
-  <input
-    type="range"
-    min="0"
-    max={past.length - 1}
-    bind:value={at}
-    aria-label="Election"
-    aria-valuetext={now?.[1]}
-  />
-</div>
-<p class="ends">
-  <span>{past[0]?.[2].slice(0, 4)}</span><span>
-    {past.at(-1)?.[2].slice(0, 4)}
-  </span>
-</p>
-{#if now != null}
-  <p class="now">
-    <strong>{now[2].slice(0, 4)}</strong><span>
-      <a href="/{now[0]}">{now[1]}</a><br /><span class="quiet">
-        {date(now[2])}. {now[4]} came first.
+<div class="split">
+  <div class="rail">{@render intro()}</div>
+  <div>
+    <h2>Election by election</h2>
+    <div
+      class="track"
+      role="presentation"
+      bind:this={track}
+      onpointerdown={(event) => {
+        track.setPointerCapture(event.pointerId);
+        seek(event);
+      }}
+      onpointermove={(event) => {
+        if (event.buttons === 1) seek(event);
+      }}
+    >
+      {#each past as [path, , day, color], i (path)}
+        <i
+          class={{ on: i === at }}
+          style:left="{left(day)}%"
+          style:background={tint(color, 7)}
+        ></i>
+      {/each}
+      <input
+        type="range"
+        min="0"
+        max={past.length - 1}
+        bind:value={at}
+        aria-label="Election"
+        aria-valuetext={now?.[1]}
+      />
+    </div>
+    <p class="ends">
+      <span>{past[0]?.[2].slice(0, 4)}</span><span>
+        {past.at(-1)?.[2].slice(0, 4)}
       </span>
-    </span>
-  </p>
-{/if}
+    </p>
+    {#if now != null}
+      <p class="now">
+        <strong>{now[2].slice(0, 4)}</strong><span>
+          <a href="/{now[0]}">{now[1]}</a><br /><span class="quiet">
+            {date(now[2])}. {now[4]} came first.
+          </span>
+        </span>
+      </p>
+    {/if}
+  </div>
+</div>
 <div class="hold">
   {#if held != null}
     {#key held}<Winners {held} isCompact />{/key}
@@ -162,5 +167,13 @@
   }
   .hold {
     min-height: min(60vh, 40rem);
+  }
+  @media (min-width: 64rem) {
+    .hold {
+      display: grid;
+    }
+    .hold > :global(:is(.board, .sheet)) {
+      margin: -1px calc(-1 * var(--pad)) 0;
+    }
   }
 </style>

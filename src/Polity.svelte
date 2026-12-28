@@ -13,28 +13,33 @@
 </script>
 
 <Trail up={polity.up} />
-<h1>{polity.n}</h1>
-{#if polity.e != null}
-  <p class="quiet">
-    {number(polity.en)} {polity.en === 1 ? "election" : "elections"}.{#if
-      polity.sn != null
-    }
-      {" "}The {polity.sn === 1 ? "place" : `${number(polity.sn)} places`} below
-      {polity.sn === 1
-        ? "has its own election page"
-        : "have their own election pages"}.
-    {/if}
-  </p>
-{/if}
+{#snippet intro()}
+  <h1>{polity.n}</h1>
+  {#if polity.e != null}
+    <p class="quiet">
+      {number(polity.en)} {polity.en === 1 ? "election" : "elections"}.{#if
+        polity.sn != null
+      }
+        {" "}The
+        {polity.sn === 1 ? "place" : `${number(polity.sn)} places`} below
+        {polity.sn === 1
+          ? "has its own election page"
+          : "have their own election pages"}.
+      {/if}
+    </p>
+  {/if}
+{/snippet}
 
 {#if polity.h != null}
-  {#key path}<Timeline past={polity.h} />{/key}
+  {#key path}<Timeline past={polity.h} {intro} />{/key}
+{:else}
+  {@render intro()}
 {/if}
 
 {#if polity.e != null}
-  <h2>Elections</h2>
   {#key path}
     <Pager
+      name="Elections"
       {path}
       tag="e"
       first={polity.e}
@@ -60,9 +65,15 @@
 {/if}
 
 {#if polity.s != null}
-  <h2>Places in {polity.n}</h2>
   {#key path}
-    <Pager {path} tag="s" first={polity.s} total={polity.sn ?? 0} noun="places">
+    <Pager
+      name="Places in {polity.n}"
+      {path}
+      tag="s"
+      first={polity.s}
+      total={polity.sn ?? 0}
+      noun="places"
+    >
       {#snippet head()}
         <tr>
           <th>Place</th>

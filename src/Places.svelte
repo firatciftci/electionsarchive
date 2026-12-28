@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Snippet } from "svelte";
+  import { untrack, type Snippet } from "svelte";
   import Slate from "./Slate.svelte";
   import {
     crop,
@@ -18,12 +18,14 @@
     contest,
     site,
     slate,
+    facts,
     isCompact = false,
   }: {
     path: string;
     contest: Contest;
     site: Home;
     slate: Snippet;
+    facts: Snippet;
     isCompact?: boolean;
   } = $props();
 
@@ -31,16 +33,17 @@
   const options = $derived(contest.o ?? []);
   const levels = $derived(contest.l ?? []);
   const counted = (option: number) => options[option]?.[6] !== "1";
-  let chosen = $state<number>();
-  const level = $derived(
-    chosen ??
-      Math.max(
-        0,
-        levels.findLastIndex(
-          (held) => held.n <= 6000 && site.maps[held.s] != null,
-        ),
+  const finest = $derived(
+    Math.max(
+      0,
+      levels.findLastIndex(
+        (held) => held.n <= 6000 && site.maps[held.s] != null,
       ),
+    ),
   );
+  let chosen = $state<number>();
+  let mapped = $state<number>();
+  const level = $derived(chosen ?? mapped ?? finest);
   let area = $state<number | null>(null);
   let query = $state("");
   let shown = $state(60);
@@ -78,6 +81,22 @@
           : null,
     };
   }
+
+  async function settle() {
+    for (let at = finest; at >= 0; at--) {
+      const held = await open(at, parts).catch(() => null);
+      if (held?.map != null) {
+        return at;
+      }
+    }
+    return finest;
+  }
+  void untrack(settle).then((at) => (mapped = at));
+  const results = $derived(
+    chosen == null && mapped == null
+      ? new Promise<null>(() => {})
+      : open(level, parts),
+  );
 
   async function within(parent: number) {
     const at = levels.findIndex(
@@ -199,8 +218,9 @@
   <aside>
     {#if area == null}
       {@render slate()}
+      {@render facts()}
     {:else}
-      {#await open(level, parts) then held}
+      {#await results then held}
         {const row = $derived(area == null ? undefined : held?.by.get(area))}
         {#if row != null}
           <section aria-live="polite">
@@ -241,7 +261,7 @@
         {/each}
       </div>
     {/if}
-    {#await open(level, parts)}
+    {#await results}
       <p class="quiet frame">Loading results…</p>
     {:then held}
       {#if held?.map != null}
@@ -272,7 +292,7 @@
 </div>
 
 {#if !isCompact}
-  {#await open(level, parts)}
+  {#await results}
     <p class="quiet wait">Loading results…</p>
   {:then held}
     {#if held != null}
@@ -287,37 +307,51 @@
       {#if row != null && area != null}
         {#await within(area) then inner}
           {#if inner != null}
-            <h2>Inside {row.name}</h2>
-            {@render table(inner.found.slice(0, 400), inner.noun, false)}
-            {#if inner.found.length > 400}
-              <p class="quiet">First 400 of {number(inner.found.length)}.</p>
-            {/if}
+            <section class="split">
+              <div class="rail"><h2>Inside {row.name}</h2></div>
+              <div>
+                {@render table(inner.found.slice(0, 400), inner.noun, false)}
+                {#if inner.found.length > 400}
+                  <p class="quiet">
+                    First 400 of {number(inner.found.length)}.
+                  </p>
+                {/if}
+              </div>
+            </section>
           {/if}
         {/await}
-        <h2>All places</h2>
       {/if}
-      {#if held.all.length > 20}
-        <input
-          type="search"
-          placeholder="Filter {number(held.all.length)} places"
-          aria-label="Filter places"
-          bind:value={query}
-        />
-      {/if}
-      {@render table(list.slice(0, shown), held.noun, true)}
-      {#if list.length > shown}
-        <p>
-          <button onclick={() => (shown += 200)}>Show more</button>
-          <span class="quiet">{number(shown)} of {number(list.length)}</span>
-        </p>
-      {:else if (levels[level]?.n ?? 0) > held.all.length}
-        <p>
-          <button onclick={() => (parts += PARTS)}>Load more</button>
-          <span class="quiet">
-            {number(held.all.length)} of {number(levels[level]?.n)}
-          </span>
-        </p>
-      {/if}
+      <section class="split">
+        <div class="rail">
+          <h2>Results by {held.noun}</h2>
+          {#if held.all.length > 20}
+            <input
+              type="search"
+              placeholder="Filter {number(held.all.length)} places"
+              aria-label="Filter places"
+              bind:value={query}
+            />
+          {/if}
+        </div>
+        <div>
+          {@render table(list.slice(0, shown), held.noun, true)}
+          {#if list.length > shown}
+            <p>
+              <button onclick={() => (shown += 200)}>Show more</button>
+              <span class="quiet">
+                {number(shown)} of {number(list.length)}
+              </span>
+            </p>
+          {:else if (levels[level]?.n ?? 0) > held.all.length}
+            <p>
+              <button onclick={() => (parts += PARTS)}>Load more</button>
+              <span class="quiet">
+                {number(held.all.length)} of {number(levels[level]?.n)}
+              </span>
+            </p>
+          {/if}
+        </div>
+      </section>
     {/if}
   {:catch}
     <p>

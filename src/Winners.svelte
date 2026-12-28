@@ -66,14 +66,18 @@
 </script>
 
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import Contest from "./Contest.svelte";
   import { number, percent, tint, title } from "./format";
   import { router } from "./router.svelte";
   import Seats from "./Seats.svelte";
   import Shape from "./Shape.svelte";
 
-  let { held, isCompact = false }: { held: Gathered; isCompact?: boolean } =
-    $props();
+  let {
+    held,
+    intro,
+    isCompact = false,
+  }: { held: Gathered; intro?: Snippet; isCompact?: boolean } = $props();
 
   let chosen = $state(0);
   const layer = $derived(held.layers[chosen] ?? held.layers[0]);
@@ -94,9 +98,13 @@
           <Seats {race} />
         {/each}
       </aside>
+    {:else if intro != null}
+      <aside class="intro">{@render intro()}</aside>
     {/if}
     {#if layer != null}
-      <div class={{ stage: true, wide: held.races.length === 0 }}>
+      <div
+        class={{ stage: true, wide: held.races.length === 0 && intro == null }}
+      >
         {#if held.layers.length > 1}
           <div class="tabs">
             {#each held.layers as option, i (i)}
@@ -159,10 +167,17 @@
 
 <style>
   .sheet {
-    max-width: 44rem;
-    border-top: 1px solid var(--line);
+    border-block: 1px solid var(--line);
     margin: 1rem calc(-1 * var(--pad)) 0;
     padding: 0.75rem var(--pad);
+  }
+  .sheet aside {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    gap: 0 calc(2 * var(--pad));
+  }
+  .intro {
+    order: -2;
   }
   .wide {
     grid-column: 1 / -1;
