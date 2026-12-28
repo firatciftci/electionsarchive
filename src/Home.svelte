@@ -7,9 +7,9 @@
 
   const STARTS = [
     {
-      to: "/us/1860-11-06-general",
-      name: "United States, 1860",
-      note: "Lincoln’s first win",
+      to: "/us/2000-11-07-general",
+      name: "United States, 2000",
+      note: "Decided by Florida",
     },
     {
       to: "/gb/1832-12-10-general",

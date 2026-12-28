@@ -88,10 +88,10 @@ def tiles() -> None:
         select spot.* exclude (slug), case when mixed.root is not null then slug end slug from spot left join mixed using (root, scheme)
         qualify row_number() over (partition by spot.root, spot.scheme, case when mixed.root is not null then slug end, k order by d desc, tot desc nulls last, path)=1""")
     c.execute(
-        """create or replace table hue_of as select root, scheme, slug, regexp_extract(regexp_replace(lower(nm), ',? (jr|sr|ii|iii)\\.?$', ''), '[^ ]+$') last, mode(color) color from tile where color is not null and slug is not null group by all"""
+        """create or replace table hue_of as select root, scheme, slug, regexp_extract(regexp_replace(lower(nm), ',? (jr|sr|ii|iii)\\.?$', ''), '[^ ]+$') surname, mode(color) color from tile where color is not null and slug is not null group by all"""
     )
     c.execute(
-        """create or replace table tile as select t.* exclude (color), coalesce(t.color, h.color) color from tile t left join hue_of h on h.root=t.root and h.scheme=t.scheme and h.slug=t.slug and h.last=regexp_extract(regexp_replace(lower(t.nm), ',? (jr|sr|ii|iii)\\.?$', ''), '[^ ]+$')"""
+        """create or replace table tile as select t.* exclude (color), coalesce(t.color, h.color) color from tile t left join hue_of h on h.root=t.root and h.scheme=t.scheme and h.slug=t.slug and h.surname=regexp_extract(regexp_replace(lower(t.nm), ',? (jr|sr|ii|iii)\\.?$', ''), '[^ ]+$')"""
     )
     print("tile", flush=True)
     c.execute("""create or replace table tiles as select root as owner, list({'s': scheme, 'g': slug, 'r': r} order by t desc nulls last, n desc) l from (
