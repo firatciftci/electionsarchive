@@ -23066,7 +23066,7 @@ export const elections = {
           cross join lateral (select o.id, o.party_id, o.alliance_id from contest_option o where o.id = x.option_id offset 0) o
           left join core_merge pm on pm.entity_id = o.party_id
           where not exists (select from contest d where d.allocation_parent_id = g.id and d.party_scope_id is null offset 0)
-          group by g.kid, g.id, o.id, pm.into_id
+          group by g.kid, g.id, o.id, o.party_id, o.alliance_id, pm.into_id
         ),
         placed as (
           select a.k, a.id as area, kids.path, kids.day,
