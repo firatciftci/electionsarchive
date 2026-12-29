@@ -3,6 +3,7 @@ import { building } from "$app/env";
 import { createHash } from "node:crypto";
 import { promises as dns } from "node:dns";
 import { BlockList, isIP } from "node:net";
+import { networkInterfaces } from "node:os";
 import { isTraining } from "#lib/server/crawlers.js";
 import { redis } from "#lib/server/redis.js";
 import { keyOwner } from "#lib/server/rpc/keyed.js";
@@ -125,6 +126,11 @@ PRIVATE.addSubnet("192.168.0.0", 16, "ipv4");
 PRIVATE.addSubnet("100.64.0.0", 10, "ipv4");
 PRIVATE.addAddress("::1", "ipv6");
 PRIVATE.addSubnet("fc00::", 7, "ipv6");
+for (const { address, family } of Object.values(networkInterfaces()).flatMap(
+  (entries) => entries ?? [],
+)) {
+  PRIVATE.addAddress(address, family === "IPv4" ? "ipv4" : "ipv6");
+}
 
 const CRAWLERS = 6;
 const EACH = 2;
@@ -267,7 +273,7 @@ function suspect(request: Request, agent: string, pathname: string) {
     return "declared";
   }
   if (
-    RECYCLED.test(request.headers.get("sec-ch-ua") ?? "") &&
+    (request.headers.get("sec-ch-ua") ?? "").includes('"Not_A Brand";v="24"') &&
     Number(/\bChrome\/(\d+)/u.exec(agent)?.[1]) > RECYCLED_UNTIL
   ) {
     return "spoofed";

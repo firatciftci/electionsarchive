@@ -13,7 +13,7 @@ export function near(run: () => void): Attachment {
         observer.disconnect();
         run();
       },
-      { rootMargin: "400px 0px" },
+      { rootMargin: "1200px 0px" },
     );
     observer.observe(node);
     const off = on(globalThis, "beforeprint", () => flushSync(run));

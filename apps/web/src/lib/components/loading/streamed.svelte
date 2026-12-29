@@ -1,6 +1,7 @@
 <script lang="ts" generics="T">
   import type { ComponentProps, Snippet } from "svelte";
   import { refreshAll } from "$app/navigation";
+  import { cn } from "#lib/utils.js";
   import { arrive } from "./arrive.js";
   import Failed from "./failed.svelte";
   import Loading from "./loading.svelte";
@@ -29,7 +30,7 @@
     <Loading {shape} {rows} {reserve} {isInset} class={className} />
   {/if}
 {:then value}
-  <div class={className ?? "contents"} in:arrive>
+  <div class={cn("min-inline-0", className ?? "contents")} in:arrive>
     {@render children(value)}
   </div>
 {:catch}

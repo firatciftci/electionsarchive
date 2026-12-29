@@ -5,6 +5,7 @@
   import Measured from "#lib/components/measured.svelte";
   import { Segmented } from "#lib/components/ui/segmented/index.js";
   import { caveatLabel, figure } from "#lib/indices.js";
+  import { near } from "#lib/near.js";
   import { m } from "#lib/paraglide/messages.js";
   import { orpc } from "#lib/rpc.js";
 
@@ -24,20 +25,6 @@
     ...orpc.indices.polity.queryOptions({ input: { id } }),
     enabled: isNear,
   }));
-
-  const near = (node: HTMLElement) => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          isNear = true;
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "600px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  };
 
   const series = $derived(
     (indices.data?.series ?? []).filter((entry) => entry.points.length > 1),
@@ -200,7 +187,7 @@
   class="relative col-span-12 grid grid-cols-[minmax(0,1fr)] gap-3 bg-card px-3.5 pbs-3.5 pbe-3"
   aria-labelledby="{uid}-title"
   hidden={(indices.isSuccess || indices.isError) && current == null}
-  {@attach near}
+  {@attach near(() => (isNear = true))}
 >
   <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
     <div class="grid gap-0.5">

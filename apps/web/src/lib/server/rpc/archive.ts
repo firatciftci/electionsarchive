@@ -3328,7 +3328,7 @@ async function listOptions(ks: Array<number>, contests: Array<string>) {
         case when o.id = any(pf.ids) then null
           when o.parent_option_id is null or o.parent_option_id = any(pf.ids) or not exists (
             select from outcome y
-            where y.result_set_id in (select id from newest) and y.option_id = o.parent_option_id and y.kind in ('elected', 'won') and y.candidacy_id is null
+            where (y.result_set_id in (select id from newest)) is true and y.option_id = o.parent_option_id and y.kind in ('elected', 'won') and y.candidacy_id is null
             offset 0
           ) then oc.seats end as seats
       from base o
@@ -3342,7 +3342,7 @@ async function listOptions(ks: Array<number>, contests: Array<string>) {
           bool_or(x.kind = 'declined') as declined,
           coalesce(max(x.seats), nullif(count(*) filter (where x.kind = 'elected'), 0))::int as seats
         from outcome x
-        where x.option_id = o.id and o.contest_id = any(${outcomes}::uuid[]) and x.result_set_id in (select id from newest)
+        where x.option_id = o.id and o.contest_id = any(${outcomes}::uuid[]) and (x.result_set_id in (select id from newest)) is true
           and (x.kind in ('elected', 'won', 'advanced', 'tied', 'withdrew', 'disqualified', 'declined') or x.kind = 'lost' and o.kind = 'answer') and x.candidacy_id is null
           and not (x.kind in ('withdrew', 'disqualified') and exists (
             select from contest_option lp where lp.id = o.parent_option_id and lp.kind = 'list'
@@ -11148,6 +11148,7 @@ export const contests = {
                         ) else (
                           select max(x.count_round) from result_rollup x where x.result_set_k = rs.k and x.area_k = p.k
                         ) end
+                      offset 0
                     ) r
                   ) r
                   ) r
@@ -12400,14 +12401,28 @@ export const contests = {
     .output(v.array(v.number()))
     .handler(async ({ input }) => {
       const found = await db.execute<{ k: number }>(sql`
-        select distinct a.k
-        from contest c
-        join election e on e.id = c.election_id
-        join area o on o.k = ${input.k}
-        join area_geometry og on og.area_id = o.id and og.valid @> e.date_from
-        join area a on a.k = any(${sql.param(input.ks)}::int[]) and a.k <> o.k
-        join area_geometry g on g.area_id = a.id and g.valid @> e.date_from
-        where c.id = ${input.id}::uuid and st_dwithin(g.geom, og.geom, 0.002)
+        with day as materialized (
+          select e.date_from as held from contest c join election e on e.id = c.election_id where c.id = ${input.id}::uuid
+        ),
+        home as materialized (
+          select o.k, g.geom
+          from day cross join area o
+          cross join lateral (select geom from area_geometry where area_id = o.id and valid @> day.held offset 0) g
+          where o.k = ${input.k}
+        ),
+        near as materialized (
+          select a.k, ST_ClipByBox2D(g.geom, ST_Expand(home.geom::box2d, 0.002)) as geom,
+            ST_ClipByBox2D(home.geom, ST_Expand(g.geom::box2d, 0.002)) as home
+          from day cross join home cross join area a
+          cross join lateral (select geom from area_geometry where area_id = a.id and valid @> day.held offset 0) g
+          where a.k = any(${sql.param(input.ks)}::int[]) and a.k <> home.k and ST_Expand(g.geom::box2d, 0.002)::geometry && home.geom
+        )
+        select k from near
+        where exists (
+          select from (select ST_Subdivide(near.home, 128) as geom offset 0) x
+          join (select ST_Subdivide(near.geom, 128) as geom offset 0) y
+            on ST_Expand(x.geom, 0.002) && y.geom and ST_DWithin(x.geom, y.geom, 0.002)
+        )
       `);
       return found.rows.map((row) => row.k);
     }),
@@ -26095,7 +26110,7 @@ export const polities = {
                 and (since is null or e.date_from >= since) and (until is null or e.date_from < until)) as b
             from hits h
             cross join lateral (select * from contest x where x.id = h.root offset 0) c
-            join election e on e.id = c.election_id
+            cross join lateral (select * from election x where x.id = c.election_id offset 0) e
             left join area own on own.id = c.district_area_id
             left join lateral (
               select a.k from polity_territory t join area a on a.id = t.area_id

@@ -320,7 +320,7 @@
         query={remote<ComponentProps<typeof Strata>["strata"]>("/data/strata/")}
         shape="trend"
         reserve="24rem"
-        class="grid"
+        class="grid grid-cols-[minmax(0,1fr)]"
       >
         {#snippet children(strata)}
           <Strata {strata} today={data.today} />

@@ -3,6 +3,7 @@
   import type { ComponentProps, Snippet } from "svelte";
   import { createQuery } from "@tanstack/svelte-query";
   import { near } from "#lib/near.js";
+  import { cn } from "#lib/utils.js";
   import { arrive } from "./arrive.js";
   import Failed from "./failed.svelte";
   import Loading from "./loading.svelte";
@@ -35,7 +36,7 @@
 </script>
 
 {#if found.data !== undefined}
-  <div class={className ?? "contents"} in:arrive>
+  <div class={cn("min-inline-0", className ?? "contents")} in:arrive>
     {@render children(found.data)}
   </div>
 {:else if found.isError}

@@ -735,22 +735,29 @@ export const zooms = async (tiles: string, ks: Array<number>) => {
         from cores c cross join jsonb_array_elements(c.points) p
         group by c.index, c.reach, c.points
       ),
-      probed as (
+      touched as materialized (
         select distinct s.index, g.area_id, g.valid
         from spots s
         cross join lateral ST_Dump(s.points) p
-        join area_geometry g on g.geom && p.geom and g.valid @> ${day}::date
-        join area a on a.id = g.area_id and a.scheme_code <> ${scheme} and not exists (select from core_merge m where m.entity_id = a.id)
-        join scheme sc on sc.code = a.scheme_code and sc.kind = 'administrative'
+        cross join lateral (
+          select area_id, valid from area_geometry where geom && p.geom and valid @> ${day}::date offset 0
+        ) g
+      ),
+      probed as materialized (
+        select t.index, t.area_id, t.valid, a.scheme_code as scheme
+        from touched t
+        cross join lateral (select scheme_code from area where id = t.area_id offset 0) a
+        where a.scheme_code <> ${scheme}
+          and exists (select from scheme sc where sc.code = a.scheme_code and sc.kind = 'administrative')
+          and not exists (select from core_merge m where m.entity_id = t.area_id)
       )
-      select s.index, g.area_id::text as place, s.total,
-        ST_NumGeometries(ST_Intersection(coalesce((select c.geom from display.coarse c where c.area_id = g.area_id and c.valid = g.valid), g.geom), s.points)) as covered,
-        ST_Area(Box2D(g.geom)) < s.reach as "isNear", ST_Area(g.geom) as size, a.scheme_code as scheme
+      select s.index, p.area_id::text as place, s.total,
+        ST_NumGeometries(ST_Intersection(coalesce((select c.geom from display.coarse c where c.area_id = p.area_id and c.valid = p.valid), g.geom), s.points)) as covered,
+        ST_Area(Box2D(g.geom)) < s.reach as "isNear", ST_Area(g.geom) as size, p.scheme
       from probed p
       join spots s on s.index = p.index
-      join area_geometry g on g.area_id = p.area_id and g.valid = p.valid
-      join area a on a.id = p.area_id
-      order by s.index, ST_Area(g.geom)
+      cross join lateral (select geom from area_geometry where area_id = p.area_id and valid = p.valid offset 0) g
+      order by s.index, size
     `),
   ]);
   const placed = Map.groupBy(lineage.rows, (row) => row.index);

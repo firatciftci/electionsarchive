@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Versus from "#routes/compare/places.svelte";
   import { browser } from "$app/env";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
@@ -32,7 +33,6 @@
   import { orpc } from "#lib/rpc.js";
   import { cn } from "#lib/utils.js";
   import { Windowed } from "#lib/windowed.svelte.js";
-  import Versus from "#routes/compare/places.svelte";
   import type { PageData } from "./$types";
   import Bar from "./bar.svelte";
   import Elections from "./elections.svelte";
@@ -929,13 +929,18 @@
 {/if}
 
 {#if isSeries || polity.hasRecord}
-  <Later shape="trend" reserve="30rem" isInset class="col-span-12 grid bg-card">
+  <Later
+    shape="trend"
+    reserve="30rem"
+    isInset
+    class="col-span-12 grid grid-cols-[minmax(0,1fr)] bg-card"
+  >
     <Nearby
       query={orpc.polities.record.queryOptions({ input: { id } })}
       shape="trend"
       reserve="30rem"
       isInset
-      class="col-span-12 grid bg-card"
+      class="col-span-12 grid grid-cols-[minmax(0,1fr)] bg-card"
     >
       {#snippet children(record)}
         <Timeline {id} {record} isExpected={isSeries} />
@@ -949,7 +954,7 @@
     shape="table"
     reserve="20.25rem"
     isInset
-    class="col-span-12 grid bg-card"
+    class="col-span-12 grid grid-cols-[minmax(0,1fr)] bg-card"
   >
     {#snippet children(system)}
       <system.default {id} />
