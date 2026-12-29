@@ -23051,17 +23051,21 @@ export const elections = {
         grp(id, kid) as (
           select id, kid from roots
           union all
-          select c.id, grp.kid from contest c join grp on c.allocation_parent_id = grp.id
-          where c.party_scope_id is null
+          select c.id, grp.kid from grp cross join lateral (
+            select x.id from contest x where x.allocation_parent_id = grp.id and x.party_scope_id is null offset 0
+          ) c
         ),
         winners as materialized (
           select g.kid, o.id, coalesce(pm.into_id, o.party_id, o.alliance_id) as party, max(coalesce(x.seats, 1))::int as seats
           from grp g
-          join result_set rs on rs.contest_id = g.id and ${latest("rs")}
-          join outcome x on x.result_set_id = rs.id and x.candidacy_id is null and x.kind in ('elected', 'won')
-          join contest_option o on o.id = x.option_id
+          cross join lateral (select rs.id from result_set rs where rs.contest_id = g.id and ${latest("rs")} offset 0) rs
+          cross join lateral (
+            select x.option_id, x.seats from outcome x
+            where x.result_set_id = rs.id and x.candidacy_id is null and x.kind in ('elected', 'won') offset 0
+          ) x
+          cross join lateral (select o.id, o.party_id, o.alliance_id from contest_option o where o.id = x.option_id offset 0) o
           left join core_merge pm on pm.entity_id = o.party_id
-          where not exists (select from contest d where d.allocation_parent_id = g.id and d.party_scope_id is null)
+          where not exists (select from contest d where d.allocation_parent_id = g.id and d.party_scope_id is null offset 0)
           group by g.kid, g.id, o.id, pm.into_id
         ),
         placed as (
