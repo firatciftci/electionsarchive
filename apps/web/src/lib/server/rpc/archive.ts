@@ -23628,7 +23628,10 @@ export async function record(input: { id: string; body?: string }) {
           and rs.is_default and rs.stage <> 'notional' and ${served("rs")}
         order by rs.contest_id, array_position(${STAGES}, rs.stage)
       ) rs
-      join outcome x on x.result_set_id = rs.id and x.kind in ('elected', 'won') and x.candidacy_id is null
+      cross join lateral (
+        select x.option_id, x.seats from outcome x
+        where x.result_set_id = rs.id and x.kind in ('elected', 'won') and x.candidacy_id is null offset 0
+      ) x
     ),
     winners as materialized (
       select t.root, t.id as contest, t.nested, o.id, o.party_id, max(coalesce(o.seats, 1)) as seats
@@ -23689,20 +23692,21 @@ export async function record(input: { id: string; body?: string }) {
       from winners w join contest c on c.id = w.contest
       where exists (select from candidacy cy where cy.option_id = w.id and cy.is_independent offset 0)
     ),
-    partisan as materialized (
-      select a.id from alone a
-      join (
-        select g.election_id, g.body_id, g.contest,
-          exists (select from contest_option k left join candidacy cy on cy.option_id = k.id
-            where k.contest_id in (select g.contest union all select c2.id from contest c2
-              where c2.body_id = g.body_id and c2.election_id = g.election_id)
-              and (k.party_id is not null or k.alliance_id is not null or cy.member_of_party_id is not null
-                or exists (select from candidacy_nomination cn where cn.candidacy_id = cy.id))) as yes
+    filed as materialized (
+      select election_id, body_id, contest from (
+        select g.election_id, g.body_id, g.contest, exists (select from contest_option k left join candidacy cy on cy.option_id = k.id
+        where k.contest_id in (select g.contest union all select c2.id from contest c2
+          where c2.body_id = g.body_id and c2.election_id = g.election_id)
+          and (k.party_id is not null or k.alliance_id is not null or cy.member_of_party_id is not null
+            or exists (select from candidacy_nomination cn where cn.candidacy_id = cy.id))) as yes
         from (select distinct election_id, body_id, case when body_id is null then contest end as contest from alone) g
         offset 0
-      ) p on p.election_id = a.election_id and p.body_id is not distinct from a.body_id
-        and (p.contest is null or p.contest = a.contest)
-      where p.yes
+      ) g where yes
+    ),
+    partisan as materialized (
+      select a.id from alone a
+      where case when a.body_id is null then (a.contest in (select contest from filed where contest is not null)) is true
+        else ((a.election_id, a.body_id) in (select election_id, body_id from filed where body_id is not null)) is true end
     ),
     won as materialized (
       select w.root, w.contest, w.nested, w.id, w.seats,
