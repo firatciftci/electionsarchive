@@ -1,3 +1,4 @@
+import type { SQL } from "drizzle-orm";
 import { openapi } from "@orpc/openapi";
 import { sql } from "drizzle-orm";
 import * as v from "valibot";
@@ -16,6 +17,9 @@ import {
   paths,
   refs,
 } from "#lib/server/rpc/archive.js";
+
+const partyId = (text: SQL) =>
+  sql`case when ${text} ~ '^[0-9a-f-]{36}$' then ${text}::uuid end`;
 
 const fold = (key: string) => (key.startsWith("person:") ? "independent" : key);
 
@@ -1061,13 +1065,13 @@ export const seats = {
           exists (
             select from won w
             join won b on b.contest = p.prior and b.person = w.person
-            join party sx on sx.id::text = w.party and sx.kind = 'independent_group'
+            join party sx on sx.id = ${partyId(sql`w.party`)} and sx.kind = 'independent_group'
             join name sn on sn.entity_id = sx.id and sn.text = 'Speaker'
             where w.contest = p.id
           ) as "isChair",
           array(
             select x.id::text from party x
-            where x.kind = 'independent_group' and x.id::text in (select w.party from won w where w.contest in (p.id, p.prior))
+            where x.kind = 'independent_group' and x.id = any(array(select ${partyId(sql`w.party`)} from won w where w.contest in (p.id, p.prior)))
           ) as others
         from paired p
         order by p.id
@@ -1436,8 +1440,8 @@ export const seats = {
               (select coalesce(e.parent_id, e.id) from contest c join election e on e.id = c.election_id where c.id = p.prior)
             ) order by n.recorded_from desc, n.id limit 1) as alliance,
           v.person as member, v.via,
-          (w.party is null or exists (select from party x where x.id::text = w.party and x.kind = 'independent_group'))
-            and (b.party is null or exists (select from party x where x.id::text = b.party and x.kind = 'independent_group')) as "isOther",
+          (w.party is null or exists (select from party x where x.id = ${partyId(sql`w.party`)} and x.kind = 'independent_group'))
+            and (b.party is null or exists (select from party x where x.id = ${partyId(sql`b.party`)} and x.kind = 'independent_group')) as "isOther",
           gc.now as "caucusNow", gc.before as "caucusBefore"
         from paired p
         join contest pc on pc.id = p.prior
@@ -1815,9 +1819,9 @@ export const seats = {
         select q.id, q.area, q.day, q.until, q.general, q.since, q."isHere", q.now, q.winner,
           coalesce(sp.party, q.before) as before, q.member, q.via, q.majority,
           (select n.body_md from note n where n.entity_id = q.id::uuid and n.kind = 'context' order by n.id limit 1) as cause,
-          coalesce((q.now like 'person:%' or exists (select from party x where x.id::text = q.now and x.kind = 'independent_group'))
+          coalesce((q.now like 'person:%' or exists (select from party x where x.id = ${partyId(sql`q.now`)} and x.kind = 'independent_group'))
             and (coalesce(sp.party, q.before) like 'person:%' or exists (
-              select from party x where x.id::text = coalesce(sp.party, q.before) and x.kind = 'independent_group'
+              select from party x where x.id = ${partyId(sql`coalesce(sp.party, q.before)`)} and x.kind = 'independent_group'
             )), false) as "isOther"
         from listed q
         left join lateral (
@@ -1836,7 +1840,7 @@ export const seats = {
           join party pp on pp.id = coalesce(pm.into_id, co.party_id)
           where exists (
               select from party sx join name sn on sn.entity_id = sx.id and sn.text = 'Speaker'
-              where sx.kind = 'independent_group' and sx.id::text = q.before
+              where sx.kind = 'independent_group' and sx.id = ${partyId(sql`q.before`)}
             )
             and coalesce(cm.into_id, cy.person_id)::text = q.member
             and q.winner is distinct from q.member

@@ -161,6 +161,13 @@ const POOLED_CHANNELS: Partial<Record<number, () => string>> = {
   8: m.places_pool_customs,
   9: m.places_pool_special,
 };
+const touching = (one: SQL, two: SQL) => sql`
+  ST_Expand(${one}, 0.002) && ${two} and exists (
+    select from (select ST_Subdivide(ST_ClipByBox2D(${one}, ST_Expand(${two}::box2d, 0.002)), 128) as geom offset 0) near
+    join (select ST_Subdivide(ST_ClipByBox2D(${two}, ST_Expand(${one}::box2d, 0.002)), 128) as geom offset 0) far
+      on ST_Expand(near.geom, 0.002) && far.geom and ST_DWithin(near.geom, far.geom, 0.002)
+  )
+`;
 const PLACED = sql`
   u.area_relation = 'within' and u.kind <> 'standard'
 `;
@@ -12409,20 +12416,11 @@ export const contests = {
           from day cross join area o
           cross join lateral (select geom from area_geometry where area_id = o.id and valid @> day.held offset 0) g
           where o.k = ${input.k}
-        ),
-        near as materialized (
-          select a.k, ST_ClipByBox2D(g.geom, ST_Expand(home.geom::box2d, 0.002)) as geom,
-            ST_ClipByBox2D(home.geom, ST_Expand(g.geom::box2d, 0.002)) as home
-          from day cross join home cross join area a
-          cross join lateral (select geom from area_geometry where area_id = a.id and valid @> day.held offset 0) g
-          where a.k = any(${sql.param(input.ks)}::int[]) and a.k <> home.k and ST_Expand(g.geom::box2d, 0.002)::geometry && home.geom
         )
-        select k from near
-        where exists (
-          select from (select ST_Subdivide(near.home, 128) as geom offset 0) x
-          join (select ST_Subdivide(near.geom, 128) as geom offset 0) y
-            on ST_Expand(x.geom, 0.002) && y.geom and ST_DWithin(x.geom, y.geom, 0.002)
-        )
+        select a.k
+        from day cross join home cross join area a
+        cross join lateral (select geom from area_geometry where area_id = a.id and valid @> day.held offset 0) g
+        where a.k = any(${sql.param(input.ks)}::int[]) and a.k <> home.k and ${touching(sql`home.geom`, sql`g.geom`)}
       `);
       return found.rows.map((row) => row.k);
     }),
@@ -15535,7 +15533,7 @@ async function universe(
       not candidate.held and (select b.party_scope_id is not null and b.kind <> 'indirect' from base b) as pending,
       false as unused
     from candidate
-    join up on up.start = candidate.id where up.id = ${area}::uuid
+    where (candidate.id in (select up.start from up where up.id = ${area}::uuid)) is true
     union
     select i.id, i.k, false, true, false, false from inside i
     where not exists (select from candidate c where c.id = i.id)
@@ -25280,7 +25278,7 @@ export const polities = {
           exists (
             select from area_geometry g join area_geometry o on o.area_id = (select id from me)
             where g.area_id = a.id and g.valid @> ${day}::date and o.valid @> ${day}::date
-              and st_dwithin(g.geom, o.geom, 0.002)
+              and ${touching(sql`g.geom`, sql`o.geom`)}
           ) as "isAdjacent"
         from polity_parent p
         join polity_territory t on t.polity_id = p.polity_id
