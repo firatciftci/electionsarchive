@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { LiveOffice } from "@ea/analytics/live";
-  import { unroll } from "svelte-islands";
+  import { flushSync } from "svelte";
   import type { Desk } from "#lib/live/board/desk.svelte.js";
   import type { Summary } from "#lib/live/summary.js";
   import Flip from "#lib/components/live/dashboard/flip.svelte";
@@ -10,6 +10,7 @@
   import { swing } from "#lib/live/flips.js";
   import { surname, tone } from "#lib/live/format.js";
   import { edge } from "#lib/live/summary.js";
+  import { near } from "#lib/near.js";
   import { m } from "#lib/paraglide/messages.js";
   import { cn } from "#lib/utils.js";
   import Mark from "./mark.svelte";
@@ -50,13 +51,15 @@
           b.margin - a.margin,
     );
   });
-  const shelf = unroll(40);
+  let limit = $state(40);
   const changing = $derived(
     kind === "flips"
       ? swing(rows.map((summary) => desk.shifts.get(summary.race.id) ?? null))
       : null,
   );
 </script>
+
+<svelte:window onbeforeprint={() => flushSync(() => (limit = Infinity))} />
 
 {#if rows.length === 0}
   <p class="text-[0.75em] text-muted-foreground">
@@ -73,7 +76,7 @@
     </div>
   {/if}
   <ol class="grid text-[0.8125em]">
-    {#each rows.slice(0, shelf.limit) as summary (summary.race.id)}
+    {#each rows.slice(0, limit) as summary (summary.race.id)}
       {const option = $derived(ahead(summary))}
       {const isPicked = $derived(desk.selected?.id === summary.race.id)}
       <li>
@@ -116,8 +119,14 @@
         </button>
       </li>
     {/each}
-    {#if shelf.limit < rows.length}
-      <li {@attach shelf.tail(rows.length)}></li>
+    {#if limit < rows.length}
+      {#key limit}
+        <li
+          class="min-block-9"
+          aria-hidden="true"
+          {@attach near(() => (limit += 48))}
+        ></li>
+      {/key}
     {/if}
   </ol>
 {/if}

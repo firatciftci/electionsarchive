@@ -4,7 +4,6 @@
     LiveEstimate,
     LiveOffice,
   } from "@ea/analytics/live";
-  import type { Part } from "svelte-islands";
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
   import HexagonIcon from "@lucide/svelte/icons/hexagon";
@@ -14,8 +13,8 @@
   import type { Geography } from "#lib/live/standing.js";
   import type { Summary } from "#lib/live/summary.js";
   import type { House } from "#lib/server/live-board.js";
-  import Lazy from "#lib/components/lazy.svelte";
   import ViewLinks from "#lib/components/live/view-links.svelte";
+  import { Later } from "#lib/components/loading/index.js";
   import { Segmented } from "#lib/components/ui/segmented/index.js";
   import { isHover } from "#lib/explain.svelte.js";
   import { fits } from "#lib/fits.js";
@@ -76,7 +75,6 @@
     nation,
     control,
     trail = null,
-    board = null,
     clock,
     isOffline,
     forecasts = true,
@@ -90,7 +88,6 @@
     } | null;
     control: Control | null;
     trail?: Trail | null;
-    board?: Part | null;
     clock: number;
     isOffline: boolean;
     forecasts?: boolean;
@@ -987,7 +984,11 @@
   </section>
 
   {#if chambers != null && pair != null}
-    <Lazy part={board} view="chambers" ssr={false}>
+    <Later
+      shape="seats"
+      reserve="30rem"
+      class="overflow-hidden bg-background px-4 py-6 sm:px-8"
+    >
       <div class="grid gap-px bg-border lg:grid-cols-3">
         <Chambers
           view={chambers.senate}
@@ -1025,7 +1026,7 @@
           line={chip}
         />
       </div>
-    </Lazy>
+    </Later>
     {#if forecasts}
       <p
         class="bg-background px-4 py-2 text-xs text-pretty text-muted-foreground sm:px-8"
@@ -1036,7 +1037,11 @@
   {/if}
 
   {#if chambers != null && pair != null}
-    <Lazy part={board} view="ladder" ssr={false}>
+    <Later
+      shape="table"
+      reserve="28rem"
+      class="overflow-hidden bg-background px-4 py-6 sm:px-8"
+    >
       <section
         class="grid content-start gap-4 bg-background px-4 py-6 sm:px-8"
         aria-labelledby="night-ladder"
@@ -1079,10 +1084,14 @@
           />
         </div>
       </section>
-    </Lazy>
+    </Later>
   {/if}
 
-  <Lazy part={board} view="closings" ssr={false}>
+  <Later
+    shape="table"
+    reserve="16rem"
+    class="overflow-hidden bg-background px-4 py-6 sm:px-8"
+  >
     <section class="grid content-start gap-2 bg-background px-4 py-6 sm:px-8">
       <div class="grid gap-0.5">
         <h2 class="heading text-lg!">{m.night_nation_closings()}</h2>
@@ -1138,7 +1147,7 @@
         {/each}
       </ol>
     </section>
-  </Lazy>
+  </Later>
 
   {#each OFFICES as view (view)}
     {#snippet stateTip(code: string)}
@@ -1248,12 +1257,21 @@
   {/each}
 
   {#if pair != null}
-    <Lazy part={board} view="pulse" ssr={false}>
+    <Later
+      shape="trend"
+      reserve="24rem"
+      class="overflow-hidden bg-background px-4 py-6 sm:px-8"
+    >
       <Pulse {points} sides={pair} />
-    </Lazy>
+    </Later>
   {/if}
 
-  <Lazy part={board} view="states" ssr={false}>
+  <Later
+    shape="table"
+    reserve="60rem"
+    class="overflow-hidden bg-background px-4 py-6 sm:px-8"
+    rows={20}
+  >
     <section
       class="@container grid grid-cols-[minmax(0,1fr)] gap-3 bg-background px-4 py-6 sm:px-8"
     >
@@ -1434,10 +1452,14 @@
         </table>
       </div>
     </section>
-  </Lazy>
+  </Later>
 
   {#if pair != null}
-    <Lazy part={board} view="explorer" ssr={false}>
+    <Later
+      shape="map"
+      reserve="40rem"
+      class="overflow-hidden bg-background px-4 py-6 sm:px-8"
+    >
       <Explorer
         {seats}
         sides={pair}
@@ -1448,16 +1470,20 @@
         {short}
         place={name}
       />
-    </Lazy>
+    </Later>
   {/if}
 
   {#if locals.length > 0}
-    <Lazy part={board} view="locals" ssr={false}>
+    <Later
+      shape="table"
+      reserve="30rem"
+      class="overflow-hidden bg-background px-4 py-6 sm:px-8"
+    >
       <Locals
         summaries={locals}
         labels={nation?.labels}
         isNation={nation != null}
       />
-    </Lazy>
+    </Later>
   {/if}
 </article>

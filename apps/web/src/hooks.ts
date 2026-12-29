@@ -1,6 +1,6 @@
-import type { Reroute } from "@sveltejs/kit/hooks";
+import type { Reroute, Transport } from "@sveltejs/kit/hooks";
 import { READ_ONLY } from "$app/env/public";
-import { islands } from "svelte-islands";
+import { Remote } from "#lib/remote.js";
 
 const CLOSED = /^\/workbench(?:\/|$|\.)/u;
 
@@ -9,4 +9,9 @@ export const reroute: Reroute = (request) => {
   return READ_ONLY && CLOSED.test(pathname) ? "/closed" : pathname;
 };
 
-export const transport = islands();
+export const transport: Transport = {
+  Remote: {
+    encode: (value) => value instanceof Remote && [value.url],
+    decode: ([url]: [string]) => new Remote(url),
+  },
+};

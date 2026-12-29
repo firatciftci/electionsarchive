@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { LiveRace } from "@ea/analytics/live";
-  import { Pending } from "svelte-islands";
   import type { Desk } from "#lib/live/board/desk.svelte.js";
+  import { Loading } from "#lib/components/loading/index.js";
   import { percent } from "#lib/format.js";
   import { clock, surname, tone } from "#lib/live/format.js";
   import { ranked, sum } from "#lib/live/standing.js";
@@ -74,11 +74,7 @@
   bind:clientHeight={height}
 >
   {#if !desk.feed.hasDetail(race)}
-    <Pending
-      name="live.board.trend"
-      isPending={true}
-      class="[--island-inset:0]"
-    />
+    <Loading shape="trend" reserve="100%" />
   {:else if frames.length < 2}
     <p class="text-[0.75em] text-muted-foreground">{m.board_trend_empty()}</p>
   {:else if width > 0 && height > 0}

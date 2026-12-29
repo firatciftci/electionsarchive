@@ -15,6 +15,5 @@ export const load: PageLoad = async ({ data }) => {
     geography: map,
     ballot: listed,
     points: trail ?? [],
-    board: board.stable,
   };
 };

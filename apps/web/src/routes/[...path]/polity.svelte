@@ -9,9 +9,9 @@
     useQueryClient,
   } from "@tanstack/svelte-query";
   import { untrack } from "svelte";
-  import { Await, Island } from "svelte-islands";
   import { SvelteSet } from "svelte/reactivity";
   import { compactPlaces } from "#lib/compare.js";
+  import { Later, Nearby, Streamed } from "#lib/components/loading/index.js";
   import Name from "#lib/components/name.svelte";
   import NativeName from "#lib/components/native-name.svelte";
   import { Segmented } from "#lib/components/ui/segmented/index.js";
@@ -588,8 +588,7 @@
     {id}
     place={polity.name}
     latest={polity.latest}
-    seed={polity.scrubber}
-    recordSeed={polity.record}
+    outline={polity.outline}
     isExpected={polity.calendar.first != null &&
       polity.calendar.first !== polity.calendar.last}
   />
@@ -929,37 +928,33 @@
   {@render inPlace()}
 {/if}
 
-{#snippet recorded(found: Awaited<typeof polity.record>)}
-  {#if found != null}
-    <div class="col-span-12 grid">
-      <Island part={found} ssr={false} when="visible">
-        {#snippet children(record)}
-          <Timeline {id} {record} isExpected={isSeries} />
-        {/snippet}
-      </Island>
-    </div>
-  {/if}
-{/snippet}
-
+{#if isSeries || polity.hasRecord}
+  <Later shape="trend" reserve="30rem" isInset class="col-span-12 grid bg-card">
+    <Nearby
+      query={orpc.polities.record.queryOptions({ input: { id } })}
+      shape="trend"
+      reserve="30rem"
+      isInset
+      class="col-span-12 grid bg-card"
+    >
+      {#snippet children(record)}
+        <Timeline {id} {record} isExpected={isSeries} />
+      {/snippet}
+    </Nearby>
+  </Later>
+{/if}
 {#if isSeries}
-  <Await promise={polity.record} name="polity.record" reserve="24rem">
-    {#snippet children(found)}
-      {@render recorded(found)}
-    {/snippet}
-  </Await>
-  <Await
+  <Streamed
     promise={import("./system.svelte")}
-    name="polity.system"
-    reserve="19rem"
+    shape="table"
+    reserve="20.25rem"
+    isInset
+    class="col-span-12 grid bg-card"
   >
     {#snippet children(system)}
       <system.default {id} />
     {/snippet}
-  </Await>
-{:else}
-  {#await polity.record then found}
-    {@render recorded(found)}
-  {/await}
+  </Streamed>
 {/if}
 
 {#if polity.calendar.count > 0 || polity.results.length === 0}
@@ -970,13 +965,11 @@
     })}
     aria-labelledby="{uid}-elections"
   >
-    <Island part={polity.elections}>
-      {#snippet children(
-        elections: NonNullable<typeof polity.elections.loaded>["value"],
-      )}
-        <Elections {elections} place={polity.name} heading="{uid}-elections" />
-      {/snippet}
-    </Island>
+    <Elections
+      elections={polity.elections}
+      place={polity.name}
+      heading="{uid}-elections"
+    />
   </section>
 {/if}
 

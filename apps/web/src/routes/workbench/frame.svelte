@@ -5,10 +5,10 @@
   import GripVerticalIcon from "@lucide/svelte/icons/grip-vertical";
   import { Draggable } from "@neodrag/svelte";
   import { createQuery, keepPreviousData } from "@tanstack/svelte-query";
-  import { Pending } from "svelte-islands";
   import { toast } from "svelte-sonner";
   import { on } from "svelte/events";
   import Note from "#lib/components/live/board/note.svelte";
+  import { Loading } from "#lib/components/loading/index.js";
   import { Button } from "#lib/components/ui/button/index.js";
   import * as Dialog from "#lib/components/ui/dialog/index.js";
   import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
@@ -373,11 +373,7 @@
           {m.workbench_panel_error()}
         </p>
       {:else}
-        <Pending
-          name="workbench.panel"
-          isPending={true}
-          class="[--island-inset:0]"
-        />
+        <Loading shape="table" reserve="100%" />
       {/if}
     {:else if kind === "summary"}
       <Summary {contest} />

@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { LiveOffice } from "@ea/analytics/live";
-  import { Pending } from "svelte-islands";
   import type { Desk } from "#lib/live/board/desk.svelte.js";
   import type { Summary } from "#lib/live/summary.js";
+  import { Loading } from "#lib/components/loading/index.js";
   import { percent } from "#lib/format.js";
   import { ahead, MUTED, short, strength } from "#lib/live/board/labels.js";
   import { surname, tone } from "#lib/live/format.js";
@@ -122,12 +122,7 @@
 {/snippet}
 
 {#if shapes == null}
-  <Pending
-    name="live.board.nation"
-    isPending={true}
-    reserve="100%"
-    class="[--island-inset:0]"
-  />
+  <Loading shape="map" reserve="100%" />
 {:else}
   <Atlas
     {shapes}

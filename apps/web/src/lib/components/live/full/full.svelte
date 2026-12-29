@@ -16,7 +16,6 @@
   import ScanIcon from "@lucide/svelte/icons/scan";
   import XIcon from "@lucide/svelte/icons/x";
   import { onMount, untrack } from "svelte";
-  import { Pending } from "svelte-islands";
   import { MediaQuery } from "svelte/reactivity";
   import type { SegmentedOption } from "#lib/components/ui/segmented/index.js";
   import type { Entry } from "#lib/live/ballot.js";
@@ -37,6 +36,7 @@
   import Bar from "#lib/components/live/state/bar.svelte";
   import Card from "#lib/components/live/state/card.svelte";
   import Withheld from "#lib/components/live/withheld.svelte";
+  import { Loading } from "#lib/components/loading/index.js";
   import Monogram from "#lib/components/monogram.svelte";
   import { Button } from "#lib/components/ui/button/index.js";
   import { Segmented } from "#lib/components/ui/segmented/index.js";
@@ -2549,12 +2549,7 @@
     >
   </header>
 
-  <Pending
-    name="live.full"
-    isPending={!isMounted}
-    reserve="100%"
-    class="[--island-inset:0]"
-  >
+  {#if isMounted}
     <div
       class={cn("grid min-block-0", {
         "grid-cols-[minmax(0,1fr)_min(25rem,36vw)]": wide.current,
@@ -2776,5 +2771,7 @@
         </aside>
       {/if}
     </div>
-  </Pending>
+  {:else}
+    <Loading shape="map" reserve="100%" />
+  {/if}
 </div>

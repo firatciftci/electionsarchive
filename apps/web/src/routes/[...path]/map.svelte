@@ -1,5 +1,4 @@
 <script lang="ts" module>
-  import { Pending } from "svelte-islands";
   let handoff: { path: string; image: string } | null = null;
   const warmed: Record<string, boolean> = {};
 </script>
@@ -35,6 +34,7 @@
   import type { Box } from "#lib/map/engine.svelte.js";
   import { arrive } from "#lib/arrive.js";
   import Export from "#lib/components/export.svelte";
+  import { Loading } from "#lib/components/loading/index.js";
   import Term from "#lib/components/term.svelte";
   import * as Drawer from "#lib/components/ui/drawer/index.js";
   import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
@@ -60,6 +60,7 @@
   } from "#lib/map/engine.svelte.js";
   import Gaps from "#lib/map/gaps.svelte";
   import { covering } from "#lib/map/hexes.js";
+  import { proportion } from "#lib/map/proportion.js";
   import { isNarrowLayout } from "#lib/narrow-layout.svelte.js";
   import { m } from "#lib/paraglide/messages.js";
   import { getLocale } from "#lib/paraglide/runtime.js";
@@ -1652,14 +1653,7 @@
     if (isSummary && grid != null) {
       return Math.min(2, Math.max(0.6, grid.width / grid.height));
     }
-    const y = (latitude: number) =>
-      Math.log(Math.tan(Math.PI / 4 + (latitude * Math.PI) / 360));
-    const wide = ((frame.east - frame.west) * Math.PI) / 180;
-    const tall = y(frame.north) - y(frame.south);
-    const shape = Math.min(
-      2,
-      Math.max(0.8, (wide / Math.max(tall, 0.0001)) * 1.04),
-    );
+    const shape = proportion(frame);
     if (!phone.current || boxWidth === 0) {
       return shape * (isBoxed ? 0.84 : 1);
     }
@@ -3835,12 +3829,7 @@
       transition:fade={{ duration: calm ? 0 : 150 }}
     >
       {#if lenses.length === 0}
-        <Pending
-          name="map.zooms"
-          isPending={true}
-          reserve="{lensHeight + 26}px"
-          class="[--island-inset:0]"
-        />
+        <Loading shape="map" reserve="{lensHeight + 26}px" />
       {/if}
       {#each lenses as lens (lens.index)}
         <figure

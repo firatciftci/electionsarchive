@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { cn } from "#lib/utils.js";
+  import { Loading } from "#lib/components/loading/index.js";
 
   let {
     width = $bindable(0),
@@ -17,12 +17,12 @@
 
 <div
   bind:clientWidth={width}
-  class={cn(className, { "island-skeleton": width === 0 && reserve != null })}
+  class={className}
   style:block-size={width === 0 ? reserve : null}
 >
   {#if width > 0}
     {@render children()}
   {:else if reserve != null}
-    <span class="island-media block-full inline-full" aria-hidden="true"></span>
+    <Loading shape="trend" reserve="100%" />
   {/if}
 </div>

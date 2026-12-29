@@ -89,7 +89,7 @@ export async function mark(event: RequestEvent, response: Response) {
   varies.add(LOCALE);
   response.headers.set("vary", [...varies].join(", "));
   response.headers.set("cache-control", "no-cache");
-  const tag = page(event.url.pathname);
+  const tag = page(event.url.pathname.replace(/^\/data\/[a-z]+(?:\/|$)/u, "/"));
   if (tag != null) {
     response.headers.set("cache-tag", tag);
   }

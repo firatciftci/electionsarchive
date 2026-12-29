@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Caveat } from "@ea/analytics/indices";
   import { createQuery } from "@tanstack/svelte-query";
-  import { Pending } from "svelte-islands";
   import type { Figure } from "#lib/indices.js";
+  import { Loading } from "#lib/components/loading/index.js";
   import { show } from "#lib/explain.svelte.js";
   import { count } from "#lib/format.js";
   import { figure, pairReading } from "#lib/indices.js";
@@ -111,12 +111,9 @@
   });
 </script>
 
-<Pending
-  name="figures"
-  isPending={(body == null ? contest : election).isPending}
-  reserve="2rem"
-  class="[--island-inset:0]"
->
+{#if (body == null ? contest : election).isPending}
+  <Loading shape="lines" reserve="2rem" class="mbs-3 px-3.5" />
+{:else}
   {#if chamber != null && items.length > 0}
     <dl
       class="mbs-3 flex flex-wrap gap-x-6 gap-y-1.5 border-bs border-border px-3.5 pbs-2.5 pbe-2.5 text-[0.8125rem]/5"
@@ -155,4 +152,4 @@
       {/each}
     </dl>
   {/if}
-</Pending>
+{/if}

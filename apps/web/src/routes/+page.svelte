@@ -1,12 +1,14 @@
 <script lang="ts">
+  import type { ComponentProps } from "svelte";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import SearchIcon from "@lucide/svelte/icons/search";
-  import { Island } from "svelte-islands";
   import { MediaQuery } from "svelte/reactivity";
+  import { Nearby } from "#lib/components/loading/index.js";
   import ShareImage from "#lib/components/share-image.svelte";
   import { date, dates } from "#lib/format.js";
   import { m } from "#lib/paraglide/messages.js";
+  import { remote } from "#lib/remote.js";
   import { finder, summon } from "#lib/search.svelte.js";
   import type { PageData } from "./$types";
   import Lead from "./lead.svelte";
@@ -263,11 +265,15 @@
         {m.home_map_lede()}
       </p>
     </div>
-    <Island part={data.world} view="world">
+    <Nearby
+      query={remote<ComponentProps<typeof World>["map"]>("/data/world/")}
+      shape="map"
+      class="aspect-2/1"
+    >
       {#snippet children(map)}
         <World {map} />
       {/snippet}
-    </Island>
+    </Nearby>
     {#if places.length > 0}
       <div class="grid gap-2 pbs-2">
         <h3
@@ -297,7 +303,7 @@
     {/if}
   </section>
 
-  {#if data.strata != null}
+  {#if data.hasStrata}
     <section
       class="grid gap-5 border-be px-3.5 pbs-8 pbe-8"
       aria-labelledby="strata-title"
@@ -310,11 +316,16 @@
           {m.home_strata_lede()}
         </p>
       </div>
-      <Island part={data.strata} view="strata" when="visible">
+      <Nearby
+        query={remote<ComponentProps<typeof Strata>["strata"]>("/data/strata/")}
+        shape="trend"
+        reserve="24rem"
+        class="grid"
+      >
         {#snippet children(strata)}
           <Strata {strata} today={data.today} />
         {/snippet}
-      </Island>
+      </Nearby>
     </section>
   {/if}
 

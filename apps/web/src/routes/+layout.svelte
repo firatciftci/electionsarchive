@@ -10,7 +10,6 @@
   import { SvelteQueryDevtools } from "@tanstack/svelte-query-devtools";
   import { ModeWatcher, setMode } from "mode-watcher";
   import { setContext } from "svelte";
-  import { replay } from "svelte-islands";
   import { on } from "svelte/events";
   import Footer from "#lib/components/footer.svelte";
   import Header from "#lib/components/header.svelte";
@@ -43,7 +42,7 @@
   $effect(() => {
     const early = window.takeEarlyClick();
     if (early?.target.isConnected === true) {
-      replay(early.target, early.event);
+      early.target.click();
     }
   });
 
@@ -223,7 +222,7 @@
         <div>
           <noscript>
             <p
-              class="hidden border-be border-border bg-card px-3.5 py-2 text-[0.8125rem] [body:has(.island-shell,[data-needs-script])_&]:block"
+              class="hidden border-be border-border bg-card px-3.5 py-2 text-[0.8125rem] [body:has([data-needs-script])_&]:block"
             >
               {m.noscript_notice()}
               <a
@@ -259,7 +258,7 @@
       >
     {/if}
   </Tooltip.Provider>
-  <ProgressBar class="text-marker" displayThresholdMs={300} />
+  <ProgressBar class="text-marker" displayThresholdMs={120} />
   {#if Overlays != null}
     <Overlays />
   {/if}

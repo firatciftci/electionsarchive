@@ -5,9 +5,9 @@
   import { page } from "$app/state";
   import MapIcon from "@lucide/svelte/icons/map";
   import { createQuery } from "@tanstack/svelte-query";
-  import { Await, Island, load, peek } from "svelte-islands";
   import { on } from "svelte/events";
   import Disclosure from "#lib/components/disclosure.svelte";
+  import { arrive, Loading, Streamed } from "#lib/components/loading/index.js";
   import Name from "#lib/components/name.svelte";
   import Standing from "#lib/components/standing.svelte";
   import Term from "#lib/components/term.svelte";
@@ -17,6 +17,7 @@
   import { gapNote } from "#lib/coverage.js";
   import { count, date, percent, points } from "#lib/format.js";
   import { terms } from "#lib/measure.js";
+  import { near } from "#lib/near.js";
   import {
     explain,
     isDerived,
@@ -27,6 +28,7 @@
   import { m } from "#lib/paraglide/messages.js";
   import { getLocale } from "#lib/paraglide/runtime.js";
   import { swatch } from "#lib/party.js";
+  import { remote } from "#lib/remote.js";
   import { orpc } from "#lib/rpc.js";
   import { latest } from "#lib/settled.svelte.js";
   import { marginSafety, marginShade } from "#lib/shade.js";
@@ -111,6 +113,7 @@
   );
   const boundaries = $derived(shaped.current?.boundaries ?? []);
   const surround = $derived(shaped.current?.surround ?? null);
+  const inset = $derived(shaped.current?.locator ?? null);
   const day = latest(
     (): typeof sameDay | Awaited<typeof sameDay> => sameDay,
     () => `${id}:${path}`,
@@ -196,6 +199,7 @@
     annulled: m.status_annulled,
     withdrawn: m.status_withdrawn,
   };
+  const ROUND_CELLS = 120;
   const METHODS = {
     primary: m.delegates_primary,
     caucus: m.delegates_caucus,
@@ -532,7 +536,7 @@
     const own = boundaries.find(
       (entry) => entry.k != null && entry.frame != null,
     );
-    const places = contest.locator ?? surround?.places ?? null;
+    const places = inset ?? surround?.places ?? null;
     const tiles =
       own?.tiles ??
       surround?.bounds.find(
@@ -812,23 +816,15 @@
       (contest.kind in SEATS &&
         contest.rows.filter((row) => (row.current?.seats ?? 0) > 0).length > 1),
   );
-  const targets = $derived.by(() => {
-    const others =
-      browser && contest.others != null ? peek(contest.others) : null;
-    return others == null
-      ? contest.targets
-      : [...contest.targets.filter((target) => target.series), ...others.value];
-  });
+  let areOthersWanted = $state(false);
+  const others = createQuery(() => ({
+    ...remote<typeof contest.targets>(contest.others ?? ""),
+    enabled: browser && areOthersWanted && contest.others != null,
+  }));
+  const targets = $derived(others.data ?? contest.targets);
   const warmTargets = (element: HTMLElement) => {
-    const { others } = contest;
-    if (others == null) {
-      return;
-    }
-    const fetchOthers = () => {
-      load(others).catch(() => {});
-    };
     const offs = (["pointerenter", "pointerdown", "focusin"] as const).map(
-      (type) => on(element, type, fetchOthers),
+      (type) => on(element, type, () => (areOthersWanted = true)),
     );
     return () => {
       for (const off of offs) {
@@ -836,6 +832,11 @@
       }
     };
   };
+  let isCountNear = $state(false);
+  const isCountLong = $derived(
+    contest.count != null &&
+      contest.count.rows.length * contest.count.last >= ROUND_CELLS,
+  );
   const phrases = $derived.by(() => {
     const mine = contest.name.replace(/^\d{4}\s+/u, "").split(" ");
     return new Map(
@@ -1402,7 +1403,6 @@
 
 <header
   class="col-span-12 grid gap-x-8 gap-y-3 bg-card px-3.5 pbs-4 pbe-3.5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end"
-  data-island-skip
 >
   <div class="col-start-1 row-start-1 grid gap-1.5 min-inline-0 md:row-span-2">
     <ContestTitle head={contest} incumbency={contest.incumbency} />
@@ -1573,13 +1573,8 @@
       </ol>
     </nav>
   {/if}
-  <Await
-    promise={sections.cycle}
-    name="contest.same-day"
-    reserve="0.75rem"
-    class="[--island-inset:0]"
-  >
-    {#snippet children(cycled: Awaited<typeof sections.cycle>)}
+  <Streamed promise={sections.cycle} shape="lines" rows={2} reserve="0.75rem">
+    {#snippet children(cycled)}
       <SameDay
         place={day.current?.place ?? cycled.day.place}
         races={day.current?.races ?? []}
@@ -1601,7 +1596,7 @@
         }}
       />
     {/snippet}
-  </Await>
+  </Streamed>
 </header>
 
 {#snippet roundsTable()}
@@ -1613,12 +1608,8 @@
 {/snippet}
 
 {#snippet road(isBelow: boolean)}
-  <Await
-    promise={routed}
-    name="contest.road:{isBelow ? 'below' : 'above'}"
-    class="[--island-inset:0]"
-  >
-    {#snippet children([found, cycled]: Awaited<typeof routed>)}
+  <Streamed promise={routed}>
+    {#snippet children([found, cycled])}
       <Road
         {isBelow}
         rounds={found}
@@ -1674,7 +1665,7 @@
         {/snippet}
       </Road>
     {/snippet}
-  </Await>
+  </Streamed>
 {/snippet}
 
 {@render road(false)}
@@ -2044,11 +2035,10 @@
     </div>
   {/snippet}
   {#snippet crowns()}
-    <Await
+    <Streamed
       promise={crowned}
-      name="contest.crowns"
-      reserve="min(38rem,70svh)"
-      class="[--island-inset:0]"
+      shape="map"
+      reserve="calc(min(38rem, 70svh, 90vw) + 10.5rem)"
     >
       {#snippet children(found)}
         {#if found == null}
@@ -2061,7 +2051,7 @@
           />
         {/if}
       {/snippet}
-    </Await>
+    </Streamed>
   {/snippet}
   {#snippet hemicycle()}
     <Seats
@@ -2076,20 +2066,23 @@
       {change}
     />
     {#if contest.kind === "list_allocation"}
-      <Await promise={import("./figures.svelte")} name="figures">
+      <Streamed
+        promise={import("./figures.svelte")}
+        shape="lines"
+        isInset
+        class="min-block-28"
+      >
         {#snippet children(figures)}
           <figures.default {id} body={null} />
         {/snippet}
-      </Await>
+      </Streamed>
     {/if}
   {/snippet}
   {#snippet shown()}
-    <Await
+    <Streamed
       promise={shapes}
-      name="contest.map"
-      key="{id}:{path}"
-      reserve="min(38rem,70svh)"
-      class="[--island-inset:0]"
+      shape="map"
+      reserve="calc(min(38rem, 70svh, 90vw) + 10.5rem)"
     >
       {#if isMapped}
         {@render mapped()}
@@ -2098,7 +2091,7 @@
       {:else}
         {@render crowns()}
       {/if}
-    </Await>
+    </Streamed>
   {/snippet}
   <Lead
     results={summary}
@@ -2151,19 +2144,20 @@
     <Additional {additional} />
   {/if}
   {#if contest.count != null}
-    <div
-      id="rounds"
-      class="col-span-12 grid [--island-item:0px] min-inline-0"
-      style:min-block-size={contest.table == null
-        ? null
-        : `calc(min(${contest.count.rows.length * 40 + 60}px, 100svh) + 88px)`}
-    >
-      {#if contest.table == null}
-        {@render roundsTable()}
+    <div id="rounds" class="col-span-12 grid min-inline-0">
+      {#if isCountLong && !isCountNear}
+        <Loading
+          shape="table"
+          rows={Math.min(contest.count.rows.length, 20)}
+          reserve="calc(min({contest.count.rows.length * 40 +
+            60}px, 100svh) + 88px)"
+          class="bg-card px-3.5 py-3"
+          onnear={near(() => (isCountNear = true))}
+        />
+      {:else if isCountLong}
+        <div class="grid min-inline-0" in:arrive>{@render roundsTable()}</div>
       {:else}
-        <Island part={contest.table} defer when="visible">
-          {@render roundsTable()}
-        </Island>
+        {@render roundsTable()}
       {/if}
     </div>
   {/if}
@@ -2359,8 +2353,8 @@
       />
     {/if}
   {/if}
-  <Await promise={standing} name="contest.standing">
-    {#snippet children(lean: Awaited<typeof standing>)}
+  <Streamed promise={standing}>
+    {#snippet children(lean)}
       {#if lean != null}
         {const ahead = $derived(lean.axis[0])}
         {const behind = $derived(lean.axis[1])}
@@ -2383,7 +2377,7 @@
         {/if}
       {/if}
     {/snippet}
-  </Await>
+  </Streamed>
 {/if}
 
 {#if lists != null && additional == null && !drilled}
@@ -2499,13 +2493,13 @@
 
 {@render road(true)}
 
-<Await promise={ballot} name="contest.ballot">
+<Streamed promise={ballot}>
   {#snippet children(entries)}
     {#if entries.length > 0}
       <Ballot ballot={entries} place={contest.scope.name} />
     {/if}
   {/snippet}
-</Await>
+</Streamed>
 
 {#snippet caveat()}
   {#if unreconciled.length > 0}

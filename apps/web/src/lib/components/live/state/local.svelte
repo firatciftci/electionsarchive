@@ -4,12 +4,12 @@
     LiveEstimate,
     LiveRace,
   } from "@ea/analytics/live";
-  import { Pending } from "svelte-islands";
   import type {
     BallotLocalKind,
     BallotLocals,
   } from "#lib/server/live-ballot.js";
   import Locals from "#lib/components/live/locals.svelte";
+  import { Loading } from "#lib/components/loading/index.js";
   import { Button } from "#lib/components/ui/button/index.js";
   import { count } from "#lib/format.js";
   import { stub } from "#lib/live/ballot.js";
@@ -128,11 +128,7 @@
       <p class="text-sm text-muted-foreground" aria-live="polite">
         {m.night_state_local_loading()}
       </p>
-      <Pending
-        name="live.state.local"
-        isPending={true}
-        class="[--island-inset:0]"
-      />
+      <Loading shape="table" rows={4} />
     {:else}
       <Button variant="outline" size="sm" onclick={load}
         >{m.night_state_local_load()}</Button

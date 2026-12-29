@@ -14,9 +14,7 @@
     place,
     heading,
   }: {
-    elections: NonNullable<
-      Extract<PageData, { kind: "polity" }>["polity"]["elections"]["loaded"]
-    >["value"];
+    elections: Extract<PageData, { kind: "polity" }>["polity"]["elections"];
     place: string;
     heading: string;
   } = $props();
