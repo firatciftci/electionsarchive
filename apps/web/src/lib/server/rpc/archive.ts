@@ -1564,7 +1564,7 @@ export const topped = (input: SQL, isRoot: boolean) => sql`
   ),
   declared as (
     select distinct on (grp.root) grp.root, null::text as key, 1::int2 as measure, null::float8 as appointed,
-      head.person, coalesce((select pm.into_id from entity_merge pm where pm.entity_id = o.party_id), o.party_id) as party,
+      head.person, coalesce((select pm.into_id from core_merge pm where pm.entity_id = o.party_id), o.party_id) as party,
       o.kind::text as kind, o.ballot_label as label, 0::float8 as votes, 0::float8 as total, array[o.id] as options
     from grp
     cross join lateral (select * from contest_option y where y.contest_id = grp.id offset 0) o
@@ -12874,12 +12874,16 @@ export const contests = {
               array(select distinct area_id::text from shapes) as shaped,
               array(select distinct quality from shapes) as qualities,
               array(
-                select a.k from (select area_id, valid from area_geometry where quality = 'synthetic' offset 0) g
-                join area a on a.id = g.area_id
+                select a.k from (
+                  select id, k from area where id = any(${sql.param(group.ids)}::uuid[])
+                  union
+                  select id, k from area where k = any(${sql.param(group.scheme === input.level ? blank.map((entry) => entry.k) : [])}::int[])
+                ) a
                 left join chosen on true
-                where (g.area_id = any(${sql.param(group.ids)}::uuid[])
-                  or a.k = any(${sql.param(group.scheme === input.level ? blank.map((entry) => entry.k) : [])}::int[]))
-                  and g.valid @> coalesce(chosen.as_of, ${day}::date)
+                cross join lateral (
+                  select from area_geometry g
+                  where g.area_id = a.id and g.quality = 'synthetic' and g.valid @> coalesce(chosen.as_of, ${day}::date) offset 0
+                ) g
               ) as approximate,
               (select json_agg(json_build_object('publisher', s.publisher, 'title', s.title, 'url', s.url, 'attribution', nullif(s.attribution, '')) order by s.publisher)
                from source s where s.id in (select source_id from shapes)) as sources,
@@ -15566,7 +15570,7 @@ async function universe(
                 select id, k, scheme from l1 union all select id, k, scheme from l2
                 union all select id, k, scheme from l3 union all select id, k, scheme from l4
               ) x
-              where scheme = ${level} and not exists (select from entity_merge m where m.entity_id = x.id)
+              where scheme = ${level}
               order by id
             )
             select id, k, true as held, false as outside, false as pending,
@@ -18817,7 +18821,7 @@ export const elections = {
               extract(year from x.date_from)::int as year
             from election x
             where x.polity_id = e.polity_id and x.kind = e.kind and x.date_from < e.date_from
-              and not exists (select from entity_merge m where m.entity_id = x.id)
+              and not exists (select from core_merge m where m.entity_id = x.id)
               and exists (select from contest t where t.election_id = e.id and t.office_id is not null)
                 = exists (select from contest u where u.election_id = x.id and u.office_id is not null)
               and (
@@ -18910,7 +18914,7 @@ export const elections = {
                   select * from (
                     select p.id, p.date_from, false from election e
                     join election p on p.polity_id = e.polity_id and p.kind = e.kind and p.date_from < e.date_from
-                      and p.status = 'held' and not exists (select from entity_merge m where m.entity_id = p.id)
+                      and p.status = 'held' and not exists (select from core_merge m where m.entity_id = p.id)
                       and exists (
                         select from election pe join contest pc on pc.election_id = pe.id
                         where (pe.id = p.id or pe.parent_id = p.id) and pc.body_id = ${chamber}::uuid
