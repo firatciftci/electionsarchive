@@ -1,21 +1,14 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import type { orpc } from "#lib/rpc.js";
   import { m } from "#lib/paraglide/messages.js";
+  import type { brief } from "./brief.js";
 
-  const {
-    counties,
-  }: {
-    counties: NonNullable<
-      Awaited<ReturnType<typeof orpc.elections.counties.call>>
-    >;
-  } = $props();
+  const { counties }: { counties: NonNullable<ReturnType<typeof brief>> } =
+    $props();
 
   const uid = $props.id();
 
-  const total = $derived(
-    counties.counties.flatMap((county) => county.governments).length,
-  );
+  const total = $derived(counties.governments);
 </script>
 
 {#if counties.counties.length > 0}
@@ -54,21 +47,21 @@
               >
             {/if}
             <span class="shrink-0 text-[0.8125rem] text-muted-foreground"
-              >{m.local_governments({ count: county.governments.length })}</span
+              >{m.local_governments({ count: county.count })}</span
             >
           </span>
           <span
             class="text-[0.8125rem] text-pretty text-muted-foreground [&_a]:underline [&_a]:decoration-transparent [&_a]:underline-offset-2 [&_a:hover]:text-foreground [&_a:hover]:decoration-foreground"
           >
-            {#each county.governments.slice(0, 4) as government, index (index)}
+            {#each county.governments as government, index (index)}
               <span
                 >{#if government.path == null}{government.name}{:else}<a
                     href={resolve("/[...path]", { path: government.path })}
                     >{government.name}</a
-                  >{/if}{index < Math.min(4, county.governments.length) - 1
+                  >{/if}{index < county.governments.length - 1
                   ? ", "
-                  : county.governments.length > 4
-                    ? `, ${m.counties_more({ count: String(county.governments.length - 4) })}`
+                  : county.count > county.governments.length
+                    ? `, ${m.counties_more({ count: String(county.count - county.governments.length) })}`
                     : ""}</span
               >
             {/each}

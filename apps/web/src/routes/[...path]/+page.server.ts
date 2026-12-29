@@ -10,6 +10,7 @@ import { isCrawler } from "#lib/server/guard.js";
 import { archive, call, capped, settle, soon } from "#lib/server/pages.js";
 import { router } from "#lib/server/rpc/router.js";
 import type { PageServerLoad } from "./$types";
+import { brief } from "./brief.js";
 import { isLocalOf, sourceOf, upOf, UPPER } from "./polity-source.js";
 import { crowd, lay, split, unplace } from "./races.server.js";
 import { outline } from "./scene.server.js";
@@ -425,6 +426,10 @@ export const load: PageServerLoad = async ({
           sections.regions == null || sections.regions instanceof Promise
             ? null
             : sections.regions.flatMap((chamber) => chamber.regions).length,
+        counties:
+          sections.counties instanceof Promise
+            ? sections.counties.then(brief)
+            : brief(sections.counties),
         winners: light(sections.winners),
         isSwept:
           sections.mayoral ||
