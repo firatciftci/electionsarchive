@@ -600,7 +600,11 @@ async function series(polity: string, isStaleOk = false) {
   );
 }
 
-async function pool<T, R>(items: Array<T>, run: (item: T) => Promise<R>) {
+async function pool<T, R>(
+  items: Array<T>,
+  run: (item: T) => Promise<R>,
+  width = 4,
+) {
   const results: Array<R> = [];
   let next = 0;
   const worker = async () => {
@@ -612,7 +616,9 @@ async function pool<T, R>(items: Array<T>, run: (item: T) => Promise<R>) {
       }
     }
   };
-  await Promise.all(Array.from({ length: Math.min(4, items.length) }, worker));
+  await Promise.all(
+    Array.from({ length: Math.min(width, items.length) }, worker),
+  );
   return results;
 }
 
@@ -756,8 +762,9 @@ export const indices = {
           entry.points.flatMap((point) => point.path ?? []),
         ),
       );
-      const built = await Promise.all(
-        record.map(async (entry) => {
+      const built = await pool(
+        record,
+        async (entry) => {
           const loaded = await pool(entry.points, async (point) => {
             const id = paths.get(point.path ?? "");
             const chamber =
@@ -804,7 +811,8 @@ export const indices = {
             },
           );
           return { body: entry.id, name: entry.name, points: computed };
-        }),
+        },
+        1,
       );
       return { series: built.filter((entry) => entry.points.length > 1) };
     }),

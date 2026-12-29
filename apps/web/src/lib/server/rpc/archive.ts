@@ -262,19 +262,6 @@ const pooled = (list: SQL) => sql`
     offset 0
   ))
 `;
-const pooledIds = (list: SQL, parent: SQL, kind: SQL) => sql`
-  select array(
-    select pl.id from contest_option pl
-    where (${kind} = 'list' or ${parent} is not null) and pl.id in (${list}, ${parent}) and pl.kind = 'list'
-      and exists (select from pooled_list q where q.option_id = pl.id offset 0) and exists (
-      select from contest_option ch
-      join outcome y on y.option_id = ch.id and y.kind = 'elected' and y.candidacy_id is null
-      where y.result_set_id in (select id from newest)
-        and ch.parent_option_id = pl.id and ch.party_id is not null and ch.party_id is distinct from pl.party_id
-      offset 0
-    )
-  ) as ids
-`;
 const stray = (candidacy: SQL, option: SQL, contest: SQL) => sql`
   (
     select case
@@ -3297,6 +3284,20 @@ async function listOptions(ks: Array<number>, contests: Array<string>) {
       ), newest as materialized (
         select rs.id from held h
         cross join lateral (select rs.id from result_set rs where rs.contest_id = h.id and ${latest("rs")} offset 0) rs
+      ), pooled as materialized (
+        select pl.id from (
+          select id from base where kind = 'list'
+          union
+          select parent_option_id from base where parent_option_id is not null
+        ) b
+        cross join lateral (select l.id, l.party_id from contest_option l where l.id = b.id and l.kind = 'list' offset 0) pl
+        where exists (select from pooled_list q where q.option_id = pl.id offset 0) and exists (
+          select from contest_option ch
+          join outcome y on y.option_id = ch.id and y.kind = 'elected' and y.candidacy_id is null
+          where (y.result_set_id in (select id from newest)) is true
+            and ch.parent_option_id = pl.id and ch.party_id is not null and ch.party_id is distinct from pl.party_id
+          offset 0
+        )
       ), heads as materialized (
         select cy.option_id, cy.person_id, cy.is_independent, cy.is_incumbent from candidacy cy
         where cy.option_id = any(array(select id from base)) and cy.role = 'head'
@@ -3332,8 +3333,7 @@ async function listOptions(ks: Array<number>, contests: Array<string>) {
           having count(*) = 1
         ) end) as person,
         oc.kind::text as outcome, oc.note, coalesce(oc.declined, false) as declined,
-        case when o.id = any(pf.ids) then null
-          when o.parent_option_id is null or o.parent_option_id = any(pf.ids) or not exists (
+        case when o.parent_option_id is null or (o.parent_option_id in (select id from pooled)) is true or not exists (
             select from outcome y
             where (y.result_set_id in (select id from newest)) is true and y.option_id = o.parent_option_id and y.kind in ('elected', 'won') and y.candidacy_id is null
             offset 0
@@ -3342,7 +3342,6 @@ async function listOptions(ks: Array<number>, contests: Array<string>) {
       left join post ps on ps.id = o.contest_id
       left join core_merge pm on pm.entity_id = o.party_id
       left join hd on hd.option_id = o.id
-      left join lateral (${pooledIds(sql`o.id`, sql`o.parent_option_id`, sql`o.kind::text`)}) pf on true
       left join lateral (
         select (array_agg(x.kind order by array_position(array['elected', 'advanced', 'won', 'tied', 'withdrew', 'disqualified']::outcome_kind[], x.kind)) filter (where x.kind <> 'declined'))[1] as kind,
           (array_agg(x.notes order by array_position(array['elected', 'advanced', 'won', 'tied', 'withdrew', 'disqualified', 'declined']::outcome_kind[], x.kind)) filter (where x.notes is not null))[1] as note,
@@ -3356,7 +3355,7 @@ async function listOptions(ks: Array<number>, contests: Array<string>) {
           ))
       ) oc on true
       where (o.k = any(${optionKs}::int[]) or oc.kind is not null)
-        and not (o.id = any(pf.ids))
+        and (o.id in (select id from pooled)) is not true
       order by o.k
     `),
   );
