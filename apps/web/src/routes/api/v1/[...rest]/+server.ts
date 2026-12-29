@@ -1,8 +1,10 @@
 import { OpenAPIHandler } from "@orpc/openapi/fetch";
+import { onError } from "@orpc/server";
+import { report } from "#lib/server/rpc/report.js";
 import { router } from "#lib/server/rpc/router.js";
 import type { RequestHandler } from "./$types";
 
-const handler = new OpenAPIHandler(router);
+const handler = new OpenAPIHandler(router, { interceptors: [onError(report)] });
 
 const handle: RequestHandler = async ({ request }) => {
   const { response } = await handler.handle(request, {

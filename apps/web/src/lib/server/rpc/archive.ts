@@ -2330,7 +2330,7 @@ async function shallow(
   const members = new Set(
     [...joined.rows, ...abroad.rows].map((row) => row.id),
   );
-  found.rows.push(...joined.rows, ...abroad.rows);
+  found.rows = [...found.rows, ...joined.rows, ...abroad.rows];
   if (found.rows.length === 0) {
     return;
   }
@@ -2355,7 +2355,7 @@ async function shallow(
         and not exists (select from area_parent p where p.area_id = a.id and p.valid @> ${date}::date)
     `,
   );
-  found.rows.push(...unlinked.rows);
+  found.rows = [...found.rows, ...unlinked.rows];
   return {
     ks,
     found: found.rows.toSorted((a, b) => a.k - b.k),
@@ -3937,7 +3937,10 @@ function assembleLoad(
       row.lean == null ? [] : [[row.party_id, row.lean]],
     ),
   );
-  const top = Math.max(0, ...tallies.values());
+  let top = 0;
+  for (const value of tallies.values()) {
+    top = Math.max(top, value);
+  }
   const rootOf = new Map(picks.map((row) => [row.contest, row.root]));
   const partisan = new Set(
     options.flatMap((row) =>

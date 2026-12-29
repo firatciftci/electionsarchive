@@ -1,9 +1,12 @@
+import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
 import { isRead } from "#lib/rpc-reads.js";
+import { report } from "#lib/server/rpc/report.js";
 import { router } from "#lib/server/rpc/router.js";
 import type { RequestHandler } from "./$types";
 
 const handler = new RPCHandler(router, {
+  interceptors: [onError(report)],
   allowMethods: (method, _procedure, path) =>
     method === "GET"
       ? isRead(path[0])
