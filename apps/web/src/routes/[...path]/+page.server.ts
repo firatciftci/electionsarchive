@@ -1,258 +1,22 @@
 import type { QueryKey } from "@tanstack/svelte-query";
-import type { Fetch, Part } from "svelte-islands";
 import { redirect } from "@sveltejs/kit";
-import { peek } from "svelte-islands";
-import { stream } from "svelte-islands/server";
 import type { Primed } from "#lib/primed.js";
 import { shapesOf } from "#lib/map/hexes.js";
+import { pack } from "#lib/primed.js";
+import { apart, isHeavy } from "#lib/remote.js";
 import { orpc } from "#lib/rpc.js";
 import { counting, liveFor, liveOf } from "#lib/server/counting.js";
 import { isCrawler } from "#lib/server/guard.js";
-import { archive, call, capped, soon } from "#lib/server/pages.js";
-import { memo, part, weigh } from "#lib/server/parts.js";
+import { archive, call, capped, settle, soon } from "#lib/server/pages.js";
 import { router } from "#lib/server/rpc/router.js";
 import type { PageServerLoad } from "./$types";
 import { isLocalOf, sourceOf, upOf, UPPER } from "./polity-source.js";
+import { crowd, lay, split, unplace } from "./races.server.js";
+import { outline } from "./scene.server.js";
 import { isCaucused, seatingOf } from "./seating.js";
 import { isSwung, swingKey, swung } from "./swing.js";
-import { tallied } from "./tally.js";
 
-const BOARD = 49;
-const FLOOR = 12;
-const WEIGHT = 64_000;
-const QUESTIONS = 7;
-const PULL = { executive: 4, general: 1, special: 0.25 };
-const CROWD = 40;
-const TILED = /^us\/[a-z]{2}\/[^/]+$/u;
-const LEGEND = 8;
-const FOLD = 18;
-const FOLDED = 20;
-const ROSTER = 24_000;
-const ROUND_CELLS = 120;
 const PRIMING = 400;
-const HEAVY = 600_000;
-
-type Election = Awaited<
-  Extract<Awaited<ReturnType<typeof archive>>, { kind: "election" }>["body"]
->;
-type Contest = Awaited<
-  Extract<Awaited<ReturnType<typeof archive>>, { kind: "contest" }>["body"]
->["contest"];
-
-function parted<T>(
-  name: string,
-  value: T | Promise<T>,
-  fetch?: Fetch,
-): Part<NonNullable<T>> | Promise<Part<NonNullable<T>> | null> | null {
-  const wrap = (resolved: T) =>
-    resolved == null ? null : part(name, resolved, { fetch });
-  return value instanceof Promise ? value.then(wrap) : wrap(value);
-}
-
-const compared = memo((targets: Contest["targets"]) => {
-  const others = targets.filter((target) => !target.series);
-  return {
-    near: targets.filter((target) => target.series || target.previous),
-    others:
-      others.length === 0
-        ? null
-        : part("contest.targets", others, { fetch: "lazy" }),
-  };
-});
-
-const seated = memo((rows: NonNullable<Contest["places"]>["rows"]) =>
-  weigh(rows) > ROSTER
-    ? part("contest.places", rows, { fetch: "preload" })
-    : null,
-);
-
-const encircled = memo((rows: NonNullable<Contest["places"]>["rows"]) =>
-  weigh(rows) > ROSTER ? part("contest.surround", rows) : null,
-);
-
-function isQuestion(race: { kind: string }) {
-  return race.kind === "ballot_question";
-}
-
-const lay = memo((races: Election["election"]["races"]) => {
-  const isDeferred = races.some((race) => race.deferred != null);
-  const shaped = races.map((race) => {
-    const loose = new Set(
-      race.results.flatMap((row) => (row.party == null ? [row.key] : [])),
-    );
-    const staff =
-      race.holders == null ? null : part("election.holders", race.holders);
-    const wards = race.wards ?? [];
-    const isFolded = wards.length > FOLDED;
-    const staffed = {
-      ...race,
-      shapes: [] as ReturnType<typeof shapesOf>,
-      wards: isFolded
-        ? wards.map((row, at) =>
-            at < FOLD ? row : { ...row, label: "", field: [] },
-          )
-        : race.wards,
-      folded: isFolded
-        ? part("election.wards", {
-            at: FOLD,
-            rows: wards
-              .slice(FOLD)
-              .map(({ label, field }) => ({ label, field })),
-          })
-        : null,
-      holders:
-        race.holders == null || staff?.isInline !== false
-          ? race.holders
-          : {
-              places: race.holders.places.slice(0, 0),
-              seats: Object.fromEntries(
-                Object.entries(race.holders.seats).filter(([key]) =>
-                  loose.has(key),
-                ),
-              ),
-            },
-      staff: staff?.isInline === false ? staff : null,
-    };
-    if (race.places == null) {
-      return { ...staffed, places: null };
-    }
-    const { legend, rows } = race.places;
-    const tally = tallied(race.places);
-    const named = Math.max(
-      tally.leads.findLastIndex((leads) => leads > 0) + 1,
-      LEGEND,
-    );
-    return {
-      ...staffed,
-      places: {
-        ...race.places,
-        legend: legend.slice(0, named),
-        rows: part("election.places", {
-          rows,
-          legend: legend.length > named ? legend : null,
-        }),
-        tally,
-      },
-    };
-  });
-  const ordered = isDeferred
-    ? Map.groupBy(shaped, (race) => race.scope)
-        .values()
-        .flatMap((group) => [
-          ...group.filter((race) => race.results.length !== 1),
-          ...group.filter((race) => race.results.length === 1),
-        ])
-        .toArray()
-    : shaped;
-  const pick = (rows: typeof ordered) => {
-    const picked: typeof ordered = [];
-    let total = 0;
-    for (const race of rows) {
-      total += weigh(race);
-      if (
-        picked.length >= BOARD ||
-        (picked.length >= FLOOR && total > WEIGHT)
-      ) {
-        break;
-      }
-      picked.push(race);
-    }
-    return picked;
-  };
-  const pull = (race: (typeof ordered)[number]) =>
-    (race.valid ?? 0) * PULL[race.level];
-  const ranked = ordered.toSorted(
-    (a, b) =>
-      Number(b.results.length !== 1) - Number(a.results.length !== 1) ||
-      pull(b) - pull(a),
-  );
-  const board = new Set(
-    isDeferred
-      ? [
-          ...pick(ranked.filter((race) => !isQuestion(race))),
-          ...ranked.filter((race) => isQuestion(race)).slice(0, QUESTIONS),
-        ]
-      : pick(ordered),
-  );
-  return { isDeferred, shaped, ordered, board };
-});
-
-const split = memo((laid: ReturnType<typeof lay>, asked: string) => {
-  const { shaped, ordered, board } = laid;
-  const kept = new Set([
-    ...ordered.filter((race) => race.anchor === asked),
-    ...board,
-  ]);
-  if (kept.size === ordered.length) {
-    return { races: shaped, rest: null };
-  }
-  const left = ordered.filter((race) => !kept.has(race));
-  return {
-    races: ordered.filter((race) => kept.has(race)),
-    rest: {
-      races: left.filter((race) => !isQuestion(race)).length,
-      questions: left.filter((race) => isQuestion(race)).length,
-      part: part("election.races", {
-        at: ordered.flatMap((race, at) => (kept.has(race) ? [] : [at])),
-        races: left,
-      }),
-    },
-  };
-});
-
-const unplace = memo(
-  (
-    races: Election["election"]["races"],
-    contests: Election["election"]["contests"],
-  ) => {
-    const placed = new Set(
-      races.flatMap((race) => [
-        ...(race.places?.rows.flatMap((row) => row.path ?? []) ?? []),
-        ...(race.path == null ? [] : [race.path]),
-      ]),
-    );
-    return contests.flatMap((contest) =>
-      contest.path == null || placed.has(contest.path)
-        ? []
-        : [{ name: contest.name, path: contest.path }],
-    );
-  },
-);
-
-const crowd = memo(
-  (
-    elections: Election["election"]["elections"],
-    ledger: Election["ledger"],
-  ) => {
-    const rounds = new Set(
-      ledger?.kind === "rounds"
-        ? ledger.rounds.flatMap((round) => round.path ?? [])
-        : [],
-    );
-    const children = elections.filter(
-      (child) => !child.isStage && !rounds.has(child.path ?? ""),
-    );
-    const isCrowded =
-      children.length >= CROWD &&
-      children.some((child) => !TILED.test(child.path ?? ""));
-    return {
-      isCrowded,
-      elections: isCrowded
-        ? elections.filter((child) => child.isStage)
-        : elections,
-      children: isCrowded ? children : null,
-    };
-  },
-);
-
-const scrub = memo(
-  (
-    located: Awaited<ReturnType<typeof seed>>["located"],
-    hub: Awaited<ReturnType<typeof seed>>["hub"],
-    hexes: Awaited<ReturnType<typeof seed>>["hexes"],
-    path: string,
-  ) => ({ path, located, hub, hexes }),
-);
 
 async function within(promise: Promise<Primed>) {
   return Promise.race([
@@ -264,9 +28,7 @@ async function within(promise: Promise<Primed>) {
 }
 
 async function keyed(key: QueryKey, promise: Promise<unknown>) {
-  return within(
-    promise.then((data) => (weigh(data) > HEAVY ? [] : [{ key, data }])),
-  );
+  return within(promise.then((data) => [{ key, data }]));
 }
 
 async function drawn(polity: Parameters<typeof sourceOf>[0]) {
@@ -459,15 +221,6 @@ async function elected({
   return found.flat();
 }
 
-async function seed(path: string) {
-  const located = await call(router.elections.locate, { path });
-  const [hub, hexes] = await Promise.all([
-    call(router.elections.get, { id: located.id }),
-    call(router.seats.hexes, { id: located.id }),
-  ]);
-  return { path, located, hub, hexes };
-}
-
 export const load: PageServerLoad = async ({
   params,
   url,
@@ -482,79 +235,80 @@ export const load: PageServerLoad = async ({
   }
   const data = await archive(params.path, url.searchParams);
   locals.view = data.kind;
+  const isPrimed =
+    !isDataRequest && !isCrawler(request.headers.get("user-agent"));
   const budget = isCrawler(request.headers.get("user-agent"))
     ? Infinity
     : isDataRequest
       ? 0
       : 150;
   if (data.kind === "contest") {
-    const body = data.body.then(({ contest, ...rest }) => {
-      const { near, others } = compared(contest.targets);
-      const chosen = contest.targets.find(
-        (target) =>
-          !target.series &&
-          !target.previous &&
-          target.value === contest.target?.path,
-      );
-      const { places, count } = contest;
-      const roster = places == null ? null : seated(places.rows);
+    const query = url.searchParams.toString();
+    const at = `${params.path}${query === "" ? "" : `?${query}`}`;
+    const body = data.body.then(({ contest: opened, ...rest }) => {
+      const { locator, ...contest } = opened;
+      const { places, targets } = contest;
+      const isNear = (target: (typeof targets)[number]) =>
+        target.series ||
+        target.previous ||
+        target.value === contest.target?.path;
       return {
         ...rest,
-        roster,
+        rows: places == null ? null : apart(`/data/places/${at}`, places.rows),
         contest: {
           ...contest,
+          logos: {},
           places:
-            places == null || roster == null
-              ? places
+            places == null
+              ? null
               : { ...places, rows: places.rows.slice(0, 0) },
-          targets: chosen == null ? near : [...near, chosen],
-          others,
-          table:
-            count != null && count.rows.length * count.last >= ROUND_CELLS
-              ? part("contest.rounds", { id: data.id, round: count.round })
-              : null,
+          targets: targets.filter((target) => isNear(target)),
+          others: targets.every((target) => isNear(target))
+            ? null
+            : `/data/targets/${at}`,
         },
       };
     });
-    const shapes = data.shapes.then(({ boundaries, surround }) => {
-      const places = surround?.places;
-      const rows = places == null ? null : encircled(places.rows);
-      return {
+    const shapes = Promise.all([data.shapes, data.body]).then(
+      ([
+        { boundaries, surround },
+        {
+          contest: { locator },
+        },
+      ]) => ({
         boundaries,
-        rows,
+        locator: locator == null ? null : apart(`/data/locator/${at}`, locator),
+        rows:
+          surround?.places == null
+            ? null
+            : apart(`/data/surround/${at}`, surround.places.rows),
         surround:
-          surround == null || places == null || rows == null
+          surround?.places == null
             ? surround
             : {
                 ...surround,
-                places: { ...places, rows: places.rows.slice(0, 0) },
+                places: {
+                  ...surround.places,
+                  rows: surround.places.rows.slice(0, 0),
+                },
               },
-      };
-    });
-    const primed =
-      budget === Infinity
-        ? null
-        : parted(
-            "contest.primed",
-            contested(data.id)
-              .then((found) => (found.length === 0 ? null : found))
-              .catch(() => null),
-            "preload",
-          );
+      }),
+    );
+    void shapes.catch(() => null);
     const [streamed, sections] = await Promise.all([
-      stream(
+      settle(
         {
           body,
           shapes,
           sameDay: data.sameDay,
-          primed,
+          primed: isPrimed ? contested(data.id).then(pack) : [],
           ballot: data.ballot,
           standing: data.standing,
           crowned: data.crowned,
         },
-        { budget },
+        budget,
       ),
-      stream(data.sections, { budget }),
+      settle(data.sections, budget),
     ]);
     if (
       [...Object.values(streamed), ...Object.values(sections)].some(
@@ -571,7 +325,8 @@ export const load: PageServerLoad = async ({
       .replace(/-total$/u, "");
     const priming = Promise.withResolvers<Primed>();
     const body = data.body.then(async (opened) => {
-      const { races, contests, elections } = opened.election;
+      const { races, contests, elections, logos, ...election } =
+        opened.election;
       const laid = lay(races);
       const { races: boarded, rest } = split(
         laid,
@@ -590,7 +345,7 @@ export const load: PageServerLoad = async ({
           }).catch(() => null)
         : null;
       priming.resolve(
-        budget === Infinity
+        !isPrimed
           ? []
           : elected({
               id: data.id,
@@ -606,15 +361,10 @@ export const load: PageServerLoad = async ({
       return {
         ...opened,
         election: {
-          ...opened.election,
+          ...election,
           elections: crowded.elections,
-          children:
-            crowded.children == null
-              ? null
-              : part("election.children", crowded.children),
-          contests:
-            contests.length === 0 ? null : part("election.contests", contests),
-          logos: part("election.logos", opened.election.logos),
+          hasContests: contests.length > 0,
+          contests: isHeavy(contests) ? [] : contests,
           isCrowded: crowded.isCrowded,
           unplaced: laid.isDeferred ? [] : unplace(races, contests),
           races:
@@ -624,7 +374,9 @@ export const load: PageServerLoad = async ({
                   if (race.places == null) {
                     return race;
                   }
-                  const rows = peek(race.places.rows)?.value.rows ?? [];
+                  const rows =
+                    races.find((entry) => entry.anchor === race.anchor)?.places
+                      ?.rows ?? [];
                   const keys = new Set(
                     [...rows, ...(race.places.districts ?? [])].map(
                       (row) => row.k,
@@ -645,47 +397,39 @@ export const load: PageServerLoad = async ({
     void body.catch(() => {
       priming.resolve([]);
     });
+    const { sections } = data;
     const [streamed, early] = await Promise.all([
-      stream({ body }, { budget: data.race == null ? budget : Infinity }),
-      stream(
-        {
-          primed:
-            budget === Infinity
-              ? null
-              : parted(
-                  "election.primed",
-                  priming.promise.then((found) =>
-                    found.length === 0 ? null : found,
-                  ),
-                  "preload",
-                ),
-        },
-        { budget },
-      ),
+      settle({ body }, data.race == null ? budget : Infinity),
+      settle({ primed: priming.promise.then(pack) }, budget),
     ]);
     if (streamed.body instanceof Promise) {
       setHeaders({ "cache-control": "private, no-cache" });
     }
-    const { sections } = data;
-    const { winners } = sections;
-    const isSweep =
-      sections.mayoral ||
-      (!(winners instanceof Promise) && (winners?.tiers.length ?? 0) > 0);
+    const light = <T extends object>(section: T | Promise<T | null> | null) =>
+      section instanceof Promise || section == null || isHeavy(section)
+        ? null
+        : section;
     return {
       ...data,
       ...streamed,
       ...early,
       sections: {
         ...sections,
-        tiers: parted("election.tiers", sections.tiers),
-        regions:
-          Array.isArray(sections.regions) && sections.regions.length > 0
-            ? part("election.regions", sections.regions)
-            : sections.regions,
-        counties: parted("election.counties", sections.counties),
-        winners: isSweep
-          ? parted("election.sweep", winners, "preload")
-          : parted("election.winners", winners),
+        tiers: light(sections.tiers),
+        regions: light(sections.regions),
+        regionTables:
+          sections.regions == null || sections.regions instanceof Promise
+            ? null
+            : sections.regions.length,
+        regionRows:
+          sections.regions == null || sections.regions instanceof Promise
+            ? null
+            : sections.regions.flatMap((chamber) => chamber.regions).length,
+        winners: light(sections.winners),
+        isSwept:
+          sections.mayoral ||
+          (!(sections.winners instanceof Promise) &&
+            (sections.winners?.tiers.length ?? 0) > 0),
       },
     };
   }
@@ -705,29 +449,26 @@ export const load: PageServerLoad = async ({
         (a, b) =>
           (a.path ?? "").split("/").length - (b.path ?? "").split("/").length,
       )[0] ?? null;
-  const path = ["sovereign_state", "supranational"].includes(data.polity.kind)
+  const latest = ["sovereign_state", "supranational"].includes(data.polity.kind)
     ? data.polity.latest?.path
     : null;
-  const [{ value: scrubber }, { value: record }, map] = await Promise.all([
-    path == null
-      ? { value: null }
-      : soon(
-          capped(
-            seed(path)
-              .then((found) =>
-                part(
-                  "polity.scrubber",
-                  scrub(found.located, found.hub, found.hexes, found.path),
-                  { fetch: "preload" },
-                ),
-              )
-              .catch(() => null),
-          ),
-        ),
-    soon(
-      capped(call(router.polities.record, { id: data.id }).catch(() => null)),
-    ),
-    budget === Infinity
+  const recorded = call(router.polities.record, { id: data.id }).catch(
+    () => null,
+  );
+  const framed = recorded.then(async (found) => {
+    const last = found?.series
+      .filter((series) => !series.isAbroad)
+      .flatMap((series) => series.points)
+      .filter((point) => point.path != null)
+      .toSorted((a, b) => a.date.localeCompare(b.date))
+      .at(-1);
+    const path = last?.path ?? latest;
+    return path == null ? null : outline(path).catch(() => null);
+  });
+  const [{ value: drawn }, { value: record }, map] = await Promise.all([
+    latest == null ? { value: null } : soon(capped(framed)),
+    soon(capped(recorded)),
+    !isPrimed
       ? []
       : reads(data.id, {
           ...data.polity,
@@ -761,29 +502,19 @@ export const load: PageServerLoad = async ({
   };
   const polity = {
     ...data.polity,
-    elections: part("polity.elections", elections),
+    elections: apart(`/data/elections/${params.path}`, elections),
     counting:
       live?.path == null
         ? null
         : { name: live.name, date: live.date, path: live.path },
     calendar,
     places,
-    scrubber,
-    primed: parted(
-      "polity.primed",
-      primed.length === 0 ? null : primed,
-      "preload",
-    ),
-    record: parted(
-      "polity.record",
-      record == null ||
-        record instanceof Promise ||
-        record.series.length > 0 ||
-        record.governments.length > 0
-        ? record
-        : null,
-      path == null ? undefined : "preload",
-    ),
+    primed: pack(primed),
+    outline: drawn instanceof Promise ? null : drawn,
+    hasRecord:
+      record instanceof Promise ||
+      (record != null &&
+        (record.series.length > 0 || record.governments.length > 0)),
   };
   if (!places.isPartial) {
     return { ...data, polity };

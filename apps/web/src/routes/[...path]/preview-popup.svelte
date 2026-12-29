@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Await, peek } from "svelte-islands";
+  import { Streamed } from "#lib/components/loading/index.js";
   import * as HoverCard from "#lib/components/ui/hover-card/index.js";
   import { count, date, percent } from "#lib/format.js";
   import { LOST, MEASURES, OUTCOMES } from "#lib/outcomes.js";
@@ -81,7 +81,7 @@
           {head.scope.noun == null ? date(head.election.date) : head.name}
         </p>
       </div>
-      <Await promise={data.body} name="preview.contest" key={data.id}>
+      <Streamed promise={data.body} shape="table" rows={3} class="px-3 pbe-2">
         {#snippet children(
           opened: Awaited<Extract<PageData, { kind: "contest" }>["body"]>,
         )}
@@ -152,7 +152,7 @@
             </p>
           {/if}
         {/snippet}
-      </Await>
+      </Streamed>
     {:else if data.kind === "election"}
       <div class="grid gap-0.5 px-3 pbs-2.5 pbe-2">
         <p class="text-[1.0625rem]/tight font-[720] text-balance">
@@ -164,27 +164,23 @@
           </p>
         {/if}
       </div>
-      <Await promise={data.body} name="preview.election" key={data.id}>
+      <Streamed promise={data.body}>
         {#snippet children(
           opened: Awaited<Extract<PageData, { kind: "election" }>["body"]>,
         )}
-          {const contests = $derived(
-            opened.election.contests == null
-              ? []
-              : (peek(opened.election.contests)?.value ?? []),
-          )}
+          {const contests = $derived(opened.election.contests)}
           {#if contests.length > 0}
             {@render list(m.election_contests(), contests)}
           {/if}
         {/snippet}
-      </Await>
+      </Streamed>
     {:else if data.kind === "polity"}
       <div class="px-3 pbs-2.5 pbe-2">
         <p class="text-[1.0625rem]/tight font-[720] text-balance">
           {data.polity.name}
         </p>
       </div>
-      {const elections = $derived(peek(data.polity.elections)?.value ?? [])}
+      {const elections = $derived(data.polity.elections)}
       {#if elections.length > 0}
         {@render list(m.polity_elections(), elections)}
       {/if}

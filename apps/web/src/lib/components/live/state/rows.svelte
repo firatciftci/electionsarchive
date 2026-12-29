@@ -1,7 +1,7 @@
 <script lang="ts">
   import CircleCheckIcon from "@lucide/svelte/icons/circle-check";
   import CircleDashedCheckIcon from "@lucide/svelte/icons/circle-dashed-check";
-  import { unroll } from "svelte-islands";
+  import { flushSync } from "svelte";
   import type { Entry } from "#lib/live/ballot.js";
   import Flip from "#lib/components/live/dashboard/flip.svelte";
   import { percent } from "#lib/format.js";
@@ -10,6 +10,7 @@
   import { lineup, useReach } from "#lib/live/lineup.js";
   import { highlight } from "#lib/live/local.js";
   import { bandOf, edge, isUncounted } from "#lib/live/summary.js";
+  import { near } from "#lib/near.js";
   import { m } from "#lib/paraglide/messages.js";
   import { cn } from "#lib/utils.js";
 
@@ -28,7 +29,7 @@
   } = $props();
 
   const parties = useReach();
-  const shelf = unroll(16);
+  let limit = $state(16);
 
   function lines(entry: Entry) {
     const { summary } = entry;
@@ -40,6 +41,8 @@
     ).main;
   }
 </script>
+
+<svelte:window onbeforeprint={() => flushSync(() => (limit = Infinity))} />
 
 {#snippet marked(text: string)}
   {#each highlight(text, tokens) as segment, index (index)}
@@ -62,7 +65,7 @@
     <span class="hidden text-end sm:block">{m.night_state_counted()}</span>
   </div>
   <ol class="grid">
-    {#each entries.slice(0, shelf.limit) as entry (entry.contest.id)}
+    {#each entries.slice(0, limit) as entry (entry.contest.id)}
       {const summary = $derived(entry.summary)}
       {const pick = $derived(
         summary.winner ?? summary.unopposed ?? summary.leader,
@@ -218,8 +221,14 @@
         </a>
       </li>
     {/each}
-    {#if shelf.limit < entries.length}
-      <li {@attach shelf.tail(entries.length)}></li>
+    {#if limit < entries.length}
+      {#key limit}
+        <li
+          class="min-block-9"
+          aria-hidden="true"
+          {@attach near(() => (limit += 48))}
+        ></li>
+      {/key}
     {/if}
   </ol>
 </div>

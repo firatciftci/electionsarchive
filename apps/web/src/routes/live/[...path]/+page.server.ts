@@ -1,30 +1,17 @@
-import type { LiveElection, LiveEstimate } from "@ea/analytics/live";
-import { part } from "svelte-islands/server";
+import type { LiveElection } from "@ea/analytics/live";
 import type { Control, Trail } from "#lib/live/nation.js";
-import type { LivePage } from "#lib/server/live-page.js";
 import { holder } from "#lib/live/ballot.js";
 import { pulse, sides } from "#lib/live/nation.js";
+import { apart } from "#lib/remote.js";
 import { liveBallot } from "#lib/server/live-ballot.js";
 import { trend } from "#lib/server/live-estimates.js";
 import { livePage, stamped } from "#lib/server/live-page.js";
-import { liveParts } from "#lib/server/live-parts.js";
+import { liveParts, slim } from "#lib/server/live-parts.js";
 import type { PageServerLoad } from "./$types";
 
 const trails = new WeakMap<
   LiveElection,
   { control: Control | null; trail: Trail }
->();
-
-const slims = new WeakMap<
-  LiveElection,
-  Map<
-    string,
-    {
-      from: Record<string, LiveEstimate>;
-      election: LiveElection;
-      estimates: Record<string, LiveEstimate>;
-    }
-  >
 >();
 
 export const load: PageServerLoad = async ({ params, url }) => {
@@ -39,7 +26,8 @@ export const load: PageServerLoad = async ({ params, url }) => {
   ]);
   const { election, estimates, control, geography, ...rest } = page;
   const isSingle = page.isRace && page.place == null;
-  const night = isSingle ? slim(page) : page;
+  const night = slim(page);
+  const extra = (name: string) => `/live/parts/${params.path}?of=${name}`;
   const focus =
     isSingle && page.shown.forecasts
       ? (election.races.find((race) => race.slug === page.focus) ?? null)
@@ -53,17 +41,16 @@ export const load: PageServerLoad = async ({ params, url }) => {
     ...rest,
     stamp,
     trail: page.nation == null ? null : trail(election, control),
-    board: liveParts(night.election, night.estimates, control).board,
-    geography:
-      geography == null
-        ? null
-        : part("live.map", geography, { fetch: "preload" }),
-    ballot:
-      ballot == null ? null : part("live.ballot", ballot, { fetch: "preload" }),
+    board: liveParts(night, control, `${params.path}?view=page`).board,
+    geography: geography == null ? null : apart(extra("map"), geography),
+    ballot: ballot == null ? null : apart(extra("ballot"), ballot),
     points:
       focus == null
         ? null
-        : part("live.trend", await trend(focus), { fetch: "preload" }),
+        : apart(
+            `/live/trend/${focus.slug}?v=${stamp.newest}`,
+            await trend(focus),
+          ),
     seat:
       contest == null || contest.isMeasure
         ? null
@@ -92,54 +79,4 @@ function trail(election: LiveElection, control: Control | null) {
     trails.set(election, found);
   }
   return found.trail;
-}
-
-function slim(page: LivePage) {
-  const key = page.focus ?? "";
-  let held = slims.get(page.election);
-  if (held == null) {
-    held = new Map();
-    slims.set(page.election, held);
-  }
-  let found = held.get(key);
-  if (found?.from !== page.estimates) {
-    found = { from: page.estimates, ...slimmed(page) };
-    held.set(key, found);
-  }
-  return found;
-}
-
-function slimmed(page: LivePage) {
-  const { races } = page.election;
-  const focus = races.find((race) => race.slug === page.focus) ?? null;
-  const anchor =
-    focus != null && focus.office !== "house"
-      ? focus
-      : (races.find((race) => race.office === "senate") ??
-        races.find((race) => race.office === "governor") ??
-        null);
-  const full = new Set([focus?.id, anchor?.id]);
-  const estimates = { ...page.estimates };
-  for (const [id, estimate] of Object.entries(estimates)) {
-    if (!full.has(id)) {
-      estimates[id] = { ...estimate, units: [] };
-    }
-  }
-  return {
-    election: {
-      ...page.election,
-      races: races.map((race) =>
-        full.has(race.id)
-          ? race
-          : {
-              ...race,
-              units: [],
-              counts: [],
-              baseline: [],
-              frames: race.frames.slice(-1),
-            },
-      ),
-    },
-    estimates,
-  };
 }

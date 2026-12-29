@@ -4,9 +4,9 @@ import type {
   LiveEstimate,
   LiveRace,
 } from "@ea/analytics/live";
-import { load, Part } from "svelte-islands";
 import type { Control } from "#lib/live/nation.js";
 import { isContested, ranked, sum } from "#lib/live/standing.js";
+import { open, Remote } from "#lib/remote.js";
 
 type Moving = "frames" | "counts" | "certified" | "projected" | "feed";
 
@@ -212,17 +212,22 @@ export async function latest(path: string) {
     ...rest
   }: {
     head: Head;
-    stable: ConstructorParameters<typeof Part<Stable>>[0];
-    changing: ConstructorParameters<typeof Part<Changing>>[0];
+    stable: Stable | string;
+    changing: Changing | string;
     shown: { results: boolean; forecasts: boolean };
     updates: Array<Update>;
   } = await response.json();
-  return { ...rest, stable: new Part(stable), changing: new Part(changing) };
+  return {
+    ...rest,
+    stable: typeof stable === "string" ? new Remote<Stable>(stable) : stable,
+    changing:
+      typeof changing === "string" ? new Remote<Changing>(changing) : changing,
+  };
 }
 
-export async function optional<T>(found: Part<T> | null) {
+export async function optional<T extends object>(found: T | Remote<T> | null) {
   try {
-    return found == null ? null : await load(found);
+    return found == null ? null : await open(found);
   } catch {
     return null;
   }
@@ -234,18 +239,8 @@ export async function opened({
   changing,
 }: {
   head: Head;
-  stable: Part<Stable>;
-  changing: Part<Changing>;
+  stable: Stable | Remote<Stable>;
+  changing: Changing | Remote<Changing>;
 }) {
-  try {
-    const [races, moving] = await Promise.all([load(stable), load(changing)]);
-    return join(head, races, moving);
-  } catch {
-    const found = await latest(head.slug);
-    const [races, moving] = await Promise.all([
-      load(found.stable),
-      load(found.changing),
-    ]);
-    return join(found.head, races, moving);
-  }
+  return join(head, ...(await Promise.all([open(stable), open(changing)])));
 }

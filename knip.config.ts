@@ -4,12 +4,7 @@ const config: KnipConfig = {
   workspaces: {
     ".": {},
     "apps/web": {
-      entry: [
-        "src/env.ts",
-        "src/hooks.ts",
-        "src/lib/**/*.{svelte,ts}",
-        "scripts/*.js",
-      ],
+      entry: ["src/env.ts", "src/lib/**/*.{svelte,ts}", "scripts/*.js"],
       ignoreDependencies: [
         "@fontsource/piazzolla",
         "@fontsource/sofia-sans-semi-condensed",

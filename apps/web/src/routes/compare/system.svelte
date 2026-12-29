@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Caveat } from "@ea/analytics/indices";
   import { createQuery } from "@tanstack/svelte-query";
-  import { Pending } from "svelte-islands";
   import type { Figure } from "#lib/indices.js";
+  import { Loading } from "#lib/components/loading/index.js";
   import { show } from "#lib/explain.svelte.js";
   import { figure, figureLabel } from "#lib/indices.js";
   import { m } from "#lib/paraglide/messages.js";
@@ -140,7 +140,7 @@
 {/snippet}
 
 {#if isPending}
-  <Pending name="compare.system" isPending={true} reserve="14rem" />
+  <Loading shape="trend" reserve="14rem" />
 {:else if leads.some((lead) => lead != null)}
   <section
     class="col-span-12 grid gap-3 bg-card px-3.5 pbs-4 pbe-4"

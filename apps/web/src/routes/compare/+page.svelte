@@ -4,7 +4,7 @@
   import { page } from "$app/state";
   import ArrowLeftRightIcon from "@lucide/svelte/icons/arrow-left-right";
   import ChevronsUpDownIcon from "@lucide/svelte/icons/chevrons-up-down";
-  import { Await } from "svelte-islands";
+  import { Streamed } from "#lib/components/loading/index.js";
   import * as Popover from "#lib/components/ui/popover/index.js";
   import { idle } from "#lib/idle.js";
   import { m } from "#lib/paraglide/messages.js";
@@ -254,12 +254,13 @@
         {m.versus_mismatch()}
       </p>
     {:else if sides.length === 2}
-      <Await
+      <Streamed
         promise={Promise.all([data.body, preload(sides[0]?.type)])}
-        name="compare.{sides[0]?.type ?? 'body'}"
+        shape="page"
         reserve="30rem"
+        class="col-span-12 grid grid-cols-subgrid gap-px"
       >
-        {#snippet children([body]: [Awaited<PageData["body"]>, unknown])}
+        {#snippet children([body])}
           {#if body.people != null}
             {#await import("./people.svelte") then view}
               <view.default people={body.people} />
@@ -279,7 +280,7 @@
             {/await}
           {/if}
         {/snippet}
-      </Await>
+      </Streamed>
     {/if}
   </article>
 </main>

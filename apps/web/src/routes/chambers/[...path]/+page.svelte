@@ -1,19 +1,20 @@
 <script lang="ts">
-  import { browser } from "$app/env";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import ChevronLeftIcon from "@lucide/svelte/icons/chevron-left";
   import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
   import { createQuery, keepPreviousData } from "@tanstack/svelte-query";
-  import { Island, load, peek } from "svelte-islands";
   import { on as listen } from "svelte/events";
   import { partyOn, segments, stand } from "#lib/caucus.js";
+  import { Failed, Loading } from "#lib/components/loading/index.js";
   import Name from "#lib/components/name.svelte";
   import { count, date, definite, natural } from "#lib/format.js";
+  import { near } from "#lib/near.js";
   import { m } from "#lib/paraglide/messages.js";
   import { era, swatch } from "#lib/party.js";
   import { orpc } from "#lib/rpc.js";
   import { unfold } from "#lib/steps.js";
+  import { cn } from "#lib/utils.js";
   import type { PageData } from "./$types";
 
   const { data }: { data: PageData } = $props();
@@ -50,11 +51,11 @@
   const isLatest = $derived(selected === data.terms.length - 1);
   const roster = $derived(isLatest ? data.members : null);
 
+  let isRosterWanted = $state(false);
   const members = createQuery(() => {
     const at = term;
-    const own = roster;
-    const rows =
-      browser && own != null ? (peek(own.members)?.value ?? null) : null;
+    const own =
+      roster?.members == null ? null : { ...roster, members: roster.members };
     return {
       ...orpc.bodies.members.queryOptions({
         input: {
@@ -63,28 +64,19 @@
           until: at?.end ?? undefined,
         },
       }),
-      ...(own == null
-        ? {}
-        : {
-            queryFn: async () => ({ ...own, members: await load(own.members) }),
-          }),
-      enabled: at != null && (own == null || rows != null),
-      initialData:
-        own == null || rows == null ? undefined : { ...own, members: rows },
-      placeholderData: own == null ? keepPreviousData : undefined,
+      enabled: at != null && own == null && (roster == null || isRosterWanted),
+      initialData: own ?? undefined,
+      placeholderData: roster == null ? keepPreviousData : undefined,
     };
   });
   const meta = $derived(members.data ?? roster);
 
   let chosen = $state<{ term: string; day: string } | null>(null);
-  const history = $derived(unfold(peek(data.steps)?.value[selected] ?? []));
+  const history = $derived(unfold(data.steps[selected] ?? []));
 
   $effect(() => {
     if (chosen != null) {
-      void load(data.steps).catch(() => null);
-      if (roster != null) {
-        void load(roster.members).catch(() => null);
-      }
+      isRosterWanted = true;
     }
   });
   const first = $derived(meta?.start ?? term?.start ?? "");
@@ -208,7 +200,7 @@
       })),
     );
     const own = new Map(crew.map((party) => [party.id, party]));
-    const isSeated = meta?.isSeated === true;
+    const isSeated = meta?.isSeated;
     const present = roll.filter(
       (member) =>
         member.isVoting &&
@@ -371,9 +363,7 @@
   const live = $derived(seat(members.data?.members ?? []));
   const wake = (node: HTMLElement) => {
     const start = () => {
-      if (roster != null) {
-        void load(roster.members).catch(() => null);
-      }
+      isRosterWanted = true;
     };
     const stops = [
       listen(node, "pointerenter", start),
@@ -554,24 +544,18 @@
       </dl>
 
       {const Stream = $derived(data.Stream)}
-      <Island part={data.steps} when="visible">
-        {#snippet children(
-          steps: NonNullable<typeof data.steps.loaded>["value"],
-        )}
-          <Stream
-            terms={data.terms.map((entry, index) => ({
-              ...entry,
-              steps: unfold(steps[index] ?? []),
-            }))}
-            parties={data.parties}
-            governments={data.governments}
-            interim={body.siblings.filter((sibling) => sibling.id !== data.id)}
-            eras={data.eras}
-            basis={data.basis}
-            bind:selected
-          />
-        {/snippet}
-      </Island>
+      <Stream
+        terms={data.terms.map((entry, index) => ({
+          ...entry,
+          steps: unfold(data.steps[index] ?? []),
+        }))}
+        parties={data.parties}
+        governments={data.governments}
+        interim={body.siblings.filter((sibling) => sibling.id !== data.id)}
+        eras={data.eras}
+        basis={data.basis}
+        bind:selected
+      />
     {/if}
 
     {#if term != null && isParty}
@@ -645,7 +629,7 @@
         </p>
       </div>
 
-      {#if meta?.isSeated === true && range.high > range.low}
+      {#if meta?.isSeated && range.high > range.low}
         <div
           class="col-span-12 flex flex-wrap items-center gap-x-4 gap-y-2 bg-card px-3.5 py-2.5"
         >
@@ -785,7 +769,7 @@
             </ol>
           </div>
         {/if}
-        {#if meta?.isSeated === true}
+        {#if meta?.isSeated}
           {@render listed("changes")}
         {/if}
       </section>
@@ -795,26 +779,28 @@
       {/if}
     {/if}
     {#snippet listed(mode: "all" | "changes")}
-      {#if roster == null}
-        {@render rostered(mode, live)}
+      {#if members.data == null}
+        {#if members.isError}
+          <Failed onretry={async () => members.refetch()} />
+        {:else}
+          <Loading
+            shape="table"
+            rows={mode === "all" ? Math.min(whole, 40) : 14}
+            reserve={mode === "all"
+              ? `${Math.min(whole, 40) * 2 + 10}rem`
+              : "36.75rem"}
+            class={cn({ "col-span-12 bg-card px-3.5 py-3": mode === "all" })}
+            onnear={near(() => (isRosterWanted = true))}
+          />
+        {/if}
       {:else}
-        <Island
-          part={roster.members}
-          view={mode}
-          when={chosen == null ? "interaction" : "eager"}
-          defer={mode === "all"}
-        >
-          {#snippet children(rows: NonNullable<typeof members.data>["members"])}
-            {const view = $derived(seat(rows))}
-            {@render rostered(mode, view)}
-          {/snippet}
-        </Island>
+        {@render rostered(mode, live)}
       {/if}
     {/snippet}
 
     {#snippet rostered(mode: "all" | "changes", view: typeof live)}
       {const Roster = $derived(data.Roster)}
-      {const isSeated = $derived(meta?.isSeated === true)}
+      {const isSeated = $derived(meta?.isSeated)}
       <Roster
         {mode}
         members={view.roll}

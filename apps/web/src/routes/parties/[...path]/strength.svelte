@@ -3,8 +3,8 @@
   import ChevronLeftIcon from "@lucide/svelte/icons/chevron-left";
   import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
   import { useQueryClient } from "@tanstack/svelte-query";
-  import { Pending } from "svelte-islands";
   import type PlaceMap from "#routes/[...path]/map.svelte";
+  import { Loading } from "#lib/components/loading/index.js";
   import { m } from "#lib/paraglide/messages.js";
   import { swatch } from "#lib/party.js";
   import { orpc } from "#lib/rpc.js";
@@ -144,12 +144,7 @@
     </div>
     {#if found != null}
       {#if found.map.tiles != null && Places == null}
-        <Pending
-          name="party.strength.map"
-          isPending={true}
-          reserve="min(32rem,60svh)"
-          class="[--island-inset:0]"
-        />
+        <Loading shape="map" reserve="min(32rem,60svh)" />
       {:else if found.map.tiles != null && Places != null}
         {#key chosen.id}
           <Places
@@ -182,12 +177,7 @@
         </p>
       {/if}
     {:else if isPending}
-      <Pending
-        name="party.strength.map"
-        isPending={true}
-        reserve="min(32rem,60svh)"
-        class="[--island-inset:0]"
-      />
+      <Loading shape="map" reserve="min(32rem,60svh)" />
     {/if}
   </section>
 {/if}

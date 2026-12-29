@@ -104,15 +104,36 @@ export async function capped<T>(promise: Promise<T | null>) {
   ]);
 }
 
-export async function soon<T>(promise: Promise<T>) {
-  return Promise.race([
-    promise
-      .then((value): { value: T | Promise<T> } => ({ value }))
-      .catch(() => ({ value: promise })),
-    new Promise<{ value: Promise<T> }>((done) => {
-      setTimeout(done, 150, { value: promise });
+export async function soon<T>(promise: Promise<T>, budget = 150) {
+  const settled = promise
+    .then((value): { value: T | Promise<T> } => ({ value }))
+    .catch(() => ({ value: promise }));
+  return budget === Infinity
+    ? settled
+    : Promise.race([
+        settled,
+        new Promise<{ value: Promise<T> }>((done) => {
+          setTimeout(done, budget, { value: promise });
+        }),
+      ]);
+}
+
+export async function settle<T extends Record<string, unknown>>(
+  values: T,
+  budget: number,
+) {
+  const entries = await Promise.all(
+    Object.entries<unknown>(values).map(async ([key, value]) => {
+      const settled: unknown =
+        value instanceof Promise
+          ? (await soon<unknown>(value, budget)).value
+          : value;
+      return [key, settled] as const;
     }),
-  ]);
+  );
+  return Object.fromEntries(entries) as {
+    [K in keyof T]: T[K] | Awaited<T[K]>;
+  };
 }
 
 let looking = 0;

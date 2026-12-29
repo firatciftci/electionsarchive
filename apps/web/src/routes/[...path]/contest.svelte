@@ -4,10 +4,11 @@
   import { page } from "$app/state";
   import { useQueryClient } from "@tanstack/svelte-query";
   import { untrack } from "svelte";
-  import { Await } from "svelte-islands";
   import { toast } from "svelte-sonner";
   import type { Primed } from "#lib/primed.js";
   import { arrive } from "#lib/arrive.js";
+  import { arrive as fade, Loading } from "#lib/components/loading/index.js";
+  import { land } from "#lib/land.js";
   import { m } from "#lib/paraglide/messages.js";
   import { prime } from "#lib/primed.js";
   import type { PageData, PageServerData } from "./$types";
@@ -32,7 +33,7 @@
     id: string;
     unit: string;
     head: Extract<PageServerData, { kind: "contest" }>["head"];
-    body: Extract<PageServerData, { kind: "contest" }>["body"];
+    body: Extract<PageData, { kind: "contest" }>["body"];
     sections: Extract<PageServerData, { kind: "contest" }>["sections"];
     shapes: Extract<PageData, { kind: "contest" }>["shapes"];
     sameDay: Extract<PageServerData, { kind: "contest" }>["sameDay"];
@@ -46,7 +47,9 @@
 
   if (!browser) {
     untrack(() => {
-      prime(useQueryClient(), primed);
+      if (!(primed instanceof Promise)) {
+        prime(useQueryClient(), primed);
+      }
     });
   }
 
@@ -115,13 +118,19 @@
   );
 </script>
 
-<Await
-  promise={shown}
-  name="contest.body:{head.kind}:{shape}"
-  key="{id}:{unit}"
-  reserve="60rem"
->
-  {#snippet children(opened)}
+{#await shown}
+  <header
+    class="col-span-12 grid gap-x-8 gap-y-3 bg-card px-3.5 pbs-4 pbe-3.5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end"
+  >
+    <div
+      class="col-start-1 row-start-1 grid gap-1.5 min-inline-0 md:row-span-2"
+    >
+      <ContestTitle {head} />
+    </div>
+  </header>
+  <Loading shape="page" reserve="60rem" class="col-span-12" />
+{:then opened}
+  <div class="col-span-12 grid grid-cols-subgrid gap-px" in:fade {@attach land}>
     <ContestBody
       {id}
       {unit}
@@ -137,38 +146,23 @@
       {sameDay}
       {live}
     />
-  {/snippet}
-  {#snippet pending(skeleton)}
-    <header
-      class="col-span-12 grid gap-x-8 gap-y-3 bg-card px-3.5 pbs-4 pbe-3.5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end"
+  </div>
+{:catch}
+  <header class="col-span-12 grid gap-x-8 gap-y-3 bg-card px-3.5 pbs-4 pbe-3.5">
+    <div class="grid gap-1.5 min-inline-0">
+      <ContestTitle {head} />
+    </div>
+    <p
+      class="flex flex-wrap items-baseline gap-x-3 text-[0.9375rem] text-muted-foreground"
     >
-      <div
-        class="col-start-1 row-start-1 grid gap-1.5 min-inline-0 md:row-span-2"
+      {m.contest_body_failed()}
+      <button
+        class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+        type="button"
+        onclick={() => {
+          void invalidateAll();
+        }}>{m.contest_body_retry()}</button
       >
-        <ContestTitle {head} />
-      </div>
-    </header>
-    {@render skeleton()}
-  {/snippet}
-  {#snippet failed()}
-    <header
-      class="col-span-12 grid gap-x-8 gap-y-3 bg-card px-3.5 pbs-4 pbe-3.5"
-    >
-      <div class="grid gap-1.5 min-inline-0">
-        <ContestTitle {head} />
-      </div>
-      <p
-        class="flex flex-wrap items-baseline gap-x-3 text-[0.9375rem] text-muted-foreground"
-      >
-        {m.contest_body_failed()}
-        <button
-          class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
-          type="button"
-          onclick={() => {
-            void invalidateAll();
-          }}>{m.contest_body_retry()}</button
-        >
-      </p>
-    </header>
-  {/snippet}
-</Await>
+    </p>
+  </header>
+{/await}

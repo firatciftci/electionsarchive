@@ -3,8 +3,8 @@
   import { resolve } from "$app/paths";
   import ArrowDownIcon from "@lucide/svelte/icons/arrow-down";
   import ArrowUpIcon from "@lucide/svelte/icons/arrow-up";
-  import { Pending } from "svelte-islands";
   import type { Desk } from "#lib/live/board/desk.svelte.js";
+  import { Loading } from "#lib/components/loading/index.js";
   import { isHover } from "#lib/explain.svelte.js";
   import { count, percent } from "#lib/format.js";
   import {
@@ -85,11 +85,7 @@
 </script>
 
 {#if !desk.feed.hasDetail(race)}
-  <Pending
-    name="live.board.counties"
-    isPending={true}
-    class="[--island-inset:0]"
-  />
+  <Loading shape="table" />
 {:else}
   <table class="border-collapse text-[0.8125em] inline-full">
     <thead class="sticky inset-bs-0 z-10 bg-background">

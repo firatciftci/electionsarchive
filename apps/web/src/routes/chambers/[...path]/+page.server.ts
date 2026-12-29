@@ -1,30 +1,23 @@
+import { apart, isHeavy } from "#lib/remote.js";
 import { chamber } from "#lib/server/pages.js";
-import { memo, part } from "#lib/server/parts.js";
-import { fold } from "#lib/steps.js";
+import { sparse } from "#lib/server/sparse.js";
 import type { PageServerLoad } from "./$types";
+import { stepsOf } from "./steps.server.js";
 
-const shape = memo(
-  ({
-    terms,
-    members,
-    logos,
-    ...page
-  }: Awaited<ReturnType<typeof chamber>>) => ({
+export const load: PageServerLoad = async ({ params }) => {
+  const { terms, members, logos, body, parties, ...page } = await chamber(
+    params.path,
+  );
+  const { makeup, parties: seated, ...rest } = body;
+  return {
     ...page,
+    body: rest,
+    parties: parties.map((party) => sparse(party)),
     members:
-      members == null
-        ? null
-        : { ...members, members: part("chamber.members", members.members) },
+      members != null && isHeavy(members)
+        ? { ...members, members: null }
+        : members,
     terms: terms.map(({ steps, ...term }) => term),
-    steps: part(
-      "chamber.steps",
-      terms.map((term) => fold(term.steps)),
-      { fetch: "preload" },
-    ),
-    logos: part("chamber.logos", logos),
-  }),
-);
-
-export const load: PageServerLoad = async ({ params }) => ({
-  ...shape(await chamber(params.path)),
-});
+    steps: apart(`/data/steps/${params.path}`, stepsOf(terms)),
+  };
+};

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import { browser } from "$app/env";
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
@@ -9,21 +10,19 @@
     createQuery,
     useQueryClient,
   } from "@tanstack/svelte-query";
-  import { flushSync, onMount, tick, untrack } from "svelte";
-  import {
-    Await,
-    Island,
-    load,
-    loadNow,
-    Part,
-    peek,
-    unroll,
-    whenWanted,
-  } from "svelte-islands";
+  import { flushSync, tick, untrack } from "svelte";
+  import { on } from "svelte/events";
   import { SvelteSet } from "svelte/reactivity";
+  import type { ThinRows } from "#lib/rows.js";
   import { compose, partyOn, stand } from "#lib/caucus.js";
   import Disclosure from "#lib/components/disclosure.svelte";
-  import Lazy from "#lib/components/lazy.svelte";
+  import {
+    arrive,
+    Failed,
+    Loading,
+    Nearby,
+    Streamed,
+  } from "#lib/components/loading/index.js";
   import Name from "#lib/components/name.svelte";
   import NoteBody from "#lib/components/note-body.svelte";
   import { Button } from "#lib/components/ui/button/index.js";
@@ -40,10 +39,14 @@
     points,
     sentence,
   } from "#lib/format.js";
+  import { reserved } from "#lib/map/proportion.js";
+  import { near } from "#lib/near.js";
   import { MEASURES } from "#lib/outcomes.js";
   import { m } from "#lib/paraglide/messages.js";
   import { getLocale } from "#lib/paraglide/runtime.js";
   import { swatch } from "#lib/party.js";
+  import { remote } from "#lib/remote.js";
+  import { thicken } from "#lib/rows.js";
   import { orpc } from "#lib/rpc.js";
   import { cn } from "#lib/utils.js";
   import type { PageData, PageServerData } from "./$types";
@@ -51,7 +54,6 @@
   import Alongside from "./alongside.svelte";
   import Balance from "./balance.svelte";
   import ByElections from "./byelections.svelte";
-  import Cached from "./cached.svelte";
   import Councils from "./councils.svelte";
   import Counties from "./counties.svelte";
   import CountingNote from "./counting-note.svelte";
@@ -121,153 +123,143 @@
   });
 
   const client = useQueryClient();
-  function seed<T>(
-    value: T | Promise<T | null> | Part<T> | null,
-    put: (data: T) => void,
-  ): T | Promise<T | null> | null {
-    if (value == null || value instanceof Part) {
-      return null;
-    }
-    if (value instanceof Promise) {
-      return value.then((data) => {
-        if (data != null) {
-          put(data);
-        }
-        return data;
-      });
-    }
-    put(value);
-    return value;
-  }
+  const source = (name: string, asked: Record<string, string> = {}) =>
+    `/data/${name}/${path}?${new URLSearchParams({
+      ...(scope != null && { in: scope.path }),
+      ...asked,
+    })}`;
 
-  const seeded = untrack(() => ({
-    governments: seed(sections.governments, (data) =>
+  untrack(() => {
+    const input = { input: { id } };
+    const { regions, tiers, winners } = sections;
+    if (regions != null) {
+      client.setQueryData(orpc.elections.regions.queryKey(input), regions);
+    }
+    if (tiers != null) {
+      client.setQueryData(orpc.elections.tiers.queryKey(input), tiers);
+    }
+    if (winners != null) {
+      client.setQueryData(orpc.elections.winners.queryKey(input), winners);
+    }
+  });
+
+  const ruled = untrack(async () => seed("governments"));
+  const beside = untrack(async () => seed("alongside"));
+
+  async function seed(name: "alongside" | "governments") {
+    const put = (data: Awaited<(typeof sections)[typeof name]>) => {
       client.setQueryData(
-        orpc.elections.governments.queryKey({ input: { id } }),
-        data,
-      ),
-    ),
-    regions: seed(sections.regions, (data) =>
-      client.setQueryData(
-        orpc.elections.regions.queryKey({ input: { id } }),
-        data,
-      ),
-    ),
-    alongside: seed(sections.alongside, (data) =>
-      client.setQueryData(
-        orpc.elections.alongside.queryKey({ input: { id } }),
-        data,
-      ),
-    ),
-    winners: seed(
-      sections.winners instanceof Promise
-        ? sections.winners
-            .then(async (data) =>
-              data instanceof Part
-                ? null
-                : (data ??
-                  (browser
-                    ? client.fetchQuery(
-                        orpc.elections.winners.queryOptions({ input: { id } }),
-                      )
-                    : null)),
-            )
-            .catch(() => null)
-        : sections.winners instanceof Part
-          ? null
-          : sections.winners,
-      (data) => {
-        if (data != null) {
-          client.setQueryData(
-            orpc.elections.winners.queryKey({ input: { id } }),
-            data,
-          );
-        }
-      },
-    ),
-  }));
+        orpc.elections[name].queryKey({ input: { id } }),
+        data as never,
+      );
+    };
+    const value = sections[name];
+    return value instanceof Promise ? value.then(put) : put(value);
+  }
 
   const swept = createQuery(() => ({
     ...orpc.elections.winners.queryOptions({ input: { id } }),
     enabled: false,
   }));
 
-  let fetched = $state.raw<{
-    hash: string;
-    at: Array<number>;
-    races: typeof election.races;
-  } | null>(null);
-  const pending = $derived(
-    election.rest != null && fetched?.hash !== election.rest.part.hash
-      ? election.rest
-      : null,
-  );
+  type Detail = Pick<(typeof election.races)[number], "holders" | "wards"> &
+    Pick<
+      NonNullable<(typeof election.races)[number]["places"]>,
+      "legend" | "rows"
+    >;
+  type Sent = Omit<Detail, "rows"> & { rows: ThinRows<Detail["rows"][number]> };
+
+  const restored = ({ rows, ...sent }: Sent): Detail => ({
+    ...sent,
+    rows: thicken(rows),
+  });
+
+  let isRestWanted = $state(false);
+  const rest = createQuery(() => ({
+    ...remote<{ at: Array<number>; races: typeof election.races }>(
+      source("rest", { asked: election.rest?.asked ?? "" }),
+    ),
+    enabled: browser && isRestWanted && election.rest != null,
+  }));
+  const pending = $derived(rest.data == null ? election.rest : null);
   const every = $derived.by(() => {
-    if (election.rest == null || fetched?.hash !== election.rest.part.hash) {
+    if (election.rest == null || rest.data == null) {
       return election.races;
     }
-    const spots = new Set(fetched.at);
+    const spots = new Set(rest.data.at);
     const head = election.races.values();
-    const tail = fetched.races.values();
+    const tail = rest.data.races.values();
     return Array.from(
-      { length: election.races.length + fetched.races.length },
+      { length: election.races.length + rest.data.races.length },
       (_, at) => (spots.has(at) ? tail.next() : head.next()).value,
     ).filter((race) => race != null);
   });
-  const prefetch = () => {
-    if (election.contests != null && peek(election.contests) == null) {
-      void load(election.contests);
-    }
-    if (pending != null) {
-      void load(pending.part);
-    }
+  const roll = createQuery(() => ({
+    ...remote<typeof election.contests>(source("contests")),
+    enabled:
+      browser &&
+      election.hasContests &&
+      election.contests.length === 0 &&
+      (isRestWanted || election.races.length === 0),
+  }));
+  const crowd = {
+    queryKey: ["crowd", untrack(() => id)],
+    queryFn: async () => {
+      const [children] = await Promise.all([
+        client.fetchQuery(remote<typeof parts>(source("children"))),
+        client.fetchQuery(
+          orpc.elections.winners.queryOptions({ input: { id } }),
+        ),
+      ]);
+      return children;
+    },
   };
   const more = () => {
-    prefetch();
-    const rest = pending;
-    if (rest == null) {
-      return;
-    }
-    void load(rest.part).then((value) => {
-      fetched = { hash: rest.part.hash, ...value };
-    });
+    isRestWanted = true;
   };
-  onMount(() =>
-    whenWanted((want) => {
-      listing.isOpen = true;
-      if (want === "find") {
-        more();
-        return;
+  const awaited = new SvelteSet<string>();
+  const need = (anchor: string) => () => {
+    awaited.add(anchor);
+  };
+  const wake = (anchor: string) => (node: Element) => {
+    const offs = (["pointerover", "focusin"] as const).map((type) =>
+      on(node, type, need(anchor), { once: true }),
+    );
+    return () => {
+      for (const off of offs) {
+        off();
       }
-      const rest = pending;
-      const found = rest == null ? null : loadNow(rest.part);
-      if (rest != null && found != null) {
-        fetched = { hash: rest.part.hash, ...found.value };
-      }
-      flushSync();
-    }),
+    };
+  };
+  const needed = $derived([...awaited]);
+  const read = createQueries(() => ({
+    queries: needed.map((race) => ({
+      ...remote<Sent>(source("race", { race })),
+      select: restored,
+    })),
+  }));
+  const pieces = $derived(
+    new Map(needed.map((anchor, index) => [anchor, read[index]])),
   );
   const materialized = $derived(
     every.map((race) => {
-      const staffed = {
-        ...race,
-        holders:
-          race.staff == null
-            ? race.holders
-            : (peek(race.staff)?.value ?? race.holders),
-      };
-      if (race.places == null) {
-        return { ...staffed, places: null };
-      }
-      const loaded = peek(race.places.rows)?.value;
+      const loaded = pieces.get(race.anchor)?.data;
+      const isWaiting = race.places?.isApart === true && loaded == null;
+      const { places } = race;
       return {
-        ...staffed,
-        places: {
-          ...race.places,
-          part: race.places.rows,
-          rows: loaded?.rows ?? [],
-          legend: loaded?.legend ?? race.places.legend,
-        },
+        ...race,
+        holders: loaded?.holders ?? race.holders,
+        wards: loaded?.wards ?? race.wards,
+        isFolded: race.isFolded && loaded == null,
+        places:
+          places == null
+            ? null
+            : {
+                ...places,
+                isWaiting,
+                rows: loaded?.rows ?? places.rows,
+                legend: loaded?.legend ?? places.legend,
+              },
       };
     }),
   );
@@ -537,7 +529,7 @@
   );
   const isSwept = $derived(
     scope == null &&
-      (swept.data == null ? sections.mayoral : swept.data.tiers.length > 0),
+      (swept.data == null ? sections.isSwept : swept.data.tiers.length > 0),
   );
   const shown = $derived(
     isNavigated
@@ -599,7 +591,12 @@
           places:
             found.places == null
               ? null
-              : { ...found.places, part: null, tally: tallied(found.places) },
+              : {
+                  ...found.places,
+                  isApart: false,
+                  isWaiting: false,
+                  tally: tallied(found.places),
+                },
           map: found.map,
           since: found.since,
           results: race.results.map((row) => ({
@@ -910,12 +907,6 @@
       ? (row.short ?? row.label)
       : row.label;
   const unfolded = new SvelteSet<string>();
-
-  function warm(folded: Part | null | undefined, anchor: string) {
-    if (folded != null) {
-      void load(folded).catch(() => unfolded.delete(anchor));
-    }
-  }
 
   const built = $derived.by(() => {
     const totals = new Set<string | null>();
@@ -1794,9 +1785,7 @@
       browser &&
       (isSwept ||
         races.some(
-          (race) =>
-            race.map != null &&
-            (race.places?.part == null || peek(race.places.part) != null),
+          (race) => race.map != null && race.places?.isWaiting !== true,
         )),
   }));
   const partners = $derived(
@@ -1845,10 +1834,9 @@
     }),
   );
   $effect(() => {
-    for (const view of views) {
-      const part = view.partner?.places?.part;
-      if (part != null && peek(part) == null) {
-        void load(part);
+    for (const { partner } of views) {
+      if (partner?.places?.isWaiting === true) {
+        awaited.add(partner.anchor);
       }
     }
   });
@@ -1871,10 +1859,10 @@
         : races.slice(1).filter((race) => !race.isLater),
   );
   const listing = $state({ isOpen: false });
-  const shelf = unroll(48);
+  let limit = $state(48);
   const boarded = $derived(
     listing.isOpen
-      ? others.slice(0, shelf.limit)
+      ? others.slice(0, limit)
       : every.some((race) => race.deferred != null)
         ? others.slice(0, 48)
         : others,
@@ -2065,7 +2053,7 @@
     };
   });
   const contests = $derived(
-    election.contests == null ? [] : (peek(election.contests)?.value ?? []),
+    election.contests.length > 0 ? election.contests : (roll.data ?? []),
   );
   const searchable = $derived(
     contests.flatMap((contest) =>
@@ -2105,8 +2093,23 @@
   };
 </script>
 
+<svelte:window
+  onbeforeprint={() => {
+    flushSync(() => {
+      listing.isOpen = true;
+      limit = Infinity;
+    });
+  }}
+  onkeydown={(event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === "f") {
+      listing.isOpen = true;
+      limit = Infinity;
+      more();
+    }
+  }}
+/>
+
 <header
-  data-island-skip
   class={cn("col-span-12 grid gap-x-8 gap-y-3 bg-card px-3.5 pbs-4 pbe-3.5", {
     "md:grid-cols-[minmax(0,1fr)_auto] md:items-end": !isNavigated,
     "gap-x-0": isNavigated,
@@ -2229,18 +2232,13 @@
         all={m.election_series_all_label}
       />
     {/if}
-    <Await
-      promise={sameDay}
-      name="election.same-day"
-      reserve="0.75rem"
-      class="[--island-inset:0]"
-    >
-      {#snippet children(found: Awaited<typeof sameDay>)}
+    <Streamed promise={sameDay} shape="lines" rows={2} reserve="0.75rem">
+      {#snippet children(found)}
         {#if found != null && found.races.some((race) => !race.isOwn)}
           <SameDay place={found.place} races={found.races} />
         {/if}
       {/snippet}
-    </Await>
+    </Streamed>
   </div>
 </header>
 
@@ -2262,34 +2260,79 @@
   {@render body()}
 {/if}
 
-{#snippet regions()}
-  {#if sections.regions instanceof Part}
-    <Island part={sections.regions} view="regions" when="visible" defer>
-      {#snippet children(value)}
-        <Cached
-          key={orpc.elections.regions.queryKey({ input: { id } })}
-          {value}
-        >
-          <Regions {id} />
-        </Cached>
-      {/snippet}
-    </Island>
+{#snippet held(
+  race: (typeof races)[number],
+  shape: "map" | "table",
+  content: Snippet,
+)}
+  {const found = $derived(pieces.get(race.anchor))}
+  {const places = $derived(race.places?.tally.count ?? 8)}
+  {const reserve = $derived(
+    shape === "map"
+      ? reserved(race.map ?? null, places)
+      : `calc(${Math.min(places, 10) * 1.89 + 11.5}rem + max(0px, 24.7rem - 44vw))`,
+  )}
+  {const frame = $derived(
+    cn({ "col-span-12 bg-card px-3.5 py-3": shape === "table" }),
+  )}
+  {#if race.places?.isWaiting !== true}
+    {#if race.places?.isApart === true}
+      <div
+        class={shape === "table"
+          ? "col-span-12 grid grid-cols-subgrid"
+          : "grid"}
+        in:arrive
+      >
+        {@render content()}
+      </div>
+    {:else}
+      {@render content()}
+    {/if}
   {:else}
-    <Await promise={seeded.regions} name="election.regions">
-      <Regions {id} />
-    </Await>
+    <div class={shape === "map" ? "@container" : "contents"}>
+      {#if found?.isError === true}
+        <Failed {reserve} class={frame} onretry={async () => found.refetch()} />
+      {:else}
+        <Loading
+          {shape}
+          {reserve}
+          rows={Math.min(places, 10)}
+          class={frame}
+          onnear={near(need(race.anchor))}
+        />
+      {/if}
+    </div>
   {/if}
+{/snippet}
+
+{#snippet regions()}
+  <Nearby
+    query={orpc.elections.regions.queryOptions({ input: { id } })}
+    shape="table"
+    rows={sections.regionRows ?? 8}
+    reserve="{(sections.regionRows ?? 8) * 2.06 +
+      (sections.regionTables ?? 1) * 10}rem"
+    isInset
+    class="col-span-12 grid grid-cols-subgrid gap-px bg-card"
+  >
+    <Regions {id} />
+  </Nearby>
 {/snippet}
 
 {#snippet body()}
   {#if isSwept && focus === -1}
-    <Await promise={seeded.winners} name="election.sweep" reserve="100svh">
+    <Nearby
+      query={orpc.elections.winners.queryOptions({ input: { id } })}
+      shape="page"
+      reserve="100svh"
+      class="col-span-12 grid grid-cols-subgrid gap-px"
+    >
       <Sweep
         {id}
         year={election.date?.slice(0, 4) ?? ""}
         hexes={hexes.data ?? null}
       />
-    </Await>
+    </Nearby>
   {/if}
 
   {#if election.composition != null && focus === -1}
@@ -2362,36 +2405,40 @@
     <Councils councils={election.councils} />
   {/if}
 
-  {#if races.length === 0 && election.contests != null}
+  {#if races.length === 0 && election.hasContests}
     <section class="col-span-12 bg-card px-3.5 py-3">
       <h2 class="mbe-1.5 text-[0.8125rem] font-bold">
         {m.election_contests()}
       </h2>
-      <Island part={election.contests} view="contests">
-        {#snippet children(listed: typeof contests)}
-          <ul class="grid text-sm">
-            {#each listed as contest, index (index)}
-              <li
-                class="flex items-baseline justify-between gap-4 border-be border-border/60 py-1.5 last:border-be-0"
-              >
-                {#if contest.path == null}
-                  <span class="font-semibold">{contest.name}</span>
-                {:else}
-                  <Preview
-                    class="font-semibold hover:highlighter"
-                    path={contest.path}>{contest.name}</Preview
-                  >
-                {/if}
-                {#if contest.children > 0}
-                  <span class="shrink-0 text-[0.8125rem] text-muted-foreground"
-                    >{m.election_parts({ count: contest.children })}</span
-                  >
-                {/if}
-              </li>
-            {/each}
-          </ul>
-        {/snippet}
-      </Island>
+      {#if contests.length === 0}
+        {#if roll.isError}
+          <Failed onretry={async () => roll.refetch()} />
+        {:else}
+          <Loading shape="table" rows={12} />
+        {/if}
+      {:else}
+        <ul class="grid text-sm">
+          {#each contests as contest, index (index)}
+            <li
+              class="flex items-baseline justify-between gap-4 border-be border-border/60 py-1.5 last:border-be-0"
+            >
+              {#if contest.path == null}
+                <span class="font-semibold">{contest.name}</span>
+              {:else}
+                <Preview
+                  class="font-semibold hover:highlighter"
+                  path={contest.path}>{contest.name}</Preview
+                >
+              {/if}
+              {#if contest.children > 0}
+                <span class="shrink-0 text-[0.8125rem] text-muted-foreground"
+                  >{m.election_parts({ count: contest.children })}</span
+                >
+              {/if}
+            </li>
+          {/each}
+        </ul>
+      {/if}
     </section>
   {/if}
 
@@ -2610,15 +2657,13 @@
               {/if}
             {/snippet}
             {#if race.outcomes != null && race.map != null && (race.map.shaped ?? 0) * 2 >= (race.places?.tally.count ?? 0)}
-              <Lazy part={race.places?.part ?? null} view="wards">
-                {@render outlined()}
-              </Lazy>
+              {@render held(race, "map", outlined)}
             {/if}
             {@render wards(
               race.wards ?? [],
               race.anchor,
               race.lede,
-              race.folded,
+              race.isFolded,
             )}
           {/if}
         </section>
@@ -2703,19 +2748,8 @@
             {#if view?.partner?.map != null && view.partner.places != null}
               {const other = $derived(view.partner)}
               {#if other.map?.tiles != null && other.places != null}
-                {const arrived = $derived(
-                  other.places.part == null
-                    ? null
-                    : (peek(other.places.part)?.value ?? null),
-                )}
                 <PlaceMap
-                  places={arrived == null
-                    ? other.places
-                    : {
-                        ...other.places,
-                        rows: arrived.rows,
-                        legend: arrived.legend ?? other.places.legend,
-                      }}
+                  places={other.places}
                   colors={other.tones}
                   tiles={other.map.tiles}
                   hexes={hexes.data ?? null}
@@ -2905,9 +2939,7 @@
           {/if}
         {/snippet}
         {#snippet mapped()}
-          <Lazy part={race.places?.part ?? null} view="map">
-            {@render drawn()}
-          </Lazy>
+          {@render held(race, "map", drawn)}
         {/snippet}
         {#snippet summary()}
           <div
@@ -3008,19 +3040,23 @@
               unelected={race.unelected ?? []}
             />
           {/snippet}
-          {#if race.staff == null}
+          <div
+            class="contents"
+            {@attach race.isStaffed ? wake(race.anchor) : undefined}
+          >
             {@render seated()}
-          {:else}
-            <Island part={race.staff} view="seated" when="interaction">
-              {@render seated()}
-            </Island>
-          {/if}
+          </div>
           {#if index === head && scope == null && race.body != null && !race.isTier}
-            <Await promise={import("./figures.svelte")} name="figures">
+            <Streamed
+              promise={import("./figures.svelte")}
+              shape="lines"
+              isInset
+              class="min-block-28"
+            >
               {#snippet children(figures)}
                 <figures.default {id} body={race.body} />
               {/snippet}
-            </Await>
+            </Streamed>
           {/if}
         {/snippet}
         <Lead
@@ -3106,13 +3142,7 @@
           {/if}
         {/snippet}
         {#if race.places != null && !race.isTotal}
-          <Lazy
-            part={race.places.part}
-            view="table"
-            defer={index === head ? "eager" : true}
-          >
-            {@render tabled()}
-          </Lazy>
+          {@render held(race, "table", tabled)}
         {/if}
       {/if}
       {#if index === regionsAt}
@@ -3406,7 +3436,13 @@
         </li>
       {/each}
       {#if listing.isOpen && (boarded.length < others.length || pending != null)}
-        <li {@attach shelf.tail(others.length)}></li>
+        {#key limit}
+          <li
+            class="min-block-9"
+            aria-hidden="true"
+            {@attach near(() => (limit += 48))}
+          ></li>
+        {/key}
       {/if}
     </ol>
     {#if !listing.isOpen && (boarded.length < others.length || pending != null)}
@@ -3414,8 +3450,8 @@
         type="button"
         data-needs-script
         class="mbe-4 rounded-sm border border-input bg-card px-2.5 text-[0.8125rem] font-semibold keycap block-7 hover:bg-secondary noscript:hidden"
-        onpointerenter={prefetch}
-        onfocus={prefetch}
+        onpointerenter={more}
+        onfocus={more}
         onclick={(event) => {
           const from = boarded.length;
           const section = event.currentTarget.closest("section");
@@ -3458,12 +3494,9 @@
   rows: NonNullable<(typeof races)[number]["wards"]>,
   anchor: string,
   text: string | null,
-  folded: (typeof races)[number]["folded"],
+  isFolded: boolean,
 )}
-  {const tail = $derived(folded == null ? null : (peek(folded)?.value ?? null))}
-  {const isOpen = $derived(
-    unfolded.has(anchor) && (folded == null || tail != null),
-  )}
+  {const isOpen = $derived(unfolded.has(anchor) && !isFolded)}
   {const round = (runoff: { date: string; isGeneral: boolean }) => {
     const day = new Intl.DateTimeFormat(getLocale(), {
       month: "long",
@@ -3481,12 +3514,7 @@
     <ol
       class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-x-6 text-sm"
     >
-      {#each isOpen || rows.length <= 20 ? rows : rows.slice(0, 18) as base, index (index)}
-        {const row = $derived(
-          tail == null || index < tail.at
-            ? base
-            : { ...base, ...tail.rows[index - tail.at] },
-        )}
+      {#each isOpen || rows.length <= 20 ? rows : rows.slice(0, 18) as row, index (index)}
         {const final = $derived(row.runoff?.isWon === true ? row.runoff : null)}
         <li
           class="grid grid-cols-[fit-content(45%)_minmax(0,1fr)] items-baseline gap-x-3 border-be border-border/60 py-1.5 pointer-coarse:py-2"
@@ -3629,13 +3657,15 @@
         class="justify-self-start text-[0.8125rem] font-semibold underline decoration-border underline-offset-4 hover:decoration-foreground pointer-coarse:py-2"
         aria-expanded={isOpen}
         aria-busy={unfolded.has(anchor) && !isOpen}
-        onpointerenter={() => warm(folded, anchor)}
-        onfocus={() => warm(folded, anchor)}
+        onpointerenter={isFolded ? need(anchor) : undefined}
+        onfocus={isFolded ? need(anchor) : undefined}
         onclick={() => {
           if (unfolded.has(anchor)) {
             unfolded.delete(anchor);
           } else {
-            warm(folded, anchor);
+            if (isFolded) {
+              awaited.add(anchor);
+            }
             unfolded.add(anchor);
           }
         }}
@@ -3804,31 +3834,27 @@
     </section>
   {/if}
 
-  <Await promise={sections.local} name="election.local">
+  <Streamed promise={sections.local}>
     {#snippet children(local)}
       {#if local != null}
         <Local {local} isOwn={true} />
       {/if}
     {/snippet}
-  </Await>
-  <Await promise={sections.counties} name="election.counties">
-    {#snippet children(found)}
-      {#if found != null}
-        <Island part={found} when="visible">
-          {#snippet children(counties)}
-            <Counties {counties} />
-          {/snippet}
-        </Island>
+  </Streamed>
+  <Streamed promise={sections.counties}>
+    {#snippet children(counties)}
+      {#if counties != null}
+        <Counties {counties} />
       {/if}
     {/snippet}
-  </Await>
+  </Streamed>
   {#if scope == null}
-    <Await promise={seeded.alongside} name="election.alongside">
+    <Streamed promise={beside}>
       <Alongside {id} />
-    </Await>
-    <Await promise={seeded.governments} name="election.governments">
+    </Streamed>
+    <Streamed promise={ruled}>
       <Governments {id} {chamber} />
-    </Await>
+    </Streamed>
     {#if regionsAt === -1}
       {@render regions()}
     {/if}
@@ -3845,54 +3871,25 @@
         race={ordered.find((race) => race.electors != null)?.name ?? null}
       />
     {/snippet}
-    <Await promise={sections.tiers} name="election.tiers">
-      {#snippet children(found)}
-        {#if found == null}
-          {@render tiled()}
-        {:else}
-          <Island part={found} when="visible">
-            {#snippet children(tiers)}
-              <Cached
-                key={orpc.elections.tiers.queryKey({ input: { id } })}
-                value={tiers}
-              >
-                {@render tiled()}
-              </Cached>
-            {/snippet}
-          </Island>
-        {/if}
-      {/snippet}
-    </Await>
+    <Nearby
+      query={orpc.elections.tiers.queryOptions({ input: { id } })}
+      shape="page"
+      reserve="max(54.5rem, 160rem - 161vw)"
+      class="col-span-12 grid grid-cols-subgrid gap-px"
+    >
+      {@render tiled()}
+    </Nearby>
   {:else if election.isCrowded}
-    <Await promise={sections.winners} name="election.winners">
-      {#snippet children(found)}
-        {#if found instanceof Part}
-          <Island part={found} when="visible">
-            {#snippet children(
-              winners: NonNullable<
-                Extract<
-                  Awaited<typeof sections.winners>,
-                  Part<unknown>
-                >["loaded"]
-              >["value"],
-            )}
-              <Cached
-                key={orpc.elections.winners.queryKey({ input: { id } })}
-                value={winners}
-              >
-                <Winners
-                  {id}
-                  parts={election.children ?? parts}
-                  hasMap={!isSwept}
-                />
-              </Cached>
-            {/snippet}
-          </Island>
-        {:else}
-          <Winners {id} parts={election.children ?? parts} hasMap={!isSwept} />
-        {/if}
+    <Nearby
+      query={crowd}
+      shape="page"
+      reserve="max(69rem, 339rem - 606vw)"
+      class="col-span-12 grid grid-cols-subgrid gap-px"
+    >
+      {#snippet children(children)}
+        <Winners {id} parts={children} hasMap={!isSwept} />
       {/snippet}
-    </Await>
+    </Nearby>
   {:else if parts.length > 0}
     <States {id} />
     {#if election.seated != null}

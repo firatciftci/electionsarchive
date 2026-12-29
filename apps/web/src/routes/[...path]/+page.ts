@@ -1,42 +1,61 @@
-import type { Part } from "svelte-islands";
 import { browser } from "$app/env";
-import { load as fetched } from "svelte-islands";
-import type { Primed } from "#lib/primed.js";
-import { prime } from "#lib/primed.js";
+import type { Remote } from "#lib/remote.js";
+import type { ThinRows } from "#lib/rows.js";
+import { gather } from "#lib/primed.js";
 import { makeQueryClient } from "#lib/query-client.js";
+import { open } from "#lib/remote.js";
+import { thicken } from "#lib/rows.js";
 import type { PageLoad, PageServerData } from "./$types";
 
-async function seat(
-  body: Awaited<Extract<PageServerData, { kind: "contest" }>["body"]>,
+type Contest = Extract<PageServerData, { kind: "contest" }>;
+type Shapes = Awaited<Contest["shapes"]>;
+type Body = Awaited<Contest["body"]>;
+type Rows = Exclude<NonNullable<Body["rows"]>, Remote<unknown>>;
+type Drawn = Omit<Shapes, "locator" | "rows"> & {
+  locator: Exclude<Shapes["locator"], Remote<unknown>>;
+};
+
+let isHydrated = false;
+
+async function filled<P extends { rows: Rows }>(
+  places: P | null,
+  rows: Rows | Remote<Rows> | null,
 ) {
-  const { contest, roster } = body;
-  const rows = roster == null ? null : await fetched(roster).catch(() => null);
-  return rows == null || contest.places == null
-    ? body
-    : { ...body, contest: { ...contest, places: { ...contest.places, rows } } };
+  return places == null || rows == null
+    ? places
+    : {
+        ...places,
+        rows: await open<Rows, ThinRows<Rows[number]>>(rows, thicken),
+      };
 }
 
-type Shapes = Awaited<Extract<PageServerData, { kind: "contest" }>["shapes"]>;
-
-async function encircle({ rows: part, surround, ...rest }: Shapes) {
-  const rows = part == null ? null : await fetched(part).catch(() => null);
+async function seat({
+  rows,
+  contest,
+  ...body
+}: Body): Promise<Omit<Body, "rows">> {
   return {
-    ...rest,
-    surround:
-      rows == null || surround?.places == null
-        ? surround
-        : { ...surround, places: { ...surround.places, rows } },
+    ...body,
+    contest: { ...contest, places: await filled(contest.places, rows) },
   };
 }
 
-function encircled(
-  shapes: Shapes | Promise<Shapes>,
-): ReturnType<typeof encircle> | Awaited<ReturnType<typeof encircle>> {
-  if (shapes instanceof Promise) {
-    return shapes.then(encircle);
-  }
-  const { rows, ...rest } = shapes;
-  return rows == null ? rest : encircle(shapes);
+async function encircle({
+  rows,
+  locator,
+  surround,
+  ...shapes
+}: Shapes): Promise<Drawn> {
+  const places =
+    surround == null
+      ? null
+      : await filled(surround.places, rows).catch(() => null);
+  return {
+    ...shapes,
+    locator: locator == null ? null : await open(locator).catch(() => null),
+    surround:
+      surround == null || rows == null ? surround : { ...surround, places },
+  };
 }
 
 async function due<T>(promise: Promise<T>) {
@@ -56,72 +75,52 @@ async function due<T>(promise: Promise<T>) {
   });
 }
 
-async function early<T>(found: Part<T> | null) {
-  return found?.name === "election.sweep" ? fetched(found) : found;
-}
-
-async function unpacked(found: Part<Primed> | null): Promise<Primed> {
-  return found == null ? [] : fetched(found).catch(() => []);
-}
-
-async function unfolded(
-  found: Part<Primed> | Promise<Part<Primed> | null> | null,
-): Promise<Primed> {
-  const primed = await unpacked(await found);
-  if (browser) {
-    prime(makeQueryClient(), primed);
+async function primed(
+  found: Extract<PageServerData, { kind: "election" }>["primed"],
+) {
+  if (!browser) {
+    return;
   }
-  return primed;
+  const isFirst = !isHydrated;
+  isHydrated = true;
+  const gathered = Promise.resolve(found)
+    .then(async (entries) => gather(makeQueryClient(), entries))
+    .catch(() => {});
+  if (isFirst && !(found instanceof Promise)) {
+    await gathered;
+  }
 }
 
 export const load: PageLoad = async ({ data }) => {
   if (data.kind === "contest") {
-    const { body } = data;
-    const primed = unfolded(data.primed);
-    const view = import("./contest.svelte");
-    const shapes = encircled(data.shapes);
-    if (body instanceof Promise) {
-      return {
-        ...data,
-        body: due(body.then(seat)),
-        shapes,
-        primed: data.primed instanceof Promise ? primed : await primed,
-        View: (await view).default,
-      };
-    }
-    const [View, ready] = await Promise.all([view, seat(body)]);
-    return {
-      ...data,
-      body: ready,
-      shapes,
-      primed: data.primed instanceof Promise ? primed : await primed,
-      View: View.default,
-    };
-  }
-  if (data.kind === "election") {
-    const { winners } = data.sections;
-    const isStreamed = winners instanceof Promise;
-    const settled = isStreamed ? winners.then(early) : early(winners);
-    const primed = unfolded(data.primed);
-    const [View, ready] = await Promise.all([
-      import("./election.svelte"),
-      isStreamed ? null : settled,
+    const { body, shapes } = data;
+    const [{ default: View }, ready, drawn] = await Promise.all([
+      import("./contest.svelte"),
+      body instanceof Promise ? null : seat(body),
+      shapes instanceof Promise ? null : encircle(shapes),
+      primed(data.primed),
     ]);
     return {
       ...data,
-      sections: { ...data.sections, winners: isStreamed ? settled : ready },
-      primed: data.primed instanceof Promise ? primed : await primed,
-      View: View.default,
+      body: ready ?? due(Promise.resolve(body).then(seat)),
+      shapes: drawn ?? Promise.resolve(shapes).then(encircle),
+      View,
     };
+  }
+  if (data.kind === "election") {
+    const [{ default: View }] = await Promise.all([
+      import("./election.svelte"),
+      primed(data.primed),
+    ]);
+    return { ...data, View };
   }
   if (data.kind === "day") {
     return { ...data, View: (await import("./day.svelte")).default };
   }
-  const primed = unfolded(data.polity.primed);
-  const View = await import("./polity.svelte");
-  return {
-    ...data,
-    polity: { ...data.polity, primed: await primed },
-    View: View.default,
-  };
+  const [{ default: View }, elections] = await Promise.all([
+    import("./polity.svelte"),
+    open(data.polity.elections),
+    primed(data.polity.primed),
+  ]);
+  return { ...data, polity: { ...data.polity, elections }, View };
 };

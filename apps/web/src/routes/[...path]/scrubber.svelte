@@ -8,16 +8,19 @@
   import PlayIcon from "@lucide/svelte/icons/play";
   import { queryOptions, useQueryClient } from "@tanstack/svelte-query";
   import { onDestroy, untrack } from "svelte";
-  import { learn, Pending, load as unpack } from "svelte-islands";
   import Export from "#lib/components/export.svelte";
+  import { Loading } from "#lib/components/loading/index.js";
   import Name from "#lib/components/name.svelte";
   import { count, date } from "#lib/format.js";
   import { keep } from "#lib/linked.js";
+  import { reserved } from "#lib/map/proportion.js";
   import { m } from "#lib/paraglide/messages.js";
   import { swatch } from "#lib/party.js";
+  import { remote } from "#lib/remote.js";
+  import { thicken } from "#lib/rows.js";
   import { orpc } from "#lib/rpc.js";
   import { cn } from "#lib/utils.js";
-  import type { PageData } from "./$types";
+  import type { outline as drawn, scene } from "./scene.server.js";
   import Balance from "./balance.svelte";
   import PlaceMap from "./map.svelte";
   import Seats from "./seats.svelte";
@@ -26,16 +29,14 @@
     id,
     place,
     latest,
-    seed,
-    recordSeed,
+    outline,
     isExpected,
   }: {
     id: string;
     place: string;
     isExpected: boolean;
     latest: { path: string | null; date: string | null } | null;
-    seed: Extract<PageData, { kind: "polity" }>["polity"]["scrubber"];
-    recordSeed: Extract<PageData, { kind: "polity" }>["polity"]["record"];
+    outline: Awaited<ReturnType<typeof drawn>>;
   } = $props();
 
   const uid = $props.id();
@@ -47,41 +48,41 @@
     orpc.polities.record.queryOptions({ input: { id } }),
   );
 
-  async function load(path: string) {
-    const held =
-      path === latest?.path
-        ? await Promise.resolve(seed).catch(() => null)
-        : null;
-    const seeded = held == null ? null : await unpack(held).catch(() => null);
-    const found = seeded?.path === path ? seeded : null;
-    const located =
-      found == null
-        ? await client.fetchQuery(
-            orpc.elections.locate.queryOptions({ input: { path } }),
-          )
-        : found.located;
-    const input = { input: { id: located.id } };
-    if (found != null) {
-      client.setQueryData(orpc.elections.get.queryKey(input), found.hub);
-      client.setQueryData(orpc.seats.hexes.queryKey(input), found.hexes);
-    }
-    const [hub, hexes] = await Promise.all([
-      client.fetchQuery(orpc.elections.get.queryOptions(input)),
-      client.fetchQuery(orpc.seats.hexes.queryOptions(input)).catch(() => null),
-    ]);
-    const race =
-      hub.races.find((entry) => entry.map != null && entry.places != null) ??
-      null;
-    const states =
-      race == null
-        ? await client.fetchQuery(orpc.elections.states.queryOptions(input))
-        : null;
-    return { hub, hexes, race, states };
+  type Scene = Awaited<ReturnType<typeof scene>>;
+  type Race = Scene["races"][number];
+  type Rows = NonNullable<
+    Awaited<
+      ReturnType<typeof orpc.elections.get.call>
+    >["races"][number]["places"]
+  >["rows"];
+
+  const drawing = ({ hexes, states, races: sent, ...hub }: Scene) => {
+    const races = sent.map((entry: Race) => ({
+      ...entry,
+      places:
+        entry.places == null
+          ? null
+          : { ...entry.places, rows: thicken<Rows[number]>(entry.places.rows) },
+    }));
+    return {
+      hub: { ...hub, races },
+      hexes,
+      race:
+        races.find((entry) => entry.map != null && entry.places != null) ??
+        null,
+      states,
+    };
+  };
+  type View = ReturnType<typeof drawing>;
+
+  async function load(path: string): Promise<View> {
+    return drawing(
+      await client.fetchQuery(remote<Scene>(`/data/scrubber/${path}`)),
+    );
   }
+
   async function loadRecord() {
-    const held = await Promise.resolve(recordSeed).catch(() => null);
-    const seeded = held == null ? null : await unpack(held).catch(() => null);
-    return seeded ?? orpc.polities.record.call({ id });
+    return client.fetchQuery(recordOptions);
   }
   const viewOptions = (path: string) =>
     queryOptions({
@@ -94,10 +95,10 @@
   let isRecordSettled = $state(stored != null);
   let current = $state<{
     path: string;
-    view: Awaited<ReturnType<typeof load>> | null;
+    view: View | null;
     isFailed: boolean;
   } | null>(null);
-  let previous = $state<Awaited<ReturnType<typeof load>> | null>(null);
+  let previous = $state<View | null>(null);
   let at = $state<number | null>(null);
   let isPlaying = $state(false);
   let isDragging = false;
@@ -530,12 +531,9 @@
     </div>
 
     {#if isSeries}
-      <Pending
-        name="scrubber.slider"
-        isPending={steps.length <= 1}
-        reserve="4.8125rem"
-        class="[--island-inset:0]"
-      >
+      {#if steps.length <= 1}
+        <Loading shape="lines" rows={3} reserve="4.8125rem" class="pbs-6" />
+      {:else}
         <div class="grid gap-1 pbs-5">
           <div
             class="relative cursor-grab touch-pan-y rounded-sm outline-offset-4 select-none block-9 before:absolute before:inset-x-0 before:-inset-y-2.5 active:cursor-grabbing"
@@ -618,7 +616,7 @@
             <span>{first}</span><span>{last}</span>
           </div>
         </div>
-      </Pending>
+      {/if}
     {/if}
 
     <div
@@ -629,7 +627,6 @@
           "transition-opacity duration-300 min-inline-0 motion-reduce:transition-none",
           { "opacity-60": isStale },
         )}
-        {@attach current?.view == null ? undefined : learn("scrubber.map")}
       >
         {#if step != null || isSeries}
           <div
@@ -779,12 +776,16 @@
             >
           </div>
         {:else if current?.view == null}
-          <Pending
-            name="scrubber.map"
-            isPending={true}
-            reserve="min(80svh,130vw)"
-            class="[--island-inset:0]"
-          />
+          <div class="@container">
+            <Loading
+              shape="map"
+              reserve={reserved(
+                outline?.map ?? null,
+                outline?.places ?? 0,
+                8.2,
+              )}
+            />
+          </div>
         {:else}
           <p
             class="grid place-items-center border border-dashed border-border px-4 text-center text-sm text-pretty text-muted-foreground block-24"
