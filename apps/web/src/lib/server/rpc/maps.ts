@@ -356,7 +356,7 @@ export const maps = {
           select e.id, e.date_from::text as date from election e
           where e.polity_id = ${election.polity}::uuid and e.status = 'held' and e.date_from <= current_date
             and not exists (select from election x where x.id = e.parent_id and x.polity_id = e.polity_id)
-            and not exists (select from entity_merge m where m.entity_id = e.id)
+            and not exists (select from core_merge m where m.entity_id = e.id)
           order by e.date_from desc
           limit 200
         `),

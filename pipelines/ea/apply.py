@@ -493,7 +493,7 @@ def _publish_table(conn: Connection, stage: Stage, table: str, deferred: list[st
             for fact in (
                 table,
                 *(
-                    ("result_rollup_sum", "result_rollup_unit", "rollup_coverage", "area_day_set")
+                    ("result_rollup_sum", "result_rollup_unit", "result_pool", "rollup_coverage", "area_day_set")
                     if table == "result_value"
                     else ()
                 ),
@@ -1619,6 +1619,7 @@ def _rollup(
     group by v.result_set_k, area.k, area.id, v.option_k, v.channel, v.measure, v.count_round""")
     conn.execute(sql.SQL("drop table {}").format(sql.SQL(", ").join(map(sql.Identifier, steps))))
     _days(conn, sql.SQL("r.result_set_k = any({}::int4[])").format(sql.Literal(keys)))
+    conn.execute("select ea_result_pool(%s::int4[]), ea_pooled_list(%s::int4[])", (keys, keys))
 
 
 def _days(conn: Connection, where: sql.Composable) -> None:
@@ -2568,7 +2569,14 @@ def revert(conn: Connection, changeset_id: str, reason: str, reviewer: str | Non
                or polity_id in (select id from polity where changeset_id = %(id)s)""",
             {"id": changeset_id},
         )
-        for table in (*FACTS, "result_rollup_sum", "result_rollup_unit", "rollup_coverage", "area_day_set"):
+        for table in (
+            *FACTS,
+            "result_rollup_sum",
+            "result_rollup_unit",
+            "result_pool",
+            "rollup_coverage",
+            "area_day_set",
+        ):
             conn.execute(
                 sql.SQL(
                     "delete from {} where result_set_k in (select k from result_set rs where rs.changeset_id = %s"

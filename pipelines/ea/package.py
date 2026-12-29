@@ -1557,7 +1557,7 @@ def _facts(
         ).fetchall()
     ]
     if dropped_sets:
-        for table in ("result_rollup_sum", "result_rollup_unit", "rollup_coverage", "area_day_set"):
+        for table in ("result_rollup_sum", "result_rollup_unit", "result_pool", "rollup_coverage", "area_day_set"):
             conn.execute(
                 sql.SQL("delete from {} where result_set_k = any(%s)").format(sql.Identifier(table)), [dropped_sets]
             )

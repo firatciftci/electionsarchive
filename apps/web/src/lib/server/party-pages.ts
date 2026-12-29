@@ -22,14 +22,14 @@ export async function rebuild() {
         select distinct party_id as id from contest_option where party_id is not null
       ),
       owners as (
-        select coalesce(m.into_id, u.id) as id from used u left join entity_merge m on m.entity_id = u.id
+        select coalesce(m.into_id, u.id) as id from used u left join core_merge m on m.entity_id = u.id
         union
         select pa.parent_party_id from used u
         join party_affiliation pa on pa.party_id = u.id and pa.kind = 'regional_branch'
       ),
       listed as (
         select o.id from owners o join entity e on e.id = o.id
-        where e.retired_by is null and not exists (select from entity_merge m where m.entity_id = o.id)
+        where e.retired_by is null and not exists (select from core_merge m where m.entity_id = o.id)
       ),
       since as (select greatest(coalesce(min(built_at), now()), now() - interval '2 days') as at from party_page),
       elections(id, at) as (
@@ -101,7 +101,7 @@ export async function rebuild() {
           join party_affiliation pa on pa.party_id = o.id and pa.kind = 'regional_branch'
         union all select coalesce(m.into_id, pr.to_party_id), o.at from owned o
           join party_relation pr on pr.kind = 'merged_into' and pr.from_party_id = o.id
-          left join entity_merge m on m.entity_id = pr.to_party_id
+          left join core_merge m on m.entity_id = pr.to_party_id
       ),
       changed as (select id, max(at) as at from expanded group by id)
     select l.id, p.party_id is null or x.at > p.built_at as stale, p.built_at < now() - interval '1 day' as old

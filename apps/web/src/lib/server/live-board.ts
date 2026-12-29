@@ -161,7 +161,7 @@ export async function pieces(
     ),
     picked as materialized (
       select distinct on (a.id) a.id, a.k, a.scheme_code as scheme, g.geom
-      from hit h join area a on a.id = h.area_id and a.scheme_code = ${scheme} and not exists (select from entity_merge m where m.entity_id = a.id)
+      from hit h join area a on a.id = h.area_id and a.scheme_code = ${scheme} and not exists (select from core_merge m where m.entity_id = a.id)
       join area_geometry g on g.area_id = a.id and g.valid @> ${date}::date
       order by a.id, g.valid_from desc nulls last
     ),
@@ -349,7 +349,7 @@ export async function house(electionId: string, date: string) {
     )
     select a.id, ac.code from area a join area_code ac on ac.area_id = a.id
     where a.scheme_code = 'us.cd'
-      and exists (select from contest c join tree on tree.id = c.election_id where c.district_area_id = a.id)
+      and exists (select from tree cross join lateral (select * from contest x where x.election_id = tree.id offset 0) c where c.district_area_id = a.id)
     order by a.id, ac.code
   `);
   const ids = found.rows.map((row) => row.id);

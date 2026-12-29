@@ -388,13 +388,13 @@ async function welcome(today: string, ended: string, live: Array<string>) {
         union all
         (select e.id, e.date_from, e.kind, e.polity_id, 'upcoming'
           from election e
-          where e.parent_id is null and e.date_from >= ${ended}::date and not exists (select from entity_merge m where m.entity_id = e.id)
+          where e.parent_id is null and e.date_from >= ${ended}::date and not exists (select from core_merge m where m.entity_id = e.id)
           order by e.date_from limit 4)
         union all
         (select e.id, e.date_from, e.kind, e.polity_id, 'decided'
           from election e join polity y on y.id = e.polity_id
           where e.parent_id is null and e.date_from < ${ended}::date and e.date_from >= ${ended}::date - 30
-            and not exists (select from entity_merge m where m.entity_id = e.id)
+            and not exists (select from core_merge m where m.entity_id = e.id)
           order by e.id = any(${sql.param(live)}::uuid[]) desc, e.date_from desc, y.kind in ('sovereign_state', 'supranational') desc, (e.kind = 'general') desc limit 8)
         union all
         (select t.id, t.date_from, t.kind, t.polity_id, 'today'
@@ -406,7 +406,7 @@ async function welcome(today: string, ended: string, live: Array<string>) {
             cross join lateral (
               select abs(extract(doy from e.date_from) - extract(doy from ${today}::date)) as gap
             ) d
-            where e.parent_id is null and e.date_from < ${today}::date - 300 and not exists (select from entity_merge m where m.entity_id = e.id)
+            where e.parent_id is null and e.date_from < ${today}::date - 300 and not exists (select from core_merge m where m.entity_id = e.id)
               and least(d.gap, 365 - d.gap) <= 3
             order by case when y.kind in ('sovereign_state', 'supranational') then e.id else e.polity_id end,
               (e.kind = 'general') desc, e.date_from desc
@@ -647,7 +647,7 @@ async function buildParty(path: string, place: string | null) {
       select coalesce(pm.into_id, m.person_id) as person, n.text as name,
         m.valid_from::text as from, m.valid_to::text as to
       from person_party_membership m join party k on k.id = m.party_id and k.kind = 'caucus'
-      left join entity_merge pm on pm.entity_id = m.person_id
+      left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = m.person_id offset 0) pm on true
       cross join lateral (
         select n.text from name n where n.entity_id = coalesce(pm.into_id, m.person_id)
         order by n.is_preferred desc, (n.lang = 'en') desc, (n.kind = 'official') desc, n.recorded_from desc, n.id limit 1
@@ -660,7 +660,9 @@ async function buildParty(path: string, place: string | null) {
       from note n
       ${proseJoin("n")}
       where n.kind = 'caveat'
-        and (n.entity_id = ${id}::uuid or n.entity_id in (select entity_id from entity_merge where into_id = ${id}::uuid))
+        and n.entity_id = any(array(
+          select ${id}::uuid union select entity_id from core_merge where into_id = ${id}::uuid
+        ))
       order by n.valid_from nulls first
     `),
   ]);
@@ -1835,7 +1837,7 @@ export async function comparison(ids: Array<string>) {
           picked as (
             select p.at, p.kind, x.side, case when p.kind = 'polity'
               then (select s.entity_id from slug s where s.is_current and s.path = x.key limit 1)
-              else (select coalesce((select m.into_id from entity_merge m where m.entity_id = e.id), e.id)
+              else (select coalesce((select m.into_id from core_merge m where m.entity_id = e.id), e.id)
                 from entity e where e.id = x.key::uuid)
             end as id
             from pairs p cross join lateral (values (1, p.a), (2, p.b)) x(side, key)
@@ -1957,7 +1959,7 @@ export async function comparison(ids: Array<string>) {
             from (select distinct contest_id from mine) mc
             cross join lateral (select o.id, o.contest_id from contest_option o where o.contest_id = mc.contest_id offset 0) o
             join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-            left join entity_merge m on m.entity_id = cy.person_id
+            left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
             left join placed x on x.contest_id = o.contest_id and x.top = o.id
             where coalesce(m.into_id, cy.person_id) <> ${first.id}::uuid
             group by 1

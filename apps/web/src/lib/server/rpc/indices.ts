@@ -328,15 +328,15 @@ async function lineage(day: string, keys: Array<string>) {
       )
       select distinct coalesce(fm.into_id, r.from_party_id)::text as from, coalesce(tm.into_id, r.to_party_id)::text as to, r.kind::text
       from party_relation r
-      left join entity_merge fm on fm.entity_id = r.from_party_id
-      left join entity_merge tm on tm.entity_id = r.to_party_id
+      left join core_merge fm on fm.entity_id = r.from_party_id
+      left join core_merge tm on tm.entity_id = r.to_party_id
       where r.to_party_id is not null and (r.date is null or r.date <= ${day}::date)
         and r.from_party_id in (select id from walk)
       union
       select coalesce(fm.into_id, a.party_id)::text, coalesce(tm.into_id, a.parent_party_id)::text, a.kind::text
       from party_affiliation a
-      left join entity_merge fm on fm.entity_id = a.party_id
-      left join entity_merge tm on tm.entity_id = a.parent_party_id
+      left join core_merge fm on fm.entity_id = a.party_id
+      left join core_merge tm on tm.entity_id = a.parent_party_id
       where a.kind = 'regional_branch' and a.valid @> ${day}::date
         and a.party_id = any(${sql.param(ids)}::uuid[])
     `,

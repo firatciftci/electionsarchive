@@ -20,7 +20,7 @@ export async function rebuild(targets: Array<string> = []) {
       ) t group by polity_id
     )
     select n.id::text as id, n.contests::int as contests from n join entity e on e.id = n.id
-    where n.contests >= 500 and e.retired_by is null and not exists (select from entity_merge m where m.entity_id = n.id)
+    where n.contests >= 500 and e.retired_by is null and not exists (select from core_merge m where m.entity_id = n.id)
     order by n.contests
   `);
   const eligible = listed.rows.map((row) => row.id);

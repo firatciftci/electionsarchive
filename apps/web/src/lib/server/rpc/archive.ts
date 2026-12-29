@@ -142,9 +142,6 @@ const POOLS = [
   "aggregate",
   "standard",
 ] as const;
-const POOLED = sql`
-  u.area_relation = 'unlocated' and (u.kind <> 'standard' or u.parent_id is null)
-`;
 const UNIT_BASE = 1 << 30;
 const POOLED_NAMES: Record<(typeof POOLS)[number], () => string> = {
   abroad_mission: m.places_pool_abroad,
@@ -172,46 +169,20 @@ const POOL = sql`
     select from reporting_unit c where c.parent_id = u.id and c.kind = 'abroad_mission'
   ) then 'abroad_aggregate' else u.kind::text end
 `;
-const unlocated = async (polities: Array<string>) => {
-  const pooled = await reading.exit(async () =>
-    remember("unlocated.pooled", async () =>
-      Object.fromEntries<Array<number>>(
-        rowsOf(
-          await db.execute<{ polity: string; units: Array<number> }>(sql`
-            with recursive up(k, id) as (
-              select u.k, u.polity_id from reporting_unit u where u.area_id is null and ${POOLED}
-              union
-              select up.k, p.parent_id from polity_parent p join up on p.polity_id = up.id
-            )
-            select id::text as polity, array_agg(k order by k) as units from up group by id
-          `),
-        ).map((row) => [row.polity, row.units]),
-      ),
-    ),
-  );
-  return Object.fromEntries(
-    polities.map((polity) => {
-      depend(polity);
-      return [polity, pooled[polity] ?? []];
-    }),
-  );
-};
 const FACTS = {
-  area: (set: SQL, area: SQL, _units?: SQL, round: number | null = null) =>
+  area: (set: SQL, area: SQL, round: number | null = null) =>
     sql`
       select r.result_set_k, r.area_k, r.option_k, r.measure, r.count_round, r.value, r.complete, r.channel
             from result_rollup r where r.result_set_k = ${set} and r.area_k = ${area}
               ${round == null ? sql`` : sql`and r.count_round = ${round}::int`} offset 0
     `,
-  pool: (set: SQL, area: SQL, units: SQL) =>
+  pool: (set: SQL, area: SQL) =>
     sql`
       select v.result_set_k, ${area} as area_k, v.option_k, v.measure, v.count_round, sum(v.value) as value, true as complete, v.channel
-      from jsonb_array_elements_text(${units} -> (
-        select e.polity_id::text from result_set s join election e on e.id = s.election_id where s.k = ${set}
-      )) as uk(k)
-      cross join lateral (select * from reporting_unit y where y.k = uk.k::int offset 0) u
+      from result_pool uk
+      cross join lateral (select * from reporting_unit y where y.k = uk.unit_k offset 0) u
       cross join lateral (select * from result_value x where x.result_set_k = ${set} and x.unit_k = u.k offset 0) v
-      where ${POOLED} and (
+      where uk.result_set_k = ${set} and (
           (-(${area}) - 1) / 16 = 0 and u.kind <> 'standard' and ${POOL} = (${sql.param([...POOLS])}::text[])[(-(${area}) - 1) % 16 + 1]
           or u.kind = 'standard' and u.k = -(${area}) - ${sql.raw(String(UNIT_BASE))}
         )
@@ -270,11 +241,11 @@ const fused = (option: SQL, contest: SQL) => sql`
 export const lined = (option: SQL, contest: SQL) => sql`
   (
     select coalesce(m.into_id, l.party) from (select ${fused(option, contest)} as party) l
-    left join entity_merge m on m.entity_id = l.party
+    left join core_merge m on m.entity_id = l.party
   )
 `;
 const pooled = (list: SQL) => sql`
-  exists (
+  (exists (select from pooled_list q where q.option_id = ${list} offset 0) and exists (
     select from contest_option pl
     join contest_option ch on ch.parent_option_id = pl.id and ch.party_id is not null
       and ch.party_id is distinct from pl.party_id
@@ -282,12 +253,13 @@ const pooled = (list: SQL) => sql`
     join result_set ry on ry.id = y.result_set_id and ${latest("ry")}
     where pl.id = ${list} and pl.kind = 'list'
     offset 0
-  )
+  ))
 `;
 const pooledIds = (list: SQL, parent: SQL, kind: SQL) => sql`
   select array(
     select pl.id from contest_option pl
-    where (${kind} = 'list' or ${parent} is not null) and pl.id in (${list}, ${parent}) and pl.kind = 'list' and exists (
+    where (${kind} = 'list' or ${parent} is not null) and pl.id in (${list}, ${parent}) and pl.kind = 'list'
+      and exists (select from pooled_list q where q.option_id = pl.id offset 0) and exists (
       select from contest_option ch
       join outcome y on y.option_id = ch.id and y.kind = 'elected' and y.candidacy_id is null
       where y.result_set_id in (select id from newest)
@@ -347,13 +319,13 @@ const paint = (
   coalesce(
     (select pc.color from ${colors} pc where pc.party_id = ${party} and pc.valid @> ${date}),
     (select pc.color from party_relation r
-      left join entity_merge fm on fm.entity_id = r.from_party_id
-      left join entity_merge tm on tm.entity_id = r.to_party_id
+      left join core_merge fm on fm.entity_id = r.from_party_id
+      left join core_merge tm on tm.entity_id = r.to_party_id
       join party_color pc on pc.party_id = coalesce(tm.into_id, r.to_party_id) and pc.valid @> ${date}
       where r.kind = 'list_vehicle_for' and coalesce(fm.into_id, r.from_party_id) = ${party} and r.election_id in (${elections})
       limit 1),
     (select pc.color from party_affiliation a
-      left join entity_merge bm on bm.entity_id = a.parent_party_id
+      left join core_merge bm on bm.entity_id = a.parent_party_id
       join party_color pc on pc.party_id = coalesce(bm.into_id, a.parent_party_id) and pc.valid @> ${date}
       where a.party_id = ${party} and a.kind = 'regional_branch' and a.valid @> ${date}
       limit 1)
@@ -584,10 +556,10 @@ const sistersTogether = together(
         cross join lateral (
           select o.id, o.party_id from contest_option o where o.contest_id = t.id and o.party_id is not null offset 0
         ) o
-        left join lateral (select m.into_id from entity_merge m where m.entity_id = o.party_id offset 0) pm on true
+        left join lateral (select m.into_id from core_merge m where m.entity_id = o.party_id offset 0) pm on true
         left join party_affiliation b on b.party_id = coalesce(pm.into_id, o.party_id)
           and b.kind = 'regional_branch' and b.valid @> ${day}::date
-        left join entity_merge bm on bm.entity_id = b.parent_party_id
+        left join core_merge bm on bm.entity_id = b.parent_party_id
         where not exists (select from contest k where k.allocation_parent_id = t.id offset 0)
       ),
       winners as materialized (
@@ -1402,7 +1374,7 @@ const crumbIds = async (polity: string, keep: string | null) =>
               join polity_territory t on t.polity_id = y.id and upper_inf(t.valid)
               join area_geometry g on g.area_id = t.area_id and upper_inf(g.valid)
               join polity_parent cp on cp.parent_id = pp.parent_id
-              join polity c on c.id = cp.polity_id and c.kind = 'county' and not exists (select from entity_merge m where m.entity_id = c.id)
+              join polity c on c.id = cp.polity_id and c.kind = 'county' and not exists (select from core_merge m where m.entity_id = c.id)
               join polity_territory ct on ct.polity_id = c.id and upper_inf(ct.valid)
               join area_geometry cg on cg.area_id = ct.area_id and upper_inf(cg.valid)
               where y.id = ${polity}::uuid and y.kind in ('municipality', 'school_district', 'special_district')
@@ -1567,10 +1539,10 @@ export const topped = (input: SQL, isRoot: boolean) => sql`
     from fetched f
     join mains m on m.root = f.root and m.main = f.measure
     join contest_option o on o.k = f.option
-    left join entity_merge pm on pm.entity_id = o.party_id
+    left join core_merge pm on pm.entity_id = o.party_id
     left join lateral (
       select coalesce(em.into_id, cy.person_id) as person
-      from candidacy cy left join entity_merge em on em.entity_id = cy.person_id
+      from candidacy cy left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) em on true
       where cy.option_id in (o.id, o.parent_option_id) and cy.role = 'head'
    and not exists (select from candidacy cz where cz.option_id = cy.option_id and cz.role = 'head' and cz.id <> cy.id)
       order by cy.option_id = o.id desc, cy.id limit 1
@@ -1597,7 +1569,7 @@ export const topped = (input: SQL, isRoot: boolean) => sql`
     ) won
     left join lateral (
       select coalesce(em.into_id, cy.person_id) as person
-      from candidacy cy left join entity_merge em on em.entity_id = cy.person_id
+      from candidacy cy left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) em on true
       where cy.option_id in (o.id, o.parent_option_id) and cy.role = 'head'
       order by cy.option_id = o.id desc, cy.id limit 1
     ) head on true
@@ -1634,7 +1606,7 @@ export const topped = (input: SQL, isRoot: boolean) => sql`
         select coalesce(pm.into_id, o.party_id) as party, o.contest_id
         from candidacy cy
         join contest_option o on o.id = cy.option_id and o.party_id is not null
-        left join entity_merge pm on pm.entity_id = o.party_id
+        left join core_merge pm on pm.entity_id = o.party_id
         where cy.person_id = any(array(select t.person union all select entity_id from entity_merge where into_id = t.person))
       ) y
       order by case when min(y.party::text) over () <> max(y.party::text) over () then (
@@ -1755,15 +1727,20 @@ async function ruled(area: string) {
     `ruled:${area}`,
     async () => {
       const hit = await db.execute<{ id: string }>(sql`
-        select x.id from polity_territory pt
-        join election y on y.polity_id = pt.polity_id and pt.valid @> y.date_from
-        join contest x on x.election_id = y.id
-        where pt.area_id = ${area}::uuid and x.district_area_id is null and x.allocation_parent_id is null
-          and y.kind <> 'by_election'
+        with held as materialized (
+          select y.id from polity_territory pt
+          join election y on y.polity_id = pt.polity_id and pt.valid @> y.date_from
+          where pt.area_id = ${area}::uuid and y.kind <> 'by_election'
+        ),
+        districted as materialized (
+          select distinct z.election_id, z.kind, z.body_id from held join contest z on z.election_id = held.id
+          where z.district_area_id is not null and z.allocation_parent_id is null and z.body_id is not null
+        )
+        select x.id from held join contest x on x.election_id = held.id
+        where x.district_area_id is null and x.allocation_parent_id is null
           and not exists (
-            select from contest z
+            select from districted z
             where z.election_id = x.election_id and z.kind = x.kind and z.body_id = x.body_id
-              and z.district_area_id is not null and z.allocation_parent_id is null
           )
       `);
       const ids = hit.rows.map((row) => row.id);
@@ -2033,7 +2010,7 @@ async function seats(
           small and (inside and others > 0 or not inside and others = 0 and rooted) as yes,
           small and not linked and not fixed.abroad and fixed.parented and not inside
             and (others = 2 and not nested or others = 0 and not rooted) as no,
-          array(
+          case when small and (inside and others > 0 or not inside and others = 0 and rooted) then array(
             select n.text from (
               select kin.id from kin where kin.k < ${area.k}
               union
@@ -2046,7 +2023,7 @@ async function seats(
               join area a on a.k = r.k
             ) z
             left join name n on n.entity_id = z.id and n.kind in ('official', 'english')
-          ) as texts
+          ) end as texts
         from flags
       ) f
     `),
@@ -2169,7 +2146,7 @@ async function offspring(parent: string) {
       }>(sql`
         select a.id, a.k, a.scheme_code as scheme, p.valid::text as valid
         from area_parent p join area a on a.id = p.area_id
-        where p.parent_id = ${parent}::uuid and not exists (select from entity_merge m where m.entity_id = a.id)
+        where p.parent_id = ${parent}::uuid and not exists (select from core_merge m where m.entity_id = a.id)
       `);
       return found.rows;
     },
@@ -2476,7 +2453,7 @@ async function survey(
                 from area_parent p join area a on a.id = p.area_id
                 where p.parent_id = any(${parents})
                   and p.valid @> ${date}::date
-                  and not exists (select from entity_merge m where m.entity_id = a.id)
+                  and not exists (select from core_merge m where m.entity_id = a.id)
                   and a.scheme_code in (${level})
                   and exists (select from boundary_set bs where bs.scheme_code = a.scheme_code and bs.valid @> ${date}::date)
               `,
@@ -3107,7 +3084,6 @@ async function stepped(
   picked: Array<{ k: number; area: number }>,
   step: number,
   facts: keyof typeof FACTS,
-  units: SQL,
 ) {
   const pairs = sql`unnest(${sql.param(picked.map((row) => row.k))}::int[], ${sql.param(picked.map((row) => row.area))}::int[]) as p(set, area)`;
   const [frame, gone, rows] = await Promise.all([
@@ -3128,7 +3104,7 @@ async function stepped(
             with fetched as materialized (
               select r.result_set_k as set, r.area_k as area, r.option_k as option, r.measure, r.count_round, r.value::float8 as value
               from ${pairs}
-              join lateral (${FACTS[facts](sql`p.set`, sql`p.area`, units)}) r on true
+              join lateral (${FACTS[facts](sql`p.set`, sql`p.area`)}) r on true
               where r.measure = any(${COUNTED}) or r.option_k = 0 and r.measure = 2
             ),
             spans as materialized (
@@ -3202,7 +3178,7 @@ async function stepped(
     }>(sql`
       select r.result_set_k as set, r.area_k as area, r.option_k as option, r.measure, r.value::float8 as value, r.complete, r.channel
       from ${pairs}
-      join lateral (${facts === "area" ? FACTS.area(sql`p.set`, sql`p.area`, units, step) : FACTS[facts](sql`p.set`, sql`p.area`, units)}) r on true
+      join lateral (${facts === "area" ? FACTS.area(sql`p.set`, sql`p.area`, step) : FACTS[facts](sql`p.set`, sql`p.area`)}) r on true
       where r.count_round = ${step}::int and (r.measure = any(${COUNTED}) or r.option_k = 0 and r.measure = 2)
     `),
   ]);
@@ -3264,7 +3240,6 @@ type LoadAsk = {
   isFirst: boolean;
   only: Array<number> | null;
   isBrief: boolean;
-  units: Record<string, Array<number>>;
 };
 
 const stander =
@@ -3345,7 +3320,7 @@ async function listOptions(ks: Array<number>, contests: Array<string>) {
           else coalesce(hd.incumbent, false)
         end as incumbent,
         coalesce(hd.person, case when o.parent_option_id is not null then (
-          select (array_agg(coalesce(m.into_id, cy.person_id)))[1] from candidacy cy left join entity_merge m on m.entity_id = cy.person_id
+          select (array_agg(coalesce(m.into_id, cy.person_id)))[1] from candidacy cy left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
           where cy.option_id = o.parent_option_id and cy.role = 'head'
           having count(*) = 1
         ) end) as person,
@@ -3358,7 +3333,7 @@ async function listOptions(ks: Array<number>, contests: Array<string>) {
           ) then oc.seats end as seats
       from base o
       left join post ps on ps.id = o.contest_id
-      left join entity_merge pm on pm.entity_id = o.party_id
+      left join core_merge pm on pm.entity_id = o.party_id
       left join hd on hd.option_id = o.id
       left join lateral (${pooledIds(sql`o.id`, sql`o.parent_option_id`, sql`o.kind::text`)}) pf on true
       left join lateral (
@@ -3423,7 +3398,7 @@ async function listOptions(ks: Array<number>, contests: Array<string>) {
                   join contest_option xo on xo.id = xc.option_id and xo.party_id is not null
                   join contest xk on xk.id = xo.contest_id and xk.party_scope_id is null
                   join election xe on xe.id = xk.election_id
-                  left join entity_merge xm on xm.entity_id = xo.party_id
+                  left join core_merge xm on xm.entity_id = xo.party_id
                   where xc.person_id = cy.person_id and xc.id <> cy.id and not xc.is_independent
                     and (o.alliance_id is null or exists (
                       select from alliance_member am where am.alliance_id = o.alliance_id and am.party_id in (xo.party_id, xm.into_id)
@@ -3433,7 +3408,7 @@ async function listOptions(ks: Array<number>, contests: Array<string>) {
                   order by abs(xe.date_from - (select e.date_from from contest k join election e on e.id = k.election_id where k.id = o.contest_id)), xe.date_from desc
                   limit 1
                 ) nb on cy.member_of_party_id is null and nm.party_id is null and ta.party_id is null
-                left join entity_merge mm on mm.entity_id = coalesce(cy.member_of_party_id, ta.party_id, nm.party_id)
+                left join core_merge mm on mm.entity_id = coalesce(cy.member_of_party_id, ta.party_id, nm.party_id)
                 where o.parent_option_id is null and o.kind in ('candidate', 'ticket') and cy.option_id = o.id and cy.role = 'head' and not cy.is_independent
                   and not exists (select from candidacy cz where cz.option_id = o.id and cz.role = 'head' and cz.id <> cy.id)
                 limit 1
@@ -3502,7 +3477,6 @@ async function listShared(ks: Array<number>, contests: Array<string>) {
 
 async function fetchLoads(asks: Array<LoadAsk>, head: LoadAsk) {
   const { date, facts, isFirst, step, only } = head;
-  const units = sql`${JSON.stringify(head.units)}::jsonb`;
   const rooted = asks.flatMap(({ roots }, request) =>
     roots.map((root) => ({ request, root })),
   );
@@ -3559,7 +3533,7 @@ async function fetchLoads(asks: Array<LoadAsk>, head: LoadAsk) {
             }
             join lateral (
               select count(distinct f.option_k) filter (where f.option_k <> 0) as options
-              from (${FACTS[facts](sql`rs.k`, sql`a.k`, units)}) f where f.measure = any(${COUNTED}) and f.value > 0
+              from (${FACTS[facts](sql`rs.k`, sql`a.k`)}) f where f.measure = any(${COUNTED}) and f.value > 0
               having count(*) > 0
             ) hit on true
             order by rs.request, rs.contest_id, a.k,
@@ -3607,7 +3581,7 @@ async function fetchLoads(asks: Array<LoadAsk>, head: LoadAsk) {
                     and max(r.count_round) filter (where r.measure = any(${COUNTED})) over (partition by p.request, r.result_set_k, r.area_k)
                       > min(r.count_round) filter (where r.measure = any(${COUNTED})) over (partition by p.request, r.result_set_k, r.area_k) as late
                 from unnest(${sql.param(picked.map((row) => row.request))}::int[], ${sql.param(picked.map((row) => row.k))}::int[], ${sql.param(picked.map((row) => row.area))}::int[], ${sql.param(picked.map((row) => row.single))}::boolean[]) as p(request, set, area, single)
-                join lateral (${FACTS[facts](sql`p.set`, sql`p.area`, units)}) r on true
+                join lateral (${FACTS[facts](sql`p.set`, sql`p.area`)}) r on true
                 where (r.measure = any(${COUNTED}) or r.option_k = 0 and (r.measure = 2 or r.measure = 4))
               ),
               flagged as (
@@ -3646,7 +3620,7 @@ async function fetchLoads(asks: Array<LoadAsk>, head: LoadAsk) {
               from flagged r left join whole w on w.request = r.request and w.option = r.option where r.rank is not null or w.total is not null
             `),
           )
-        : (await stepped(picked, step, facts, units)).map((row) => ({
+        : (await stepped(picked, step, facts)).map((row) => ({
             ...row,
             request: 0,
           }));
@@ -3738,8 +3712,8 @@ async function fetchLoads(asks: Array<LoadAsk>, head: LoadAsk) {
             cross join lateral (select o.id from contest_option o where o.contest_id = g.id offset 0) o
             join candidacy cy on cy.option_id = o.id
             join candidacy_nomination n on n.candidacy_id = cy.id and n.kind in ('endorsed', 'supported')
-            left join entity_merge pm on pm.entity_id = n.party_id
-            left join entity_merge m on m.entity_id = cy.person_id
+            left join core_merge pm on pm.entity_id = n.party_id
+            left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
             order by 1, 2, 3
           `)
           .then(rowsOf),
@@ -3750,7 +3724,7 @@ async function fetchLoads(asks: Array<LoadAsk>, head: LoadAsk) {
             select distinct on (m.alliance_id) m.alliance_id as alliance, coalesce(pm.into_id, m.party_id) as party, w.wins
             from alliance_member m
             join alliance al on al.id = m.alliance_id
-            left join entity_merge pm on pm.entity_id = m.party_id
+            left join core_merge pm on pm.entity_id = m.party_id
             cross join lateral (
               select count(*)::int as wins
               from election e
@@ -3828,7 +3802,7 @@ async function fetchLoads(asks: Array<LoadAsk>, head: LoadAsk) {
               from (select distinct ids, id from asked) p
                 left join lateral (
                   select coalesce(m.into_id, a.parent_party_id) as parent from party_affiliation a
-                  left join entity_merge m on m.entity_id = a.parent_party_id
+                  left join core_merge m on m.entity_id = a.parent_party_id
                   where a.party_id = p.id and a.kind = 'regional_branch' and a.valid @> ${date}::date
                   limit 1
                 ) b on true,
@@ -4279,18 +4253,6 @@ async function load(
     isFirst,
     only,
     isBrief,
-    units:
-      facts === "pool"
-        ? await unlocated(
-            rowsOf(
-              await db.execute<{ polity: string }>(sql`
-                select distinct e.polity_id::text as polity from contest c
-                join election e on e.id = c.election_id
-                where c.id = any(${sql.param(roots)}::uuid[])
-              `),
-            ).map((row) => row.polity),
-          )
-        : {},
   };
   return assembleLoad(
     step == null && only == null
@@ -4580,7 +4542,7 @@ async function gather(ids: Array<string>, date: string | null) {
     join outcome x on x.result_set_id = rs.id and x.candidacy_id is null and (x.seats > 0 or (x.seats is null and x.kind in ('elected', 'won')))
     join contest_option o on o.id = x.option_id
     cross join lateral (select coalesce(o.party_id, ${fused(sql`o.id`, sql`o.contest_id`)}) as party offset 0) lp
-    left join entity_merge pm on pm.entity_id = lp.party
+    left join core_merge pm on pm.entity_id = lp.party
     left join lateral (
       select cy.person_id, cy.list_position,
         exists (
@@ -4593,7 +4555,7 @@ async function gather(ids: Array<string>, date: string | null) {
         ) as elected
       from candidacy cy where cy.option_id = o.id and cy.role in ('head', 'list_member')
     ) y on true
-    left join entity_merge m on m.entity_id = y.person_id
+    left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = y.person_id offset 0) m on true
     where c.id = any(${sql.param(leaves.rows.map((row) => row.id))}::uuid[])
   `);
   const options = new Map<string, Holder>();
@@ -5343,8 +5305,6 @@ async function places(
   grouping: Grouping = "option",
   round: number | null = null,
 ): Promise<v.InferOutput<typeof Places>> {
-  const strays = unlocated([contest.polity]);
-  strays.catch(() => null);
   const day = contest.date ?? "infinity";
   const surveying = surveyed(contest.id, area, isRoot, day, true);
   const found = await surveying;
@@ -5786,12 +5746,8 @@ async function places(
           ),
           loose as materialized (
             select u.id, u.k, u.kind
-            from jsonb_array_elements_text(${JSON.stringify(
-              await strays,
-            )}::jsonb -> (
-              select e.polity_id::text from contest c join election e on e.id = c.election_id where c.id = ${contest.root}::uuid
-            )) as uk(k)
-            join reporting_unit u on u.k = uk.k::int
+            from (select distinct p.unit_k from sets join result_pool p on p.result_set_k = sets.k) uk
+            join reporting_unit u on u.k = uk.unit_k
           ),
           short as materialized (
             select ${isRoot && contest.id === contest.root && contest.place?.k === area.k ? sql`true` : sql`false`} and exists (select from loose) and (
@@ -6263,8 +6219,8 @@ async function tabulate(
           join contest_option o on o.contest_id = c.id
           cross join lateral (select ${won(sql`rs.id`, sql`o.id`)} as seats) w
           left join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-          left join entity_merge m on m.entity_id = cy.person_id
-          left join entity_merge pm on pm.entity_id = o.party_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
+          left join core_merge pm on pm.entity_id = o.party_id
           where c.id = any(${sql.param(owners)}::uuid[]) and c.magnitude > 1 and w.seats > 0
         `);
   const chosenOnes = new Set(
@@ -6351,8 +6307,8 @@ async function tabulate(
               select c.person_id from candidacy c
               where c.option_id = o.id and c.role = 'head' order by c.id limit 1
             ) cy on true
-            left join entity_merge m on m.entity_id = cy.person_id
-            left join entity_merge pm on pm.entity_id = o.party_id
+            left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
+            left join core_merge pm on pm.entity_id = o.party_id
             left join lateral (
               select sum(r.value) as votes from result_rollup r
               where r.result_set_k = rs.k and r.area_k = spot.k
@@ -6666,9 +6622,9 @@ async function tabulate(
         o.ballot_label as ballot
       from outcome x
       join contest_option o on o.id = x.option_id
-      left join entity_merge pm on pm.entity_id = o.party_id
+      left join core_merge pm on pm.entity_id = o.party_id
       left join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-      left join entity_merge m on m.entity_id = cy.person_id
+      left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
       where x.result_set_id = rs.id and x.kind in ('elected', 'won')
       order by x.seats desc nulls last, o.k limit 1
     ) w on true
@@ -6676,7 +6632,7 @@ async function tabulate(
       select s.party from tenure t
       join lateral (
         select coalesce(pm.into_id, ta.party_id) as party from tenure_affiliation ta
-        left join entity_merge pm on pm.entity_id = ta.party_id
+        left join core_merge pm on pm.entity_id = ta.party_id
         where ta.tenure_id = t.id and ta.kind = 'party'
         order by lower(ta.valid) nulls first, ta.party_id is null limit 1
       ) s on true
@@ -8514,7 +8470,7 @@ async function electors(id: string) {
       join result_set hs on hs.contest_id = h.id and ${latest("hs")}
       join outcome oc on oc.result_set_id = hs.id and oc.kind in ('elected', 'won')
       join candidacy cy on cy.option_id = oc.option_id and cy.role = 'head'
-      left join entity_merge m on m.entity_id = cy.person_id
+      left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
       where h.previous_round_id = ec.id
       limit 1
     ) h on true
@@ -8546,11 +8502,11 @@ async function electors(id: string) {
         (select array_agg(distinct oc.kind::text) from outcome oc where oc.result_set_id = ${held.set}::uuid and oc.option_id = o.id) as outcomes
       from contest_option o
       left join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-      left join entity_merge pm on pm.entity_id = cy.person_id
-      left join entity_merge om on om.entity_id = o.party_id
+      left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) pm on true
+      left join core_merge om on om.entity_id = o.party_id
       left join party_affiliation br on br.party_id = coalesce(om.into_id, o.party_id)
         and br.kind = 'regional_branch' and br.valid @> ${held.date}::date
-      left join entity_merge bm on bm.entity_id = br.parent_party_id
+      left join core_merge bm on bm.entity_id = br.parent_party_id
       cross join lateral (select coalesce(bm.into_id, br.parent_party_id, om.into_id, o.party_id) as party) p
       where o.contest_id = ${held.contest}::uuid
     `),
@@ -8561,7 +8517,7 @@ async function electors(id: string) {
         from result_set rs
         join outcome oc on oc.result_set_id = rs.id and oc.kind in ('won', 'elected') and oc.seats > 0 and oc.candidacy_id is null
         join candidacy cy on cy.option_id = oc.option_id and cy.role = 'head'
-        left join entity_merge m on m.entity_id = cy.person_id
+        left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
         where rs.contest_id = ${held.popular}::uuid and ${latest("rs")}
         group by 1
       `),
@@ -8828,7 +8784,7 @@ export const contests = {
         options as (
           select o.k from contest_option o join tree on tree.id = o.contest_id
           left join candidacy cy on cy.option_id = o.id
-          left join entity_merge pm on pm.entity_id = o.party_id
+          left join core_merge pm on pm.entity_id = o.party_id
           where ${input.key}::text is null
             or 'party:' || coalesce(pm.into_id, o.party_id)::text = ${input.key}
             or 'person:' || cy.person_id::text = ${input.key}
@@ -9687,7 +9643,7 @@ export const contests = {
             seats: number | null;
           }>(sql`
              select distinct on (o.k) o.id as key, x.seats, rs.kind::text, coalesce(pm.into_id, o.party_id) as party, o.ballot_label as label,
-               (select coalesce(m.into_id, cy.person_id) from candidacy cy left join entity_merge m on m.entity_id = cy.person_id
+               (select coalesce(m.into_id, cy.person_id) from candidacy cy left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
                 where cy.option_id in (o.id, o.parent_option_id) and cy.role = 'head'
             and not exists (select from candidacy cz where cz.option_id = cy.option_id and cz.role = 'head' and cz.id <> cy.id)
                 order by cy.option_id = o.id desc, cy.id limit 1) as person,
@@ -9696,7 +9652,7 @@ export const contests = {
              join outcome x on x.result_set_id = rs.id and x.candidacy_id is null and x.kind <> 'declined'
              join contest_option o on o.id = x.option_id
              left join outcome d on d.result_set_id = rs.id and d.option_id = o.id and d.candidacy_id is null and d.kind = 'declined'
-             left join entity_merge pm on pm.entity_id = o.party_id
+             left join core_merge pm on pm.entity_id = o.party_id
              where ${isRoot}::boolean and rs.contest_id = ${contest.id}::uuid and ${latest("rs")}
                and (rs.kind <> 'counted' or not exists (select from result_rollup r where r.result_set_k = rs.k offset 0))
              order by o.k, array_position(array['elected', 'won', 'advanced', 'tied', 'withdrew', 'disqualified']::outcome_kind[], x.kind)
@@ -10058,7 +10014,7 @@ export const contests = {
                 from prior
                 join contest_option o on o.contest_id = prior.id
                 join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-                left join entity_merge m on m.entity_id = cy.person_id
+                left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
                 join outcome x on x.option_id = o.id and x.kind in ('elected', 'won') and x.candidacy_id is null
                 join result_set xs on xs.id = x.result_set_id and ${latest("xs")}
               ),
@@ -10080,14 +10036,14 @@ export const contests = {
               from contest_option o
               left join candidacy cy on cy.option_id = o.id and cy.role = 'head'
                 and not exists (select from candidacy cz where cz.option_id = o.id and cz.role = 'head' and cz.id <> cy.id)
-              left join entity_merge m on m.entity_id = cy.person_id
+              left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
               left join lateral (
                 select n.party_id from candidacy_nomination n
                 where n.candidacy_id = cy.id and n.kind = 'nominated'
                 order by n.party_id
                 limit 1
               ) n on true
-              left join entity_merge pm on pm.entity_id = coalesce(o.party_id, cy.member_of_party_id, n.party_id)
+              left join core_merge pm on pm.entity_id = coalesce(o.party_id, cy.member_of_party_id, n.party_id)
               cross join lateral (
                 select coalesce(pm.into_id, o.party_id, cy.member_of_party_id, n.party_id) as party
               ) p
@@ -10114,7 +10070,7 @@ export const contests = {
             end as "isIncumbent"
           from k join contest_option o on o.contest_id = k.id and o.parent_option_id is null
           join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-          left join entity_merge m on m.entity_id = cy.person_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
         ),
         decided as (
           select x.option_id, x.kind from outcome x
@@ -10387,7 +10343,7 @@ export const contests = {
             and d.district_valid @> coalesce(bs.valid_from, ${day}::date) and d.county_valid @> ${day}::date
             and (d.share >= 0.98 or d.rest <= 0.02)
           join polity_territory pt on pt.area_id = d.county_area_id and pt.valid @> ${day}::date
-            and not exists (select from entity_merge m where m.entity_id = pt.polity_id)
+            and not exists (select from core_merge m where m.entity_id = pt.polity_id)
           where c.id = ${contest.root}::uuid and c.district_area_id = ${area.id}::uuid
           limit 1
         `);
@@ -10427,9 +10383,9 @@ export const contests = {
           from outcome x
           join result_set rs on rs.id = x.result_set_id and ${latest("rs")}
           join contest_option o on o.id = x.option_id
-          left join entity_merge pm on pm.entity_id = o.party_id
+          left join core_merge pm on pm.entity_id = o.party_id
           left join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-          left join entity_merge m on m.entity_id = cy.person_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
           where rs.contest_id = ${above.id}::uuid and x.kind in ('won', 'elected') and x.candidacy_id is null
           group by 1, 2, 3
         `);
@@ -10565,16 +10521,16 @@ export const contests = {
         }>(sql`
           select coalesce(fm.into_id, r.from_party_id) as from, coalesce(tm.into_id, r.to_party_id) as to, r.kind::text
           from party_relation r
-          left join entity_merge fm on fm.entity_id = r.from_party_id
-          left join entity_merge tm on tm.entity_id = r.to_party_id
+          left join core_merge fm on fm.entity_id = r.from_party_id
+          left join core_merge tm on tm.entity_id = r.to_party_id
           where r.to_party_id is not null
             and (r.date is null or r.date <= greatest(${contest.date ?? "infinity"}::date, ${chosen?.date ?? null}::date))
             and (r.election_id is null or r.election_id in (${contest.election}::uuid, ${chosen?.election ?? null}::uuid))
           union all
           select coalesce(fm.into_id, a.party_id), coalesce(tm.into_id, a.parent_party_id), a.kind::text
           from party_affiliation a
-          left join entity_merge fm on fm.entity_id = a.party_id
-          left join entity_merge tm on tm.entity_id = a.parent_party_id
+          left join core_merge fm on fm.entity_id = a.party_id
+          left join core_merge tm on tm.entity_id = a.parent_party_id
           where a.kind = 'regional_branch' and a.valid @> ${contest.date ?? "infinity"}::date
         `);
         const relationLabels = await names([
@@ -10836,11 +10792,11 @@ export const contests = {
               select pt.area_id from polity_territory pt where pt.polity_id = e.polity_id and pt.valid @> e.date_from limit 1
             ))
           ) ar on true
-          left join entity_merge pm on pm.entity_id = o.party_id
+          left join core_merge pm on pm.entity_id = o.party_id
           cross join lateral (select coalesce(pm.into_id, o.party_id) as party) x
           left join lateral (
             select coalesce(em.into_id, cy.person_id) as person
-            from candidacy cy left join entity_merge em on em.entity_id = cy.person_id
+            from candidacy cy left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) em on true
             where cy.option_id = o.id and cy.role = 'head' order by cy.id limit 1
           ) head on true
           where c.id = any(${sql.param(ranks)}::uuid[]) and c.magnitude > 1
@@ -11132,7 +11088,7 @@ export const contests = {
                   select json_agg(json_build_object(
                     'party', coalesce(nm.into_id, n.party_id), 'option', n.k, 'label', n.ballot_label,
                     'person', (select coalesce(m.into_id, ca.person_id) from candidacy ca
-                      left join entity_merge m on m.entity_id = ca.person_id
+                      left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = ca.person_id offset 0) m on true
                       where ca.option_id = n.id and ca.role = 'head' limit 1),
                     'color', ${paint(sql`coalesce(nm.into_id, n.party_id)`, sql`${contest.election}::uuid`, sql`p.day`)},
                     'independent', exists (select from candidacy cy where cy.option_id = n.id and cy.role = 'head' and cy.is_independent),
@@ -11144,7 +11100,7 @@ export const contests = {
                     from (select distinct z.option_id from outcome z where z.result_set_id = hs.id) y
                   ) h
                   join contest_option n on n.id = h.option_id
-                  left join entity_merge nm on nm.entity_id = n.party_id
+                  left join core_merge nm on nm.entity_id = n.party_id
                   where hs.contest_id = p.id and ${latest("hs")} and h.seats > 0
                 ) as held
               from peers p
@@ -11152,7 +11108,7 @@ export const contests = {
               left join lateral (
                 select coalesce(pm.into_id, o.party_id) as party, o.k as option, o.ballot_label as label,
                   (select coalesce(m.into_id, ca.person_id) from candidacy ca
-                    left join entity_merge m on m.entity_id = ca.person_id
+                    left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = ca.person_id offset 0) m on true
                     where ca.option_id = o.id and ca.role = 'head' limit 1) as person,
                   exists (select from candidacy cy where cy.option_id = o.id and cy.role = 'head' and cy.is_independent) as independent,
                   t.first, t.second, t.valid, t.decided
@@ -11197,7 +11153,7 @@ export const contests = {
                   ) r
                 ) t
                 join contest_option o on o.k = t.top
-                left join entity_merge pm on pm.entity_id = o.party_id
+                left join core_merge pm on pm.entity_id = o.party_id
               ) w on true
               order by p.k, p.id
             `);
@@ -11412,7 +11368,7 @@ export const contests = {
         const declared = await db.execute<{ party: string; seats: number }>(sql`
           select coalesce(pm.into_id, o.party_id) as party, sum(r.value)::int as seats
           from contest_option o
-          left join entity_merge pm on pm.entity_id = o.party_id
+          left join core_merge pm on pm.entity_id = o.party_id
           join result_set rs on rs.contest_id = o.contest_id and ${latest("rs")}
           cross join lateral (
             select r.value from result_rollup r
@@ -11750,8 +11706,8 @@ export const contests = {
           from candidacy_nomination n
           join candidacy cy on cy.id = n.candidacy_id and cy.role = 'head'
           join contest_option o on o.id = cy.option_id
-          left join entity_merge m on m.entity_id = cy.person_id
-          left join entity_merge pm on pm.entity_id = n.party_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
+          left join core_merge pm on pm.entity_id = n.party_id
           where o.contest_id = ${contest.id}::uuid
         `),
         (async () => {
@@ -12545,7 +12501,7 @@ export const contests = {
               (ST_YMin(o.geom) - ST_YMax(o.geom)) * 0.2
             )::geometry
           ) f
-          join area a on a.id = f.area_id and not exists (select from entity_merge m where m.entity_id = a.id)
+          join area a on a.id = f.area_id and not exists (select from core_merge m where m.entity_id = a.id)
           join scheme s on s.code = a.scheme_code
           cross join own o
           cross join cap
@@ -14481,8 +14437,8 @@ export const contests = {
               select from outcome x join result_set r on r.id = x.result_set_id and ${latest("r")}
               where x.candidacy_id = cy.id and x.kind = 'elected'
             ))) or (o.kind in ('others', 'independents') and cy.role = 'head'))
-          left join entity_merge m on m.entity_id = cy.person_id
-          left join entity_merge pm on pm.entity_id = o.party_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
+          left join core_merge pm on pm.entity_id = o.party_id
           left join lateral (
             select rs.id from result_set rs
             where rs.contest_id = o.contest_id and ${latest("rs")}
@@ -14520,9 +14476,9 @@ export const contests = {
           from contest_option l
           join contest_option o on o.parent_option_id = l.id
           left join candidacy cy on cy.option_id = o.id and cy.role in ('head', 'list_member') and o.kind = 'candidate'
-          left join entity_merge lm on lm.entity_id = l.party_id
-          left join entity_merge om on om.entity_id = o.party_id
-          left join entity_merge m on m.entity_id = cy.person_id
+          left join core_merge lm on lm.entity_id = l.party_id
+          left join core_merge om on om.entity_id = o.party_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
           left join lateral (
             select x.kind, x.notes from outcome x join result_set rs on rs.id = x.result_set_id and ${latest("rs")}
             where x.option_id = o.id and x.kind in ('elected', 'withdrew', 'disqualified')
@@ -14591,7 +14547,7 @@ export const contests = {
         db.execute<{ person: string; contest: string }>(sql`
           select distinct on (coalesce(m.into_id, cy.person_id)) coalesce(m.into_id, cy.person_id) as person, c.id as contest
           from candidacy cy
-          left join entity_merge m on m.entity_id = cy.person_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
           join contest_option o on o.id = cy.option_id
           join contest c on c.id = o.contest_id
           join result_set rs on rs.contest_id = c.id and ${latest("rs")}
@@ -14611,8 +14567,8 @@ export const contests = {
             coalesce(pm.into_id, p.person_id) as predecessor, p.ended_via::text as via
           from tenure t
           join tenure p on p.id = t.succeeds_tenure_id
-          left join entity_merge m on m.entity_id = t.person_id
-          left join entity_merge pm on pm.entity_id = p.person_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = t.person_id offset 0) m on true
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = p.person_id offset 0) pm on true
           where t.contest_id = ${contest.id}::uuid and t.acquired_via = 'list_replacement'
           order by t.from_date
         `),
@@ -15281,7 +15237,7 @@ async function explain(
     from own
     join contest_option o on o.contest_id = own.id
     join tallied t on t.option_k = o.k
-    left join entity_merge pm on pm.entity_id = o.party_id
+    left join core_merge pm on pm.entity_id = o.party_id
     left join lateral (
       select coalesce(m.into_id, cy.person_id) as person, (
           select lower(pp.valid)::text from person_party_membership pp
@@ -15292,7 +15248,7 @@ async function explain(
       from candidacy cy
       join chosen on true
       join outcome x on x.result_set_id = chosen.id and x.candidacy_id = cy.id and x.kind = 'elected'
-      left join entity_merge m on m.entity_id = cy.person_id
+      left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
       where cy.option_id = o.id and cy.is_independent
       limit 1
     ) i on true
@@ -15334,7 +15290,7 @@ async function explain(
           where x.result_set_k = rs.k and x.area_k = s.k and x.measure = 1 and x.count_round = 0 and x.option_k is not null offset 0
         ) r
         join contest_option o on o.k = r.option_k
-        left join entity_merge pm on pm.entity_id = o.party_id
+        left join core_merge pm on pm.entity_id = o.party_id
       )
       select party, (sum(value) / nullif((select sum(value) from votes), 0))::float8 as share
       from votes where party is not null group by party
@@ -15558,7 +15514,7 @@ async function universe(
       ) holder
       join area_parent p on p.parent_id = holder.id and p.valid @> ${day}::date
       join area a on a.id = p.area_id and a.scheme_code = ${level}
-      where not exists (select from entity_merge m where m.entity_id = a.id)
+      where not exists (select from core_merge m where m.entity_id = a.id)
     )
     select distinct candidate.id, candidate.k, candidate.held, false as outside,
       not candidate.held and (select b.party_scope_id is not null and b.kind <> 'indirect' from base b) as pending,
@@ -15589,9 +15545,9 @@ async function universe(
             unused: boolean;
           }>(sql`
             with l1 as materialized (${beneath(sql`select p.area_id as id from area_parent p where p.parent_id = ${area}::uuid and p.valid @> ${day}::date`)}),
-            l2 as materialized (${beneath(sql`select p.area_id as id from l1 u join area_parent p on p.parent_id = u.id where u.scheme <> ${level} and p.valid @> ${day}::date`)}),
-            l3 as materialized (${beneath(sql`select p.area_id as id from l2 u join area_parent p on p.parent_id = u.id where u.scheme <> ${level} and p.valid @> ${day}::date`)}),
-            l4 as materialized (${beneath(sql`select p.area_id as id from l3 u join area_parent p on p.parent_id = u.id where u.scheme <> ${level} and p.valid @> ${day}::date`)}),
+            l2 as materialized (${beneath(sql`select p.area_id as id from l1 u cross join lateral (select p.area_id from area_parent p where p.parent_id = u.id and p.valid @> ${day}::date offset 0) p where u.scheme <> ${level}`)}),
+            l3 as materialized (${beneath(sql`select p.area_id as id from l2 u cross join lateral (select p.area_id from area_parent p where p.parent_id = u.id and p.valid @> ${day}::date offset 0) p where u.scheme <> ${level}`)}),
+            l4 as materialized (${beneath(sql`select p.area_id as id from l3 u cross join lateral (select p.area_id from area_parent p where p.parent_id = u.id and p.valid @> ${day}::date offset 0) p where u.scheme <> ${level}`)}),
             found as materialized (
               select distinct id, k from (
                 select id, k, scheme from l1 union all select id, k, scheme from l2
@@ -15637,7 +15593,7 @@ function beneath(from: SQL) {
   return sql`
     select a.id, a.k, a.scheme from (${from} order by 1) d
     cross join lateral (select a.id, a.k, a.scheme_code as scheme from area a where a.id = d.id offset 0) a
-    where not exists (select from entity_merge m where m.entity_id = a.id offset 0)
+    where not exists (select from core_merge m where m.entity_id = a.id offset 0)
   `;
 }
 
@@ -16067,7 +16023,7 @@ export async function crownChunk(election: string, chunk: Array<string>) {
         select coalesce(pm.into_id, o.party_id) as party, o.ballot_label as label, ar.id as area, pick.led,
           (select f.kind::text from office f where f.id = c.office_id) as office,
           coalesce(tl.persons[at.i], (
-            select coalesce(m.into_id, cy.person_id) from candidacy cy left join entity_merge m on m.entity_id = cy.person_id
+            select coalesce(m.into_id, cy.person_id) from candidacy cy left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
             where cy.option_id = pick.id and cy.role = 'head' order by cy.id limit 1
           )) as person,
           ${paint(sql`coalesce(pm.into_id, o.party_id)`, sql`select ${election}::uuid`, sql`k.date_from`)} as color,
@@ -16102,9 +16058,9 @@ export async function crownChunk(election: string, chunk: Array<string>) {
             offset 0
           ) t
           join contest_option q on q.k = t.option_k
-          left join entity_merge qm on qm.entity_id = q.party_id
+          left join core_merge qm on qm.entity_id = q.party_id
           left join lateral (
-            select coalesce(m.into_id, cy.person_id) as person from candidacy cy left join entity_merge m on m.entity_id = cy.person_id
+            select coalesce(m.into_id, cy.person_id) as person from candidacy cy left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
             where cy.option_id = q.id and cy.role = 'head' order by cy.id limit 1
           ) qp on true
         ) tl
@@ -16124,7 +16080,7 @@ export async function crownChunk(election: string, chunk: Array<string>) {
           union all
           select o.party_id, o.ballot_label from contest_option o where o.id = pick.id and at.i is null
         ) o
-        left join entity_merge pm on pm.entity_id = o.party_id
+        left join core_merge pm on pm.entity_id = o.party_id
         where c.election_id = k.id and c.kind = 'office'
         order by c.id limit 1
       ) w on true
@@ -16441,7 +16397,7 @@ export async function alliances(election: string) {
       cross join lateral (select o.alliance_id from contest_option o where o.contest_id = c.id and o.alliance_id is not null offset 0) o
     ) a
     join alliance_member m on m.alliance_id = a.alliance_id
-    left join entity_merge pm on pm.entity_id = m.party_id
+    left join core_merge pm on pm.entity_id = m.party_id
     cross join lateral (values (m.party_id), (pm.into_id)) x(id)
     where x.id is not null
     group by a.alliance_id
@@ -16889,10 +16845,10 @@ export async function races(
                     join result_set rs on rs.contest_id = c.id and ${latest("rs")}
                     join outcome x on x.result_set_id = rs.id and x.kind in ('elected', 'won') and x.candidacy_id is null
                     join contest_option o on o.id = x.option_id
-                    left join entity_merge pm on pm.entity_id = o.party_id
+                    left join core_merge pm on pm.entity_id = o.party_id
                     left join party_affiliation br on br.party_id = coalesce(pm.into_id, o.party_id)
                       and br.kind = 'regional_branch' and br.valid @> e.date_from
-                    left join entity_merge bm on bm.entity_id = br.parent_party_id
+                    left join core_merge bm on bm.entity_id = br.parent_party_id
                     where c.id = any(${sql.param(roots)}::uuid[])
                     group by 1
                   `),
@@ -16930,11 +16886,11 @@ export async function races(
                           cy.member_of_party_id
                         ) as party_id
                       ) n
-                      left join entity_merge lm on lm.entity_id = o.alliance_id
-                      left join entity_merge pm on pm.entity_id = n.party_id
+                      left join core_merge lm on lm.entity_id = o.alliance_id
+                      left join core_merge pm on pm.entity_id = n.party_id
                       left join party_affiliation br on br.party_id = coalesce(pm.into_id, n.party_id)
                         and br.kind = 'regional_branch' and br.valid @> e.date_from
-                      left join entity_merge bm on bm.entity_id = br.parent_party_id
+                      left join core_merge bm on bm.entity_id = br.parent_party_id
                       where c.id = any(${sql.param(roots)}::uuid[]) and n.party_id is not null
                         and (o.party_id is null or (x.candidacy_id is not null and n.party_id <> o.party_id and exists (
                           select from alliance_member am where am.alliance_id = o.alliance_id and am.party_id = n.party_id)))
@@ -16970,10 +16926,10 @@ export async function races(
                 join result_set rs on rs.contest_id = c.id and ${latest("rs")} and rs.kind = 'tacit'
                 join outcome x on x.result_set_id = rs.id and x.kind in ('elected', 'won') and x.candidacy_id is null
                 join contest_option o on o.id = x.option_id
-                left join entity_merge pm on pm.entity_id = o.party_id
+                left join core_merge pm on pm.entity_id = o.party_id
                 left join party_affiliation br on br.party_id = coalesce(pm.into_id, o.party_id)
                   and br.kind = 'regional_branch' and br.valid @> e.date_from
-                left join entity_merge bm on bm.entity_id = br.parent_party_id
+                left join core_merge bm on bm.entity_id = br.parent_party_id
                 where c.id = any(${sql.param(roots)}::uuid[])
               )
               select party, count(*)::int as seats,
@@ -16999,10 +16955,10 @@ export async function races(
               join contest_option o on o.id = x.option_id and o.kind = 'candidate'
               join candidacy cy on cy.option_id = o.id
               left join name n on n.entity_id = cy.person_id and n.is_preferred
-              left join entity_merge pm on pm.entity_id = o.party_id
+              left join core_merge pm on pm.entity_id = o.party_id
               left join party_affiliation br on br.party_id = coalesce(pm.into_id, o.party_id)
                 and br.kind = 'regional_branch' and br.valid @> e.date_from
-              left join entity_merge bm on bm.entity_id = br.parent_party_id
+              left join core_merge bm on bm.entity_id = br.parent_party_id
               where c.id = any(${sql.param(roots)}::uuid[])
               group by cy.person_id, 1
               having count(distinct c.id) > 1
@@ -17143,7 +17099,7 @@ export async function races(
                 where (select k.kind from contest k where k.id = w.contest) is distinct from 'body_seats'
                   or (
                     select coalesce(sum(l.seats), 0) from winners l
-                    join contest lc on lc.id = l.contest and lc.kind = 'list_allocation'
+                    where exists (select from contest lc where lc.id = l.contest and lc.kind = 'list_allocation' offset 0)
                   ) < 0.9 * coalesce((select seats from sized), 0)
               ),
               leads as (
@@ -17166,7 +17122,7 @@ export async function races(
                 select distinct coalesce(m.into_id, o.party_id) as party
                 from contest c
                 join contest_option o on o.contest_id = c.id and o.party_id is not null
-                left join entity_merge m on m.entity_id = o.party_id
+                left join core_merge m on m.entity_id = o.party_id
                 join outcome x on x.option_id = o.id and x.kind in ('elected', 'won') and x.candidacy_id is null
                 join result_set rs on rs.id = x.result_set_id and ${latest("rs")}
                 where c.election_id = ${head.election}::uuid and (c.body_id = ${head.owner}::uuid or (c.body_id is null and c.office_id = ${head.owner}::uuid))
@@ -17179,17 +17135,17 @@ export async function races(
                 (select day::text from last) as day
               from counted w
               left join leads ld on ld.parent = w.id
-              left join entity_merge pm on pm.entity_id = coalesce(w.party_id, ld.party_id)
+              left join core_merge pm on pm.entity_id = coalesce(w.party_id, ld.party_id)
               left join party_affiliation br on br.party_id = coalesce(pm.into_id, w.party_id, ld.party_id)
                 and br.kind = 'regional_branch' and br.valid @> (select day from last)
-              left join entity_merge bm on bm.entity_id = br.parent_party_id
+              left join core_merge bm on bm.entity_id = br.parent_party_id
               left join lateral (
                 select n.party from party_relation r
                 cross join lateral (
                   select case when r.kind in ('successor_of', 'list_vehicle_for') then r.to_party_id else r.from_party_id end as old,
                     case when r.kind in ('successor_of', 'list_vehicle_for') then r.from_party_id else r.to_party_id end as new
                 ) d
-                left join entity_merge nm on nm.entity_id = d.new
+                left join core_merge nm on nm.entity_id = d.new
                 cross join lateral (select coalesce(nm.into_id, d.new) as party) n
                 where (
                     (r.kind in ('merged_into', 'absorbed_by', 'successor_of')
@@ -17206,10 +17162,10 @@ export async function races(
               select distinct coalesce(bm.into_id, br.parent_party_id, pm.into_id, o.party_id), 0, 0, false, null::int, null::text
               from tree t
               join contest_option o on o.contest_id = t.id and o.party_id is not null
-              left join entity_merge pm on pm.entity_id = o.party_id
+              left join core_merge pm on pm.entity_id = o.party_id
               left join party_affiliation br on br.party_id = coalesce(pm.into_id, o.party_id)
                 and br.kind = 'regional_branch' and br.valid @> (select day from last)
-              left join entity_merge bm on bm.entity_id = br.parent_party_id
+              left join core_merge bm on bm.entity_id = br.parent_party_id
             `),
       ]);
       const direct = totals.get(place.k);
@@ -17328,7 +17284,7 @@ export async function races(
                   from result_set rs
                   join outcome x on x.result_set_id = rs.id and x.kind in ('won', 'elected') and x.candidacy_id is null and x.seats > 0
                   join contest_option o on o.id = x.option_id
-                  left join entity_merge pm on pm.entity_id = o.party_id
+                  left join core_merge pm on pm.entity_id = o.party_id
                   where rs.contest_id = ${allot}::uuid and ${latest("rs")}
                   group by 1
                 ) d
@@ -17467,7 +17423,7 @@ export async function races(
                       select json_agg(json_build_object('person', coalesce(fm.into_id, fc.person_id), 'party', coalesce(fo.party_id, fc.member_of_party_id), 'isIncumbent', fc.is_incumbent) order by fo.ballot_position nulls last, fo.k)
                       from contest_option fo
                       join candidacy fc on fc.option_id = fo.id and fc.role = 'head'
-                      left join entity_merge fm on fm.entity_id = fc.person_id
+                      left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = fc.person_id offset 0) fm on true
                       where fo.contest_id = c.id and fo.kind = 'candidate'
                     ) end as field,
                     case when f.person is null and g.runoff is null then (
@@ -17478,7 +17434,7 @@ export async function races(
                           from result_set ds
                           join outcome dx on dx.result_set_id = ds.id and dx.kind in ('won', 'elected') and dx.candidacy_id is null and dx.seats > 0
                           join contest_option dop on dop.id = dx.option_id
-                          left join entity_merge dm on dm.entity_id = dop.party_id
+                          left join core_merge dm on dm.entity_id = dop.party_id
                           where ds.contest_id = c.id and ${latest("ds")}
                           group by 1
                         )
@@ -17487,12 +17443,12 @@ export async function races(
                         select dt.party, least(count(*), c.magnitude - (select sum(seats) from held))::int from (
                           select distinct on (coalesce(tm.into_id, t.person_id)) (
                             select coalesce(am.into_id, ta.party_id) from tenure_affiliation ta
-                            left join entity_merge am on am.entity_id = ta.party_id
+                            left join core_merge am on am.entity_id = ta.party_id
                             where ta.tenure_id = t.id and ta.kind = 'party'
                             order by lower(ta.valid) nulls first, ta.party_id is null limit 1
                           ) as party
                           from tenure t
-                          left join entity_merge tm on tm.entity_id = t.person_id
+                          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = t.person_id offset 0) tm on true
                           where t.contest_id = c.id
                           order by coalesce(tm.into_id, t.person_id), 1 nulls last
                         ) dt
@@ -17508,12 +17464,12 @@ export async function races(
                         select distinct on (v.person) v.person, v.party from (
                           select coalesce(tm.into_id, t.person_id) as person, (
                             select coalesce(am.into_id, ta.party_id) from tenure_affiliation ta
-                            left join entity_merge am on am.entity_id = ta.party_id
+                            left join core_merge am on am.entity_id = ta.party_id
                             where ta.tenure_id = t.id and ta.kind = 'party'
                             order by lower(ta.valid) nulls first, ta.party_id is null limit 1
                           ) as party
                           from tenure t
-                          left join entity_merge tm on tm.entity_id = t.person_id
+                          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = t.person_id offset 0) tm on true
                           where t.contest_id = c.id
                           union all
                           select coalesce(cm.into_id, cy.person_id), coalesce(cy.member_of_party_id, xo.party_id)
@@ -17521,7 +17477,7 @@ export async function races(
                           join outcome x on x.result_set_id = xs.id and x.kind in ('elected', 'won') and x.candidacy_id is not null
                           join candidacy cy on cy.id = x.candidacy_id
                           join contest_option xo on xo.id = x.option_id
-                          left join entity_merge cm on cm.entity_id = cy.person_id
+                          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) cm on true
                           where xs.contest_id = c.id and ${latest("xs")}
                         ) v
                         order by v.person, v.party nulls last
@@ -17560,7 +17516,7 @@ export async function races(
                   ) t
                   join contest_option o on o.k = t.option_k
                   left join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-                  left join entity_merge m on m.entity_id = cy.person_id
+                  left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
                   where c.id = g.id
                   order by t.value desc limit 1
                   ) f on true
@@ -17586,7 +17542,7 @@ export async function races(
                   ) t
                   join contest_option o on o.k = t.option_k
                   left join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-                  left join entity_merge m on m.entity_id = cy.person_id
+                  left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
                   where c.id = g.runoff
                   order by t.value desc limit 1
                   ) r on true
@@ -17718,7 +17674,7 @@ export async function races(
                     rs.kind is not distinct from 'tacit' as "isTacit"
                   from contest_option fo
                   join candidacy fc on fc.option_id = fo.id and fc.role = 'head'
-                  left join entity_merge fm on fm.entity_id = fc.person_id
+                  left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = fc.person_id offset 0) fm on true
                   left join lateral (
                     select rs.id, rs.kind::text as kind from result_set rs
                     where rs.contest_id = fo.contest_id and ${latest("rs")} order by rs.stage desc limit 1
@@ -18053,10 +18009,10 @@ export async function races(
           where x.option_id = o.id and x.kind in ('elected', 'won') and x.candidacy_id is null
           having count(*) > 0
         ) x
-        left join entity_merge pm on pm.entity_id = o.party_id
+        left join core_merge pm on pm.entity_id = o.party_id
         left join party_affiliation br on br.party_id = coalesce(pm.into_id, o.party_id)
           and br.kind = 'regional_branch' and br.valid @> e.date_from
-        left join entity_merge bm on bm.entity_id = br.parent_party_id
+        left join core_merge bm on bm.entity_id = br.parent_party_id
         where s.is_current and s.path = any(${sql.param(loose)}::text[])
         group by 1, 2
       `);
@@ -18796,7 +18752,7 @@ export const elections = {
                 join result_set rs on rs.contest_id = c.id and ${latest("rs")}
                 join outcome x on x.result_set_id = rs.id and x.kind in ('elected', 'won') and x.candidacy_id is null
                 join contest_option o on o.id = x.option_id
-                left join entity_merge m on m.entity_id = o.party_id
+                left join core_merge m on m.entity_id = o.party_id
                 where c.election_id = e.id and c.allocation_parent_id is null and c.party_scope_id is null and not c.notional
                 group by o.id, coalesce(m.into_id, o.party_id)
               ) v group by v.party
@@ -18804,7 +18760,7 @@ export const elections = {
             where exists (select from polity sp where sp.id = p.polity_id and sp.kind = 'supranational')
           ) s on true
           where e.parent_id = ${input.id}::uuid and ${within}::uuid is null
-            and not exists (select from entity_merge m where m.entity_id = e.id)
+            and not exists (select from core_merge m where m.entity_id = e.id)
         `),
         db.execute<Prose & { kind: string }>(sql`
           select n.kind::text, ${proseColumns} from note n
@@ -18880,7 +18836,7 @@ export const elections = {
             join polity_territory pt on pt.polity_id = pp.polity_id and pt.valid @> ${election.date}::date
             join area a on a.id = pt.area_id
             where pp.parent_id = ${election.polity}::uuid and pp.valid @> ${election.date}::date
-              and not exists (select from entity_merge m where m.entity_id = pp.polity_id)
+              and not exists (select from core_merge m where m.entity_id = pp.polity_id)
           ),
           districts as (
             select distinct c.district_area_id as area from contest c
@@ -19099,8 +19055,8 @@ export const elections = {
           from candidacy_nomination n
           join candidacy cy on cy.id = n.candidacy_id and cy.role = 'head'
           join contest_option o on o.id = cy.option_id
-          left join entity_merge m on m.entity_id = cy.person_id
-          left join entity_merge pm on pm.entity_id = n.party_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
+          left join core_merge pm on pm.entity_id = n.party_id
           where o.contest_id = any(${sql.param(raced.flatMap((race) => race.contest ?? []))}::uuid[])
         `),
       ]);
@@ -19162,7 +19118,7 @@ export const elections = {
                   join result_set rs on rs.contest_id = k.id and ${latest("rs")}
                   join outcome x on x.result_set_id = rs.id and x.kind in ('elected', 'won') and x.candidacy_id is null
                   join contest_option o on o.id = x.option_id
-                  left join entity_merge pm on pm.entity_id = o.party_id
+                  left join core_merge pm on pm.entity_id = o.party_id
                   left join lateral (
                     select sum(y.value) as votes from result_rollup y
                     where y.result_set_k = rs.k and y.area_k = a.k and y.option_k = o.k and y.measure = 1 and y.count_round = 0
@@ -19364,7 +19320,7 @@ export const elections = {
             select distinct on (a.party_id) a.party_id::text as party,
               coalesce(gm.into_id, a.parent_party_id)::text as group
             from party_affiliation a
-            left join entity_merge gm on gm.entity_id = a.parent_party_id
+            left join core_merge gm on gm.entity_id = a.parent_party_id
             where a.kind = 'ep_group'
               and a.party_id = any(${sql.param(seatedRows.flatMap((row) => row.party ?? []))}::uuid[])
               and a.valid @> ${election.date ?? "infinity"}::date + 40
@@ -19751,14 +19707,14 @@ export const elections = {
           union all
           (select e.id, e.polity_id, e.date_from from x
             join election e on e.polity_id = x.polity_id and e.kind = 'general' and e.date_from between x.d and x.d + 400
-              and not exists (select from entity_merge m where m.entity_id = e.id)
+              and not exists (select from core_merge m where m.entity_id = e.id)
             where x.kind in ('primary', 'caucus')
             order by e.date_from limit 1)
         ),
         prev as (
           select coalesce(max(e.date_from), (select d from g limit 1) - 400) as d
           from g join election e on e.polity_id = g.polity_id and e.kind = 'general'
-            and e.date_from < g.d and e.date_from >= g.d - 400 and not exists (select from entity_merge m where m.entity_id = e.id)
+            and e.date_from < g.d and e.date_from >= g.d - 400 and not exists (select from core_merge m where m.entity_id = e.id)
         ),
         units as materialized (
           select pp.polity_id from g join polity_parent pp on pp.parent_id = g.polity_id
@@ -19995,7 +19951,7 @@ export const elections = {
         where (e.id = ${election.hub}::uuid or e.parent_id = ${election.hub}::uuid)
           and e.date_from is not distinct from ${election.date}::date
           and a.id = any(${sql.param([...depth.keys()])}::uuid[])
-          and not exists (select from entity_merge m where m.entity_id = c.id)
+          and not exists (select from core_merge m where m.entity_id = c.id)
       `);
       const routed = await Promise.all(
         found.rows.map(async (row) => {
@@ -20178,7 +20134,7 @@ export const elections = {
             select c.id, c.body_id from contest c
             where c.election_id = t.id and c.kind = 'body_seats' and not c.notional and c.previous_round_id is null
               and c.body_id is not null and c.district_area_id is not null
-              and not exists (select from entity_merge m where m.entity_id = c.id)
+              and not exists (select from core_merge m where m.entity_id = c.id)
             offset 0
           ) c
           where e.kind <> 'runoff'
@@ -20242,7 +20198,7 @@ export const elections = {
         from sets s
         join election e on e.id = s.election
         join contest_option o on o.contest_id = s.contest
-        left join entity_merge pm on pm.entity_id = o.party_id
+        left join core_merge pm on pm.entity_id = o.party_id
         left join lateral (
           select array_agg(x.kind::text) as kinds from outcome x where x.result_set_id = s.id and x.option_id = o.id
         ) x on true
@@ -20442,7 +20398,7 @@ export const elections = {
             group by x.option_id
           ) x
           join contest_option o on o.id = x.option_id
-          left join entity_merge pm on pm.entity_id = o.party_id
+          left join core_merge pm on pm.entity_id = o.party_id
           where l.body_id = ${rows[0]?.body ?? null}::uuid and l.kind = 'list_allocation' and l.allocation_parent_id is null
           group by 1
         `);
@@ -20629,7 +20585,7 @@ export const elections = {
         left join election p on p.id = e.parent_id
         where x.id = ${input.id}::uuid
           and (e.id = x.id or ((p.id is null or p.polity_id <> e.polity_id)
-            and not exists (select from entity_merge m where m.entity_id = e.id)))
+            and not exists (select from core_merge m where m.entity_id = e.id)))
         order by e.date_from nulls first, e.id
       `);
       const listed = new Map(found.rows.map((row) => [row.id, row]));
@@ -20875,7 +20831,7 @@ export const elections = {
           select e.id, e.polity_id, e.date_from,
             (select min(n.date_from) from election n
               where n.polity_id = e.polity_id and n.kind = 'general' and n.status = 'held'
-                and n.parent_id is null and n.date_from > e.date_from and not exists (select from entity_merge m where m.entity_id = n.id)
+                and n.parent_id is null and n.date_from > e.date_from and not exists (select from core_merge m where m.entity_id = n.id)
                 and exists (
                   select from contest c join body b on b.id = c.body_id
                   where c.election_id = n.id and b.polity_id = n.polity_id and b.kind in ('lower_house', 'unicameral')
@@ -20910,7 +20866,7 @@ export const elections = {
       }>(sql`
         select gp.government_id as government, coalesce(pm.into_id, gp.party_id) as party,
           gp.role::text as role, gp.seats
-        from government_party gp left join entity_merge pm on pm.entity_id = gp.party_id
+        from government_party gp left join core_merge pm on pm.entity_id = gp.party_id
         where gp.government_id = any(${sql.param(ids)}::uuid[])
       `);
       const parties = members.rows.map((row) => row.party);
@@ -21307,7 +21263,7 @@ export const elections = {
                     coalesce(pm.into_id, o.party_id) as party, sum(y.value)::float8 as value
                   from result_rollup y
                   join contest_option o on o.k = y.option_k
-                  left join entity_merge pm on pm.entity_id = o.party_id
+                  left join core_merge pm on pm.entity_id = o.party_id
                   where y.result_set_k = any(${sql.param(tallies.rows.map((row) => row.k))}::bigint[])
                     and y.area_k = any(${sql.param(places.rows.map((row) => row.k))}::bigint[])
                     and y.measure = 1 and y.option_k <> 0
@@ -21437,15 +21393,15 @@ export const elections = {
               await db.execute<{ from: string; to: string; kind: string }>(sql`
                 select coalesce(fm.into_id, r.from_party_id) as from, coalesce(tm.into_id, r.to_party_id) as to, r.kind::text as kind
                 from party_relation r
-                left join entity_merge fm on fm.entity_id = r.from_party_id
-                left join entity_merge tm on tm.entity_id = r.to_party_id
+                left join core_merge fm on fm.entity_id = r.from_party_id
+                left join core_merge tm on tm.entity_id = r.to_party_id
                 where r.to_party_id is not null and (r.date is null or r.date <= ${date}::date)
                   and (r.election_id is null or r.election_id in (${input.id}::uuid, ${before.id}::uuid))
                 union all
                 select coalesce(fm.into_id, a.party_id), coalesce(tm.into_id, a.parent_party_id), a.kind::text
                 from party_affiliation a
-                left join entity_merge fm on fm.entity_id = a.party_id
-                left join entity_merge tm on tm.entity_id = a.parent_party_id
+                left join core_merge fm on fm.entity_id = a.party_id
+                left join core_merge tm on tm.entity_id = a.parent_party_id
                 where a.kind = 'regional_branch' and a.valid @> ${date}::date
               `)
             ).rows;
@@ -22018,7 +21974,7 @@ export const elections = {
           ) t
           join contest_option o on o.k = t.option_k
           left join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-          left join entity_merge m on m.entity_id = cy.person_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
           where kc.id = g.id
           order by t.value desc limit 1
         ) f on true
@@ -22044,7 +22000,7 @@ export const elections = {
           ) t
           join contest_option o on o.k = t.option_k
           left join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-          left join entity_merge m on m.entity_id = cy.person_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
           where kc.id = g.runoff
           order by t.value desc limit 1
         ) r on true
@@ -22364,7 +22320,7 @@ export const elections = {
           ) t
           join contest_option o on o.k = t.option_k
           left join candidacy cy on cy.option_id = o.id and cy.role = 'head'
-          left join entity_merge m on m.entity_id = cy.person_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
           where a.id = coalesce(c.district_area_id, h.area_id)
           order by t.value desc limit 1
         ) top on true
@@ -22730,8 +22686,8 @@ export const elections = {
         ),
         roots as materialized (
           select c.id, c.body_id as body, c.kind::text as kind, e.date_from as day
-          from contest c
-          join tree on tree.id = c.election_id
+          from tree
+          cross join lateral (select * from contest x where x.election_id = tree.id offset 0) c
           join election e on e.id = c.election_id
           join body b on b.id = c.body_id and b.polity_id = (select polity_id from election where id = ${input.id}::uuid)
           left join seat st on st.id = c.seat_id
@@ -22798,10 +22754,10 @@ export const elections = {
           select null, null from leaves l where l.id = w.leaf and l.area is null
         ) u
         left join leads ld on ld.parent = w.id
-        left join entity_merge pm on pm.entity_id = coalesce(w.party_id, ld.party_id)
+        left join core_merge pm on pm.entity_id = coalesce(w.party_id, ld.party_id)
         left join party_affiliation br on br.party_id = coalesce(pm.into_id, w.party_id, ld.party_id)
           and br.kind = 'regional_branch' and br.valid @> r.day
-        left join entity_merge bm on bm.entity_id = br.parent_party_id
+        left join core_merge bm on bm.entity_id = br.parent_party_id
       `);
       const best = Map.groupBy(found.rows, (row) => row.body)
         .values()
@@ -23075,7 +23031,7 @@ export const elections = {
           select k.id, tree.kid from election k join tree on k.parent_id = tree.id where k.kind not in ('runoff', 'indirect')
         ),
         roots as materialized (
-          select c.id, tree.kid from contest c join tree on tree.id = c.election_id
+          select c.id, tree.kid from tree cross join lateral (select * from contest x where x.election_id = tree.id offset 0) c
           where c.allocation_parent_id is null and c.party_scope_id is null and not c.notional
             and c.kind in ('body_seats', 'list_allocation')
         ),
@@ -23091,7 +23047,7 @@ export const elections = {
           join result_set rs on rs.contest_id = g.id and ${latest("rs")}
           join outcome x on x.result_set_id = rs.id and x.candidacy_id is null and x.kind in ('elected', 'won')
           join contest_option o on o.id = x.option_id
-          left join entity_merge pm on pm.entity_id = o.party_id
+          left join core_merge pm on pm.entity_id = o.party_id
           where not exists (select from contest d where d.allocation_parent_id = g.id and d.party_scope_id is null)
           group by g.kid, g.id, o.id, pm.into_id
         ),
@@ -23103,13 +23059,13 @@ export const elections = {
           join kids on kids.id = w.kid
           join polity y on y.id = kids.polity_id
           join area_code ac on ac.code = y.iso_code
-          join area a on a.id = ac.area_id and a.scheme_code = 'eu.member_state' and not exists (select from entity_merge m where m.entity_id = a.id)
+          join area a on a.id = ac.area_id and a.scheme_code = 'eu.member_state' and not exists (select from core_merge m where m.entity_id = a.id)
           left join lateral (
             select parent_party_id from party_affiliation
             where kind = 'ep_group' and party_id = w.party and valid @> kids.day + 40
             order by valid_from desc nulls last limit 1
           ) f on true
-          left join entity_merge gm on gm.entity_id = f.parent_party_id
+          left join core_merge gm on gm.entity_id = f.parent_party_id
           group by 1, 2, 3, 4, 5, 6
         )
         select p.k, p.area, p.path, p.key, p."isGroup", p.seats, p.day::text as day,
@@ -23303,7 +23259,7 @@ export const elections = {
           select e.id, e.polity_id, e.date_from from election e
           where e.parent_id = ${input.id}::uuid and e.kind not in ('runoff', 'indirect')
             and e.polity_id <> (select polity_id from election where id = ${input.id}::uuid)
-            and not exists (select from entity_merge m where m.entity_id = e.id)
+            and not exists (select from core_merge m where m.entity_id = e.id)
         ),
         roots as materialized (
           select c.id, p.id as part,
@@ -23371,10 +23327,10 @@ export const elections = {
         from winners w
         join parts p on p.id = w.part
         left join leads ld on ld.parent = w.id
-        left join entity_merge pm on pm.entity_id = coalesce(w.party_id, ld.party_id)
+        left join core_merge pm on pm.entity_id = coalesce(w.party_id, ld.party_id)
         left join party_affiliation br on br.party_id = coalesce(pm.into_id, w.party_id, ld.party_id)
           and br.kind = 'regional_branch' and br.valid @> p.date_from
-        left join entity_merge bm on bm.entity_id = br.parent_party_id
+        left join core_merge bm on bm.entity_id = br.parent_party_id
         cross join lateral (
           select coalesce(bm.into_id, br.parent_party_id, pm.into_id, w.party_id, ld.party_id,
             (select min(cn.party_id::text)::uuid from candidacy cy
@@ -23587,7 +23543,7 @@ export async function record(input: { id: string; body?: string }) {
           else (
             select n.id from election n
             where n.polity_id = ${input.id}::uuid and n.kind = e.kind
-              and extract(year from n.date_from) = extract(year from e.date_from) and not exists (select from entity_merge m where m.entity_id = n.id)
+              and extract(year from n.date_from) = extract(year from e.date_from) and not exists (select from core_merge m where m.entity_id = n.id)
             order by n.parent_id is null desc, abs(n.date_from - e.date_from) limit 1
           ) end as link
       from picked c
@@ -23718,7 +23674,7 @@ export async function record(input: { id: string; body?: string }) {
     alone as materialized (
       select distinct w.id, c.id as contest, c.election_id, c.body_id
       from winners w join contest c on c.id = w.contest
-      where exists (select from candidacy cy where cy.option_id = w.id and cy.is_independent)
+      where exists (select from candidacy cy where cy.option_id = w.id and cy.is_independent offset 0)
     ),
     partisan as materialized (
       select a.id from alone a
@@ -23749,7 +23705,7 @@ export async function record(input: { id: string; body?: string }) {
             /* contest_option_independent_label_idx: its predicate must match this regex byte for byte */
             and o.ballot_label ~* '^(independent|bağımsız|indépendant|unabhängig|indipendent)') as independent,
         case when r."isOffice" then (select coalesce(m.into_id, cy.person_id) from candidacy cy
-          left join entity_merge m on m.entity_id = cy.person_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
           where cy.option_id = w.id and cy.person_id is not null order by cy.id limit 1) end as person
       from winners w
       join roots r on r.id = w.root
@@ -23757,7 +23713,7 @@ export async function record(input: { id: string; body?: string }) {
       left join merged pm on pm.entity_id = coalesce(w.party_id, ld.party_id)
       left join party_affiliation br on br.party_id = coalesce(pm.into_id, w.party_id, ld.party_id)
         and br.kind = 'regional_branch' and br.valid @> r.date
-      left join entity_merge bm on bm.entity_id = br.parent_party_id
+      left join core_merge bm on bm.entity_id = br.parent_party_id
     ),
     fetched as (
       select r.id as root, coalesce(o.parent_option_id, o.id) as top, x.measure, x.value::float8 as value,
@@ -23824,7 +23780,7 @@ export async function record(input: { id: string; body?: string }) {
           and exists (
             select from polity_parent pp
             where pp.parent_id = e.polity_id and pp.valid @> e.date_from
-              and not exists (select from entity_merge m where m.entity_id = pp.polity_id)
+              and not exists (select from core_merge m where m.entity_id = pp.polity_id)
               and not exists (select from election k where k.parent_id = e.id and k.polity_id = pp.polity_id)
           )
       )
@@ -23844,7 +23800,7 @@ export async function record(input: { id: string; body?: string }) {
       (select n.text from name n where n.entity_id = g.id
         order by n.kind = 'short' desc, n.is_preferred desc, n.recorded_from desc, n.id limit 1) as name,
       (select coalesce(pm.into_id, gp.party_id) from government_party gp
-        left join entity_merge pm on pm.entity_id = gp.party_id
+        left join core_merge pm on pm.entity_id = gp.party_id
         where gp.government_id = g.id
         order by gp.role = 'head' desc, gp.seats desc nulls last limit 1) as party
     from government g where g.polity_id = ${input.id}::uuid
@@ -24325,7 +24281,7 @@ export const polities = {
                 cross join lateral (
                   select x.polity_id, x.date_from, x.id from election x where x.polity_id = i.id
                 ) e
-                where not exists (select from entity_merge m where m.entity_id = e.id)
+                where not exists (select from core_merge m where m.entity_id = e.id)
                 group by e.polity_id
               ),
               nested as materialized (
@@ -24336,7 +24292,7 @@ export const polities = {
                 case when o.n is not null then (
                   select e.id from election e where e.polity_id = p.id and e.status = 'held' and e.date_from <= current_date
                     and not exists (select from election x where x.id = e.parent_id and x.polity_id = e.polity_id)
-                    and not exists (select from entity_merge m where m.entity_id = e.id)
+                    and not exists (select from core_merge m where m.entity_id = e.id)
                   order by e.kind = 'general' desc, e.date_from desc limit 1
                 ) end as latest
               from picked p
@@ -24615,7 +24571,7 @@ export const polities = {
             select e.id, e.date_from from election e
             where e.polity_id = below.id
               and not exists (select from election p where p.id = e.parent_id and p.polity_id = e.polity_id)
-              and not exists (select from entity_merge m where m.entity_id = e.id)
+              and not exists (select from core_merge m where m.entity_id = e.id)
             union
             select e.id, e.date_from
             from (select where below.id = below.top and not exists (select from election x where x.polity_id = below.id)) g
@@ -24650,13 +24606,13 @@ export const polities = {
             left join lateral (
               select max(g.population) as population from coverage_government g where g.polity_id = ch.polity_id
             ) g on true
-            where ch.parent_id = e.id and ch.polity_id <> e.polity_id and not exists (select from entity_merge m where m.entity_id = ch.id)
+            where ch.parent_id = e.id and ch.polity_id <> e.polity_id and not exists (select from core_merge m where m.entity_id = ch.id)
             order by g.population desc nulls last, ch.polity_id
             limit 1
           ) lead on e.kind = 'local'
           where e.polity_id = ${input.id}::uuid
             and not exists (select from election p where p.id = e.parent_id and p.polity_id = e.polity_id)
-            and not exists (select from entity_merge m where m.entity_id = e.id)
+            and not exists (select from core_merge m where m.entity_id = e.id)
           order by e.date_from desc nulls last, e.kind, e.id
         `),
         breadcrumbs(input.id, "all"),
@@ -25565,9 +25521,12 @@ export const polities = {
             and c.kind in ('office', 'body_seats', 'list_allocation') and e.date_from <= current_date
             and e.kind in ('general', 'local', 'runoff', 'special', 'by_election', 'primary')
             and not exists (select from contest later where later.previous_round_id = c.id)
-            and not exists (select from entity_merge m where m.entity_id = c.id)
-            and (c.office_id in (select id from office where polity_id = ${input.id}::uuid)
-              or c.body_id in (select id from body where polity_id = ${input.id}::uuid))
+            and not exists (select from core_merge m where m.entity_id = c.id)
+            and c.id = any(array(
+              select x.id from office o join contest x on x.office_id = o.id where o.polity_id = ${input.id}::uuid
+              union
+              select x.id from body b join contest x on x.body_id = b.id where b.polity_id = ${input.id}::uuid
+            ))
         ),
         labeled as (
           select r.*,
@@ -25600,8 +25559,8 @@ export const polities = {
             left join lateral (
               select cy.person_id, cy.member_of_party_id from candidacy cy where cy.option_id = o.id and cy.person_id is not null order by cy.id limit 1
             ) cy on true
-            left join entity_merge m on m.entity_id = coalesce(xc.person_id, cy.person_id)
-            left join entity_merge pm on pm.entity_id = o.party_id
+            left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = coalesce(xc.person_id, cy.person_id) offset 0) m on true
+            left join core_merge pm on pm.entity_id = o.party_id
             where rs.contest_id = k.id and ${latest("rs")} and (not k."isList" or xc.person_id is not null)
           ) w
         ),
@@ -25627,7 +25586,7 @@ export const polities = {
           join last l on l.post = k.post and l.multi and k.date = l.date
           join contest_option o on o.contest_id = k.id
           join candidacy cy on cy.option_id = o.id and cy.person_id is not null
-          left join entity_merge m on m.entity_id = cy.person_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = cy.person_id offset 0) m on true
         ),
         renewed as (
           select l.post,
@@ -25668,7 +25627,7 @@ export const polities = {
         ),
         tenured as (
           select distinct on (t.office_id) t.office_id, coalesce(m.into_id, t.person_id) as person, t.acquired_via::text as via, t.from_date
-          from tenure t left join entity_merge m on m.entity_id = t.person_id
+          from tenure t left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = t.person_id offset 0) m on true
           where t.office_id in (select owner from posts where "isOffice") and (t.to_date is null or t.to_date > current_date)
           order by t.office_id, t.from_date desc
         ),
@@ -25676,7 +25635,7 @@ export const polities = {
           select f.body_id, f.person_id as before, coalesce(m.into_id, t.person_id) as person, t.acquired_via::text as via, t.from_date
           from tenure t
           join tenure f on f.id = t.succeeds_tenure_id
-          left join entity_merge m on m.entity_id = t.person_id
+          left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = t.person_id offset 0) m on true
           where t.body_id in (select owner from posts where not "isOffice") and (t.to_date is null or t.to_date > current_date)
         ),
         ended as (
@@ -26426,8 +26385,8 @@ async function branches(day: string): Promise<Array<Relation>> {
   }>(sql`
     select coalesce(fm.into_id, a.party_id) as from, coalesce(tm.into_id, a.parent_party_id) as to, a.kind::text
     from party_affiliation a
-    left join entity_merge fm on fm.entity_id = a.party_id
-    left join entity_merge tm on tm.entity_id = a.parent_party_id
+    left join core_merge fm on fm.entity_id = a.party_id
+    left join core_merge tm on tm.entity_id = a.parent_party_id
     where a.kind = 'regional_branch' and a.valid @> ${day}::date
   `);
   return found.rows.map((row) => ({ ...row, toLabel: "" }));
@@ -26444,15 +26403,15 @@ export async function refs(ids: Array<string>, on: string | null = null) {
         union all
         select coalesce(fm.into_id, r.from_party_id), pc.color, true, e.date_from
         from party_relation r
-        left join entity_merge fm on fm.entity_id = r.from_party_id
-        left join entity_merge tm on tm.entity_id = r.to_party_id
+        left join core_merge fm on fm.entity_id = r.from_party_id
+        left join core_merge tm on tm.entity_id = r.to_party_id
         left join election e on e.id = r.election_id
         join party_color pc on pc.party_id = coalesce(tm.into_id, r.to_party_id) and (e.id is null or pc.valid @> e.date_from)
         where r.kind = 'list_vehicle_for' and coalesce(fm.into_id, r.from_party_id) = any(${sql.param(unique)}::uuid[])
         union all
         select a.party_id, pc.color, true, upper(pc.valid)
         from party_affiliation a
-        left join entity_merge bm on bm.entity_id = a.parent_party_id
+        left join core_merge bm on bm.entity_id = a.parent_party_id
         join party_color pc on pc.party_id = coalesce(bm.into_id, a.parent_party_id)
         where a.kind = 'regional_branch' and a.party_id = any(${sql.param(unique)}::uuid[])
       ) x
@@ -26829,7 +26788,7 @@ export const bodies = {
             from sat q
             join af a on a.tenure_id = q.id
             left join stood st on st.id = q.id
-            left join entity_merge pm on pm.entity_id = a.party_id
+            left join core_merge pm on pm.entity_id = a.party_id
             order by q.start, q.id, coalesce(a.valid @> q.start, false) desc, a.party_id is null, lower(a.valid) nulls first,
               coalesce(a.party_id = any(st.parties), false) desc, a.party_id
           ),
@@ -26842,8 +26801,8 @@ export const bodies = {
               or o.contest_id in (select k.id from contest k where k.allocation_parent_id = t.contest_id)
             join candidacy cd on cd.option_id = o.id and cd.person_id = t.person_id
             left join contest_option po on po.id = o.parent_option_id
-            left join entity_merge pm on pm.entity_id = coalesce(o.party_id, po.party_id)
-            left join entity_merge mm on mm.entity_id = cd.member_of_party_id
+            left join core_merge pm on pm.entity_id = coalesce(o.party_id, po.party_id)
+            left join core_merge mm on mm.entity_id = cd.member_of_party_id
             where not exists (select from af a where a.tenure_id = t.id)
             order by t.id
           )
@@ -26855,7 +26814,7 @@ export const bodies = {
               case when k.category in ('appointed', 'ex_officio') then false when a.found then a.party_id is null else f.independent end as independent,
               case when k.category in ('appointed', 'ex_officio') then null when a.found then a.party else f.party end as party,
               (select coalesce(pm.into_id, g.party_id) from tenure_affiliation g
-                left join entity_merge pm on pm.entity_id = g.party_id
+                left join core_merge pm on pm.entity_id = g.party_id
                 where s.id in (select q.tenure_id from tenure_affiliation q where q.kind = 'parliamentary_group')
                   and g.tenure_id = s.id and g.kind = 'parliamentary_group' and g.party_id is not null
                   and g.valid @> s.start and k.category is distinct from 'appointed' and k.category is distinct from 'ex_officio' limit 1) as caucus
@@ -26865,7 +26824,7 @@ export const bodies = {
           ) x
           left join party_affiliation br on br.party_id = x.party
             and br.kind = 'regional_branch' and br.valid @> x.start
-          left join entity_merge bm on bm.entity_id = br.parent_party_id
+          left join core_merge bm on bm.entity_id = br.parent_party_id
           group by 1, 2, 3, 4 order by 1, x.category = 'elected' desc, 5 desc, 2, 3
         `),
         db.execute<{ id: string; date: string; seats: number }>(sql`
@@ -26967,7 +26926,7 @@ export const bodies = {
                   coalesce(a.party_id = any(st.parties), false) desc, a.party_id) as dup
               from t join af a on a.tenure_id = t.id
               left join stood st on st.id = t.id
-              left join entity_merge pm on pm.entity_id = a.party_id
+              left join core_merge pm on pm.entity_id = a.party_id
               where a.valid_to is null or a.valid_to > t.from_date
               window w as (partition by a.tenure_id order by a.valid_from nulls first, a.party_id is null,
                 coalesce(a.party_id = any(st.parties), false) desc, a.party_id)
@@ -26986,8 +26945,8 @@ export const bodies = {
                 cd.is_independent as independent
               from candidacy cd join contest_option o on o.id = cd.option_id
               left join contest_option po on po.id = o.parent_option_id
-              left join entity_merge pm on pm.entity_id = coalesce(o.party_id, po.party_id)
-              left join entity_merge mm on mm.entity_id = cd.member_of_party_id
+              left join core_merge pm on pm.entity_id = coalesce(o.party_id, po.party_id)
+              left join core_merge mm on mm.entity_id = cd.member_of_party_id
               where cd.person_id = t.person_id and (o.contest_id = t.contest_id
                 or o.contest_id in (select k.id from contest k where k.allocation_parent_id = t.contest_id))
               limit 1
@@ -27011,7 +26970,7 @@ export const bodies = {
             from raw r
             join tenure_affiliation g on g.tenure_id = r.tenure_id and g.kind = 'parliamentary_group'
               and g.party_id is not null and g.valid @> r.f
-            left join entity_merge pm on pm.entity_id = g.party_id
+            left join core_merge pm on pm.entity_id = g.party_id
             order by r.tenure_id, r.f, coalesce(pm.into_id, g.party_id)
           ),
           seg as (
@@ -27024,7 +26983,7 @@ export const bodies = {
               coalesce(bm.into_id, br.parent_party_id, r.party) as party
             from raw r join t on t.id = r.tenure_id
             left join party_affiliation br on br.party_id = r.party and br.kind = 'regional_branch' and br.valid @> r.f
-            left join entity_merge bm on bm.entity_id = br.parent_party_id
+            left join core_merge bm on bm.entity_id = br.parent_party_id
             left join caucus g on g.tenure_id = r.tenure_id and g.f = r.f
             where r.f < r.u
           ),
@@ -27409,14 +27368,14 @@ export const bodies = {
                 coalesce(a.found and a.party_id is null, false) as "isIndependent",
                 (select coalesce(json_agg(json_build_object('party', coalesce(pm.into_id, g.party_id),
                     'from', lower(g.valid)::text, 'to', upper(g.valid)::text) order by lower(g.valid) nulls first), '[]')
-                  from tenure_affiliation g left join entity_merge pm on pm.entity_id = g.party_id
+                  from tenure_affiliation g left join core_merge pm on pm.entity_id = g.party_id
                   where g.tenure_id = t.id and g.kind = 'parliamentary_group' and g.party_id is not null) as caucuses,
                 case when a.found then a.party else
                   (select coalesce(pm.into_id, o.party_id, po.party_id, cd.member_of_party_id,
                       ${lined(sql`o.id`, sql`o.contest_id`)}) from contest_option o
                     join candidacy cd on cd.option_id = o.id and cd.person_id = t.person_id
                     left join contest_option po on po.id = o.parent_option_id
-                    left join entity_merge pm on pm.entity_id = coalesce(o.party_id, po.party_id, cd.member_of_party_id)
+                    left join core_merge pm on pm.entity_id = coalesce(o.party_id, po.party_id, cd.member_of_party_id)
                     where o.contest_id = t.contest_id or o.contest_id in (
                       select k.id from contest k where k.allocation_parent_id = t.contest_id)
                     limit 1)
@@ -27424,7 +27383,7 @@ export const bodies = {
                 (select coalesce(json_agg(json_build_object('party', coalesce(pm.into_id, a.party_id),
                     'from', lower(a.valid)::text, 'to', upper(a.valid)::text)
                     order by lower(a.valid) nulls first, a.party_id is null), '[]')
-                  from tenure_affiliation a left join entity_merge pm on pm.entity_id = a.party_id
+                  from tenure_affiliation a left join core_merge pm on pm.entity_id = a.party_id
                   where a.tenure_id = t.id and a.kind = 'party') as spells
               from tenure t
               left join kinds k on k.id = t.id
@@ -27443,7 +27402,7 @@ export const bodies = {
               ) inherited on true
               left join lateral (
                 select a.party_id, coalesce(pm.into_id, a.party_id) as party, true as found from tenure_affiliation a
-                left join entity_merge pm on pm.entity_id = a.party_id
+                left join core_merge pm on pm.entity_id = a.party_id
                 where a.tenure_id = t.id and a.kind = 'party'
                 order by coalesce(a.valid @> greatest(t.from_date, ${start}::date), false) desc, a.party_id is null,
                   lower(a.valid) nulls first limit 1
@@ -27527,7 +27486,7 @@ export const bodies = {
               join result_set rs on rs.id = x.result_set_id and ${latest("rs")}
               join candidacy cd on cd.option_id = o.id
                 and (cd.id = x.candidacy_id or (x.candidacy_id is null and cd.role = 'head'))
-              left join entity_merge pm on pm.entity_id = coalesce(o.party_id, po.party_id)
+              left join core_merge pm on pm.entity_id = coalesce(o.party_id, po.party_id)
               order by cd.person_id, c.allocation_parent_id is null desc
             `)
           : null;
@@ -27584,7 +27543,7 @@ export const bodies = {
         `),
         db.execute<{ party: string; parent: string }>(sql`
           select distinct on (a.party_id) a.party_id as party, coalesce(pm.into_id, a.parent_party_id) as parent
-          from party_affiliation a left join entity_merge pm on pm.entity_id = a.parent_party_id
+          from party_affiliation a left join core_merge pm on pm.entity_id = a.parent_party_id
           where a.party_id = any(${sql.param(parties)}::uuid[]) and a.kind = 'regional_branch'
             and (a.valid @> ${start ?? input.from}::date or upper(a.valid) is null)
           order by a.party_id, lower(a.valid) desc nulls last
@@ -27617,7 +27576,7 @@ export const bodies = {
             | "absorbed_by";
         }>(sql`
           select coalesce(fm.into_id, r.from_party_id)::text as party, r.date::text as on, r.kind::text as kind
-          from party_relation r left join entity_merge fm on fm.entity_id = r.from_party_id
+          from party_relation r left join core_merge fm on fm.entity_id = r.from_party_id
           where coalesce(fm.into_id, r.from_party_id) = any(${sql.param(parties)}::uuid[])
             and r.kind::text in ('closed_by_court', 'closed_by_government', 'merged_into', 'absorbed_by') and r.date_precision = 'day'
             and r.date >= ${day}::date and (${end}::date is null or r.date <= ${end}::date)
@@ -27957,13 +27916,16 @@ export const people = {
               (select party_scope_id from contest where id = o.contest_id)) as party
             offset 0
           ) lp
-          left join entity_merge pm on pm.entity_id = lp.party
+          left join core_merge pm on pm.entity_id = lp.party
           where cd.person_id in (select id from ids) and cd.role in ('head', 'list_member')
             and not ${stray(sql`cd.id`, sql`o.id`, sql`o.contest_id`)}
         ),
         lines as materialized (
           select o.k from contest_option o
-          where o.id in (select option from mine) or o.parent_option_id in (select option from mine)
+          where o.id = any(array(select option from mine))
+          union
+          select o.k from contest_option o
+          where o.parent_option_id = any(array(select option from mine))
         ),
         up(id, parent) as (
           select c.id, case when c.kind = 'list_allocation' then null else c.allocation_parent_id end
@@ -28166,7 +28128,7 @@ export const people = {
                   ) gv
                   join contest_option go on go.k = gv.option_k
                   left join candidacy hc on hc.option_id = coalesce(go.parent_option_id, go.id) and hc.role = 'head'
-                  left join entity_merge em on em.entity_id = hc.person_id
+                  left join lateral (select x.entity_id, x.into_id from entity_merge x where x.entity_id = hc.person_id offset 0) em on true
                   where g.office_id = c.office_id and g.party_scope_id is null and g.allocation_parent_id is null
                     and ge.kind = 'general' and extract(year from ge.date_from) = extract(year from e.date_from)
                   order by gv.value desc limit 1
@@ -28325,13 +28287,13 @@ export const people = {
           coalesce(lower(a.valid), t.from_date)::text as from, coalesce(upper(a.valid), t.to_date)::text as to,
           true as "isExact"
         from tenure t join tenure_affiliation a on a.tenure_id = t.id and a.kind = 'party'
-        left join entity_merge pm on pm.entity_id = a.party_id
+        left join core_merge pm on pm.entity_id = a.party_id
         where t.person_id in (select id from ids)
         union all
         select null, coalesce(pm.into_id, m.party_id), m.valid_from::text, m.valid_to::text,
           m.valid_from is not null and m.valid_from_precision in ('day', 'month')
         from person_party_membership m left join party k on k.id = m.party_id
-        left join entity_merge pm on pm.entity_id = m.party_id
+        left join core_merge pm on pm.entity_id = m.party_id
         where m.person_id in (select id from ids) and k.kind is distinct from 'caucus'
       `);
       const chosen = new Map(
@@ -28446,7 +28408,7 @@ export const people = {
         join candidacy_nomination n on n.candidacy_id = cy.id and n.kind = 'nominated'
         join contest_option o on o.id = cy.option_id
         join contest c on c.id = o.contest_id
-        left join entity_merge pm on pm.entity_id = n.party_id
+        left join core_merge pm on pm.entity_id = n.party_id
         where cy.person_id in (select id from ids) and cy.role = 'head'
           and coalesce(case when c.kind = 'list_allocation' then null else c.allocation_parent_id end, c.id) = any(${sql.param(roots)}::uuid[])
       `);
@@ -28576,7 +28538,7 @@ export const people = {
           from tenure t join tenure_affiliation a on a.tenure_id = t.id and a.kind = 'party'
           where t.person_id in (select id from ids)
         ) x
-        left join entity_merge pm on pm.entity_id = x.party
+        left join core_merge pm on pm.entity_id = x.party
         order by x.stop desc nulls first, x.rank, x.start desc nulls last
         limit 1
       `);
@@ -28609,7 +28571,7 @@ export const people = {
         )
         select coalesce(pm.into_id, a.party_id) as party, coalesce(upper(a.valid), t.to_date)::text as stop
         from tenure t join tenure_affiliation a on a.tenure_id = t.id and a.kind = 'parliamentary_group'
-        left join entity_merge pm on pm.entity_id = a.party_id
+        left join core_merge pm on pm.entity_id = a.party_id
         where t.person_id in (select id from ids) and a.party_id is not null
         order by coalesce(upper(a.valid), t.to_date) desc nulls first limit 1
       `);
@@ -28946,9 +28908,9 @@ export const people = {
             from tenure t join tenure_affiliation a on a.tenure_id = t.id
             where t.person_id in (select id from ids)
           ) x
-          left join entity_merge pm on pm.entity_id = x.party
+          left join core_merge pm on pm.entity_id = x.party
           left join party_affiliation br on br.party_id = coalesce(pm.into_id, x.party) and br.kind = 'regional_branch'
-          left join entity_merge bm on bm.entity_id = br.parent_party_id
+          left join core_merge bm on bm.entity_id = br.parent_party_id
           order by 1, 2, x.from nulls first
         `),
         db.execute<{
@@ -28994,9 +28956,9 @@ export const people = {
           )
           select distinct on (coalesce(bm.into_id, br.parent_party_id, pm.into_id, x.party), x.contest)
             coalesce(bm.into_id, br.parent_party_id, pm.into_id, x.party) as party, x.how, x.date_from::text as date, x.contest
-          from claims x left join entity_merge pm on pm.entity_id = x.party
+          from claims x left join core_merge pm on pm.entity_id = x.party
           left join party_affiliation br on br.party_id = coalesce(pm.into_id, x.party) and br.kind = 'regional_branch'
-          left join entity_merge bm on bm.entity_id = br.parent_party_id
+          left join core_merge bm on bm.entity_id = br.parent_party_id
           order by coalesce(bm.into_id, br.parent_party_id, pm.into_id, x.party), x.contest,
             array_position(array['nominated', 'line', 'member', 'independent', 'endorsed', 'supported'], x.how)
         `),
@@ -29411,8 +29373,8 @@ export const parties = {
         predecessors as (
           select coalesce(fm.into_id, r.from_party_id) as id
           from party_relation r
-          left join entity_merge fm on fm.entity_id = r.from_party_id
-          left join entity_merge tm on tm.entity_id = r.to_party_id
+          left join core_merge fm on fm.entity_id = r.from_party_id
+          left join core_merge tm on tm.entity_id = r.to_party_id
           where r.kind = 'merged_into' and coalesce(tm.into_id, r.to_party_id) in (select id from ids)
         ),
         early as materialized (
@@ -29420,15 +29382,6 @@ export const parties = {
           union select em.entity_id, p.id from entity_merge em join predecessors p on em.into_id = p.id
         ),
         ours as (select id from family union select id from early),
-        candidates as materialized (
-          select c.id, coalesce(e.parent_id, e.id) as grp, coalesce(c.body_id, c.office_id) as seat
-          from contest c join election e on e.id = c.election_id
-          left join body b on b.id = c.body_id
-          left join office f on f.id = c.office_id
-          where c.allocation_parent_id is null and c.party_scope_id is null and e.kind in ('general', 'local') and e.rerun_of_id is null
-            and coalesce(c.body_id, c.office_id) is not null and not c.notional
-            and ((select polity from home) is null or coalesce(b.polity_id, f.polity_id) = (select polity from home))
-        ),
         reached(id, parent) as (
           select c.id, c.allocation_parent_id from contest_option o join contest c on c.id = o.contest_id
           where o.party_id in (select id from ours)
@@ -29436,7 +29389,14 @@ export const parties = {
           select c.id, c.allocation_parent_id from reached r join contest c on c.id = r.parent
         ),
         entered as materialized (
-          select distinct k.grp, k.seat from candidates k join reached r on r.id = k.id
+          select distinct coalesce(e.parent_id, e.id) as grp, coalesce(c.body_id, c.office_id) as seat
+          from (select distinct id from reached) r cross join lateral (select * from contest x where x.id = r.id offset 0) c
+          join election e on e.id = c.election_id
+          left join body b on b.id = c.body_id
+          left join office f on f.id = c.office_id
+          where c.allocation_parent_id is null and c.party_scope_id is null and e.kind in ('general', 'local') and e.rerun_of_id is null
+            and coalesce(c.body_id, c.office_id) is not null and not c.notional
+            and ((select polity from home) is null or coalesce(b.polity_id, f.polity_id) = (select polity from home))
         ),
         roots as materialized (
           select c.id, n.grp, n.seat, e.date_from as date, ${CYCLE} as year, c.round_number as round, a.k as area,
@@ -29444,7 +29404,8 @@ export const parties = {
             c.kind = 'list_allocation' as is_list,
             coalesce(c.rules_override->>'formula', es.rules->>'formula') = 'fptp' as is_single,
             coalesce(c.rules_override->'lists'->>'constituencies', es.rules->'lists'->>'constituencies') in ('all', 'covered') as is_covering
-          from entered n join election g on g.id = n.grp join election e on coalesce(e.parent_id, e.id) = n.grp
+          from entered n join election g on g.id = n.grp
+          cross join lateral (select x.* from election x where x.id = n.grp and x.parent_id is null union all select x.* from election x where x.parent_id = n.grp) e
           join contest c on c.election_id = e.id and coalesce(c.body_id, c.office_id) = n.seat
             and c.allocation_parent_id is null and c.party_scope_id is null and e.kind <> 'indirect'
             and e.date_from <= current_date
@@ -29492,8 +29453,8 @@ export const parties = {
             predecessors as (
               select coalesce(fm.into_id, r.from_party_id) as id
               from party_relation r
-              left join entity_merge fm on fm.entity_id = r.from_party_id
-              left join entity_merge tm on tm.entity_id = r.to_party_id
+              left join core_merge fm on fm.entity_id = r.from_party_id
+              left join core_merge tm on tm.entity_id = r.to_party_id
               where r.kind = 'merged_into' and coalesce(tm.into_id, r.to_party_id) in (select id from ids)
             ),
             early as materialized (
@@ -29989,9 +29950,13 @@ export const parties = {
         db.execute<{ party: string; from: string; to: string }>(sql`
           select coalesce(m.into_id, o.party_id) as party, min(e.date_from)::text as from, max(e.date_from)::text as to
           from contest_option o
-          left join entity_merge m on m.entity_id = o.party_id
+          left join core_merge m on m.entity_id = o.party_id
           join contest c on c.id = o.contest_id join election e on e.id = c.election_id
-          where coalesce(m.into_id, o.party_id) = any(${sql.param(others)}::uuid[])
+          where o.party_id = any(array(
+            select unnest(${sql.param(others)}::uuid[])
+            union
+            select entity_id from core_merge where into_id = any(${sql.param(others)}::uuid[])
+          )) and coalesce(m.into_id, o.party_id) = any(${sql.param(others)}::uuid[])
           group by 1
         `),
         renames(party.id),

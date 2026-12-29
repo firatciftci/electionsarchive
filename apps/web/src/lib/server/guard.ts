@@ -111,6 +111,10 @@ const DECLARED = /(?:^|[\s(;])\+?https?:\/\//u;
 const BROWSER =
   /\b(Chrome|Firefox)\/(\d+)|\bVersion\/(\d+)(?:\.\d+)* (?:Mobile\/\S+ )?Safari\//u;
 
+const RECYCLED = /"Not_A Brand";v="24"/u;
+
+const RECYCLED_UNTIL = 133;
+
 const FETCHING = { Chrome: 80, Firefox: 90, Safari: 17 } as const;
 
 const PRIVATE = new BlockList();
@@ -263,6 +267,12 @@ function suspect(request: Request, agent: string, pathname: string) {
     return "declared";
   }
   if (
+    RECYCLED.test(request.headers.get("sec-ch-ua") ?? "") &&
+    Number(/\bChrome\/(\d+)/u.exec(agent)?.[1]) > RECYCLED_UNTIL
+  ) {
+    return "spoofed";
+  }
+  if (
     MACHINE.test(pathname) ||
     request.headers.has("sec-fetch-mode") ||
     request.headers.has("if-none-match") ||
@@ -309,7 +319,7 @@ function flush() {
     total += entry.count;
   }
   console.warn(
-    `guard flagged: ${total} requests in ${reports.size} groups in the last ${REPORTED / 60_000} minutes; named, headerless, and forged were refused, declared is report-only`,
+    `guard flagged: ${total} requests in ${reports.size} groups in the last ${REPORTED / 60_000} minutes; named, headerless, spoofed, and forged were refused, declared is report-only`,
   );
   for (const [key, entry] of ranked.slice(0, REPORT_LINES)) {
     const [rule, network, agent] = key.split("\t", 3);
